@@ -1,0 +1,25 @@
+{
+  "per_split_verdicts": {
+    "timeseries": [
+      "GO",
+      "NO-GO",
+      "GO"
+    ],
+    "tabular": [
+      "INCONCLUSIVE",
+      "NO-GO",
+      "INCONCLUSIVE"
+    ],
+    "irregular": [
+      "GO",
+      "NO-GO",
+      "GO"
+    ]
+  },
+  "final": {
+    "timeseries": "GO",
+    "tabular": "INCONCLUSIVE",
+    "irregular": "GO"
+  },
+  "criteria": "GO: fs<0.8 OR eq<=1.2*sp; NO-GO: eq>1.5*sp AND fs_imp<0.20"
+}

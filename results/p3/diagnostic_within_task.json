@@ -1,0 +1,37 @@
+{
+ "per_seed": {
+  "seed0": {
+   "within_task_spearman_mean": 0.7036794402883355,
+   "within_task_spearman_std": 0.3701332737246283,
+   "between_task_r": 0.7934756278991699,
+   "greedy_argmaxV_corr": 0.45864227414131165,
+   "oracle_corr": 0.5077238082885742,
+   "frac_tasks_argmaxV_is_best": 0.5533333333333333
+  },
+  "seed1": {
+   "within_task_spearman_mean": 0.7368160888089935,
+   "within_task_spearman_std": 0.34820460535443926,
+   "between_task_r": 0.8110291957855225,
+   "greedy_argmaxV_corr": 0.48176202178001404,
+   "oracle_corr": 0.5248239636421204,
+   "frac_tasks_argmaxV_is_best": 0.5733333333333334
+  },
+  "seed2": {
+   "within_task_spearman_mean": 0.7161878763367786,
+   "within_task_spearman_std": 0.3833255198307229,
+   "between_task_r": 0.8269286751747131,
+   "greedy_argmaxV_corr": 0.4646541476249695,
+   "oracle_corr": 0.4982147216796875,
+   "frac_tasks_argmaxV_is_best": 0.5866666666666667
+  }
+ },
+ "aggregate": {
+  "within_task_spearman_mean": 0.718894468478036,
+  "within_task_spearman_std": 0.36722113296993014,
+  "between_task_r": 0.8104778329531351,
+  "greedy_argmaxV_corr": 0.4683528145154317,
+  "oracle_corr": 0.5102541645367941,
+  "frac_tasks_argmaxV_is_best": 0.5711111111111111
+ },
+ "note": "POST-HOC diagnostic, does not change pre-registered verdict"
+}

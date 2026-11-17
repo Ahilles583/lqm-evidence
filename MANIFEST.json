@@ -1,0 +1,247 @@
+[
+ {
+  "file": "Makefile",
+  "sha256_16": "ca9a82625f10ee4e",
+  "bytes": 951
+ },
+ {
+  "file": "README.md",
+  "sha256_16": "02a389a012e9ccb4",
+  "bytes": 2700
+ },
+ {
+  "file": "paper/P1-draft.md",
+  "sha256_16": "590f77d545ff9a87",
+  "bytes": 9723
+ },
+ {
+  "file": "paper/P1-evidence-note.md",
+  "sha256_16": "2a33fb013f04baac",
+  "bytes": 6269
+ },
+ {
+  "file": "paper/P1-related-work.md",
+  "sha256_16": "253466513271932c",
+  "bytes": 21047
+ },
+ {
+  "file": "audits/E-wave-review-verdict.md",
+  "sha256_16": "c06b767983d922f9",
+  "bytes": 34645
+ },
+ {
+  "file": "audits/F-wave-final-verdict.md",
+  "sha256_16": "acf9220bf858b1f0",
+  "bytes": 50451
+ },
+ {
+  "file": "audits/G0-gates-results.md",
+  "sha256_16": "42ce8c3599cb9297",
+  "bytes": 22044
+ },
+ {
+  "file": "audits/K-wave-critics-verdict.md",
+  "sha256_16": "90e7c562135d2fbb",
+  "bytes": 26226
+ },
+ {
+  "file": "results/p3/RESULTS.md",
+  "sha256_16": "2a41fa4b97709c5b",
+  "bytes": 4640
+ },
+ {
+  "file": "results/p3/diagnostic_within_task.json",
+  "sha256_16": "eb69305a6c33e6e3",
+  "bytes": 1283
+ },
+ {
+  "file": "results/p3/p3_results.json",
+  "sha256_16": "f3572782390cc729",
+  "bytes": 21698
+ },
+ {
+  "file": "results/gates/b2_baselines_f2.json",
+  "sha256_16": "fb1f81a8f34df058",
+  "bytes": 6052
+ },
+ {
+  "file": "results/gates/b3.json",
+  "sha256_16": "fdd704e3953b3f18",
+  "bytes": 1985
+ },
+ {
+  "file": "results/gates/g0v3.json",
+  "sha256_16": "92413fcd5f1c8c2d",
+  "bytes": 7843
+ },
+ {
+  "file": "results/gates/g0v3_verdict.json",
+  "sha256_16": "8894de565e33faaa",
+  "bytes": 414
+ },
+ {
+  "file": "results/gates/g8_preds.json",
+  "sha256_16": "59fb3f4e63bf888f",
+  "bytes": 19894971
+ },
+ {
+  "file": "results/gates/g8_usefulness.json",
+  "sha256_16": "b14c6f2b43d00165",
+  "bytes": 1806
+ },
+ {
+  "file": "results/gates/g8_verifiers.json",
+  "sha256_16": "3c4a05c4fbbfbf60",
+  "bytes": 14148
+ },
+ {
+  "file": "results/p2/RESULTS.md",
+  "sha256_16": "cc7498fab6eb85dd",
+  "bytes": 4252
+ },
+ {
+  "file": "results/p2/p2_tabular.json",
+  "sha256_16": "4c94b94adf3523ed",
+  "bytes": 12777
+ },
+ {
+  "file": "results/p1/RESULTS.md",
+  "sha256_16": "f9c29c9c8cff25c7",
+  "bytes": 5822
+ },
+ {
+  "file": "results/p1/claim_ledger.json",
+  "sha256_16": "ff45ceaee4ba1614",
+  "bytes": 3831
+ },
+ {
+  "file": "results/p1/collect.log",
+  "sha256_16": "b35211d27b2c1285",
+  "bytes": 352
+ },
+ {
+  "file": "results/p1/preds_real.json",
+  "sha256_16": "98cc88f0c6098e49",
+  "bytes": 21974529
+ },
+ {
+  "file": "results/p1/replicate.log",
+  "sha256_16": "160a4a17ffbd334e",
+  "bytes": 1449
+ },
+ {
+  "file": "results/p1/replication.json",
+  "sha256_16": "1099ae6a456df8a6",
+  "bytes": 49511
+ },
+ {
+  "file": "protocols/G0v3-protocol.md",
+  "sha256_16": "be4376233d37c48e",
+  "bytes": 4163
+ },
+ {
+  "file": "protocols/G8-protocol.md",
+  "sha256_16": "93d922087e2a5489",
+  "bytes": 5222
+ },
+ {
+  "file": "protocols/p1_replication-protocol.md",
+  "sha256_16": "8643c781a20f2781",
+  "bytes": 7023
+ },
+ {
+  "file": "protocols/p2_tabular-protocol.md",
+  "sha256_16": "199e185a1ac04c61",
+  "bytes": 3948
+ },
+ {
+  "file": "protocols/p3_routing-protocol.md",
+  "sha256_16": "b1c752bc0edbca13",
+  "bytes": 4206
+ },
+ {
+  "file": "src/b2_tools.py",
+  "sha256_16": "8c856969d8b4c989",
+  "bytes": 4015
+ },
+ {
+  "file": "src/data_v2.py",
+  "sha256_16": "491fe7abadd65019",
+  "bytes": 3763
+ },
+ {
+  "file": "src/g8_collect.py",
+  "sha256_16": "6d77b5e78cc8b3f3",
+  "bytes": 3310
+ },
+ {
+  "file": "src/g8_usefulness.py",
+  "sha256_16": "1e3ffd658886985d",
+  "bytes": 3725
+ },
+ {
+  "file": "src/g8_verifiers.py",
+  "sha256_16": "e1f24833cfa0471c",
+  "bytes": 8633
+ },
+ {
+  "file": "src/model_v2.py",
+  "sha256_16": "6db349bc356cc696",
+  "bytes": 4410
+ },
+ {
+  "file": "src/model_v3.py",
+  "sha256_16": "68b33aa891cdf3ba",
+  "bytes": 3533
+ },
+ {
+  "file": "src/p1_build_claim_ledger.py",
+  "sha256_16": "fa04a12475ea23b5",
+  "bytes": 6436
+ },
+ {
+  "file": "src/p1_collect_real.py",
+  "sha256_16": "5dc9712d68e03046",
+  "bytes": 12357
+ },
+ {
+  "file": "src/p1_run_replication.py",
+  "sha256_16": "de28e03a7a88822c",
+  "bytes": 11633
+ },
+ {
+  "file": "src/p2_run_check.py",
+  "sha256_16": "0e04bcceb149e707",
+  "bytes": 4369
+ },
+ {
+  "file": "src/p3_diagnostic_within_task.py",
+  "sha256_16": "3423014d765b1904",
+  "bytes": 2115
+ },
+ {
+  "file": "src/p3_run_p3.py",
+  "sha256_16": "507ba9e0f4b122d7",
+  "bytes": 9190
+ },
+ {
+  "file": "src/train_g0v3.py",
+  "sha256_16": "760cc0279402859b",
+  "bytes": 6475
+ },
+ {
+  "file": "src/__pycache__/b2_tools.cpython-311.pyc",
+  "sha256_16": "93518d8a7742c6ff",
+  "bytes": 8970
+ },
+ {
+  "file": "src/__pycache__/data_v2.cpython-311.pyc",
+  "sha256_16": "6b42c5d5c1081735",
+  "bytes": 8050
+ },
+ {
+  "file": "src/__pycache__/g8_verifiers.cpython-311.pyc",
+  "sha256_16": "38c3568f434a2feb",
+  "bytes": 19616
+ }
+]

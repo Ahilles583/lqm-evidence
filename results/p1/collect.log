@@ -1,0 +1,8 @@
+D1 assets with long runs: 53
+[5s] seed0: D1 train=106 eval=53; D2 train=300 eval=150
+[9s] seed1: D1 train=106 eval=53; D2 train=300 eval=150
+[14s] seed2: D1 train=106 eval=53; D2 train=300 eval=150
+[19s] seed3: D1 train=106 eval=53; D2 train=300 eval=150
+[25s] seed4: D1 train=106 eval=53; D2 train=300 eval=150
+Saved preds_real.json; total 26s
+EXIT=0

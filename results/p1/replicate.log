@@ -1,0 +1,31 @@
+[5s] D1 seed0 V_old_real:r=-0.194 V_ref:r=-0.009 V_boot:r=-0.152 V_learn:r=+0.475
+[7s] D1 seed1 V_old_real:r=-0.334 V_ref:r=+0.016 V_boot:r=-0.253 V_learn:r=+0.622
+[9s] D1 seed2 V_old_real:r=-0.339 V_ref:r=+0.032 V_boot:r=-0.225 V_learn:r=+0.640
+[10s] D1 seed3 V_old_real:r=-0.274 V_ref:r=+0.065 V_boot:r=-0.173 V_learn:r=+0.536
+[12s] D1 seed4 V_old_real:r=-0.391 V_ref:r=-0.086 V_boot:r=-0.191 V_learn:r=+0.669
+[15s] D2 seed0 V_old_real:r=-0.355 V_ref:r=+0.344 V_boot:r=+0.102 V_learn:r=+0.953 V_phys:r=+0.197
+[18s] D2 seed1 V_old_real:r=-0.328 V_ref:r=+0.277 V_boot:r=+0.079 V_learn:r=+0.919 V_phys:r=+0.208
+[21s] D2 seed2 V_old_real:r=-0.318 V_ref:r=+0.314 V_boot:r=+0.095 V_learn:r=+0.937 V_phys:r=+0.172
+[25s] D2 seed3 V_old_real:r=-0.467 V_ref:r=+0.363 V_boot:r=+0.118 V_learn:r=+0.956 V_phys:r=+0.153
+[28s] D2 seed4 V_old_real:r=-0.340 V_ref:r=+0.297 V_boot:r=+0.096 V_learn:r=+0.952 V_phys:r=+0.208
+
+=== VERDICT ===
+{
+ "D1": {
+  "verdict": "INVERSION-CONFIRMED",
+  "V_old_real_mean_r": -0.3061747415981378,
+  "mechanism_fail_gt_pass": true,
+  "V_learn_mean_r": 0.5885543185011345
+ },
+ "D2": {
+  "verdict": "INVERSION-CONFIRMED",
+  "V_old_real_mean_r": -0.36179489724111197,
+  "mechanism_fail_gt_pass": true,
+  "V_phys_mean_r": 0.18764156463202877,
+  "boundary_claim": true,
+  "V_learn_mean_r": 0.9433163142672335
+ }
+}
+P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary
+Saved replication.json; total 28s
+EXIT=0

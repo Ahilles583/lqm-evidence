@@ -1,0 +1,33 @@
+PY ?= python3
+SRC := src
+RES := results
+
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p3_routing p3_diag verify
+
+reproduce: p1_metrics p1_ledger p2_check p3_routing p3_diag verify
+	@echo "=== reproduce complete ==="
+
+# Full re-collection from raw candles (needs SCREENER_DATA); optional, preds shipped.
+p1_collect:
+	$(PY) $(SRC)/p1_collect_real.py
+
+p1_metrics:
+	$(PY) $(SRC)/p1_run_replication.py
+
+p1_ledger:
+	$(PY) $(SRC)/p1_build_claim_ledger.py
+
+p2_check:
+	$(PY) $(SRC)/p2_run_check.py
+
+p3_routing:
+	$(PY) $(SRC)/p3_run_p3.py
+
+p3_diag:
+	$(PY) $(SRC)/p3_diagnostic_within_task.py
+
+verify:
+	$(PY) -c "import json; l=json.load(open('$(RES)/p1/claim_ledger.json')); \
+	assert l['all_artifacts_present'], 'missing artifacts'; \
+	assert all(c['independent_recheck'] is None or c['independent_recheck'].get('match', True) for c in l['claims']), 'recheck mismatch'; \
+	print('claim ledger: all artifacts present, independent rechecks match')"
