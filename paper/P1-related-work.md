@@ -49,9 +49,13 @@
 **[snippet] WARM: On the Benefits of Weight Averaged Reward Models** (Ramé, Vieillard, Hussenot et al., 2024). arXiv:2401.12187.
 — Weight averaging нескольких reward models улучшает alignment и снижает reward hacking. Домен: RLHF для LLM. **Не покрывает.**
 
+**[verified] Checking the Checkers: A Synthesis of Verifier Noise and Robustness in RLVR** (Gupta & Joshi, 2026). arXiv:2610.17824. ICLR-accepted. Родитель подтвердил HTTP 200 + title 2026-11-18.
+— Survey 58 работ об ошибках верификаторов в RLVR; картографирует категории verifier-ошибок (включая «false positives that the policy can learn to trigger») и **сам предлагает reporting protocol для сравнимости будущих результатов**. Домен: math/code reasoning RLVR. **Числовые solver'ы не рассматриваются.**
+— **Позиционирование нашего audit-protocol (P1 §2.4) против этого survey (X5 P0-9):** наш протокол — не первый reporting-protocol для verifier-ошибок; survey уже предложил общий протокол для RLVR. Дельта P1: (i) label-free скалярные верификаторы **числовых** решателей (boundedness+agreement), а не PRM/ORM для reasoning-шагов; (ii) измерение **знака** r(verifier, correctness) + fail/pass и per-tool декомпозиция + metric/scale sensitivity + frozen-protocol внешняя репликация — чего survey не делает (он синтезирует, не измеряет инверсию на числовых доменах). Инверсия входит в его категорию «learnable false positives», но статическая (до-RL) инверсия на числовых solver'ах с механистической декомпозицией — наш вклад. Цитировать обязательно, иначе «audit protocol» читается как переизобретение.
+
 ### Gap Statement (секция 1)
 
-**Ни одна из перечисленных работ не рассматривает числовые (регрессионные) домены.** Все PRM/ORM/GenRM/self-taught evaluators протестированы исключительно на математических рассуждениях (MATH, GSM8K, AIME) или code generation. Ключевой вопрос — описана ли где-либо отрицательная корреляция верификатора с correctness для не-языковых (числовых) решателей — получает отрицательный ответ. **Эффект инверсии верификаторов для числовых solver'ов (финансовые ряды, ODE-траектории) в литературе не описан — это наш вклад.**
+**Ни одна из перечисленных работ не рассматривает числовые (регрессионные) домены.** Все PRM/ORM/GenRM/self-taught evaluators протестированы исключительно на математических рассуждениях (MATH, GSM8K, AIME) или code generation. Survey 2610.17824 систематизирует verifier-ошибки и предлагает reporting protocol, но также только для RLVR reasoning. Ключевой вопрос — описана ли где-либо отрицательная корреляция верификатора с correctness для не-языковых (числовых) решателей — получает отрицательный ответ. **Эффект инверсии верификаторов для числовых solver'ов (финансовые ряды, ODE-траектории) в литературе не описан — это наш вклад** (как orchestration-domain репликация известного феномена + механистическая декомпозиция, не как discovery — см. Musah 2608.21683, §4.3 P1-draft).
 
 ---
 
@@ -158,6 +162,7 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 2. **Switchcraft (2605.07112) — ревизия 2026-11-18:** прежняя правка родителя (82.9%/84%) была по v1; актуальная v2 — 78.3%/59% (X1 подтвердил по скачанной abs-странице). Цитируем v2.
 3. Остальные [verified]-источники ребёнка приняты без повторной проверки (риск низкий: стандартные PRM/ORM работы); [snippet]/[unverified] — не цитировать в статье без доверификации.
 4. Gap statement секции 3 (ревизия 2026-11-18): прежняя формулировка «V_phys положителен там, где old-class инвертирован» СНЯТА — C5 опровергнут (H не инвариант; V_phys(I) −0.007±0.037). Конвергенция с Musah ограничена самой инверсией old-class верификаторов; «structural gate» в нашем домене не продемонстрирован (честный отрицательный результат, P1 v0.3 §3.3).
+5. **Checking the Checkers (2610.17824) — verified родителем 2026-11-18** (HTTP 200, title подтверждён): Gupta & Joshi, ICLR-accepted, survey 58 работ по verifier-ошибкам в RLVR, предлагает reporting protocol. Добавлен в §1 Surveys + P1-draft §4.1 с позиционированием audit-protocol (X5 P0-9 закрыт): наш протокол не первый, дельта — числовой домен + измерение знака инверсии + декомпозиция + sensitivity + frozen репликация. Gap statement секции 1 смягчён («не discovery, а orchestration-replication»).
 
 **СТАТУС: ЗАВЕРШЁН**
 
@@ -165,7 +170,7 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 
 | Маркер | Количество |
 |--------|-----------|
-| [verified] | 18 |
+| [verified] | 19 |
 | [snippet] | 8 |
 | [unverified: corpus] | 1 |
 
