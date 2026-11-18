@@ -2,9 +2,9 @@ PY ?= python3
 SRC := src
 RES := results
 
-.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p3_routing p3_diag verify
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p3_routing p3_diag p3_cov verify
 
-reproduce: p1_metrics p1_ledger p2_check p3_routing p3_diag verify
+reproduce: p1_metrics p1_ledger p2_check p3_routing p3_diag p3_cov verify
 	@echo "=== reproduce complete ==="
 
 # Full re-collection from raw candles (needs SCREENER_DATA); optional, preds shipped.
@@ -25,6 +25,9 @@ p3_routing:
 
 p3_diag:
 	$(PY) $(SRC)/p3_diagnostic_within_task.py
+
+p3_cov:
+	$(PY) $(SRC)/p3_parent_cov_decomposition.py
 
 verify:
 	$(PY) -c "import json; l=json.load(open('$(RES)/p1/claim_ledger.json')); \

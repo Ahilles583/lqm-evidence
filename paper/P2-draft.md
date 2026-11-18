@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Предобученные числовые foundation models (numerical FM) сталкиваются с фундаментальным вопросом: возможен ли кросс-доменный перенос (cross-domain transfer) в весах одной модели, или универсальность числовых доменов математически необоснованна? Предыдущий эксперимент G0v2 дал NO-GO: conditioned cross-family transfer на трёх синтетических семействах (AR, NL, SW) не обнаружен. Однако аудит E06 выявил два артефакта реализации: (1) support mean-pool в один токен (ICL-сигнал почти уничтожен) и (2) untrained family-embedding на held-out семействе (conditioning-токен случаен). После исправления (support = k отдельных токенов, обученный UNK family-embedding через family-dropout 0.25) эксперимент G0v3 показывает **scoped GO**: conditioned cross-family transfer работает для held-out семейств SW и AR на модальностях timeseries/irregular (joint_eq ≤ 1.2 × specialist, 2/3 сплитов), но катастрофически ломается для NL (ratio 26–40) и универсально не работает для tabular (ratio 38–484, never close to specialist). Дополнительная проверка tabular-артефакта (p2_tabular) показывает, что знаменатель MASE не объясняет NO-GO (смена eval-mean → train-mean-proxy меняет MASE на ≤ 1.03), а joint_eq хуже ridge-oracle OLS в 1.8–305× на всех 9/9 конфигурациях. Методологический вклад: (а) артефакты нормализации/кондиционирования могут менять знак научного вердикта — обязательный аудит кода перед NO-GO-выводом; (б) MASE-отношения скрывают абсолютное качество — отчёт abs MSE vs oracle-baseline обязателен.
+Предобученные числовые foundation models (numerical FM) сталкиваются с фундаментальным вопросом: возможен ли кросс-доменный перенос (cross-domain transfer) в весах одной модели, или универсальность числовых доменов математически необоснованна? Предыдущий эксперимент G0v2 дал NO-GO: conditioned cross-family transfer на трёх синтетических семействах (AR, NL, SW) не обнаружен. Однако аудит E06 выявил два артефакта реализации: (1) support mean-pool в один токен (ICL-сигнал почти уничтожен) и (2) untrained family-embedding на held-out семействе (conditioning-токен случаен). После исправления (support = k отдельных токенов, обученный UNK family-embedding через family-dropout 0.25) эксперимент G0v3 показывает **scoped GO**: conditioned cross-family transfer работает для held-out семейств SW и AR на модальностях timeseries/irregular (joint_eq ≤ 1.2 × specialist, 2/3 сплитов), но катастрофически ломается для NL (ratio 26–40) и универсально не работает для tabular (eq/sp ratio 38.6–483.6, never close to specialist). Дополнительная проверка tabular-артефакта (p2_tabular) показывает, что знаменатель MASE не объясняет NO-GO (смена eval-mean → train-mean-proxy меняет MASE на ≤ 1.03 для NL и ≤ 1.86 по всем конфигурациям; все NL mase_trainmean > 1), а joint_eq хуже ridge-oracle OLS в 1.8–305× на всех 9/9 конфигурациях. Методологический вклад: (а) артефакты нормализации/кондиционирования могут менять знак научного вердикта — обязательный аудит кода перед NO-GO-выводом; (б) MASE-отношения скрывают абсолютное качество — отчёт abs MSE vs oracle-baseline обязателен.
 
 **Ключевые слова:** numerical foundation models, cross-domain transfer, conditioned pretraining, artifact audit, MASE, negative result.
 
@@ -26,7 +26,7 @@
 
 Данная статья (P2) представляет **artifact-fixed rerun** — G0v3 — с двумя исправлениями и с предрегистрированными порогами (протокол `G0v3-protocol.md`, зафиксирован 2026-11-16 до прогонов). Ключевой вопрос: **меняется ли знак вердикта после исправления артефактов?**
 
-Дополнительно мы исследуем tabular-аномалию G0v1/G0v2/G0v3: MASE для tabular экстремально велик (ratio 38–484) и может быть артефактом знаменателя (naive = mean для tabular, низкий знаменатель раздувает MASE). Проверка p2_tabular сравнивает abs MSE моделей с ridge-oracle baseline.
+Дополнительно мы исследуем tabular-аномалию G0v1/G0v2/G0v3: MASE для tabular экстремально велик (eq/sp ratio 38.6–483.6) и может быть артефактом знаменателя (naive = mean для tabular, низкий знаменатель раздувает MASE). Проверка p2_tabular сравнивает abs MSE моделей с ridge-oracle baseline.
 
 **Вклад:**
 - Эмпирическое доказательство, что два артефакта кода маскировали частичный conditioned transfer (scoped GO для SW/AR на ts/irregular).
@@ -82,7 +82,7 @@ Capacity-matched per family как в G0v2: specialist D=192, joint_eq окру�
 
 ### 2.4. Метрика и пороги
 
-**MASE** = MSE(pred, y) / MSE(naive, y), где naive = predict-last для временны́х модальностей (ts/irr) и predict-mean для tabular. Данные сырые, без нормализации.
+**Относительная ошибка** (в JSON называется `mase`, но по коду `train_g0v3.py::run_timeseries` это **MSE-отношение**, не классический MASE с абсолютными ошибками): rel = MSE(pred, y) / MSE(naive, y), где naive = predict-last для временны́х модальностей (ts/irr) и predict-mean для tabular. Данные сырые, без нормализации. Для joint-модели дополнительно считается MSE-отношение к ridge-per-family oracle (`ratio_to_oracle`).
 
 **Предрегистрированные пороги** (`G0v3-protocol.md` §4):
 
@@ -113,11 +113,11 @@ Majority rule: вердикт по модальности определяетс
 
 *Источник:* `g0v3.json`; средние по 3 сидам.
 
-**Majority-вердикт: GO (scoped)** — 2/3 сплитов (SW ratio 1.06, AR ratio 1.19) проходят порог eq ≤ 1.2 × sp. NL held-out — катастрофический NO-GO (ratio 39.86).
+**Majority-вердикт: GO (scoped)** — 2/3 сплитов (SW ratio 1.06, AR ratio 1.16) проходят порог eq ≤ 1.2 × sp. NL held-out — катастрофический NO-GO (ratio 39.86).
 
 Fewshot не даёт значимого улучшения ни на одном сплите: fs_imp 0.004 (SW), 0.033 (NL), 0.003 (AR) — все ≪ 0.20. ICL probe не чинит NL-провал: даже с 16 support-примерами модель не может экстраполировать на нелинейную динамику.
 
-**Интерпретация:** conditioned cross-family transfer на timeseries **работает**, когда held-out семейство «близко» к train-семействам (SW и AR имеют общую линейную структуру). NL (нелинейная динамика Лоренца) — «далёкое» семейство вне span train: модель не экстраполирует на принципиально другую динамику.
+**Интерпретация:** conditioned cross-family transfer на timeseries **работает**, когда held-out семейство «близко» к train-семействам (SW и AR имеют общую линейную структуру). NL — «далёкое» семейство вне span train: нелинейная динамика s[t] = a·tanh(s[t−1]) − b·s[t−1]² + шум (`data_v2.py::_series`), тогда как AR — линейная авторегрессия, SW — переключающиеся линейные режимы. Модель не экстраполирует на принципиально другую (нелинейную) динамику.
 
 ### 3.2. Irregular
 
@@ -155,7 +155,9 @@ Fewshot не даёт значимого улучшения ни на одном
 
 *Источник:* `g0v3.json`; средние по 3 сидам.
 
-**Majority-вердикт: INCONCLUSIVE → фактически NO-GO.** 0/3 сплитов GO. Fewshot даёт улучшение на split0 (+63%) и split2 (+30%), но даже с ним joint_eq_fewshot никогда не приближается к specialist_C (0.007–0.051).
+**Определение ratio:** во всех таблицах eq/sp ratio и fs_imp — *среднее по сидам от per-seed отношений* (mean-of-ratios), как в `g0v3_verdict.json`. Отношение средних (ratio-of-means) даёт близкие, но иные значения (tabular split0: 537 vs 484; split2: 285 vs 324); вердикты от этого не меняются. Пересчёт: `paper/p2_tables.json` (оба варианта).
+
+**Majority-вердикт: INCONCLUSIVE** (`g0v3_verdict.json` final; 0/3 сплитов GO). Содержательно — NO-GO: ни один arm не приближается к specialist, но формальный вердикт сохраняется (пороги не покрывают случай «fewshot помогает, но не до specialist»). Fewshot даёт улучшение на split0 (+63%) и split2 (+30%), но даже с ним joint_eq_fewshot никогда не приближается к specialist_C (0.007–0.051).
 
 **Предрегистрированные пороги** (`g0v3_verdict.json`): на split0 fewshot улучшает >20% (GO-условие), но eq ≫ 1.5 × sp (NO-GO-условие); split1 — NO-GO (нет fewshot-улучшения, eq ≫ 1.5 × sp); split2 — та же ситуация, что split0. Формально INCONCLUSIVE (пороги не покрывают случай «fewshot помогает, но не до specialist»).
 
@@ -172,7 +174,7 @@ Fewshot не даёт значимого улучшения ни на одном
 |---|---|---|---|---|
 | timeseries | GO (1.06) | NO-GO (39.86) | GO (1.16) | **GO (scoped)** |
 | irregular | GO (1.09) | NO-GO (26.35) | GO (1.19) | **GO (scoped)** |
-| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **NO-GO** |
+| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **INCONCLUSIVE** (содержательно NO-GO) |
 
 *Источник:* `g0v3_verdict.json`; `G0-gates-results.md` §4.4.
 
@@ -186,7 +188,7 @@ Fewshot не даёт значимого улучшения ни на одном
 
 ### 4.1. Мотивация
 
-MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), ratio eq/sp 38–484. Возможное объяснение: знаменатель MASE (naive = mean) очень мал для tabular, что раздувает MASE даже при разумной abs MSE. Мы проверяем гипотезу: «NO-GO для tabular — артефакт знаменателя, а не реальный провал».
+MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), ratio eq/sp 38.55–483.57 (округлённо 37–484 в прежних формулировках; точные mean-of-ratios: 483.57/38.55/323.69). Возможное объяснение: знаменатель MASE (naive = mean) очень мал для tabular, что раздувает MASE даже при разумной abs MSE. Мы проверяем гипотезу: «NO-GO для tabular — артефакт знаменателя, а не реальный провал».
 
 ### 4.2. Протокол
 
@@ -208,8 +210,8 @@ MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), rati
 | split1_s0 | NL | 9.33 | 7.78 | 20.45 | 2.63 | 0.05 |
 | split1_s1 | NL | 18.83 | 17.35 | 33.38 | 1.92 | 0.05 |
 | split1_s2 | NL | 14.84 | 14.12 | 25.60 | 1.81 | 0.06 |
-| split2_s0 | AR | 10.03 | 0.085 | 26.01 | 305.6 | 0.56 |
-| split2_s1 | AR | 6.78 | 0.094 | 9.14 | 97.2 | 0.64 |
+| split2_s0 | AR | 10.03 | 0.085 | 26.01 | 305.5 | 0.56 |
+| split2_s1 | AR | 6.78 | 0.094 | 9.14 | 97.1 | 0.64 |
 | split2_s2 | AR | 8.78 | 0.088 | 16.70 | 190.7 | 0.69 |
 
 *Источник:* `p2_tabular.json`; `RESULTS.md` (таблица).
@@ -224,11 +226,11 @@ MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), rati
 
 **Содержательные выводы:**
 
-1. **Гипотеза «NO-GO = артефакт знаменателя» не поддержана.** Смена знаменателя eval-mean → train-mean-proxy меняет MASE лишь на 0.001–1.03 (NL split1_s0: 2.19 → 1.16, всё равно > 1). Знаменатель не объясняет NO-GO.
+1. **Гипотеза «NO-GO = артефакт знаменателя» не поддержана.** Смена знаменателя eval-mean → train-mean-proxy меняет MASE joint_eq на 0.001–1.03 для NL-конфигураций (NL split1_s0: 2.19 → 1.16, всё равно > 1; все три NL mase_trainmean = 1.16–1.77 > 1) и до 1.86 по всем 9 конфигурациям (максимум — SW split0_s2: 16.87 → 15.01, остаётся ≫ 1). Знаменатель не объясняет NO-GO.
 
 2. **joint_eq реально хуже линейного потолка на всех 9/9 конфигурациях** (eq/ridge 1.8–305×). Это сильнее, чем «MASE > 1»: модель хуже OLS, который видит target. NO-GO для joint-претрейна на tabular — содержательный, не артефакт знаменателя.
 
-3. **specialist_C, наоборот, лучше ridge-oracle на 7/9** (sp/ridge 0.05–0.69). Specialist-обучение на held-out семействе работает; провал — именно у joint-претрейна без доменного fine-tune.
+3. **specialist_C, наоборот, лучше ridge-oracle на 9/9** (sp/ridge 0.05–0.69). Specialist-обучение на held-out семействе работает; провал — именно у joint-претрейна без доменного fine-tune.
 
 4. **Урок для P2:** tabular-NO-GO подтверждён как содержательный, но формулировка «артефакты нормализации меняют знак вердикта» относится к G0v2 → G0v3 (support/UNK-фиксы), а не к tabular-знаменателю. Tabular-кейс — отдельный методологический урок: **MASE > 1 может скрывать «хуже OLS» и «лучше OLS» одновременно в разных arms**; отчёт abs MSE vs oracle-baseline обязателен при публикации результатов с MASE.
 
@@ -330,4 +332,21 @@ make reproduce p2_check   # или python3 src/p2_run_check.py
 
 ---
 
-СТАТУС: ЗАВЕРШЁН
+---
+
+## Аннотация-ревизия родителя (2026-11-18)
+
+Независимая сверка всех чисел черновика с сырыми артефактами (`g0v3.json` — пересчёт всех 27 конфигураций, `g0v3_verdict.json`, `p2_tabular.json`) и кодом (`train_g0v3.py`, `data_v2.py`, `p2_run_check.py`, `g0v3_verdict.py`):
+
+**Подтверждено без изменений:** Tables 1–3 (все arms × все сплиты, бит-в-бит из g0v3.json), eq/sp mean-of-ratios (1.06/39.86/1.16 ts; 1.09/26.35/1.19 irr; 483.57/38.55/323.69 tab), fs_imp (0.004/0.033/0.003 ts; 0.013/−0.018/0.004 irr), Table 4 (все 9 строк abs MSE/ridge/eq/ridge/sp/ridge), вердикты g0v3 (scoped GO ts/irr, INCONCLUSIVE tabular) и p2_tabular (INCONCLUSIVE, artifact_confirmed 0/3, refuted 1/3), specialist_C лучше ridge-oracle на **9/9** (sp/ridge 0.05–0.69), joint_eq хуже ridge-oracle на 9/9 (1.8–305×).
+
+**Исправлено (точечные правки):**
+1. **«specialist лучше oracle на 7/9» → 9/9** (пересчёт по всем 9 per_config; прежняя формулировка ребёнка не подтвердилась).
+2. **Диапазон tabular ratio уточнён:** «37–484» → точные mean-of-ratios 38.55–483.57 (abstract, intro, §4.1).
+3. **«NL — динамика Лоренца» удалено:** по `data_v2.py::_series` NL — tanh-квадратичная рекуррентная динамика s[t] = a·tanh(s[t−1]) − b·s[t−1]², не система Лоренца.
+4. **Диапазон Δ MASE при смене знаменателя уточнён:** «≤1.03» верно только для NL-конфигураций; по всем 9 конфигурациям max |Δ| = 1.86 (SW split0_s2: 16.87 → 15.01). Все NL mase_trainmean = 1.16–1.77 > 1 — вывод «знаменатель не объясняет NO-GO» не изменился.
+5. Добавлено явное определение mean-of-ratios vs ratio-of-means (§3.3) с пересчётом в `paper/p2_tables.json`.
+
+**Вердикты не изменились:** G0v3 scoped GO (ts/irr) / INCONCLUSIVE (tabular); p2_tabular INCONCLUSIVE. Правки касаются только точности чисел и определений; предрегистрированные пороги не тронуты.
+
+СТАТУС: ЗАВЕРШЁН (ревизия родителя 2026-11-18)

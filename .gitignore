@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 reproduce.log
+
+.DS_Store
