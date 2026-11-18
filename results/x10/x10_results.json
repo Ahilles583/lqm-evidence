@@ -1,0 +1,247 @@
+{
+ "config": {
+  "K": 32,
+  "M": 16,
+  "n_seeds": 5,
+  "split_seed": 20261118,
+  "train_frac": 0.7,
+  "n_boot": 2000,
+  "boot_seed": 20261118,
+  "window_rule": "deterministic non-overlapping grid",
+  "tools": [
+   "knn",
+   "ridge",
+   "gp",
+   "arima",
+   "ode_solver"
+  ],
+  "primary_metric": "c_clip",
+  "v_old_real_import": "g8_verifiers.v_old_real_scores (unchanged)",
+  "v_learn_features": "leak-fixed: task feats + pred stats, no tool-identity, no sr/|pred-ref|"
+ },
+ "counts": {
+  "n_assets_total": 58,
+  "n_train_assets": 40,
+  "n_eval_assets": 18,
+  "n_train_windows": 389,
+  "n_eval_windows": 189,
+  "n_eval_rows": 945,
+  "frac_floored_eval": 0.25396825396825395,
+  "n_floored_eval_rows": 240
+ },
+ "per_seed": {
+  "seed0": {
+   "r_clip": -0.22000805675617488,
+   "ci_clip": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "r_unclip": 0.1981433335148195,
+   "ci_unclip": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "r_nonfloored": -0.4430327585956018,
+   "ci_nonfloored": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ],
+   "r_v_learn": 0.7471410079051227,
+   "ci_v_learn": [
+    0.6966783114312914,
+    0.7918257686316279
+   ],
+   "n_rows": 945,
+   "n_eval_windows": 189,
+   "n_floored": 240,
+   "frac_floored": 0.25396825396825395,
+   "V_learn_rows_train": 1945,
+   "V_learn_rows_eval": 945
+  },
+  "seed1": {
+   "r_clip": -0.22000805675617488,
+   "ci_clip": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "r_unclip": 0.1981433335148195,
+   "ci_unclip": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "r_nonfloored": -0.4430327585956018,
+   "ci_nonfloored": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ],
+   "r_v_learn": 0.7381961507850113,
+   "ci_v_learn": [
+    0.686820303101421,
+    0.7863071565930281
+   ],
+   "n_rows": 945,
+   "n_eval_windows": 189,
+   "n_floored": 240,
+   "frac_floored": 0.25396825396825395,
+   "V_learn_rows_train": 1945,
+   "V_learn_rows_eval": 945
+  },
+  "seed2": {
+   "r_clip": -0.22000805675617488,
+   "ci_clip": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "r_unclip": 0.1981433335148195,
+   "ci_unclip": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "r_nonfloored": -0.4430327585956018,
+   "ci_nonfloored": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ],
+   "r_v_learn": 0.727429956058829,
+   "ci_v_learn": [
+    0.6776769584003441,
+    0.7753768756288855
+   ],
+   "n_rows": 945,
+   "n_eval_windows": 189,
+   "n_floored": 240,
+   "frac_floored": 0.25396825396825395,
+   "V_learn_rows_train": 1945,
+   "V_learn_rows_eval": 945
+  },
+  "seed3": {
+   "r_clip": -0.22000805675617488,
+   "ci_clip": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "r_unclip": 0.1981433335148195,
+   "ci_unclip": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "r_nonfloored": -0.4430327585956018,
+   "ci_nonfloored": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ],
+   "r_v_learn": 0.7506698572657384,
+   "ci_v_learn": [
+    0.7040925737949051,
+    0.7907537055805295
+   ],
+   "n_rows": 945,
+   "n_eval_windows": 189,
+   "n_floored": 240,
+   "frac_floored": 0.25396825396825395,
+   "V_learn_rows_train": 1945,
+   "V_learn_rows_eval": 945
+  },
+  "seed4": {
+   "r_clip": -0.22000805675617488,
+   "ci_clip": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "r_unclip": 0.1981433335148195,
+   "ci_unclip": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "r_nonfloored": -0.4430327585956018,
+   "ci_nonfloored": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ],
+   "r_v_learn": 0.7503656334784854,
+   "ci_v_learn": [
+    0.7009484030569084,
+    0.7943640489812248
+   ],
+   "n_rows": 945,
+   "n_eval_windows": 189,
+   "n_floored": 240,
+   "frac_floored": 0.25396825396825395,
+   "V_learn_rows_train": 1945,
+   "V_learn_rows_eval": 945
+  }
+ },
+ "aggregate": {
+  "V_old_real": {
+   "r_clip_mean": -0.2200080567561749,
+   "r_clip_per_seed": [
+    -0.22000805675617488,
+    -0.22000805675617488,
+    -0.22000805675617488,
+    -0.22000805675617488,
+    -0.22000805675617488
+   ],
+   "r_unclip_mean": 0.1981433335148195,
+   "r_unclip_per_seed": [
+    0.1981433335148195,
+    0.1981433335148195,
+    0.1981433335148195,
+    0.1981433335148195,
+    0.1981433335148195
+   ],
+   "r_nonfloored_mean": -0.4430327585956018,
+   "r_nonfloored_per_seed": [
+    -0.4430327585956018,
+    -0.4430327585956018,
+    -0.4430327585956018,
+    -0.4430327585956018,
+    -0.4430327585956018
+   ],
+   "ci_clip_mean": [
+    -0.2811731519012245,
+    -0.15589809650984218
+   ],
+   "ci_unclip_mean": [
+    0.1724113016555885,
+    0.3421726946321444
+   ],
+   "ci_nonfloored_mean": [
+    -0.5172441485820988,
+    -0.3620529026882136
+   ]
+  },
+  "V_learn": {
+   "r_mean": 0.7427605210986373,
+   "r_per_seed": [
+    0.7471410079051227,
+    0.7381961507850113,
+    0.727429956058829,
+    0.7506698572657384,
+    0.7503656334784854
+   ],
+   "ci_mean": [
+    0.693243309956974,
+    0.7877255110830592
+   ]
+  }
+ },
+ "verdict": {
+  "verdict": "INVERSION-ROBUST-TO-OVERLAP",
+  "H_inv_persists": true,
+  "H_learn_persists": true,
+  "H_unclip": true,
+  "H_nonfloored": true,
+  "r_clip": -0.2200080567561749,
+  "ci_clip": [
+   -0.2811731519012245,
+   -0.15589809650984218
+  ],
+  "r_v_learn": 0.7427605210986373,
+  "ci_v_learn": [
+   0.693243309956974,
+   0.7877255110830592
+  ],
+  "rule": "\u00a74 frozen: ROBUST if H_inv_persists AND H_learn_persists; ARTIFACT if r_clip>=0 or CI includes 0; MIXED if r_clip<0 and CI includes 0",
+  "note": "H_unclip/H_nonfloored are mandatory controls, not verdict drivers"
+ }
+}

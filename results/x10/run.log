@@ -1,0 +1,31 @@
+[0s] D1 assets with long runs: 58
+[7s] windows: train=389 eval=189 (assets train=40 eval=18)
+[7s] saved preds_d1_nonoverlap.json
+[7s] V_learn rows: train=1945 eval=945
+[11s] seed0: r_clip=-0.2200 CI=[-0.2812,-0.1559] r_unclip=+0.1981 r_nf=-0.4430 V_learn=+0.7471
+[13s] seed1: r_clip=-0.2200 CI=[-0.2812,-0.1559] r_unclip=+0.1981 r_nf=-0.4430 V_learn=+0.7382
+[14s] seed2: r_clip=-0.2200 CI=[-0.2812,-0.1559] r_unclip=+0.1981 r_nf=-0.4430 V_learn=+0.7274
+[16s] seed3: r_clip=-0.2200 CI=[-0.2812,-0.1559] r_unclip=+0.1981 r_nf=-0.4430 V_learn=+0.7507
+[18s] seed4: r_clip=-0.2200 CI=[-0.2812,-0.1559] r_unclip=+0.1981 r_nf=-0.4430 V_learn=+0.7504
+[18s] saved x10_results.json
+{
+ "verdict": "INVERSION-ROBUST-TO-OVERLAP",
+ "H_inv_persists": true,
+ "H_learn_persists": true,
+ "H_unclip": true,
+ "H_nonfloored": true,
+ "r_clip": -0.2200080567561749,
+ "ci_clip": [
+  -0.2811731519012245,
+  -0.15589809650984218
+ ],
+ "r_v_learn": 0.7427605210986373,
+ "ci_v_learn": [
+  0.693243309956974,
+  0.7877255110830592
+ ],
+ "rule": "\u00a74 frozen: ROBUST if H_inv_persists AND H_learn_persists; ARTIFACT if r_clip>=0 or CI includes 0; MIXED if r_clip<0 and CI includes 0",
+ "note": "H_unclip/H_nonfloored are mandatory controls, not verdict drivers"
+}
+VERDICT: INVERSION-ROBUST-TO-OVERLAP
+total 18s

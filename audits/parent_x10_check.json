@@ -1,0 +1,60 @@
+{
+ "source_preds": "/Users/sergeiklishin/lqm-evidence/results/x10/preds_d1_nonoverlap.json",
+ "source_child_results": "/Users/sergeiklishin/lqm-evidence/results/x10/x10_results.json",
+ "n_eval_windows": 189,
+ "n_eval_rows": 945,
+ "n_eval_assets": 18,
+ "frac_floored": 0.25396825396825395,
+ "max_ref_vs_arima_diff": 0.0,
+ "corr_mismatch_count": 0,
+ "checks": [
+  {
+   "metric": "r_clip",
+   "parent": -0.22000805675617488,
+   "child": -0.2200080567561749,
+   "abs_diff": 2.7755575615628914e-17
+  },
+  {
+   "metric": "r_unclip",
+   "parent": 0.1981433335148195,
+   "child": 0.1981433335148195,
+   "abs_diff": 0.0
+  },
+  {
+   "metric": "r_nonfloored",
+   "parent": -0.4430327585956018,
+   "child": -0.4430327585956018,
+   "abs_diff": 0.0
+  },
+  {
+   "metric": "ci_clip_lo",
+   "parent": -0.2811731519012245,
+   "child": -0.2811731519012245,
+   "abs_diff": 0.0
+  },
+  {
+   "metric": "ci_clip_hi",
+   "parent": -0.15589809650984218,
+   "child": -0.15589809650984218,
+   "abs_diff": 0.0
+  },
+  {
+   "metric": "ci_unclip_lo",
+   "parent": 0.1724113016555885,
+   "child": 0.1724113016555885,
+   "abs_diff": 0.0
+  },
+  {
+   "metric": "ci_unclip_hi",
+   "parent": 0.3421726946321444,
+   "child": 0.3421726946321444,
+   "abs_diff": 0.0
+  }
+ ],
+ "max_abs_diff": 2.7755575615628914e-17,
+ "parent_verdict": "INVERSION-ROBUST-TO-OVERLAP",
+ "child_verdict": "INVERSION-ROBUST-TO-OVERLAP",
+ "verdict_match": true,
+ "tolerance": 1e-09,
+ "PASS": true
+}
