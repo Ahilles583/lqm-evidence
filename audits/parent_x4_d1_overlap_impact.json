@@ -1,0 +1,51 @@
+{
+ "per_seed": {
+  "seed0": {
+   "n_eval_tasks": 53,
+   "matched": 45,
+   "overlapping": 17,
+   "unmatched": 8,
+   "r_all": 0.48487168926410934,
+   "r_nonoverlap": 0.45352322873521256,
+   "n_rows_kept": 140
+  },
+  "seed1": {
+   "n_eval_tasks": 53,
+   "matched": 42,
+   "overlapping": 12,
+   "unmatched": 11,
+   "r_all": 0.6579704365031911,
+   "r_nonoverlap": 0.6217760283009912,
+   "n_rows_kept": 150
+  },
+  "seed2": {
+   "n_eval_tasks": 53,
+   "matched": 42,
+   "overlapping": 12,
+   "unmatched": 11,
+   "r_all": 0.7163045639287872,
+   "r_nonoverlap": 0.6980036999901368,
+   "n_rows_kept": 150
+  },
+  "seed3": {
+   "n_eval_tasks": 53,
+   "matched": 43,
+   "overlapping": 12,
+   "unmatched": 10,
+   "r_all": 0.6011130156411011,
+   "r_nonoverlap": 0.5748880535072397,
+   "n_rows_kept": 155
+  },
+  "seed4": {
+   "n_eval_tasks": 53,
+   "matched": 43,
+   "overlapping": 7,
+   "unmatched": 10,
+   "r_all": 0.6564184812705076,
+   "r_nonoverlap": 0.6860630956955929,
+   "n_rows_kept": 180
+  }
+ },
+ "agg_r_all": 0.6233356373215393,
+ "agg_r_nonoverlap": 0.6068508212458346
+}

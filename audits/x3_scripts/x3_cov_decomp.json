@@ -1,0 +1,124 @@
+{
+ "per_seed": {
+  "seed0": {
+   "cov_total": 0.050105114548479206,
+   "cov_between_task": 0.007658469425598274,
+   "cov_within_task": 0.04244664512288094,
+   "cov_within_task_alt": 0.04244664512288093,
+   "between_share_of_cov_task": 0.15284805742113056,
+   "r_within_centered": 0.9189681865722925,
+   "between_share_of_cov_fam": 0.048398325172358814,
+   "reward_argmax": {
+    "wv=0.0": {
+     "corr": 0.48749726458863335,
+     "cost": 2.1866666666666665
+    },
+    "wv=0.05": {
+     "corr": 0.4876461033940047,
+     "cost": 2.19
+    },
+    "wv=0.1": {
+     "corr": 0.4878691080754652,
+     "cost": 2.1966666666666668
+    },
+    "wv=0.2": {
+     "corr": 0.4868883583908673,
+     "cost": 2.2
+    }
+   },
+   "greedy_argmaxV_corr": 0.4586422739510341,
+   "oracle_corr": 0.5077237769708575,
+   "frac_argmaxV_best": 0.5533333333333333,
+   "overlap_wv0_wv01": 0.99,
+   "overlap_wv0_wv02": 0.96,
+   "overlap_argmaxV_reward_wv02": 0.53
+  },
+  "seed1": {
+   "cov_total": 0.05091671559854943,
+   "cov_between_task": 0.006833135034737038,
+   "cov_within_task": 0.04408358056381241,
+   "cov_within_task_alt": 0.04408358056381239,
+   "between_share_of_cov_task": 0.13420219577029646,
+   "r_within_centered": 0.9301011662099616,
+   "between_share_of_cov_fam": 0.04371737613644808,
+   "reward_argmax": {
+    "wv=0.0": {
+     "corr": 0.5070014970031692,
+     "cost": 2.1966666666666668
+    },
+    "wv=0.05": {
+     "corr": 0.5074804399832965,
+     "cost": 2.2066666666666666
+    },
+    "wv=0.1": {
+     "corr": 0.5076870404610493,
+     "cost": 2.2133333333333334
+    },
+    "wv=0.2": {
+     "corr": 0.5074209483444664,
+     "cost": 2.22
+    }
+   },
+   "greedy_argmaxV_corr": 0.4817619927748164,
+   "oracle_corr": 0.5248239396735744,
+   "frac_argmaxV_best": 0.5733333333333334,
+   "overlap_wv0_wv01": 0.98,
+   "overlap_wv0_wv02": 0.95,
+   "overlap_argmaxV_reward_wv02": 0.6133333333333333
+  },
+  "seed2": {
+   "cov_total": 0.04895924156024028,
+   "cov_between_task": 0.007130847440458315,
+   "cov_within_task": 0.041828394119781946,
+   "cov_within_task_alt": 0.04182839411978197,
+   "between_share_of_cov_task": 0.14564865004463765,
+   "r_within_centered": 0.9348642240145931,
+   "between_share_of_cov_fam": 0.06481251499584617,
+   "reward_argmax": {
+    "wv=0.0": {
+     "corr": 0.4763456323748602,
+     "cost": 2.1866666666666665
+    },
+    "wv=0.05": {
+     "corr": 0.4763456323748602,
+     "cost": 2.1866666666666665
+    },
+    "wv=0.1": {
+     "corr": 0.4764910780240994,
+     "cost": 2.19
+    },
+    "wv=0.2": {
+     "corr": 0.4758546818278261,
+     "cost": 2.1966666666666668
+    }
+   },
+   "greedy_argmaxV_corr": 0.4646541779598391,
+   "oracle_corr": 0.49821473889736695,
+   "frac_argmaxV_best": 0.5866666666666667,
+   "overlap_wv0_wv01": 0.9966666666666667,
+   "overlap_wv0_wv02": 0.9633333333333334,
+   "overlap_argmaxV_reward_wv02": 0.57
+  }
+ },
+ "aggregate": {
+  "cov_total": 0.04999369056908964,
+  "cov_between_task": 0.007207483966931209,
+  "cov_within_task": 0.042786206602158434,
+  "cov_within_task_alt": 0.04278620660215843,
+  "between_share_of_cov_task": 0.14423296774535488,
+  "r_within_centered": 0.9279778589322825,
+  "between_share_of_cov_fam": 0.052309405434884354,
+  "reward_argmax": {
+   "wv=0.0": 0.4902814646555543,
+   "wv=0.05": 0.49049072525072046,
+   "wv=0.1": 0.490682408853538,
+   "wv=0.2": 0.49005466285438654
+  },
+  "greedy_argmaxV_corr": 0.46835281489522984,
+  "oracle_corr": 0.5102541518472663,
+  "frac_argmaxV_best": 0.5711111111111111,
+  "overlap_wv0_wv01": 0.9888888888888889,
+  "overlap_wv0_wv02": 0.9577777777777777,
+  "overlap_argmaxV_reward_wv02": 0.5711111111111111
+ }
+}

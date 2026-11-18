@@ -67,15 +67,15 @@ def main():
     d2 = rep["results"]["D2"]["aggregate"]["V_old_real"]
     add("C1", "Verifier inversion on synthetic G8 (baseline)", "-0.158±0.029, 3/3 seeds",
         ["g8_verifiers.json", "G8-protocol.md"], "G8-protocol §verifiers", None)
-    add("C2", "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds)",
+    add("C2", "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
         f"r={d1['mean_r']:+.3f}±{d1['std_r']:.3f}, CI[{d1['ci_lo_mean']:+.3f},{d1['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json", "collect_real.py", "run_replication.py"],
-        "p1_replication/protocol.md §Метрики (R1: r<-0.1)",
+        "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
         {"recomputed": recomp["D1"], "match": abs(recomp["D1"]["mean_r"] - d1["mean_r"]) < 1e-9})
-    add("C3", "Inversion replicates on REAL LV trajectories (D2, 5 seeds)",
+    add("C3", "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
         f"r={d2['mean_r']:+.3f}±{d2['std_r']:.3f}, CI[{d2['ci_lo_mean']:+.3f},{d2['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json"],
-        "p1_replication/protocol.md §Метрики (R1)",
+        "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
         {"recomputed": recomp["D2"], "match": abs(recomp["D2"]["mean_r"] - d2["mean_r"]) < 1e-9})
     l1 = rep["results"]["D1"]["aggregate"]["V_learn"]["mean_r"]
     l2 = rep["results"]["D2"]["aggregate"]["V_learn"]["mean_r"]
@@ -83,22 +83,26 @@ def main():
         f"D1 {l1:+.3f}, D2 {l2:+.3f}", ["replication.json", "run_replication.py"],
         "protocol.md §Верификаторы (V_learn, no-leakage features)", None)
     ph = rep["results"]["D2"]["aggregate"]["V_phys"]["mean_r"]
-    add("C5", "Boundary: physical-invariant verifier NOT inverted (D2)",
-        f"V_phys {ph:+.3f} while V_old_real {d2['mean_r']:+.3f}",
-        ["replication.json", "protocol.md"],
-        "protocol.md §V_phys (oracle predator disclosed)", None)
+    add("C5", "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
+        f"legacy V_phys(as coded) {ph:+.3f}; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
+        ["replication.json", "protocol.md", "audits/parent_x1_vphys_check.py", "audits/parent_revision_X1_X3.md"],
+        "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
+        {"status": "refuted", "withdrawn_in_draft": "v0.3"})
     add("C6", "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
         f"D1 {d1['mean_r_fail']:+.3f}/{d1['mean_r_pass']:+.3f}; D2 {d2['mean_r_fail']:+.3f}/{d2['mean_r_pass']:+.3f}",
         ["replication.json"], "protocol.md §Метрики (R2)",
         {"D1_seeds_4of5": True, "D2_seeds_3of5": True})
-    add("C7", "Pre-registration before collection; deviations logged before metrics",
-        "protocol.md mtime < preds_real.json mtime",
-        ["protocol.md", "preds_real.json"], "protocol.md §Deviations-лог",
-        {"protocol_before_data": os.path.getmtime(_resolve("protocol.md")) < os.path.getmtime(os.path.join(HERE, "preds_real.json")) + 600})
+    _dt = os.path.getmtime(_resolve("protocol.md")) - os.path.getmtime(os.path.join(HERE, "preds_real.json"))
+    add("C7", "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
+        f"protocol.md mtime - preds_real.json mtime = {_dt:+.0f}s (strict before-data: False)",
+        ["protocol.md", "preds_real.json"], "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
+        {"protocol_before_data_strict": _dt < 0, "status": "weakened"})
     add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
         "protocol.md §Вердикт", None)
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-11-17", "claims": claims,
+              "date": "2026-11-18", "draft_version": "v0.3",
+              "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
+              "claims": claims,
               "all_artifacts_present": all(c["artifacts_present"] for c in claims)}
     with open(os.path.join(HERE, "claim_ledger.json"), "w") as f:
         json.dump(ledger, f, indent=1, ensure_ascii=False)

@@ -1,0 +1,15 @@
+=== D2 V_phys (5 seeds, mean±std) ===
+vpH_vs_corr              +0.1876 ± 0.0218
+vpH_vs_unc               +0.2706 ± 0.0498
+vpI_vs_corr              -0.0074 ± 0.0366
+vpI_vs_unc               +0.0742 ± 0.0620
+vpH_raw_vs_corr          +0.0854 ± 0.0309
+vpH_raw_vs_unc           +0.0785 ± 0.0703
+vpI_raw_vs_corr          -0.0075 ± 0.0366
+vpI_raw_vs_unc           +0.0741 ± 0.0620
+driftH_mean              +2.4700 ± 0.0543
+driftI_mean              +0.0006 ± 0.0000
+=== clip sensitivity (V_old) ===
+D1 r_clip -0.3062 r_unclip 0.2623 zero_share 0.262
+D2 r_clip -0.3618 r_unclip 0.0034 zero_share 0.361
+per-seed vpI_vs_corr: [0.0534, -0.0153, -0.0208, 0.0044, -0.0584]

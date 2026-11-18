@@ -1,0 +1,155 @@
+{
+ "tool_prior_baseline": {
+  "D1": {
+   "per_seed": {
+    "seed0": {
+     "r_tool_prior": 0.408690028356299,
+     "prior": {
+      "arima": 0.1675,
+      "gp": 0.0126,
+      "knn": 0.3128,
+      "ode_solver": 0.2461,
+      "ridge": 0.0123
+     }
+    },
+    "seed1": {
+     "r_tool_prior": 0.5160823826320916,
+     "prior": {
+      "arima": 0.1599,
+      "gp": 0.015,
+      "knn": 0.3506,
+      "ode_solver": 0.2608,
+      "ridge": 0.0128
+     }
+    },
+    "seed2": {
+     "r_tool_prior": 0.5357636631046938,
+     "prior": {
+      "arima": 0.2043,
+      "gp": 0.0145,
+      "knn": 0.34,
+      "ode_solver": 0.2046,
+      "ridge": 0.0132
+     }
+    },
+    "seed3": {
+     "r_tool_prior": 0.46757919042002893,
+     "prior": {
+      "arima": 0.1766,
+      "gp": 0.0146,
+      "knn": 0.3068,
+      "ode_solver": 0.2347,
+      "ridge": 0.0131
+     }
+    },
+    "seed4": {
+     "r_tool_prior": 0.5311913894210907,
+     "prior": {
+      "arima": 0.1859,
+      "gp": 0.0137,
+      "knn": 0.3046,
+      "ode_solver": 0.2171,
+      "ridge": 0.0145
+     }
+    }
+   },
+   "mean_r_tool_prior": 0.4918613307868408,
+   "std": 0.04809992835004491
+  },
+  "D2": {
+   "per_seed": {
+    "seed0": {
+     "r_tool_prior": 0.5540152000371118,
+     "prior": {
+      "arima": 0.4702,
+      "gp": 0.0584,
+      "knn": 0.1231,
+      "lv_solver": 0.287,
+      "ode_solver": 0.2177,
+      "ridge": 0.007
+     }
+    },
+    "seed1": {
+     "r_tool_prior": 0.5167080105055734,
+     "prior": {
+      "arima": 0.462,
+      "gp": 0.0617,
+      "knn": 0.1253,
+      "lv_solver": 0.2509,
+      "ode_solver": 0.2166,
+      "ridge": 0.0078
+     }
+    },
+    "seed2": {
+     "r_tool_prior": 0.5778911715109433,
+     "prior": {
+      "arima": 0.4902,
+      "gp": 0.0597,
+      "knn": 0.1304,
+      "lv_solver": 0.283,
+      "ode_solver": 0.2551,
+      "ridge": 0.0083
+     }
+    },
+    "seed3": {
+     "r_tool_prior": 0.5599961898494874,
+     "prior": {
+      "arima": 0.5031,
+      "gp": 0.0638,
+      "knn": 0.1276,
+      "lv_solver": 0.2692,
+      "ode_solver": 0.2103,
+      "ridge": 0.0083
+     }
+    },
+    "seed4": {
+     "r_tool_prior": 0.5348272168734831,
+     "prior": {
+      "arima": 0.532,
+      "gp": 0.0565,
+      "knn": 0.1356,
+      "lv_solver": 0.3051,
+      "ode_solver": 0.2683,
+      "ridge": 0.0079
+     }
+    }
+   },
+   "mean_r_tool_prior": 0.5486875577553199,
+   "std": 0.021089905074092176
+  }
+ },
+ "D1_pooled_asset_cluster": {
+  "r": -0.3070998084142998,
+  "ci95": [
+   -0.36183937819500117,
+   -0.2502682717919412
+  ],
+  "n_assets": 53,
+  "n_rows": 1325
+ },
+ "D2_pooled_task_cluster": {
+  "r": -0.3612494879452966,
+  "ci95": [
+   -0.3997658015763006,
+   -0.3233902829383152
+  ],
+  "n_tasks": 750,
+  "n_rows": 4500
+ },
+ "clipping": {
+  "D1": {
+   "mean_r_clipped": -0.3061747415981378,
+   "mean_r_unclipped": 0.2622922875073564,
+   "mean_zero_share": 0.2618867924528302
+  },
+  "D2": {
+   "mean_r_clipped": -0.36179489724111197,
+   "mean_r_unclipped": 0.0034168157239065243,
+   "mean_zero_share": 0.36133333333333334
+  }
+ },
+ "V_learn_cross_domain": {
+  "D1_to_D2": 0.47591603180499786,
+  "D2_to_D1": 0.22664040318346085
+ }
+}

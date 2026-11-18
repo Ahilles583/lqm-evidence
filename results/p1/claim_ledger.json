@@ -1,6 +1,8 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
- "date": "2026-11-17",
+ "date": "2026-11-18",
+ "draft_version": "v0.3",
+ "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "claims": [
   {
    "id": "C1",
@@ -16,7 +18,7 @@
   },
   {
    "id": "C2",
-   "claim": "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds)",
+   "claim": "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
    "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
    "artifacts": {
     "protocol.md": "8643c781a20f2781",
@@ -25,7 +27,7 @@
     "collect_real.py": "5dc9712d68e03046",
     "run_replication.py": "de28e03a7a88822c"
    },
-   "protocol_ref": "p1_replication/protocol.md §Метрики (R1: r<-0.1)",
+   "protocol_ref": "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
    "artifacts_present": true,
    "independent_recheck": {
     "recomputed": {
@@ -40,14 +42,14 @@
   },
   {
    "id": "C3",
-   "claim": "Inversion replicates on REAL LV trajectories (D2, 5 seeds)",
+   "claim": "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
    "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
    "artifacts": {
     "protocol.md": "8643c781a20f2781",
     "preds_real.json": "98cc88f0c6098e49",
     "replication.json": "1099ae6a456df8a6"
    },
-   "protocol_ref": "p1_replication/protocol.md §Метрики (R1)",
+   "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
    "artifacts_present": true,
    "independent_recheck": {
     "recomputed": {
@@ -74,15 +76,20 @@
   },
   {
    "id": "C5",
-   "claim": "Boundary: physical-invariant verifier NOT inverted (D2)",
-   "value": "V_phys +0.188 while V_old_real -0.362",
+   "claim": "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
+   "value": "legacy V_phys(as coded) +0.188; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
    "artifacts": {
     "replication.json": "1099ae6a456df8a6",
-    "protocol.md": "8643c781a20f2781"
+    "protocol.md": "8643c781a20f2781",
+    "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
+    "audits/parent_revision_X1_X3.md": "f7c0573a0f65cd32"
    },
-   "protocol_ref": "protocol.md §V_phys (oracle predator disclosed)",
+   "protocol_ref": "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
    "artifacts_present": true,
-   "independent_recheck": null
+   "independent_recheck": {
+    "status": "refuted",
+    "withdrawn_in_draft": "v0.3"
+   }
   },
   {
    "id": "C6",
@@ -100,16 +107,17 @@
   },
   {
    "id": "C7",
-   "claim": "Pre-registration before collection; deviations logged before metrics",
-   "value": "protocol.md mtime < preds_real.json mtime",
+   "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
+   "value": "protocol.md mtime - preds_real.json mtime = +328s (strict before-data: False)",
    "artifacts": {
     "protocol.md": "8643c781a20f2781",
     "preds_real.json": "98cc88f0c6098e49"
    },
-   "protocol_ref": "protocol.md §Deviations-лог",
+   "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
    "artifacts_present": true,
    "independent_recheck": {
-    "protocol_before_data": true
+    "protocol_before_data_strict": false,
+    "status": "weakened"
    }
   },
   {

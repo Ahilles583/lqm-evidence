@@ -1,0 +1,52 @@
+{
+ "per_seed": {
+  "seed0": {
+   "r_within_V": 0.9189681865722925,
+   "r_within_Vprior": 0.7962486449246287,
+   "greedy_V": 0.4586422739510341,
+   "frac_best_V": 0.5533333333333333,
+   "greedy_Vprior": 0.4435494337286742,
+   "frac_best_Vprior": 0.5066666666666667,
+   "r_resid_feats_only": 0.8854113903402249,
+   "r_resid_fam_only": 0.8927419557335148,
+   "r_resid_fam_plus_feats": 0.8859045620223203,
+   "r_instance_deviation": 0.7531512320900112
+  },
+  "seed1": {
+   "r_within_V": 0.9301011662099616,
+   "r_within_Vprior": 0.8127357509868502,
+   "greedy_V": 0.4817619927748164,
+   "frac_best_V": 0.5733333333333334,
+   "greedy_Vprior": 0.4625903367507191,
+   "frac_best_Vprior": 0.5466666666666666,
+   "r_resid_feats_only": 0.9032461625461765,
+   "r_resid_fam_only": 0.9089297901019745,
+   "r_resid_fam_plus_feats": 0.9042221266050652,
+   "r_instance_deviation": 0.7691514993798989
+  },
+  "seed2": {
+   "r_within_V": 0.9348642240145931,
+   "r_within_Vprior": 0.7978726173734649,
+   "greedy_V": 0.4646541779598391,
+   "frac_best_V": 0.5866666666666667,
+   "greedy_Vprior": 0.4353045824529564,
+   "frac_best_Vprior": 0.48333333333333334,
+   "r_resid_feats_only": 0.9060610188141709,
+   "r_resid_fam_only": 0.9111127867718785,
+   "r_resid_fam_plus_feats": 0.9066267568564594,
+   "r_instance_deviation": 0.785724028111337
+  }
+ },
+ "aggregate": {
+  "r_within_V": 0.9279778589322825,
+  "r_within_Vprior": 0.8022856710949813,
+  "greedy_V": 0.46835281489522984,
+  "frac_best_V": 0.5711111111111111,
+  "greedy_Vprior": 0.44714811764411655,
+  "frac_best_Vprior": 0.5122222222222222,
+  "r_resid_feats_only": 0.8982395239001907,
+  "r_resid_fam_only": 0.9042615108691225,
+  "r_resid_fam_plus_feats": 0.8989178151612816,
+  "r_instance_deviation": 0.769342253193749
+ }
+}

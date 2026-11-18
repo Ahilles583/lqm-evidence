@@ -77,7 +77,7 @@
 — Hierarchical API retriever + solver + self-reflection. Пересмотр протокола оценки ToolBench. GPT-4 function calling, без внешнего обучения. +35.4% над ToolLLM. **Не покрывает числовые solver'ы и verifier-based routing.**
 
 **[verified] Switchcraft: AI Model Router for Agentic Tool Calling** (Agarwal, Namyar, Wolman et al., 2026). arXiv:2605.07112.
-— Первый model router, оптимизированный под tool-call correctness (не chat). Calibrated DistilBERT-based classifier, выбирает cheapest model при correctness constraint. **82.9% accuracy, 84% lower cost** (проверено родителем по abs-странице 2026-11-17; цифры ребёнка 78.3%/59% не соответствуют abstract). Два контр-интуитивных результата: (1) larger models не всегда лучше на tool-use; (2) nominally cheaper models могут быть дороже из-за token-intensive output. **Близкая работа по routing tool calls, но correctness оценивается бинарно (правильный tool call / неправильный), а не через verifier score. Числовые solver'ы не рассматриваются.**
+— Первый model router, оптимизированный под tool-call correctness (не chat). Calibrated DistilBERT-based classifier, выбирает cheapest model при correctness constraint. **Актуальная v2: 78.3% answer accuracy (86.4% с учётом корректных abstentions), 59% lower cost** [verified: abs-страница v2, скачана X1 2026-11-18, `audits/x1_scripts/switchcraft_abs.html`]. Прежняя правка родителя «82.9%/84%» была по **v1** (`switchcraft_v1.html`); X1 показал, что v1 устарела — цитируем v2. Два контр-интуитивных результата: (1) larger models не всегда лучше на tool-use; (2) nominally cheaper models могут быть дороже из-за token-intensive output. **Близкая работа по routing tool calls, но correctness бинарная и на train-time; verifier predictiveness vs routing utility не измеряет.**
 
 ### Gap Statement (секция 2)
 
@@ -154,10 +154,10 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 ---
 
 ## Аннотация-ревизия родителя (2026-11-17)
-1. **Musah 2026 (2608.21683) — independently verified родителем** (abs-страница открыта): 83% инверсии, 64 matched pairs, Wilson CI 72–90%, 6 архитектур, lexicographic admissibility gate. Подтверждает: эффект инверсии верификатора уже описан для PINN residual. **Следствие для novelty P1:** claim «инверсия верификаторов не описана в литературе» СУЖАЕТСЯ до «не описана для оркестрации числовых тулзов (boundedness/agreement-верификаторы)»; механизм Musah (structural identity hard-wired vs penalized) — прямой аналог нашего V_phys-результата и должен цитироваться как конвергентное свидетельство, а не игнорироваться.
-2. **Switchcraft (2605.07112) — independently verified родителем:** цифры ребёнка исправлены (82.9%/84%, не 78.3%/59%).
+1. **Musah 2026 (2608.21683) — independently verified родителем** (abs-страница открыта): 83% инверсии, 64 matched pairs, Wilson CI 72–90%, 6 архитектур, lexicographic admissibility gate. Подтверждает: эффект инверсии верификатора уже описан для PINN residual. **Следствие для novelty P1:** claim «инверсия верификаторов не описана в литературе» СУЖАЕТСЯ до «не описана для оркестрации числовых тулзов (boundedness/agreement-верификаторы)»; механизм Musah (structural identity hard-wired vs penalized) — частичный аналог; цитируется как конвергентное свидетельство инверсии, но наш boundary-claim (C5) опровергнут и не поддерживает «structural gate» в нашем домене.
+2. **Switchcraft (2605.07112) — ревизия 2026-11-18:** прежняя правка родителя (82.9%/84%) была по v1; актуальная v2 — 78.3%/59% (X1 подтвердил по скачанной abs-странице). Цитируем v2.
 3. Остальные [verified]-источники ребёнка приняты без повторной проверки (риск низкий: стандартные PRM/ORM работы); [snippet]/[unverified] — не цитировать в статье без доверификации.
-4. Gap statement секции 3 усилен: V_phys (дрейф инварианта) положителен там, где old-class инвертирован — это эмпирическое подтверждение принципа Musah «structural identity gate before residual competition» в нашем домене.
+4. Gap statement секции 3 (ревизия 2026-11-18): прежняя формулировка «V_phys положителен там, где old-class инвертирован» СНЯТА — C5 опровергнут (H не инвариант; V_phys(I) −0.007±0.037). Конвергенция с Musah ограничена самой инверсией old-class верификаторов; «structural gate» в нашем домене не продемонстрирован (честный отрицательный результат, P1 v0.3 §3.3).
 
 **СТАТУС: ЗАВЕРШЁН**
 

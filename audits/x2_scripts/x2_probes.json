@@ -1,0 +1,20 @@
+{
+ "honest_spec_split2_s1": {
+  "mase_train350": 0.006043920400263145,
+  "mase_test50": 0.015777147107847275,
+  "sp_over_ridge_test50": 1.885394674500146
+ },
+ "honest_spec_split1_s1": {
+  "mase_train350": 0.05002612362242361,
+  "mase_test50": 0.10799243048165125,
+  "sp_over_ridge_test50": 0.17991987033816828
+ },
+ "icl_trained_split2_s1": {
+  "mase_fewshot": 1.7469661116616357,
+  "mase_zeroshot": 1.3033736721583669
+ },
+ "icl_trained_split1_s1": {
+  "mase_fewshot": 2.0215668443358457,
+  "mase_zeroshot": 1.855845958743354
+ }
+}

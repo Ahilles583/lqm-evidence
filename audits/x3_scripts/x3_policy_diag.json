@@ -1,0 +1,211 @@
+{
+ "per_seed": {
+  "seed0": {
+   "trained": {
+    "wv0": {
+     "corr": 0.4434545934200287,
+     "cost": 2.1066665649414062
+    },
+    "wv0.1": {
+     "corr": 0.4439937472343445,
+     "cost": 2.1066665649414062
+    },
+    "wv0.2": {
+     "corr": 0.4439937472343445,
+     "cost": 2.1066665649414062
+    }
+   },
+   "overlap_trained_wv0_wv01": 0.9933333333333333,
+   "overlap_trained_wv0_wv02": 0.9933333333333333,
+   "V_router": {
+    "corr": 0.45864227414131165,
+    "cost": 3.5266666412353516
+   },
+   "V_router_costcorr": {
+    "corr": 0.4503425061702728,
+    "cost": 2.1533334255218506
+   },
+   "oracle": {
+    "corr": 0.5077238082885742,
+    "cost": 3.2899999618530273
+   },
+   "per_family": {
+    "AR": {
+     "d_trained_wv01": 0.0004768967628479004,
+     "d_Vrouter_vs_trained_wv0": 0.0027658939361572266,
+     "overlap": 0.98
+    },
+    "GP": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": -0.003526821732521057,
+     "overlap": 1.0
+    },
+    "NL": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.057453274726867676,
+     "overlap": 1.0
+    },
+    "ODE": {
+     "d_trained_wv01": 0.0027579665184020996,
+     "d_Vrouter_vs_trained_wv0": 0.010795831680297852,
+     "overlap": 0.98
+    },
+    "SCM": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.0040694475173950195,
+     "overlap": 1.0
+    },
+    "SW": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.019568592309951782,
+     "overlap": 1.0
+    }
+   }
+  },
+  "seed1": {
+   "trained": {
+    "wv0": {
+     "corr": 0.46256861090660095,
+     "cost": 2.133333444595337
+    },
+    "wv0.1": {
+     "corr": 0.4631698727607727,
+     "cost": 2.119999885559082
+    },
+    "wv0.2": {
+     "corr": 0.46256861090660095,
+     "cost": 2.133333444595337
+    }
+   },
+   "overlap_trained_wv0_wv01": 0.9966666666666667,
+   "overlap_trained_wv0_wv02": 1.0,
+   "V_router": {
+    "corr": 0.48176202178001404,
+    "cost": 3.116666555404663
+   },
+   "V_router_costcorr": {
+    "corr": 0.47882893681526184,
+    "cost": 2.049999952316284
+   },
+   "oracle": {
+    "corr": 0.5248239636421204,
+    "cost": 3.2233333587646484
+   },
+   "per_family": {
+    "AR": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.031786978244781494,
+     "overlap": 1.0
+    },
+    "GP": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.035993143916130066,
+     "overlap": 1.0
+    },
+    "NL": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.03328120708465576,
+     "overlap": 1.0
+    },
+    "ODE": {
+     "d_trained_wv01": 0.003607511520385742,
+     "d_Vrouter_vs_trained_wv0": 0.036929965019226074,
+     "overlap": 0.98
+    },
+    "SCM": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": -0.015898406505584717,
+     "overlap": 1.0
+    },
+    "SW": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": -0.006932586431503296,
+     "overlap": 1.0
+    }
+   }
+  },
+  "seed2": {
+   "trained": {
+    "wv0": {
+     "corr": 0.4296250343322754,
+     "cost": 2.119999885559082
+    },
+    "wv0.1": {
+     "corr": 0.4296250343322754,
+     "cost": 2.119999885559082
+    },
+    "wv0.2": {
+     "corr": 0.4296250343322754,
+     "cost": 2.119999885559082
+    }
+   },
+   "overlap_trained_wv0_wv01": 1.0,
+   "overlap_trained_wv0_wv02": 1.0,
+   "V_router": {
+    "corr": 0.4646541476249695,
+    "cost": 3.443333387374878
+   },
+   "V_router_costcorr": {
+    "corr": 0.45001891255378723,
+    "cost": 2.069999933242798
+   },
+   "oracle": {
+    "corr": 0.4982147216796875,
+    "cost": 3.4700000286102295
+   },
+   "per_family": {
+    "AR": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.062402546405792236,
+     "overlap": 1.0
+    },
+    "GP": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.029445618391036987,
+     "overlap": 1.0
+    },
+    "NL": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.05140155553817749,
+     "overlap": 1.0
+    },
+    "ODE": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.05285966396331787,
+     "overlap": 1.0
+    },
+    "SCM": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": -0.007853806018829346,
+     "overlap": 1.0
+    },
+    "SW": {
+     "d_trained_wv01": 0.0,
+     "d_Vrouter_vs_trained_wv0": 0.021919429302215576,
+     "overlap": 1.0
+    }
+   }
+  }
+ },
+ "aggregate": {
+  "trained": {
+   "wv0": 0.4452160795529683,
+   "wv0.1": 0.44559621810913086,
+   "wv0.2": 0.4453957974910736
+  },
+  "overlap_trained_wv0_wv01": 0.9966666666666667,
+  "overlap_trained_wv0_wv02": 0.9977777777777778,
+  "V_router": {
+   "corr": 0.4683528145154317,
+   "cost": 3.362222194671631
+  },
+  "V_router_costcorr": {
+   "corr": 0.4597301185131073,
+   "cost": 2.091111103693644
+  },
+  "oracle": {
+   "corr": 0.5102541645367941,
+   "cost": 3.3277777830759683
+  }
+ }
+}

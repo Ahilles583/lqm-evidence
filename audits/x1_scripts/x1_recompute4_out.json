@@ -1,0 +1,126 @@
+{
+ "D1": {
+  "seed0": {
+   "r_pooled": -0.193522782561211,
+   "r_within_centered": -0.3083669796468632,
+   "r_between_taskmeans": -0.005811784261827768,
+   "between_share_of_cov": 0.011144800628048492,
+   "util_select_argmax_Vold": 0.10339597309886084,
+   "util_random": 0.1138345162856555,
+   "util_select_argmin_Vold": 0.22359823684432537,
+   "util_oracle_best": 0.31864525807320004,
+   "n_tasks_util": 51,
+   "corr_V2_flatness": -0.127895505492618
+  },
+  "seed1": {
+   "r_pooled": -0.334259678643267,
+   "r_within_centered": -0.33073563377425774,
+   "r_between_taskmeans": -0.3746796248962787,
+   "between_share_of_cov": 0.43191988760898514,
+   "util_select_argmax_Vold": 0.10553485362620753,
+   "util_random": 0.14128937658882915,
+   "util_select_argmin_Vold": 0.2819180469919281,
+   "util_oracle_best": 0.39915186899401306,
+   "n_tasks_util": 53,
+   "corr_V2_flatness": -0.11222447186495953
+  },
+  "seed2": {
+   "r_pooled": -0.3386639957565563,
+   "r_within_centered": -0.2593144757659217,
+   "r_between_taskmeans": -0.5054323801052987,
+   "between_share_of_cov": 0.5708589294150778,
+   "util_select_argmax_Vold": 0.13241482002118926,
+   "util_random": 0.1540446995534744,
+   "util_select_argmin_Vold": 0.2670465572060113,
+   "util_oracle_best": 0.4173394352376737,
+   "n_tasks_util": 52,
+   "corr_V2_flatness": -0.11187299833901321
+  },
+  "seed3": {
+   "r_pooled": -0.27365762224289575,
+   "r_within_centered": -0.23715763121744665,
+   "r_between_taskmeans": -0.3420179450214302,
+   "between_share_of_cov": 0.4903305118422409,
+   "util_select_argmax_Vold": 0.1274016884901483,
+   "util_random": 0.15341124645138826,
+   "util_select_argmin_Vold": 0.23944773167984743,
+   "util_oracle_best": 0.4182383394801784,
+   "n_tasks_util": 52,
+   "corr_V2_flatness": -0.15440427587785643
+  },
+  "seed4": {
+   "r_pooled": -0.39076962878675886,
+   "r_within_centered": -0.3051387277573664,
+   "r_between_taskmeans": -0.554738538789547,
+   "between_share_of_cov": 0.5428093989382986,
+   "util_select_argmax_Vold": 0.16400789131236457,
+   "util_random": 0.17675132144290565,
+   "util_select_argmin_Vold": 0.2572329009964076,
+   "util_oracle_best": 0.46110355543395387,
+   "n_tasks_util": 52,
+   "corr_V2_flatness": -0.20654793273664873
+  }
+ },
+ "D2": {
+  "seed0": {
+   "r_pooled": -0.3552036909815419,
+   "r_within_centered": -0.34180685808446853,
+   "r_between_taskmeans": -0.3983648965093646,
+   "between_share_of_cov": 0.27681561749471206,
+   "util_select_argmax_Vold": 0.11265020183302762,
+   "util_random": 0.21832052954680914,
+   "util_select_argmin_Vold": 0.3801594688634374,
+   "util_oracle_best": 0.6174956718602932,
+   "n_tasks_util": 148,
+   "corr_V2_flatness": -0.775749877422144
+  },
+  "seed1": {
+   "r_pooled": -0.32788493128285323,
+   "r_within_centered": -0.3186428939832715,
+   "r_between_taskmeans": -0.35530316714069565,
+   "between_share_of_cov": 0.27692199206721557,
+   "util_select_argmax_Vold": 0.12495187160142865,
+   "util_random": 0.2097581767550816,
+   "util_select_argmin_Vold": 0.32291473609954313,
+   "util_oracle_best": 0.5745327116303955,
+   "n_tasks_util": 147,
+   "corr_V2_flatness": -0.7849160886938708
+  },
+  "seed2": {
+   "r_pooled": -0.3180036918535787,
+   "r_within_centered": -0.28673768938108035,
+   "r_between_taskmeans": -0.40816152129840866,
+   "between_share_of_cov": 0.3422846058095566,
+   "util_select_argmax_Vold": 0.1374521331045686,
+   "util_random": 0.2021958382658117,
+   "util_select_argmin_Vold": 0.36975775322334103,
+   "util_oracle_best": 0.5937316129441419,
+   "n_tasks_util": 146,
+   "corr_V2_flatness": -0.7533511534224289
+  },
+  "seed3": {
+   "r_pooled": -0.46745586276340517,
+   "r_within_centered": -0.49717434218182044,
+   "r_between_taskmeans": -0.42082338046960766,
+   "between_share_of_cov": 0.2659571072323195,
+   "util_select_argmax_Vold": 0.10627983371032802,
+   "util_random": 0.20806679298980274,
+   "util_select_argmin_Vold": 0.4233726900285347,
+   "util_oracle_best": 0.5943733730777782,
+   "n_tasks_util": 148,
+   "corr_V2_flatness": -0.7620244772947311
+  },
+  "seed4": {
+   "r_pooled": -0.34042630932418116,
+   "r_within_centered": -0.3336494894496462,
+   "r_between_taskmeans": -0.36293112760482316,
+   "between_share_of_cov": 0.29179628977452465,
+   "util_select_argmax_Vold": 0.11984491698291101,
+   "util_random": 0.19582885820027324,
+   "util_select_argmin_Vold": 0.3610559165933191,
+   "util_oracle_best": 0.5743505387636713,
+   "n_tasks_util": 148,
+   "corr_V2_flatness": -0.7393598214799387
+  }
+ }
+}
