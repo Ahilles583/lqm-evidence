@@ -99,9 +99,28 @@ def main():
         {"protocol_before_data_strict": _dt < 0, "status": "weakened"})
     add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
         "protocol.md §Вердикт", None)
+    # C9 (v0.4): external replication X7 — parent-recomputed from raw preds
+    x7p = os.path.join(REPO, "results", "x7", "x7_results.json")
+    x7check = os.path.join(REPO, "audits", "parent_x7_check.json")
+    if os.path.exists(x7p) and os.path.exists(x7check):
+        x7 = json.load(open(x7p)); pc = json.load(open(x7check))
+        neg = [ds for ds, v in pc["per_dataset"].items() if v["parent_r_clip_mean"] < 0]
+        maxd = max(max(abs(v["delta_clip"]), abs(v["delta_unclip"]))
+                   for v in pc["per_dataset"].values())
+        add("C9", "External replication X7 (Monash, 6 datasets, frozen protocol): INVERSION-NOT-REPLICATED — inversion on 2/6 (tourism_monthly, m3_monthly), 4/6 significantly POSITIVE; unclipped r positive 6/6; V_learn positive 6/6 (learnability survives); imported verifier scale-degenerate (V2 fractional share 0.000-0.018)",
+            f"parent verdict={pc['parent_verdict']}; child verdict={pc['child_verdict']}; max|parent-child delta|={maxd:.1e}",
+            ["protocols/x7_monash-protocol.md", "results/x7/preds.json", "results/x7/x7_results.json",
+             "results/x7/deviations.md", "audits/parent_x7_check.py"],
+            "x7_monash-protocol.md §Hypotheses (H1 >=4/6); P1-draft v0.4 §3.6",
+            {"parent_verdict": pc["parent_verdict"], "child_verdict": pc["child_verdict"],
+             "verdicts_match": pc["parent_verdict"] == pc["child_verdict"],
+             "n_holm_sig_inversion": pc["n_holm_sig_inversion"],
+             "negative_datasets": neg, "max_abs_delta": maxd,
+             "match": pc["parent_verdict"] == pc["child_verdict"] and maxd < 1e-9})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-11-18", "draft_version": "v0.3",
+              "date": "2026-11-18", "draft_version": "v0.4",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
+              "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,
               "all_artifacts_present": all(c["artifacts_present"] for c in claims)}
     with open(os.path.join(HERE, "claim_ledger.json"), "w") as f:

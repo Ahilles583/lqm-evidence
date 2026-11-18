@@ -1,0 +1,67 @@
+{
+  "generated": "2026-11-18T16:14:13+0500",
+  "source": "HuggingFace autogluon/chronos_datasets parquet mirror (Zenodo network-blocked 403)",
+  "verified_against": "https://forecastingdata.org/ dataset table (fetched 2026-11-18) + HF monash_tsf loader",
+  "datasets": {
+    "tourism_monthly": {
+      "config": "monash_tourism_monthly",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/monash_tourism_monthly/train/0000.parquet",
+      "parquet_sha256": "ac8d1c6a87cbdea71c1327828c58d9628f0be3dd322da545e17425b427c898ee",
+      "parquet_bytes": 334951,
+      "json_sha256": "722f759c31d63f53bb7deff324321026e90c2177940dc8637041f2207a6f0f1c",
+      "json_bytes": 837882,
+      "downloaded": "2026-11-18T16:14:17+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    },
+    "hospital": {
+      "config": "monash_hospital",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/monash_hospital/train/0000.parquet",
+      "parquet_sha256": "ba3720171df9da41a20bc58bc270a7211561351a5ee14b49cefe2795d0509f4d",
+      "parquet_bytes": 117078,
+      "json_sha256": "58d7fd683a77b2085adb8b761fef543f7b541698f1ff86a9b8e6862bfecc1a2b",
+      "json_bytes": 416233,
+      "downloaded": "2026-11-18T16:14:18+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    },
+    "fred_md": {
+      "config": "monash_fred_md",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/monash_fred_md/train/0000.parquet",
+      "parquet_sha256": "55d622cf7a51cccb1fd4bdedd58f17a8409252450a20889e36bfa7fd811cae2e",
+      "parquet_bytes": 412207,
+      "json_sha256": "e307bf2af075a552feb3d90d0ee264521fb8fb6533e33134311a76331fcbbd1f",
+      "json_bytes": 604649,
+      "downloaded": "2026-11-18T16:14:19+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    },
+    "nn5_daily": {
+      "config": "nn5",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/nn5/train/0000.parquet",
+      "parquet_sha256": "85051a7c1d000174e009fbb7ac9ecf076d375ae6ba598e2413f234091c763670",
+      "parquet_bytes": 203096,
+      "json_sha256": "7168649c5cda0187015ca28a4dbb494a071381afae6de3c73cc7579bef64ae46",
+      "json_bytes": 1685150,
+      "downloaded": "2026-11-18T16:14:23+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    },
+    "cif_2016": {
+      "config": "monash_cif_2016",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/monash_cif_2016/train/0000.parquet",
+      "parquet_sha256": "9c570a2f42b15adeba850d2d2f76b06469996fc81aa1ee92a1a1b3229ed00f6e",
+      "parquet_bytes": 70876,
+      "json_sha256": "ae61c48019dc9d37483db29b593f6b13dd2dfc44148d9b59017a5809fe521980",
+      "json_bytes": 117334,
+      "downloaded": "2026-11-18T16:14:21+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    },
+    "m3_monthly": {
+      "config": "monash_m3_monthly",
+      "url": "https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/refs%2Fconvert%2Fparquet/monash_m3_monthly/train/0000.parquet",
+      "parquet_sha256": "880053cdc255c04f959225eca23db3371d9c3163075857582b19cfd702293b6e",
+      "parquet_bytes": 589699,
+      "json_sha256": "355efd68c76a458778af3c0ac04fe28e2ee64e776d6c639ebff90004349625b3",
+      "json_bytes": 1368860,
+      "downloaded": "2026-11-18T16:14:22+0500",
+      "status": "ok (HF parquet mirror; original zenodo zip unreachable from this network)"
+    }
+  }
+}

@@ -1,8 +1,9 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
  "date": "2026-11-18",
- "draft_version": "v0.3",
+ "draft_version": "v0.4",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
+ "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
   {
    "id": "C1",
@@ -130,6 +131,32 @@
    "protocol_ref": "protocol.md §Вердикт",
    "artifacts_present": true,
    "independent_recheck": null
+  },
+  {
+   "id": "C9",
+   "claim": "External replication X7 (Monash, 6 datasets, frozen protocol): INVERSION-NOT-REPLICATED — inversion on 2/6 (tourism_monthly, m3_monthly), 4/6 significantly POSITIVE; unclipped r positive 6/6; V_learn positive 6/6 (learnability survives); imported verifier scale-degenerate (V2 fractional share 0.000-0.018)",
+   "value": "parent verdict=INVERSION-NOT-REPLICATED; child verdict=INVERSION-NOT-REPLICATED; max|parent-child delta|=1.1e-16",
+   "artifacts": {
+    "protocols/x7_monash-protocol.md": "c6a95b36f667313f",
+    "results/x7/preds.json": "5fc2f05dd3d30fa9",
+    "results/x7/x7_results.json": "495d079c385f9a66",
+    "results/x7/deviations.md": "e27639b208bc759c",
+    "audits/parent_x7_check.py": "5ad20417c057fbdc"
+   },
+   "protocol_ref": "x7_monash-protocol.md §Hypotheses (H1 >=4/6); P1-draft v0.4 §3.6",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "parent_verdict": "INVERSION-NOT-REPLICATED",
+    "child_verdict": "INVERSION-NOT-REPLICATED",
+    "verdicts_match": true,
+    "n_holm_sig_inversion": 2,
+    "negative_datasets": [
+     "tourism_monthly",
+     "m3_monthly"
+    ],
+    "max_abs_delta": 1.1102230246251565e-16,
+    "match": true
+   }
   }
  ],
  "all_artifacts_present": true

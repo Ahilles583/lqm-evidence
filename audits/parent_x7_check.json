@@ -1,0 +1,149 @@
+{
+ "per_dataset": {
+  "tourism_monthly": {
+   "parent_r_clip_mean": -0.10148511844080459,
+   "child_r_clip_mean": -0.10148511844080461,
+   "delta_clip": 2.7755575615628914e-17,
+   "parent_r_unclip_mean": 0.12371875416810911,
+   "child_r_unclip_mean": 0.1237187541681091,
+   "delta_unclip": 1.3877787807814457e-17,
+   "parent_pooled_r": -0.1014851184408046,
+   "parent_pooled_ci": [
+    -0.12463468011502808,
+    -0.07705496315814257
+   ],
+   "child_pooled_ci": [
+    -0.12463468011502812,
+    -0.07705496315814252
+   ],
+   "parent_boot_p_ge0": 0.0,
+   "child_boot_p_ge0": 0.0,
+   "v2_fractional_share": 0.0008841732979664014,
+   "c_clip_zero_share": 0.9442970822281167,
+   "n_rows_per_seed_x6": 2262
+  },
+  "hospital": {
+   "parent_r_clip_mean": 0.35548190311268485,
+   "child_r_clip_mean": 0.3554819031126849,
+   "delta_clip": -5.551115123125783e-17,
+   "parent_r_unclip_mean": 0.1985958410250544,
+   "child_r_unclip_mean": 0.19859584102505443,
+   "delta_unclip": -2.7755575615628914e-17,
+   "parent_pooled_r": 0.3554819031126849,
+   "parent_pooled_ci": [
+    0.2936725668022975,
+    0.4244777308403962
+   ],
+   "child_pooled_ci": [
+    0.29367256680229736,
+    0.4244777308403962
+   ],
+   "parent_boot_p_ge0": 1.0,
+   "child_boot_p_ge0": 1.0,
+   "v2_fractional_share": 0.012345679012345678,
+   "c_clip_zero_share": 0.8024691358024691,
+   "n_rows_per_seed_x6": 324
+  },
+  "fred_md": {
+   "parent_r_clip_mean": 0.46800395323545263,
+   "child_r_clip_mean": 0.4680039532354526,
+   "delta_clip": 5.551115123125783e-17,
+   "parent_r_unclip_mean": 0.08299504776006819,
+   "child_r_unclip_mean": 0.08299504776006819,
+   "delta_unclip": 0.0,
+   "parent_pooled_r": 0.46797993233591684,
+   "parent_pooled_ci": [
+    0.3488130542174939,
+    0.5808545940881471
+   ],
+   "child_pooled_ci": [
+    0.34881305421749376,
+    0.5808545940881467
+   ],
+   "parent_boot_p_ge0": 1.0,
+   "child_boot_p_ge0": 1.0,
+   "v2_fractional_share": 0.007275132275132275,
+   "c_clip_zero_share": 0.839318783068783,
+   "n_rows_per_seed_x6": 6048
+  },
+  "nn5_daily": {
+   "parent_r_clip_mean": 0.10493652574610328,
+   "child_r_clip_mean": 0.1049365257461033,
+   "delta_clip": -2.7755575615628914e-17,
+   "parent_r_unclip_mean": 0.8231577704267167,
+   "child_r_unclip_mean": 0.8231577704267166,
+   "delta_unclip": 1.1102230246251565e-16,
+   "parent_pooled_r": 0.10493652574610329,
+   "parent_pooled_ci": [
+    0.0934232640584562,
+    0.1196683303091248
+   ],
+   "child_pooled_ci": [
+    0.09342326405845613,
+    0.11966833030912503
+   ],
+   "parent_boot_p_ge0": 1.0,
+   "child_boot_p_ge0": 1.0,
+   "v2_fractional_share": 0.018214936247723135,
+   "c_clip_zero_share": 0.9319975713418336,
+   "n_rows_per_seed_x6": 6588
+  },
+  "cif_2016": {
+   "parent_r_clip_mean": 0.3047200908866906,
+   "child_r_clip_mean": 0.3047200908866906,
+   "delta_clip": 0.0,
+   "parent_r_unclip_mean": 0.051456421218319094,
+   "child_r_unclip_mean": 0.051456421218319094,
+   "delta_unclip": 0.0,
+   "parent_pooled_r": 0.3047175062590122,
+   "parent_pooled_ci": [
+    0.08105978296319648,
+    0.4961270552588769
+   ],
+   "child_pooled_ci": [
+    0.08105978296319646,
+    0.4961270552588769
+   ],
+   "parent_boot_p_ge0": 0.9955,
+   "child_boot_p_ge0": 0.9955,
+   "v2_fractional_share": 0.00641025641025641,
+   "c_clip_zero_share": 0.9051282051282051,
+   "n_rows_per_seed_x6": 468
+  },
+  "m3_monthly": {
+   "parent_r_clip_mean": -0.21050466223568948,
+   "child_r_clip_mean": -0.21050466223568937,
+   "delta_clip": -1.1102230246251565e-16,
+   "parent_r_unclip_mean": 0.19377682530925652,
+   "child_r_unclip_mean": 0.19377682530925644,
+   "delta_unclip": 8.326672684688674e-17,
+   "parent_pooled_r": -0.21050466223568942,
+   "parent_pooled_ci": [
+    -0.27386237927544377,
+    -0.14892719509291522
+   ],
+   "child_pooled_ci": [
+    -0.2738623792754438,
+    -0.1489271950929153
+   ],
+   "parent_boot_p_ge0": 0.0,
+   "child_boot_p_ge0": 0.0,
+   "v2_fractional_share": 0.0,
+   "c_clip_zero_share": 0.7685185185185185,
+   "n_rows_per_seed_x6": 108
+  }
+ },
+ "parent_holm": {
+  "tourism_monthly": 0.0,
+  "m3_monthly": 0.0,
+  "cif_2016": 1.0,
+  "hospital": 1.0,
+  "fred_md": 1.0,
+  "nn5_daily": 1.0
+ },
+ "parent_verdict": "INVERSION-NOT-REPLICATED",
+ "n_holm_sig_inversion": 2,
+ "n_pos_or_ci0": 4,
+ "n_sign_flips": 2,
+ "child_verdict": "INVERSION-NOT-REPLICATED"
+}

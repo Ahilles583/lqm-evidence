@@ -1,0 +1,10 @@
+tourism_monthly: parent r_clip=-0.1015 (child -0.1015, d=+2.78e-17) | r_unclip=+0.1237 (child +0.1237) | pooledCI=[-0.1246,-0.0771] | V2frac=0.001 floor=0.944
+hospital: parent r_clip=+0.3555 (child +0.3555, d=-5.55e-17) | r_unclip=+0.1986 (child +0.1986) | pooledCI=[+0.2937,+0.4245] | V2frac=0.012 floor=0.802
+fred_md: parent r_clip=+0.4680 (child +0.4680, d=+5.55e-17) | r_unclip=+0.0830 (child +0.0830) | pooledCI=[+0.3488,+0.5809] | V2frac=0.007 floor=0.839
+nn5_daily: parent r_clip=+0.1049 (child +0.1049, d=-2.78e-17) | r_unclip=+0.8232 (child +0.8232) | pooledCI=[+0.0934,+0.1197] | V2frac=0.018 floor=0.932
+cif_2016: parent r_clip=+0.3047 (child +0.3047, d=+0.00e+00) | r_unclip=+0.0515 (child +0.0515) | pooledCI=[+0.0811,+0.4961] | V2frac=0.006 floor=0.905
+m3_monthly: parent r_clip=-0.2105 (child -0.2105, d=-1.11e-16) | r_unclip=+0.1938 (child +0.1938) | pooledCI=[-0.2739,-0.1489] | V2frac=0.000 floor=0.769
+
+PARENT VERDICT: INVERSION-NOT-REPLICATED (sig 2/6, pos-or-ci0 4/6, flips 2)
+CHILD VERDICT: INVERSION-NOT-REPLICATED
+max |parent-child| r_clip delta = 1.11e-16
