@@ -1,0 +1,14 @@
+G8 SCM: clip=+0.308 unclip=+0.518 nf=+0.071 floor=0.18
+G8 GP: clip=-0.060 unclip=+0.486 nf=-0.266 floor=0.37
+G8 NL: clip=+0.108 unclip=+0.446 nf=-0.117 floor=0.22
+G8 SW: clip=+0.141 unclip=+0.499 nf=-0.126 floor=0.20
+G8 ODE: clip=-0.152 unclip=+0.022 nf=-0.097 floor=0.54
+G8 AR: clip=-0.754 unclip=-0.561 nf=-0.806 floor=0.26
+P1 D1: clip=-0.306 unclip=+0.262 nf=-0.499 floor=0.26
+P1 D2: clip=-0.362 unclip=+0.003 nf=-0.494 floor=0.36
+X7 tourism_monthly: clip=-0.101 unclip=+0.124 nf=+0.007 floor=0.94
+X7 hospital: clip=+0.355 unclip=+0.199 nf=-0.251 floor=0.80
+X7 fred_md: clip=+0.468 unclip=+0.083 nf=-0.095 floor=0.84
+X7 nn5_daily: clip=+0.105 unclip=+0.823 nf=+0.036 floor=0.93
+X7 cif_2016: clip=+0.305 unclip=+0.051 nf=-0.160 floor=0.91
+X7 m3_monthly: clip=-0.211 unclip=+0.194 nf=-0.140 floor=0.77
