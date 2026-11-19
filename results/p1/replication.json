@@ -2398,7 +2398,7 @@
  "legacy_arm_guard": {
   "max_abs_delta_r": 0.0,
   "verdict_code_unchanged": true,
-  "shipped_final_wording": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary",
+  "shipped_final_wording": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability (boundary claim withdrawn)",
   "note": "v0.4.3: wording updated (boundary withdrawn); guard checks verdict CODE equality"
  }
 }

@@ -1,7 +1,7 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
- "date": "2026-11-19",
- "draft_version": "P1 v0.4.3 / P2 v0.4.1 / P3 v0.3",
+ "date": "2026-11-20",
+ "draft_version": "P1 v0.4.4 / P2 v0.4.2 / P3 v0.4",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
@@ -35,7 +35,7 @@
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "bc29930298f4a7ba",
+    "replication.json": "9a3e21b45bee9da0",
     "collect_real.py": "5dc9712d68e03046",
     "run_replication.py": "de28e03a7a88822c"
    },
@@ -59,7 +59,7 @@
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "bc29930298f4a7ba"
+    "replication.json": "9a3e21b45bee9da0"
    },
    "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
    "artifacts_present": true,
@@ -79,7 +79,7 @@
    "claim": "Learned verifier positive on both real domains (learnability)",
    "value": "D1 +0.589, D2 +0.943",
    "artifacts": {
-    "replication.json": "bc29930298f4a7ba",
+    "replication.json": "9a3e21b45bee9da0",
     "run_replication.py": "de28e03a7a88822c"
    },
    "protocol_ref": "protocol.md §Верификаторы (V_learn, no-leakage features)",
@@ -97,7 +97,7 @@
    "claim": "WITHDRAWN (v0.3, wave X); RERUN-IN-PIPELINE (v0.4.2): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma). Corrected V_phys_I now computed by the shipped metrics script (diagnostic arm, verdict logic unchanged); legacy arms reproduce bit-for-bit (guard max|delta r|=0)",
    "value": "legacy V_phys(as coded) +0.188; V_phys_I(true integral, shipped pipeline) -0.0074 +/- 0.0366, 3/5 seeds < 0; CI[-0.089,+0.076]",
    "artifacts": {
-    "replication.json": "bc29930298f4a7ba",
+    "replication.json": "9a3e21b45bee9da0",
     "protocol.md": "92ed10348d58be09",
     "run_replication_v2.py": "bcc1ec5760ac36e6",
     "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
@@ -121,7 +121,7 @@
    "claim": "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
    "value": "D1 -0.188/-0.080; D2 -0.166/-0.140",
    "artifacts": {
-    "replication.json": "bc29930298f4a7ba"
+    "replication.json": "9a3e21b45bee9da0"
    },
    "protocol_ref": "protocol.md §Метрики (R2)",
    "artifacts_present": true,
@@ -152,7 +152,7 @@
    "claim": "Final pre-registered verdict",
    "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability (boundary claim withdrawn)",
    "artifacts": {
-    "replication.json": "bc29930298f4a7ba"
+    "replication.json": "9a3e21b45bee9da0"
    },
    "protocol_ref": "protocol.md §Вердикт",
    "artifacts_present": true,

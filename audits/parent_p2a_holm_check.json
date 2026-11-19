@@ -1,0 +1,73 @@
+{
+ "boston": {
+  "point": -1.5756323671996075,
+  "ci": [
+   -1.7249842608604236,
+   -1.4531516249209446
+  ],
+  "p_raw": 0.0,
+  "n_rows": 231,
+  "p_holm": 0.0,
+  "holm_sig": true
+ },
+ "auto_price": {
+  "point": -2.5155785916269693,
+  "ci": [
+   -4.511579031869472,
+   -1.807960178807627
+  ],
+  "p_raw": 0.0,
+  "n_rows": 75,
+  "p_holm": 0.0,
+  "holm_sig": true
+ },
+ "tecator": {
+  "point": -0.4163058867842263,
+  "ci": [
+   -0.6521000966731479,
+   -0.09866076041350777
+  ],
+  "p_raw": 0.016,
+  "n_rows": 108,
+  "p_holm": 0.016,
+  "holm_sig": true
+ },
+ "strikes": {
+  "point": -0.3118816057403553,
+  "ci": [
+   -0.7694492977007198,
+   -0.19221460343362862
+  ],
+  "p_raw": 0.0,
+  "n_rows": 285,
+  "p_holm": 0.0,
+  "holm_sig": true
+ },
+ "relmse_reproduce_max_abs_delta": 1.4245893353859174e-09,
+ "arms_without_rows": [
+  "auto_price_s0/naive",
+  "auto_price_s0/ridge",
+  "auto_price_s1/naive",
+  "auto_price_s1/ridge",
+  "auto_price_s2/naive",
+  "auto_price_s2/ridge",
+  "boston_s0/naive",
+  "boston_s0/ridge",
+  "boston_s1/naive",
+  "boston_s1/ridge",
+  "boston_s2/naive",
+  "boston_s2/ridge",
+  "strikes_s0/naive",
+  "strikes_s0/ridge",
+  "strikes_s1/naive",
+  "strikes_s1/ridge",
+  "strikes_s2/naive",
+  "strikes_s2/ridge",
+  "tecator_s0/naive",
+  "tecator_s0/ridge",
+  "tecator_s1/naive",
+  "tecator_s1/ridge",
+  "tecator_s2/naive",
+  "tecator_s2/ridge"
+ ]
+}

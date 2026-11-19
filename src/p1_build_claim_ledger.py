@@ -212,7 +212,7 @@ def main():
              "revin_all_gt1": gt1_all, "lr_no_undertraining": lr_worse,
              "match": s1ok and red_all and gt1_all and lr_worse and len(rev) == 4})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-11-19", "draft_version": "P1 v0.4.3 / P2 v0.4.1 / P3 v0.3",
+              "date": "2026-11-20", "draft_version": "P1 v0.4.4 / P2 v0.4.2 / P3 v0.4",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,
