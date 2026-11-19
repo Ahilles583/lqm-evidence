@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""G53-2 §2: independent D1 overlap recompute.
+1) Replay p1_collect_real.py start-selection on live candles (exact logic), count
+   eval windows overlapping train windows (same asset, same seed);
+2) compare with shipped 27.1% claim; also test overlap test-correctness of the
+   'break' in child's x4 script (counts once per eval window);
+3) recompute r(V_learn D1) impact from parent JSON numbers."""
+import glob, os, json
+import numpy as np
+
+CANDLES = "/Users/sergeiklishin/hermes/crypto-screener/data/candles"
+K, M = 32, 16
+
+def load_d1_assets():
+    prio = {"binance": 0, "bybit": 1, "okx": 2}
+    best = {}
+    for f in glob.glob(CANDLES + "/*/*_1d.json"):
+        ex = f.split("/")[-2]
+        sym = os.path.basename(f).replace("_1d.json", "")
+        base = sym.replace("-USDT-SWAP", "").replace("USDT", "")
+        if base not in best or prio.get(ex, 9) < prio.get(best[base][0], 9):
+            best[base] = (ex, f)
+    assets = {}
+    for base, (ex, f) in sorted(best.items()):
+        d2 = json.load(open(f))
+        bars = d2 if isinstance(d2, list) else d2.get("bars", d2.get("candles", []))
+        closes = {}
+        for b in bars:
+            if isinstance(b, dict):
+                ts = b.get("ts", b.get("open_time", b.get("t"))); c = b.get("close", b.get("c"))
+            else:
+                ts, c = b[0], b[4]
+            ts = int(ts); ts = ts // 1000 if ts > 10**12 else ts
+            closes[ts // 86400] = float(c)
+        days = sorted(closes)
+        runs, cur = [], [days[0]]
+        for a, b in zip(days, days[1:]):
+            if b == a + 1: cur.append(b)
+            else: runs.append(cur); cur = [b]
+        runs.append(cur)
+        long_runs = [r for r in runs if len(r) >= K + M + 10]
+        if long_runs:
+            assets[base] = long_runs
+    return assets
+
+assets = load_d1_assets()
+print(f"assets with long runs (live): {len(assets)}")
+
+# shipped tasks per seed (asset set may be 53 at collection time)
+d = json.load(open("/Users/sergeiklishin/lqm-evidence/results/p1/preds_real.json"))
+shipped_assets = sorted({r["asset"] for r in d["seeds"]["seed0"]["eval"] if r["domain"] == "D1"})
+print(f"shipped D1 eval assets: {len(shipped_assets)}")
+
+tot_cells = 0; tot_ov = 0; max_frac = 0.0; per_seed = {}
+for seed in range(5):
+    rng_tr = np.random.default_rng(seed * 7919 + 0)
+    rng_ev = np.random.default_rng(seed * 7919 + 104729)
+    cells = 0; ov = 0
+    for base in shipped_assets:
+        if base not in assets: continue
+        for series in assets[base]:
+            ms = len(series) - (K + M)
+            if ms < 1: continue
+            tr = rng_tr.choice(ms + 1, size=min(2, ms + 1), replace=False)
+            ev = rng_ev.choice(ms + 1, size=min(1, ms + 1), replace=False)
+            cells += 1
+            es = int(ev[0])
+            for tss in tr:
+                lo = max(es, int(tss)); hi = min(es + K + M, int(tss) + K + M)
+                ovl = max(0, hi - lo)
+                if ovl > 0:
+                    ov += 1
+                    max_frac = max(max_frac, ovl / (K + M))
+                    break
+    per_seed[seed] = (cells, ov)
+    tot_cells += cells; tot_ov += ov
+print(f"[1] per-seed (cells, overlapping): {per_seed}")
+print(f"[1] TOTAL eval windows: {tot_cells}, overlapping: {tot_ov} ({100*tot_ov/tot_cells:.1f}%), max frac {max_frac:.1%}")
+print(f"[1] shipped claim: 76/280 = 27.1%")
+
+# note: 280 vs 265: shipped claim counts 280 cells (56 runs?). Check eval tasks in preds_real.json:
+for seed in range(5):
+    n_ev = sum(1 for r in d["seeds"][f"seed{seed}"]["eval"] if r["domain"] == "D1")
+    print(f"    seed{seed} shipped eval D1 tasks: {n_ev}")
+
+# 3) impact numbers from parent json
+pj = json.load(open("/Users/sergeiklishin/lqm-evidence/audits/parent_x4_d1_overlap_impact.json"))
+print(f"[3] parent: agg r_all={pj['agg_r_all']:.4f} -> agg r_nonoverlap={pj['agg_r_nonoverlap']:.4f} (delta {pj['agg_r_nonoverlap']-pj['agg_r_all']:+.4f})")
+print(f"[3] parent V_learn D1 headline (replication.json): +0.5886; after overlap cleaning (parent replay): {pj['agg_r_nonoverlap']:.4f}")

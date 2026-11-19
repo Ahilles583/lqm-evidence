@@ -1,0 +1,108 @@
+{
+ "x7": {
+  "tourism_monthly": {
+   "r_naive_pooled": -0.10148511844080459,
+   "p_naive": 2.7817559258916962e-27,
+   "n_rows": 11310,
+   "per_series_r_mean": -0.2084565838459761,
+   "per_series_r_std": 0.10533293522004243,
+   "n_series_r": 11,
+   "n_series_r_pos": 0,
+   "ttest_t": -6.258228699637686,
+   "ttest_p_two_sided": 9.404126179436904e-05,
+   "sign_test_p": 0.0009765625
+  },
+  "m3_monthly": {
+   "r_naive_pooled": -0.21050466223568964,
+   "p_naive": 7.983839876838858e-07,
+   "n_rows": 540,
+   "per_series_r_mean": NaN,
+   "per_series_r_std": NaN,
+   "n_series_r": 0,
+   "n_series_r_pos": 0,
+   "ttest_t": NaN,
+   "ttest_p_two_sided": NaN,
+   "sign_test_p": NaN
+  },
+  "hospital": {
+   "r_naive_pooled": 0.3554819031126849,
+   "p_naive": 1.9044236318718104e-49,
+   "n_rows": 1620,
+   "per_series_r_mean": 0.3059914765847976,
+   "per_series_r_std": 0.7121979847574499,
+   "n_series_r": 6,
+   "n_series_r_pos": 4,
+   "ttest_t": 0.9607128310144877,
+   "ttest_p_two_sided": 0.38081913494684355,
+   "sign_test_p": 0.6875
+  },
+  "fred_md": {
+   "r_naive_pooled": 0.46797993233591684,
+   "p_naive": 0.0,
+   "n_rows": 30240,
+   "per_series_r_mean": 0.37929960518444833,
+   "per_series_r_std": 0.3146064111799665,
+   "n_series_r": 39,
+   "n_series_r_pos": 36,
+   "ttest_t": 7.432015732769361,
+   "ttest_p_two_sided": 6.450399914009456e-09,
+   "sign_test_p": 3.608874976634979e-08
+  },
+  "nn5_daily": {
+   "r_naive_pooled": 0.10493652574610333,
+   "p_naive": 2.656331184368193e-81,
+   "n_rows": 32940,
+   "per_series_r_mean": 0.025661807317033977,
+   "per_series_r_std": 0.04623047623420173,
+   "n_series_r": 11,
+   "n_series_r_pos": 8,
+   "ttest_t": 1.7553303925986092,
+   "ttest_p_two_sided": 0.10973031856377717,
+   "sign_test_p": 0.2265625
+  },
+  "cif_2016": {
+   "r_naive_pooled": 0.3047175062590121,
+   "p_naive": 1.8076278680306876e-51,
+   "n_rows": 2340,
+   "per_series_r_mean": 0.4807145894273755,
+   "per_series_r_std": 0.7160559744980444,
+   "n_series_r": 7,
+   "n_series_r_pos": 5,
+   "ttest_t": 1.6444321365156056,
+   "ttest_p_two_sided": 0.1511905620154351,
+   "sign_test_p": 0.453125
+  }
+ },
+ "x10": {
+  "r_naive_pooled": -0.22000805675617488,
+  "p_naive": 8.017238399604923e-12,
+  "n_rows": 945,
+  "per_asset_tool_r_mean": -0.12670498083905848,
+  "per_asset_tool_r_std": 0.43037764753140517,
+  "n_groups": 90,
+  "n_pos": 39,
+  "ttest_t": -2.777403532524413,
+  "ttest_p_two_sided": 0.006681488880223048,
+  "sign_test_p": 0.24610644971627782,
+  "per_asset_r_mean": -0.2206248240661261,
+  "per_asset_r_std": 0.1722730785754694,
+  "per_asset_n": 18,
+  "per_asset_n_pos": 1,
+  "per_asset_ttest_p": 6.12152746938656e-05,
+  "per_asset_sign_p": 0.00014495849609375,
+  "icc_V_within_asset": 0.018419882561153324
+ },
+ "x7_group_level": {
+  "r_by_dataset": {
+   "tourism_monthly": -0.10148511844080459,
+   "m3_monthly": -0.21050466223568964,
+   "hospital": 0.3554819031126849,
+   "fred_md": 0.46797993233591684,
+   "nn5_daily": 0.10493652574610333,
+   "cif_2016": 0.3047175062590121
+  },
+  "mean_r": 0.15352101446287048,
+  "n_neg": 2,
+  "sign_test_p": 0.6875
+ }
+}

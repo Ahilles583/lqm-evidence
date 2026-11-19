@@ -1,0 +1,16 @@
+[guard] legacy V_phys seed0 r=+0.197463 == shipped (|delta|=0.0e+00)
+[5s] D1 seed0 V_old_real:r=-0.194 V_ref:r=-0.009 V_boot:r=-0.152 V_learn:r=+0.475
+[7s] D1 seed1 V_old_real:r=-0.334 V_ref:r=+0.016 V_boot:r=-0.253 V_learn:r=+0.622
+[9s] D1 seed2 V_old_real:r=-0.339 V_ref:r=+0.032 V_boot:r=-0.225 V_learn:r=+0.640
+[11s] D1 seed3 V_old_real:r=-0.274 V_ref:r=+0.065 V_boot:r=-0.173 V_learn:r=+0.536
+[13s] D1 seed4 V_old_real:r=-0.391 V_ref:r=-0.086 V_boot:r=-0.191 V_learn:r=+0.669
+[16s] D2 seed0 V_old_real:r=-0.355 V_ref:r=+0.344 V_boot:r=+0.102 V_learn:r=+0.953 V_phys:r=+0.197 V_phys_I:r=+0.053
+[20s] D2 seed1 V_old_real:r=-0.328 V_ref:r=+0.277 V_boot:r=+0.079 V_learn:r=+0.919 V_phys:r=+0.208 V_phys_I:r=-0.015
+[23s] D2 seed2 V_old_real:r=-0.318 V_ref:r=+0.314 V_boot:r=+0.095 V_learn:r=+0.937 V_phys:r=+0.172 V_phys_I:r=-0.021
+[27s] D2 seed3 V_old_real:r=-0.467 V_ref:r=+0.363 V_boot:r=+0.118 V_learn:r=+0.956 V_phys:r=+0.153 V_phys_I:r=+0.004
+[30s] D2 seed4 V_old_real:r=-0.340 V_ref:r=+0.297 V_boot:r=+0.096 V_learn:r=+0.952 V_phys:r=+0.208 V_phys_I:r=-0.058
+[guard] legacy arms max|delta r|=0.0e+00; final verdict unchanged
+V_phys_I mean_r=-0.0074 +/- 0.0366; per-seed [0.0534, -0.0153, -0.0208, 0.0044, -0.0584]
+negative seeds: 3/5
+P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary
+Saved replication.json; total 30s

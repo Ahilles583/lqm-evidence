@@ -23,7 +23,7 @@ def forest_plot(dom, dd, fname):
     rows = [(sk, dd["per_seed"][sk]["V_old_real"]) for sk in seeds]
     agg = dd["aggregate"]["V_old_real"]
     rows.append(("mean", {"r": agg["mean_r"], "ci95_task_bootstrap": [agg["ci_lo_mean"], agg["ci_hi_mean"]]}))
-    W, H = 640, 60 + 34 * len(rows) + 40
+    W, H = 680, 60 + 34 * len(rows) + 40
     x0, x1 = 150, 600
     lo, hi = -0.6, 0.3
     def X(v): return x0 + (v - lo) / (hi - lo) * (x1 - x0)
@@ -87,7 +87,13 @@ def arms_plot(dom, dd, fname):
     for a, v in arms.items():
         m, cl, ch = v["mean_r"], v["ci_lo_mean"], v["ci_hi_mean"]
         col = "#c0392b" if m < 0 else "#27ae60"
-        s += f'<text x="{x0-10}" y="{y+4}" text-anchor="end" font-size="12">{a}</text>'
+        label = a
+        if a == "V_phys":
+            label = "V_phys [WITHDRAWN]"
+            col = "#8e44ad"  # purple: withdrawn claim, not a live arm
+        elif a == "V_phys_I":
+            label = "V_phys_I [diagnostic]"
+        s += f'<text x="{x0-10}" y="{y+4}" text-anchor="end" font-size="12">{label}</text>'
         s += f'<line x1="{X(cl)}" y1="{y}" x2="{X(ch)}" y2="{y}" stroke="{col}" stroke-width="2"/>'
         s += f'<circle cx="{X(m)}" cy="{y}" r="4" fill="{col}"/>'
         s += f'<text x="{x1+6}" y="{y+4}" font-size="11" fill="{col}">{m:+.3f}</text>'

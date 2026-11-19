@@ -1,0 +1,9 @@
+{
+ "sizes": {
+  "boston": 77,
+  "auto_price": 25,
+  "tecator": 36,
+  "strikes": 95
+ },
+ "note": "ridge deterministic across seeds (same fold split); 3 seeds vary only NN training"
+}

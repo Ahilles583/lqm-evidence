@@ -1,0 +1,141 @@
+{
+ "per_seed": {
+  "D1": {
+   "seed0": {
+    "n": 265,
+    "r_clip": -0.1935,
+    "r_unclip": 0.3568,
+    "r_fail": -0.007,
+    "r_pass": -0.1583,
+    "floored_share": 0.2981,
+    "v1_sat": 0.9547,
+    "v2_frac": 0.4894,
+    "v2_mean": 0.4151
+   },
+   "seed1": {
+    "n": 265,
+    "r_clip": -0.3343,
+    "r_unclip": 0.3295,
+    "r_fail": -0.1841,
+    "r_pass": -0.1224,
+    "floored_share": 0.2604,
+    "v1_sat": 0.9623,
+    "v2_frac": 0.4828,
+    "v2_mean": 0.4226
+   },
+   "seed2": {
+    "n": 265,
+    "r_clip": -0.3387,
+    "r_unclip": 0.2502,
+    "r_fail": -0.2186,
+    "r_pass": -0.1146,
+    "floored_share": 0.2189,
+    "v1_sat": 0.9698,
+    "v2_frac": 0.4568,
+    "v2_mean": 0.4283
+   },
+   "seed3": {
+    "n": 265,
+    "r_clip": -0.2737,
+    "r_unclip": 0.355,
+    "r_fail": -0.2114,
+    "r_pass": -0.1582,
+    "floored_share": 0.2755,
+    "v1_sat": 0.9698,
+    "v2_frac": 0.4365,
+    "v2_mean": 0.3736
+   },
+   "seed4": {
+    "n": 265,
+    "r_clip": -0.3908,
+    "r_unclip": 0.02,
+    "r_fail": -0.3195,
+    "r_pass": 0.1521,
+    "floored_share": 0.2566,
+    "v1_sat": 0.966,
+    "v2_frac": 0.46,
+    "v2_mean": 0.4057
+   }
+  },
+  "D2": {
+   "seed0": {
+    "n": 900,
+    "r_clip": -0.3552,
+    "r_unclip": -0.0594,
+    "r_fail": -0.1802,
+    "r_pass": -0.0905,
+    "floored_share": 0.3456,
+    "v1_sat": 0.8811,
+    "v2_frac": 0.2634,
+    "v2_mean": 0.1551
+   },
+   "seed1": {
+    "n": 900,
+    "r_clip": -0.3279,
+    "r_unclip": 0.076,
+    "r_fail": -0.1205,
+    "r_pass": -0.1289,
+    "floored_share": 0.3367,
+    "v1_sat": 0.8567,
+    "v2_frac": 0.2746,
+    "v2_mean": 0.1596
+   },
+   "seed2": {
+    "n": 900,
+    "r_clip": -0.318,
+    "r_unclip": 0.1212,
+    "r_fail": -0.1847,
+    "r_pass": -0.1178,
+    "floored_share": 0.38,
+    "v1_sat": 0.8733,
+    "v2_frac": 0.2893,
+    "v2_mean": 0.172
+   },
+   "seed3": {
+    "n": 900,
+    "r_clip": -0.4675,
+    "r_unclip": -0.2037,
+    "r_fail": -0.245,
+    "r_pass": -0.2142,
+    "floored_share": 0.35,
+    "v1_sat": 0.8833,
+    "v2_frac": 0.3022,
+    "v2_mean": 0.184
+   },
+   "seed4": {
+    "n": 900,
+    "r_clip": -0.3404,
+    "r_unclip": 0.083,
+    "r_fail": -0.0992,
+    "r_pass": -0.1473,
+    "floored_share": 0.3944,
+    "v1_sat": 0.89,
+    "v2_frac": 0.2829,
+    "v2_mean": 0.1676
+   }
+  }
+ },
+ "aggregate": {
+  "D1": {
+   "mean_r_clip": -0.3062,
+   "per_seed_rs": [
+    -0.1935,
+    -0.3343,
+    -0.3387,
+    -0.2737,
+    -0.3908
+   ]
+  },
+  "D2": {
+   "mean_r_clip": -0.3618,
+   "per_seed_rs": [
+    -0.3552,
+    -0.3279,
+    -0.318,
+    -0.4675,
+    -0.3404
+   ]
+  }
+ },
+ "note": "own implementation; MASE denominator uses last-value naive on support; compare to shipped D1 -0.306 / D2 -0.362"
+}

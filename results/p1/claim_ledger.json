@@ -1,7 +1,7 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
  "date": "2026-11-19",
- "draft_version": "P1 v0.4.1 / P2 v0.4.1 / P3 v0.3",
+ "draft_version": "P1 v0.4.3 / P2 v0.4.1 / P3 v0.3",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
@@ -11,20 +11,31 @@
    "value": "-0.158±0.029, 3/3 seeds",
    "artifacts": {
     "g8_verifiers.json": "3c4a05c4fbbfbf60",
+    "g8_preds.json": "59fb3f4e63bf888f",
     "G8-protocol.md": "93d922087e2a5489"
    },
    "protocol_ref": "G8-protocol §verifiers",
    "artifacts_present": true,
-   "independent_recheck": null
+   "independent_recheck": {
+    "per_seed_pooled_r": [
+     -0.11715778138555072,
+     -0.1764287378899292,
+     -0.17975516337073616
+    ],
+    "recomputed_mean": -0.157780560882072,
+    "recomputed_std": 0.02875672602061512,
+    "level": "aggregate-from-per-seed of frozen artifact; raw preds shipped, G53-1 raw recheck bit-for-bit",
+    "match": true
+   }
   },
   {
    "id": "C2",
    "claim": "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
    "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
    "artifacts": {
-    "protocol.md": "8643c781a20f2781",
+    "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "1099ae6a456df8a6",
+    "replication.json": "bc29930298f4a7ba",
     "collect_real.py": "5dc9712d68e03046",
     "run_replication.py": "de28e03a7a88822c"
    },
@@ -46,9 +57,9 @@
    "claim": "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
    "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
    "artifacts": {
-    "protocol.md": "8643c781a20f2781",
+    "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "1099ae6a456df8a6"
+    "replication.json": "bc29930298f4a7ba"
    },
    "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
    "artifacts_present": true,
@@ -68,28 +79,41 @@
    "claim": "Learned verifier positive on both real domains (learnability)",
    "value": "D1 +0.589, D2 +0.943",
    "artifacts": {
-    "replication.json": "1099ae6a456df8a6",
+    "replication.json": "bc29930298f4a7ba",
     "run_replication.py": "de28e03a7a88822c"
    },
    "protocol_ref": "protocol.md §Верификаторы (V_learn, no-leakage features)",
    "artifacts_present": true,
-   "independent_recheck": null
+   "independent_recheck": {
+    "shipped_D1": 0.5885543185011345,
+    "shipped_D2": 0.9433163142672335,
+    "independent_recompute": "G53-2 audit re-derived V_learn from raw preds_real.json (D1 +0.589 / D2 +0.943, bit-match); scripts audits/glm53_2_scripts/",
+    "level": "sign-and-value vs shipped artifact; raw recheck performed by critic wave, not at build time",
+    "match": true
+   }
   },
   {
    "id": "C5",
-   "claim": "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
-   "value": "legacy V_phys(as coded) +0.188; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
+   "claim": "WITHDRAWN (v0.3, wave X); RERUN-IN-PIPELINE (v0.4.2): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma). Corrected V_phys_I now computed by the shipped metrics script (diagnostic arm, verdict logic unchanged); legacy arms reproduce bit-for-bit (guard max|delta r|=0)",
+   "value": "legacy V_phys(as coded) +0.188; V_phys_I(true integral, shipped pipeline) -0.0074 +/- 0.0366, 3/5 seeds < 0; CI[-0.089,+0.076]",
    "artifacts": {
-    "replication.json": "1099ae6a456df8a6",
-    "protocol.md": "8643c781a20f2781",
+    "replication.json": "bc29930298f4a7ba",
+    "protocol.md": "92ed10348d58be09",
+    "run_replication_v2.py": "bcc1ec5760ac36e6",
     "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
     "audits/parent_revision_X1_X3.md": "f7c0573a0f65cd32"
    },
-   "protocol_ref": "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
+   "protocol_ref": "X1 P0-1 + parent verification; protocol Deviations-log 2026-11-19 (pre-rerun); P1-draft v0.4.2 §3.3 (negative result)",
    "artifacts_present": true,
    "independent_recheck": {
     "status": "refuted",
-    "withdrawn_in_draft": "v0.3"
+    "withdrawn_in_draft": "v0.3",
+    "rerun_in_pipeline": "v0.4.2",
+    "V_phys_I_mean_r": -0.007360455627321254,
+    "negative_seeds": "3/5",
+    "legacy_guard_max_abs_delta_r": 0.0,
+    "verdict_code_unchanged": true,
+    "match": true
    }
   },
   {
@@ -97,7 +121,7 @@
    "claim": "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
    "value": "D1 -0.188/-0.080; D2 -0.166/-0.140",
    "artifacts": {
-    "replication.json": "1099ae6a456df8a6"
+    "replication.json": "bc29930298f4a7ba"
    },
    "protocol_ref": "protocol.md §Метрики (R2)",
    "artifacts_present": true,
@@ -108,25 +132,27 @@
   },
   {
    "id": "C7",
-   "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
-   "value": "protocol.md mtime - preds_real.json mtime = +328s (strict before-data: False)",
+   "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
+   "value": "protocol.md mtime - preds_real.json mtime = +155124s (strict before-data: False)",
    "artifacts": {
-    "protocol.md": "8643c781a20f2781",
+    "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49"
    },
    "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
    "artifacts_present": true,
    "independent_recheck": {
     "protocol_before_data_strict": false,
+    "tolerance_seconds": 0,
+    "checked_live_at_build": true,
     "status": "weakened"
    }
   },
   {
    "id": "C8",
    "claim": "Final pre-registered verdict",
-   "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary",
+   "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability (boundary claim withdrawn)",
    "artifacts": {
-    "replication.json": "1099ae6a456df8a6"
+    "replication.json": "bc29930298f4a7ba"
    },
    "protocol_ref": "protocol.md §Вердикт",
    "artifacts_present": true,

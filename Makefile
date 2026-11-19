@@ -2,9 +2,9 @@ PY ?= python3
 SRC := src
 RES := results
 
-.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 
-reproduce: p1_metrics p1_ledger p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
+reproduce: p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 	@echo "=== reproduce complete ==="
 
 # Full re-collection from raw candles (needs SCREENER_DATA); optional, preds shipped.
@@ -12,10 +12,17 @@ p1_collect:
 	$(PY) $(SRC)/p1_collect_real.py
 
 p1_metrics:
-	$(PY) $(SRC)/p1_run_replication.py
+	$(PY) $(SRC)/p1_run_replication_v2.py
 
 p1_ledger:
 	$(PY) $(SRC)/p1_build_claim_ledger.py
+
+p1_figures:
+	$(PY) paper/make_figures.py
+	$(PY) paper/make_figures_x.py
+
+p1_manifest:
+	$(PY) $(SRC)/p1_build_manifest.py
 
 p2_check:
 	$(PY) $(SRC)/p2_run_check.py

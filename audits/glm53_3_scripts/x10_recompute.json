@@ -1,0 +1,45 @@
+{
+ "nonoverlap": {
+  "n_runs": 58,
+  "n_windows": 578,
+  "violations_overlap": 0,
+  "violations_grid": 0,
+  "note": "grid check: sorted starts == {0, K+M, 2(K+M), ...}"
+ },
+ "counts": {
+  "train": 389,
+  "eval": 189,
+  "total": 578
+ },
+ "corr_check": {
+  "match": 945,
+  "total": 945
+ },
+ "metrics": {
+  "r_clip": -0.22000805675617488,
+  "ci_clip": [
+   -0.28117322779451176,
+   -0.1561524530203969
+  ],
+  "r_unclip": 0.1981433335148195,
+  "ci_unclip": [
+   0.1729094690868863,
+   0.3397743261095099
+  ],
+  "r_nonfloored": -0.4430327585956018,
+  "ci_nonfloored": [
+   -0.5188543956922571,
+   -0.3667910823210556
+  ],
+  "n_rows": 945,
+  "n_nonfloored_rows": 705,
+  "frac_floored": 0.25396825396825395,
+  "n_floored_rows": 240,
+  "n_clusters_assets": 18
+ },
+ "verdict_check": {
+  "r_clip<0": true,
+  "CI_entirely<0": true,
+  "per_protocol": "INVERSION-ROBUST-TO-OVERLAP iff r<0 AND CI<0 AND V_learn>0"
+ }
+}

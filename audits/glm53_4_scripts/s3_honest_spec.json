@@ -1,0 +1,16 @@
+{
+ "AR": {
+  "ridge_on_test": 0.06080668599082745,
+  "ridge_honest": 0.07194919418880363,
+  "sp_mse": 0.11464459701972665,
+  "sp_over_ridge_test": 1.8853945935652625,
+  "sp_over_ridge_honest": 1.5934104379110205
+ },
+ "NL": {
+  "ridge_on_test": 5.508554127252321,
+  "ridge_honest": 8.781729357068263,
+  "sp_mse": 0.9910983444896838,
+  "sp_over_ridge_test": 0.17991987036787926,
+  "sp_over_ridge_honest": 0.11285913106533689
+ }
+}

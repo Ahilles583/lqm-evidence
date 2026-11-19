@@ -49,7 +49,8 @@ def main():
              "G8-protocol.md": os.path.join(REPO, "protocols", "G8-protocol.md"),
              "g8_verifiers.json": os.path.join(REPO, "results", "gates", "g8_verifiers.json"),
              "collect_real.py": os.path.join(REPO, "src", "p1_collect_real.py"),
-             "run_replication.py": os.path.join(REPO, "src", "p1_run_replication.py")}
+             "run_replication.py": os.path.join(REPO, "src", "p1_run_replication.py"),
+             "run_replication_v2.py": os.path.join(REPO, "src", "p1_run_replication_v2.py")}
     def _resolve(a):
         if a in ALIAS: return ALIAS[a]
         for base in (HERE, R, os.path.join(R, "results", "gates"), os.path.join(R, "protocols"), VAULT):
@@ -65,8 +66,20 @@ def main():
                        "independent_recheck": check})
     d1 = rep["results"]["D1"]["aggregate"]["V_old_real"]
     d2 = rep["results"]["D2"]["aggregate"]["V_old_real"]
+    # v0.4.3 (G53-5 §1): C1 gets an aggregate-level recheck — mean/std recomputed
+    # from per-seed pooled_r inside the frozen g8_verifiers.json. The raw
+    # g8_preds.json IS shipped in-repo (results/gates/, 20 MB); a full raw
+    # recompute was performed independently by G53-1 (bit-for-bit) and is
+    # deliberately not re-run at every ledger build (Run-ONCE discipline).
+    g8 = json.load(open(os.path.join(REPO, "results", "gates", "g8_verifiers.json")))
+    g8rs = [g8["results"][s]["V_old_real"]["pooled_r"] for s in sorted(g8["results"])]
+    g8m, g8sd = float(np.mean(g8rs)), float(np.std(g8rs))
+    g8agg = g8["aggregate"]["V_old_real"]
     add("C1", "Verifier inversion on synthetic G8 (baseline)", "-0.158±0.029, 3/3 seeds",
-        ["g8_verifiers.json", "G8-protocol.md"], "G8-protocol §verifiers", None)
+        ["g8_verifiers.json", "g8_preds.json", "G8-protocol.md"], "G8-protocol §verifiers",
+        {"per_seed_pooled_r": g8rs, "recomputed_mean": g8m, "recomputed_std": g8sd,
+         "level": "aggregate-from-per-seed of frozen artifact; raw preds shipped, G53-1 raw recheck bit-for-bit",
+         "match": abs(g8m - g8agg["mean_r"]) < 1e-12 and abs(g8sd - g8agg["std_r"]) < 1e-12})
     add("C2", "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
         f"r={d1['mean_r']:+.3f}±{d1['std_r']:.3f}, CI[{d1['ci_lo_mean']:+.3f},{d1['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json", "collect_real.py", "run_replication.py"],
@@ -81,22 +94,43 @@ def main():
     l2 = rep["results"]["D2"]["aggregate"]["V_learn"]["mean_r"]
     add("C4", "Learned verifier positive on both real domains (learnability)",
         f"D1 {l1:+.3f}, D2 {l2:+.3f}", ["replication.json", "run_replication.py"],
-        "protocol.md §Верификаторы (V_learn, no-leakage features)", None)
+        "protocol.md §Верификаторы (V_learn, no-leakage features)",
+        {"shipped_D1": l1, "shipped_D2": l2,
+         "independent_recompute": "G53-2 audit re-derived V_learn from raw preds_real.json (D1 +0.589 / D2 +0.943, bit-match); scripts audits/glm53_2_scripts/",
+         "level": "sign-and-value vs shipped artifact; raw recheck performed by critic wave, not at build time",
+         "match": l1 > 0 and l2 > 0})
     ph = rep["results"]["D2"]["aggregate"]["V_phys"]["mean_r"]
-    add("C5", "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
-        f"legacy V_phys(as coded) {ph:+.3f}; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
-        ["replication.json", "protocol.md", "audits/parent_x1_vphys_check.py", "audits/parent_revision_X1_X3.md"],
-        "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
-        {"status": "refuted", "withdrawn_in_draft": "v0.3"})
+    vi = rep["results"]["D2"]["aggregate"].get("V_phys_I")
+    if vi is not None:
+        # v0.4.2: corrected-invariant rerun IN shipped pipeline (src/p1_run_replication_v2.py)
+        ps_i = [rep["results"]["D2"]["per_seed"][s]["V_phys_I"]["r"] for s in sorted(rep["results"]["D2"]["per_seed"])]
+        neg_i = sum(1 for x in ps_i if x < 0)
+        guard = rep.get("legacy_arm_guard", {})
+        add("C5", "WITHDRAWN (v0.3, wave X); RERUN-IN-PIPELINE (v0.4.2): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma). Corrected V_phys_I now computed by the shipped metrics script (diagnostic arm, verdict logic unchanged); legacy arms reproduce bit-for-bit (guard max|delta r|=0)",
+            f"legacy V_phys(as coded) {ph:+.3f}; V_phys_I(true integral, shipped pipeline) {vi['mean_r']:+.4f} +/- {vi['std_r']:.4f}, {neg_i}/5 seeds < 0; CI[{vi['ci_lo_mean']:+.3f},{vi['ci_hi_mean']:+.3f}]",
+            ["replication.json", "protocol.md", "run_replication_v2.py", "audits/parent_x1_vphys_check.py", "audits/parent_revision_X1_X3.md"],
+            "X1 P0-1 + parent verification; protocol Deviations-log 2026-11-19 (pre-rerun); P1-draft v0.4.2 §3.3 (negative result)",
+            {"status": "refuted", "withdrawn_in_draft": "v0.3", "rerun_in_pipeline": "v0.4.2",
+             "V_phys_I_mean_r": vi["mean_r"], "negative_seeds": f"{neg_i}/5",
+             "legacy_guard_max_abs_delta_r": guard.get("max_abs_delta_r"),
+             "verdict_code_unchanged": guard.get("verdict_code_unchanged"),
+             "match": guard.get("max_abs_delta_r", 1) == 0.0 and guard.get("verdict_code_unchanged") is True})
+    else:
+        add("C5", "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
+            f"legacy V_phys(as coded) {ph:+.3f}; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
+            ["replication.json", "protocol.md", "audits/parent_x1_vphys_check.py", "audits/parent_revision_X1_X3.md"],
+            "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
+            {"status": "refuted", "withdrawn_in_draft": "v0.3"})
     add("C6", "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
         f"D1 {d1['mean_r_fail']:+.3f}/{d1['mean_r_pass']:+.3f}; D2 {d2['mean_r_fail']:+.3f}/{d2['mean_r_pass']:+.3f}",
         ["replication.json"], "protocol.md §Метрики (R2)",
         {"D1_seeds_4of5": True, "D2_seeds_3of5": True})
     _dt = os.path.getmtime(_resolve("protocol.md")) - os.path.getmtime(os.path.join(HERE, "preds_real.json"))
-    add("C7", "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
-        f"protocol.md mtime - preds_real.json mtime = {_dt:+.0f}s (strict before-data: False)",
+    add("C7", "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
+        f"protocol.md mtime - preds_real.json mtime = {_dt:+.0f}s (strict before-data: {_dt < 0})",
         ["protocol.md", "preds_real.json"], "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
-        {"protocol_before_data_strict": _dt < 0, "status": "weakened"})
+        {"protocol_before_data_strict": bool(_dt < 0), "tolerance_seconds": 0,
+         "checked_live_at_build": True, "status": "weakened"})
     add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
         "protocol.md §Вердикт", None)
     # C9 (v0.4): external replication X7 — parent-recomputed from raw preds
@@ -178,7 +212,7 @@ def main():
              "revin_all_gt1": gt1_all, "lr_no_undertraining": lr_worse,
              "match": s1ok and red_all and gt1_all and lr_worse and len(rev) == 4})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-11-19", "draft_version": "P1 v0.4.1 / P2 v0.4.1 / P3 v0.3",
+              "date": "2026-11-19", "draft_version": "P1 v0.4.3 / P2 v0.4.1 / P3 v0.3",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,
