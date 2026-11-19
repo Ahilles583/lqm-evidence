@@ -1,0 +1,85 @@
+{
+  "max_abs_diff_vs_child": 0.0,
+  "per_dataset": {
+    "boston": {
+      "means": {
+        "specialist_C": 0.13958828267394777,
+        "joint_eq": 1.7152206497205793,
+        "joint_big": 1.6098528025780248,
+        "joint_eq_cf": 1.6987533938797912,
+        "joint_eq_fewshot": 1.5484612347255557,
+        "ridge": 0.3643843815809353
+      },
+      "joint_minus_sp": -1.6129399395162942,
+      "ci": [
+        -1.8654641814004742,
+        -1.4224680515505175
+      ],
+      "p_sp_better": 0.0,
+      "joint_lt_sp": false,
+      "joint_lt_ridge": false,
+      "holm_transfer": 0.0
+    },
+    "auto_price": {
+      "means": {
+        "specialist_C": 0.25269491719417175,
+        "joint_eq": 2.768273507673632,
+        "joint_big": 2.774509884356896,
+        "joint_eq_cf": 2.3807064129626005,
+        "joint_eq_fewshot": 2.7589980846959663,
+        "ridge": 0.30127163349969427
+      },
+      "joint_minus_sp": -2.4032217029501606,
+      "ci": [
+        -4.772983046619653,
+        -1.341985737351637
+      ],
+      "p_sp_better": 0.0,
+      "joint_lt_sp": false,
+      "joint_lt_ridge": false,
+      "holm_transfer": 0.0
+    },
+    "tecator": {
+      "means": {
+        "specialist_C": 0.9755103640012764,
+        "joint_eq": 1.3918162506879161,
+        "joint_big": 1.3387702178047443,
+        "joint_eq_cf": 1.3706289055397665,
+        "joint_eq_fewshot": 1.2953287650549803,
+        "ridge": 0.8706659352858163
+      },
+      "joint_minus_sp": -0.3264629890571545,
+      "ci": [
+        -0.7125124559296694,
+        0.29250379076162014
+      ],
+      "p_sp_better": 0.1035,
+      "joint_lt_sp": false,
+      "joint_lt_ridge": false,
+      "holm_transfer": 0.1035
+    },
+    "strikes": {
+      "means": {
+        "specialist_C": 0.9688062306180051,
+        "joint_eq": 1.280687836333887,
+        "joint_big": 1.330357325751961,
+        "joint_eq_cf": 1.4447952343405772,
+        "joint_eq_fewshot": 1.1485513396115314,
+        "ridge": 0.9858186107038395
+      },
+      "joint_minus_sp": -0.32815637874621645,
+      "ci": [
+        -0.8450461768815096,
+        -0.1278430332751336
+      ],
+      "p_sp_better": 0.0,
+      "joint_lt_sp": false,
+      "joint_lt_ridge": false,
+      "holm_transfer": 0.0
+    }
+  },
+  "n_transfer_significant": 0,
+  "n_classical_joint_beats_ridge": 0,
+  "verdict_parent": "TRANSFER-NOT-REPLICATED",
+  "H_classical": false
+}

@@ -1,7 +1,7 @@
 # Scoped cross-domain transfer for numerical foundation models: a criterion-change reclassification
 
-> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.3 (2026-11-18): правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.**
-> Источники: g0v3.json, g0v3_verdict.json, p2_tabular.json, G0v3-protocol.md, G0-gates-results.md, E-wave-review-verdict.md.
+> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.4 (2026-11-18): добавлена §4.6 — валидация на РЕАЛЬНЫХ табличных данных OpenML (P2-A, LODO, parent-verified max |Δ|=0.0): TRANSFER-NOT-REPLICATED, toy-tabular NO-GO подтверждён на реальных данных.** v0.3: правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.
+> Источники: g0v3.json, g0v3_verdict.json, p2_tabular.json, G0v3-protocol.md, G0-gates-results.md, E-wave-review-verdict.md, p2a_results.json, parent_p2a_check.json.
 
 ---
 
@@ -264,6 +264,27 @@ X2 построил честный cross-family ridge (обучен на A+B →
 
 **Интерпретация:** провал joint-претрейна на tabular реален (все 9 конфигураций хуже честного ridge), но «в 305 раз хуже линейного потолка» — артефакт oracle-знаменателя: ridge, видящий eval target, на AR-сплитах достигает MASE 0.09–0.12, что недостижимо ни для одной модели без утечки. Честный разрыв — до 2×, и байесовский floor задачи сам ≈ 1–2.2 MASE: значительная часть «провала» — нерешаемость задачи без family-знания, а не дефект претрейна.
 
+### 4.6. Валидация на РЕАЛЬНЫХ табличных данных (v0.4, P2-A, OpenML LODO)
+
+Toy-tabular NO-GO (§4.5) мог быть артефактом синтетического генератора `gen_tabular` (family-specific dynamics на латенте). Чтобы проверить, сохраняется ли провал joint-претрейна на реальных данных, мы провели **P2-A** — leave-one-dataset-out (LODO) на четырёх регрессионных датасетах OpenML (протокол `protocols/p2a_openml_tabular_protocol.md`, заморожен ДО прогона, коммит `19facf1`; $0, локальный MPS, 508.5s).
+
+**Данные:** boston (506×11, MEDV), auto_price (159×14, price), tecator (240×124, fat), strikes (625×6, strike_volume). Отбор a priori по правилу ≥6 numeric feats ∧ ≥150 rows ∧ numeric target (НЕ по исходу); sensory/pollen/cpu/election2000 отброшены. Preprocessing fit на train only: first-16 numeric feats (zero-pad до 16 под `tab_embed`), standardize по train-статистикам, split 70/15/15. Каждый датасет = «family»; joint обучается на трёх других, eval на held-out TEST.
+
+**Таблица 6.** rel-MSE (mean over 3 seeds; naive=1; ниже = лучше). Источник: `results/p2a/p2a_results.json`, родительский пересчёт `audits/parent_p2a_check.json` (max |Δ|=0.0).
+
+| dataset | specialist_C | joint_eq | joint_big | joint_eq_cf | fewshot | ridge |
+|---|---|---|---|---|---|---|
+| boston | **0.140** | 1.715 | 1.610 | 1.699 | 1.548 | 0.364 |
+| auto_price | **0.253** | 2.768 | 2.775 | 2.381 | 2.759 | 0.301 |
+| tecator | **0.976** | 1.392 | 1.339 | 1.371 | 1.295 | 0.871 |
+| strikes | **0.969** | 1.281 | 1.330 | 1.445 | 1.149 | 0.986 |
+
+**Вердикт: TRANSFER-NOT-REPLICATED.** `joint_eq` хуже `specialist_C` на **4/4** (paired row-bootstrap Δ<0; Holm-значимо на boston/auto_price/strikes, tecator CI [−0.713, +0.293] включает 0), хуже честного `ridge` на **4/4**, и хуже mean-naive (rel-MSE>1) на всех. H_transfer (joint<specialist на ≥3/4 со значимым CI) → **0/4**; H_classical (joint<ridge) → **0/4**. fewshot (16 support-строк из целевой таблицы) не спасает.
+
+**Значение для P2.** Реальные данные подтверждают toy-картину: joint-предобучение на разнородных табличных задачах НЕ даёт переносимой репрезентации; specialist на целевой таблице dramatically лучше (boston 0.14 vs 1.72 — 12×). Это контрастирует с timeseries G0v3 scoped-GO (§3) — **модальность решает**: кросс-семейный перенос работает для ts/irr на близких семействах, но не для tabular даже на реальных данных. Честный ridge ≤0.99 на всех 4 (лучше naive), joint >1 — классический baseline не побеждён, согласуется с §4.5.
+
+**Оговорки P2-A.** (1) 4 датасета, 3 обучающих источника на LODO — мало для foundation-переноса; это НЕ опровержение LQM-концепции вообще, а фиксация: текущая toy-архитектура + 3-source LODO не даёт tabular-переноса. (2) n_feat=16 (tecator 124→16 first-schema теряет спектральную информацию). (3) Масштабирование (больше источников, pretrained backbone типа TabPFN) — future work; P2-A тестирует именно нашу toy-архитектуру, не SOTA tabular FM.
+
 ---
 
 ## 5. Related work
@@ -300,7 +321,9 @@ X2 построил честный cross-family ridge (обучен на A+B →
 
 10. **Нет кросс-модального переноса.** G0v3 тестирует кросс-семейный перенос внутри одной модальности, а не кросс-модальный (timeseries → tabular). Это следующий шаг.
 
-11. **Не проверено адверсариальной волной (X2):** lr-sweep для ts-модальности, RevIN на сидах 2–3, полный re-run с честным specialist-сплитом, сравнение с TabPFN.
+11. **Tabular NO-GO подтверждён на реальных данных, но на малом числе источников (v0.4, P2-A §4.6).** LODO на 4 датасетах OpenML (3 обучающих источника) даёт TRANSFER-NOT-REPLICATED (joint хуже specialist 4/4, хуже ridge 4/4). Это валидирует toy-картину на реальных данных, но 3 источника — мало для foundation-переноса; результат не опровергает LQM-концепцию вообще и не тестирует SOTA tabular FM (TabPFN). Масштабирование числа источников и pretrained backbone — future work.
+
+12. **Не проверено адверсариальной волной (X2):** lr-sweep для ts-модальности, RevIN на сидах 2–3, полный re-run с честным specialist-сплитом, сравнение с TabPFN.
 
 ---
 
@@ -344,6 +367,7 @@ X2 построил честный cross-family ridge (обучен на A+B →
 - **Протокол:** `protocols/G0v3-protocol.md` — предрегистрирован до прогонов (2026-11-16).
 - **Код:** `src/train_g0v3.py` (обучение), `src/model_v3.py` (архитектура с фиксами), `src/p2_run_check.py` (tabular artifact check).
 - **Аудит:** `audits/E-wave-review-verdict.md` §11, `audits/G0-gates-results.md` §4.
+- **P2-A (real tabular, v0.4):** `results/p2a/preds.json` (per-row se/ny), `results/p2a/p2a_results.json` (relmse), `results/p2a/run.log` (508.5s); данные `data/p2a/dataset_{531,195,505,549}.pq` + `sources.json`; протокол `protocols/p2a_openml_tabular_protocol.md` (заморожен до прогона, коммит `19facf1`); код `src/p2a_openml.py`; родительская проверка `audits/parent_p2a_check.py` + `.json` (max |Δ|=0.0).
 
 ### 8.2. Воспроизведение
 

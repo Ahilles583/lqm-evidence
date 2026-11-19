@@ -1,0 +1,296 @@
+{
+  "results": {
+    "boston_s0": {
+      "specialist_C": {
+        "relmse": 0.1150939257205857
+      },
+      "joint_eq": {
+        "relmse": 1.7177879399606562
+      },
+      "joint_big": {
+        "relmse": 1.4933915663910813
+      },
+      "joint_eq_cf": {
+        "relmse": 1.6476443974600834
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.5059961338414687
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.3643843815809353
+      }
+    },
+    "boston_s1": {
+      "specialist_C": {
+        "relmse": 0.13610283487677302
+      },
+      "joint_eq": {
+        "relmse": 1.817626921627722
+      },
+      "joint_big": {
+        "relmse": 1.6995716862145975
+      },
+      "joint_eq_cf": {
+        "relmse": 1.78967271737143
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.59288547926004
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.3643843815809353
+      }
+    },
+    "boston_s2": {
+      "specialist_C": {
+        "relmse": 0.16756808742448454
+      },
+      "joint_eq": {
+        "relmse": 1.6102470875733594
+      },
+      "joint_big": {
+        "relmse": 1.636595155128396
+      },
+      "joint_eq_cf": {
+        "relmse": 1.6589430668078602
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.5465020910751586
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.3643843815809353
+      }
+    },
+    "auto_price_s0": {
+      "specialist_C": {
+        "relmse": 0.26611954471921867
+      },
+      "joint_eq": {
+        "relmse": 2.307887625092845
+      },
+      "joint_big": {
+        "relmse": 2.5747100051931406
+      },
+      "joint_eq_cf": {
+        "relmse": 2.648714067658548
+      },
+      "joint_eq_fewshot": {
+        "relmse": 2.958537468487761
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.30127163349969427
+      }
+    },
+    "auto_price_s1": {
+      "specialist_C": {
+        "relmse": 0.24550024841819637
+      },
+      "joint_eq": {
+        "relmse": 2.8739355748721174
+      },
+      "joint_big": {
+        "relmse": 2.8234428370342686
+      },
+      "joint_eq_cf": {
+        "relmse": 2.2072130882172045
+      },
+      "joint_eq_fewshot": {
+        "relmse": 2.3081697519045914
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.30127163349969427
+      }
+    },
+    "auto_price_s2": {
+      "specialist_C": {
+        "relmse": 0.2464649584451003
+      },
+      "joint_eq": {
+        "relmse": 3.1229973230559334
+      },
+      "joint_big": {
+        "relmse": 2.9253768108432787
+      },
+      "joint_eq_cf": {
+        "relmse": 2.2861920830120495
+      },
+      "joint_eq_fewshot": {
+        "relmse": 3.0102870336955476
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.30127163349969427
+      }
+    },
+    "tecator_s0": {
+      "specialist_C": {
+        "relmse": 0.918730664848235
+      },
+      "joint_eq": {
+        "relmse": 1.288554991731145
+      },
+      "joint_big": {
+        "relmse": 1.2264612961751549
+      },
+      "joint_eq_cf": {
+        "relmse": 1.3874582137901166
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.1558286559693924
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.8706659352858163
+      }
+    },
+    "tecator_s1": {
+      "specialist_C": {
+        "relmse": 1.0276286154205243
+      },
+      "joint_eq": {
+        "relmse": 1.5564688387798191
+      },
+      "joint_big": {
+        "relmse": 1.3773857976921893
+      },
+      "joint_eq_cf": {
+        "relmse": 1.2916347528713452
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.311436668030861
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.8706659352858163
+      }
+    },
+    "tecator_s2": {
+      "specialist_C": {
+        "relmse": 0.9801718117350701
+      },
+      "joint_eq": {
+        "relmse": 1.3304249215527841
+      },
+      "joint_big": {
+        "relmse": 1.4124635595468884
+      },
+      "joint_eq_cf": {
+        "relmse": 1.4327937499578374
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.4187209711646873
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.8706659352858163
+      }
+    },
+    "strikes_s0": {
+      "specialist_C": {
+        "relmse": 0.9481195179660741
+      },
+      "joint_eq": {
+        "relmse": 1.1799839788291364
+      },
+      "joint_big": {
+        "relmse": 1.4909664704127696
+      },
+      "joint_eq_cf": {
+        "relmse": 1.1963419855039883
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.0743735267199988
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.9858186107038395
+      }
+    },
+    "strikes_s1": {
+      "specialist_C": {
+        "relmse": 0.9760695679707385
+      },
+      "joint_eq": {
+        "relmse": 1.3460426785985402
+      },
+      "joint_big": {
+        "relmse": 1.2712543756049732
+      },
+      "joint_eq_cf": {
+        "relmse": 1.5013282721060133
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.1217724492497219
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.9858186107038395
+      }
+    },
+    "strikes_s2": {
+      "specialist_C": {
+        "relmse": 0.9822296059172031
+      },
+      "joint_eq": {
+        "relmse": 1.3160368515739842
+      },
+      "joint_big": {
+        "relmse": 1.22885113123814
+      },
+      "joint_eq_cf": {
+        "relmse": 1.6367154454117303
+      },
+      "joint_eq_fewshot": {
+        "relmse": 1.2495080428648737
+      },
+      "naive": {
+        "relmse": 1.0
+      },
+      "ridge": {
+        "relmse": 0.9858186107038395
+      }
+    }
+  },
+  "dims": {
+    "specialist": 192,
+    "joint_eq": 272,
+    "joint_big": 384
+  },
+  "config": {
+    "seeds": 3,
+    "epochs": 40,
+    "out": "results/p2a/p2a_results.json"
+  },
+  "device": "mps",
+  "params_M": {
+    "specialist": 2.811649,
+    "joint_eq": 5.571649,
+    "joint_big": 11.005441
+  }
+}
