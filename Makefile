@@ -2,7 +2,7 @@ PY ?= python3
 SRC := src
 RES := results
 
-.PHONY: reproduce p1_collect p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p1_figures p1_manifest verify_manifest p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 
 reproduce: p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 	@echo "=== reproduce complete ==="
@@ -23,6 +23,10 @@ p1_figures:
 
 p1_manifest:
 	$(PY) $(SRC)/p1_build_manifest.py
+
+# Verify every MANIFEST hash against the working tree (macOS shasum; G53-5/G53-6 request).
+verify_manifest:
+	@shasum -a 256 -c MANIFEST | grep -v ': OK$$' ; test $$(shasum -a 256 -c MANIFEST | grep -c ': OK$$') -eq $$(wc -l < MANIFEST) && echo "MANIFEST: all OK"
 
 p2_check:
 	$(PY) $(SRC)/p2_run_check.py

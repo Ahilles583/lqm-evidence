@@ -47,7 +47,7 @@ make reproduce
 7. `p3_routing`, `p3_diag`, `p3_cov` — routing-utility criterion + decompositions
 8. `verify` — ledger assertions (artifacts present, rechecks match)
 
-`make p1_manifest` rebuilds MANIFEST (excludes MANIFEST itself and reproduce.log).
+`make p1_manifest` rebuilds MANIFEST (excludes MANIFEST itself and reproduce.log); `make verify_manifest` checks every hash against the working tree.
 `make p1_collect` is optional full re-collection from raw candles (needs SCREENER_DATA).
 
 ### Device policy and bit-for-bit scope
