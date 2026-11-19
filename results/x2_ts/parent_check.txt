@@ -1,0 +1,23 @@
+{
+ "source": "/Users/sergeiklishin/lqm-evidence/audits/x2_scripts/x2_ts_sensitivity.json",
+ "checks": {
+  "seed1_matches_orig_X2": true,
+  "seed1_raw_delta": 0.0017832283046814723,
+  "seed1_revin_delta": 0.003265495564216181,
+  "revin_reduces_all": true,
+  "revin_all_gt1": true,
+  "revin_ratio_min": 3.092322428687332,
+  "revin_ratio_max": 27.597128059380417,
+  "revin_n_seeds": 4,
+  "lr_base_eq_seed1raw": true,
+  "lr_higher_worse": true,
+  "epochs120_worse": true
+ },
+ "ALL_PASS": true,
+ "verdict_scope": "DIAGNOSTIC \u2014 frozen G0v3 verdicts unchanged"
+}
+
+PARENT X2-TS-SENSITIVITY CHECK: PASS
+  RevIN reduction range: 3.09x - 27.60x (all seeds, MASE stays >1)
+  seed1 vs orig X2: raw |Δ|=0.0018, revin |Δ|=0.0033
+  lr-sweep: NO undertraining (higher lr / epochs120 worse)

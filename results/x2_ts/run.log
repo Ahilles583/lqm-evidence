@@ -1,0 +1,14 @@
+/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc, nlayer)
+/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc, nlayer)
+seed0: raw=58.99 revin=2.14
+seed1: raw=21.46 revin=4.12
+seed2: raw=39.28 revin=6.76
+seed3: raw=31.52 revin=10.19
+lr=0.0003: ts raw=21.46
+lr=0.001: ts raw=38.06
+lr=0.003: ts raw=129.63
+epochs120: ts raw=50.83
+done 6868s
+EXIT=0

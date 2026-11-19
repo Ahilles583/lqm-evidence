@@ -2,9 +2,9 @@ PY ?= python3
 SRC := src
 RES := results
 
-.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p2a_check p3_routing p3_diag p3_cov verify
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 
-reproduce: p1_metrics p1_ledger p2_check p2a_check p3_routing p3_diag p3_cov verify
+reproduce: p1_metrics p1_ledger p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov verify
 	@echo "=== reproduce complete ==="
 
 # Full re-collection from raw candles (needs SCREENER_DATA); optional, preds shipped.
@@ -23,6 +23,10 @@ p2_check:
 # P2-A parent recheck from shipped per-row preds (deterministic, no MPS training).
 p2a_check:
 	$(PY) audits/parent_p2a_check.py
+
+# X2 ts-sensitivity parent recheck from shipped JSON (deterministic, no training).
+x2ts_check:
+	$(PY) audits/parent_x2_ts_check.py
 
 p3_routing:
 	$(PY) $(SRC)/p3_run_p3.py

@@ -1,7 +1,7 @@
 # Scoped cross-domain transfer for numerical foundation models: a criterion-change reclassification
 
-> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.4 (2026-11-18): добавлена §4.6 — валидация на РЕАЛЬНЫХ табличных данных OpenML (P2-A, LODO, parent-verified max |Δ|=0.0): TRANSFER-NOT-REPLICATED, toy-tabular NO-GO подтверждён на реальных данных.** v0.3: правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.
-> Источники: g0v3.json, g0v3_verdict.json, p2_tabular.json, G0v3-protocol.md, G0-gates-results.md, E-wave-review-verdict.md, p2a_results.json, parent_p2a_check.json.
+> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.4.1 (2026-11-19): завершены ts-хвосты X2 (X9 §7 п.6) — RevIN на 4 сидах + lr-sweep ts ($0, parent-check PASS); NL-провал частично сконфундирован масштабом (RevIN снижает 3.1–27.6×, но MASE>1), НЕ артефакт недообучения (выше lr/эпох хуже). Диагностика, frozen-вердикты G0v3 не пересмотрены.** v0.4 (2026-11-18): добавлена §4.6 — валидация на РЕАЛЬНЫХ табличных данных OpenML (P2-A, LODO, parent-verified max |Δ|=0.0): TRANSFER-NOT-REPLICATED, toy-tabular NO-GO подтверждён на реальных данных. v0.3: правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.
+> Источники: g0v3.json, g0v3_verdict.json, p2_tabular.json, G0v3-protocol.md, G0-gates-results.md, E-wave-review-verdict.md, p2a_results.json, parent_p2a_check.json, x2_ts_sensitivity.json, parent_x2_ts_check.py.
 
 ---
 
@@ -196,7 +196,7 @@ Fewshot не даёт значимого улучшения ни на одном
 ### 3.7. Оговорки к scoped GO (v0.3, X2 P1)
 
 1. **AR(2)-baseline неотличим.** Per-series AR(2) OLS на GO-сплитах даёт eq/AR(2) = 0.97–1.16 (ts) и 0.97–1.12 (irr) (`audits/x2_scripts/x2_ar_baselines.json`, родитель пересчитал). «Scoped GO» означает «не хуже двухпараметровой авторегрессии», а не содержательное преимущество претрейна.
-2. **NL-провал сконфундирован с absorbing-state DGP.** ~45% таргетов NL сидят на клипе −5; RevIN-проба X2 снизила NL MASE с 21.5 до 4.1 на одном сплите (`x2_probes` stdout; полный прогон на сидах 2–3 не завершён по тайм-бюджету). «Фундаментальный предел нелинейного transfer» не доказан — часть провала объясняется нормализацией входов при absorbing-state динамике.
+2. **NL-провал сконфундирован с absorbing-state DGP.** ~45% таргетов NL сидят на клипе −5; RevIN-проба X2 **завершена на 4 сидах** (`audits/x2_scripts/x2_ts_sensitivity.json`, parent-check PASS): NL-ts MASE raw → RevIN = 58.99→2.14 (s0), 21.46→4.12 (s1, бит-в-бит с исходной пробой), 39.28→6.76 (s2), 31.52→10.19 (s3) — снижение 3.1–27.6× на всех сидах, **но MASE остаётся >1** (joint всё ещё хуже naive). «Фундаментальный предел нелинейного transfer» не доказан — часть провала объясняется нормализацией входов при absorbing-state динамике, но не устраняется полностью. **Диагностика, не пересмотр frozen-вердикта G0v3.**
 3. **Fewshot-зонд скомпрометирован.** Support берётся из eval-множества, канал не тренируется; честный ICL-trained probe X2 (`x2_probes.json`) даёт fs хуже zero-shot на 2/2 проверенных конфигурациях (2.02 vs 1.86; 1.75 vs 1.30). Fewshot-улучшения в Table 3 не свидетельствуют об ICL-способности.
 4. **Порог внутри CI.** У 3 из 4 GO-решений порог 1.2 лежит внутри 95% CI per-seed ratio — GO статистически не отделён от границы.
 
@@ -311,7 +311,7 @@ Toy-tabular NO-GO (§4.5) мог быть артефактом синтетич�
 
 5. **specialist_C — in-sample ceiling.** Обучен и оценен на одних 400 примерах; честный сплит 350/50 на AR даёт sp/ridge 1.89 (§4.4). Полный re-run G0v3 с честным specialist-сплитом не проведён (future work).
 
-6. **NL-провал частично объясняется DGP.** Absorbing-state клип −5 (≈45% таргетов) + отсутствие нормализации входов; RevIN-проба снизила MASE 21.5 → 4.1 на одном сплите. «Фундаментальный предел» — сильная формулировка, не доказанная текущим дизайном.
+6. **NL-провал частично объясняется DGP.** Absorbing-state клип −5 (≈45% таргетов) + отсутствие нормализации входов; RevIN-проба **завершена на 4 сидах** (снижение MASE 3.1–27.6×, но >1 на всех; §3.7 п.2). lr-sweep ts (seed1): 3e-4→21.46, 1e-3→38.06, 3e-3→129.63, epochs120→50.83 — **выше lr / дольше обучение = хуже, провал НЕ артефакт недообучения**. «Фундаментальный предел» — сильная формулировка, не доказанная текущим дизайном; нормализация смягчает, но не устраняет провал.
 
 7. **Train-mean-proxy — proxy, не реальные train-данные.** Другая выборка того же семейства (seed+7777); C не входил в train G0v3, поэтому реальный train-mean для C не существует.
 
@@ -323,7 +323,7 @@ Toy-tabular NO-GO (§4.5) мог быть артефактом синтетич�
 
 11. **Tabular NO-GO подтверждён на реальных данных, но на малом числе источников (v0.4, P2-A §4.6).** LODO на 4 датасетах OpenML (3 обучающих источника) даёт TRANSFER-NOT-REPLICATED (joint хуже specialist 4/4, хуже ridge 4/4). Это валидирует toy-картину на реальных данных, но 3 источника — мало для foundation-переноса; результат не опровергает LQM-концепцию вообще и не тестирует SOTA tabular FM (TabPFN). Масштабирование числа источников и pretrained backbone — future work.
 
-12. **Не проверено адверсариальной волной (X2):** lr-sweep для ts-модальности, RevIN на сидах 2–3, полный re-run с честным specialist-сплитом, сравнение с TabPFN.
+12. **Адверсариальная волна X2 — частично закрыта:** ~~lr-sweep для ts-модальности~~ **выполнен** (выше lr хуже, §3.7/limitations #6); ~~RevIN на сидах 2–3~~ **выполнен на 4 сидах** (parent-check PASS, `audits/parent_x2_ts_check.py`). **Осталось:** полный re-run G0v3 с честным specialist-сплитом, сравнение с TabPFN.
 
 ---
 
@@ -368,6 +368,7 @@ Toy-tabular NO-GO (§4.5) мог быть артефактом синтетич�
 - **Код:** `src/train_g0v3.py` (обучение), `src/model_v3.py` (архитектура с фиксами), `src/p2_run_check.py` (tabular artifact check).
 - **Аудит:** `audits/E-wave-review-verdict.md` §11, `audits/G0-gates-results.md` §4.
 - **P2-A (real tabular, v0.4):** `results/p2a/preds.json` (per-row se/ny), `results/p2a/p2a_results.json` (relmse), `results/p2a/run.log` (508.5s); данные `data/p2a/dataset_{531,195,505,549}.pq` + `sources.json`; протокол `protocols/p2a_openml_tabular_protocol.md` (заморожен до прогона, коммит `19facf1`); код `src/p2a_openml.py`; родительская проверка `audits/parent_p2a_check.py` + `.json` (max |Δ|=0.0).
+- **X2 ts-sensitivity (v0.4.1, диагностика NL-конфаунда):** `audits/x2_scripts/x2_ts_sensitivity.py` (RevIN 4 сида + lr-sweep ts, CPU, 6868s, $0), `results/x2_ts/x2_ts_sensitivity.json` + `run.log`; родительская проверка `audits/parent_x2_ts_check.py` + `results/x2_ts/parent_check.txt` (PASS: seed1 бит-в-бит с исходной пробой X2, RevIN снижает 3.1–27.6× но >1, lr-sweep исключает недообучение). Frozen-вердикты G0v3 не пересмотрены.
 
 ### 8.2. Воспроизведение
 
@@ -389,6 +390,8 @@ make reproduce p2_check   # или python3 src/p2_run_check.py
 
 - G0v3: ~8141 s (~2.3 ч) на MacBook Air M5, 16 GB, $0.
 - Tabular artifact check: ~1 s, $0.
+- P2-A (real OpenML LODO): ~508 s, CPU, $0.
+- X2 ts-sensitivity (RevIN 4 сида + lr-sweep ts): ~6868 s (~1.9 ч), CPU, $0.
 - Полный бюджет P2: $0.
 
 ---

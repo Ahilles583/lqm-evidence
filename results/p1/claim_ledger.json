@@ -1,226 +1,254 @@
 {
-  "paper": "P1 — Verifier inversion in numerical tool orchestration",
-  "date": "2026-11-18",
-  "draft_version": "v0.4.1",
-  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
-  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
-  "claims": [
-    {
-      "id": "C1",
-      "claim": "Verifier inversion on synthetic G8 (baseline)",
-      "value": "-0.158±0.029, 3/3 seeds",
-      "artifacts": {
-        "g8_verifiers.json": "3c4a05c4fbbfbf60",
-        "G8-protocol.md": "93d922087e2a5489"
-      },
-      "protocol_ref": "G8-protocol §verifiers",
-      "artifacts_present": true,
-      "independent_recheck": null
+ "paper": "P1 — Verifier inversion in numerical tool orchestration",
+ "date": "2026-11-19",
+ "draft_version": "P1 v0.4.1 / P2 v0.4.1 / P3 v0.3",
+ "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
+ "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Verifier inversion on synthetic G8 (baseline)",
+   "value": "-0.158±0.029, 3/3 seeds",
+   "artifacts": {
+    "g8_verifiers.json": "3c4a05c4fbbfbf60",
+    "G8-protocol.md": "93d922087e2a5489"
+   },
+   "protocol_ref": "G8-protocol §verifiers",
+   "artifacts_present": true,
+   "independent_recheck": null
+  },
+  {
+   "id": "C2",
+   "claim": "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
+   "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
+   "artifacts": {
+    "protocol.md": "8643c781a20f2781",
+    "preds_real.json": "98cc88f0c6098e49",
+    "replication.json": "1099ae6a456df8a6",
+    "collect_real.py": "5dc9712d68e03046",
+    "run_replication.py": "de28e03a7a88822c"
+   },
+   "protocol_ref": "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "recomputed": {
+     "mean_r": -0.3061747415981378,
+     "std_r": 0.06745137091130943,
+     "mean_r_fail": -0.18812706292781142,
+     "mean_r_pass": -0.08029352599656306,
+     "n_seeds": 5
     },
-    {
-      "id": "C2",
-      "claim": "Inversion replicates on REAL daily closes (D1, 53 assets, 5 seeds) — under clipped metric 1-MASE",
-      "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
-      "artifacts": {
-        "protocol.md": "8643c781a20f2781",
-        "preds_real.json": "98cc88f0c6098e49",
-        "replication.json": "1099ae6a456df8a6",
-        "collect_real.py": "5dc9712d68e03046",
-        "run_replication.py": "de28e03a7a88822c"
-      },
-      "protocol_ref": "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "recomputed": {
-          "mean_r": -0.3061747415981378,
-          "std_r": 0.06745137091130943,
-          "mean_r_fail": -0.18812706292781142,
-          "mean_r_pass": -0.08029352599656306,
-          "n_seeds": 5
-        },
-        "match": true
-      }
+    "match": true
+   }
+  },
+  {
+   "id": "C3",
+   "claim": "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
+   "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
+   "artifacts": {
+    "protocol.md": "8643c781a20f2781",
+    "preds_real.json": "98cc88f0c6098e49",
+    "replication.json": "1099ae6a456df8a6"
+   },
+   "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "recomputed": {
+     "mean_r": -0.36179489724111197,
+     "std_r": 0.05428048571117696,
+     "mean_r_fail": -0.16593135815619617,
+     "mean_r_pass": -0.1397442945982387,
+     "n_seeds": 5
     },
-    {
-      "id": "C3",
-      "claim": "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
-      "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
-      "artifacts": {
-        "protocol.md": "8643c781a20f2781",
-        "preds_real.json": "98cc88f0c6098e49",
-        "replication.json": "1099ae6a456df8a6"
-      },
-      "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "recomputed": {
-          "mean_r": -0.36179489724111197,
-          "std_r": 0.05428048571117696,
-          "mean_r_fail": -0.16593135815619617,
-          "mean_r_pass": -0.1397442945982387,
-          "n_seeds": 5
-        },
-        "match": true
-      }
-    },
-    {
-      "id": "C4",
-      "claim": "Learned verifier positive on both real domains (learnability)",
-      "value": "D1 +0.589, D2 +0.943",
-      "artifacts": {
-        "replication.json": "1099ae6a456df8a6",
-        "run_replication.py": "de28e03a7a88822c"
-      },
-      "protocol_ref": "protocol.md §Верификаторы (V_learn, no-leakage features)",
-      "artifacts_present": true,
-      "independent_recheck": null
-    },
-    {
-      "id": "C5",
-      "claim": "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
-      "value": "legacy V_phys(as coded) +0.188; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
-      "artifacts": {
-        "replication.json": "1099ae6a456df8a6",
-        "protocol.md": "8643c781a20f2781",
-        "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
-        "audits/parent_revision_X1_X3.md": "f7c0573a0f65cd32"
-      },
-      "protocol_ref": "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "status": "refuted",
-        "withdrawn_in_draft": "v0.3"
-      }
-    },
-    {
-      "id": "C6",
-      "claim": "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
-      "value": "D1 -0.188/-0.080; D2 -0.166/-0.140",
-      "artifacts": {
-        "replication.json": "1099ae6a456df8a6"
-      },
-      "protocol_ref": "protocol.md §Метрики (R2)",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "D1_seeds_4of5": true,
-        "D2_seeds_3of5": true
-      }
-    },
-    {
-      "id": "C7",
-      "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
-      "value": "protocol.md mtime - preds_real.json mtime = +328s (strict before-data: False)",
-      "artifacts": {
-        "protocol.md": "8643c781a20f2781",
-        "preds_real.json": "98cc88f0c6098e49"
-      },
-      "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "protocol_before_data_strict": false,
-        "status": "weakened"
-      }
-    },
-    {
-      "id": "C8",
-      "claim": "Final pre-registered verdict",
-      "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary",
-      "artifacts": {
-        "replication.json": "1099ae6a456df8a6"
-      },
-      "protocol_ref": "protocol.md §Вердикт",
-      "artifacts_present": true,
-      "independent_recheck": null
-    },
-    {
-      "id": "C9",
-      "claim": "External replication X7 (Monash, 6 datasets, frozen protocol): INVERSION-NOT-REPLICATED — inversion on 2/6 (tourism_monthly, m3_monthly), 4/6 significantly POSITIVE; unclipped r positive 6/6; V_learn positive 6/6 (learnability survives); imported verifier scale-degenerate (V2 fractional share 0.000-0.018)",
-      "value": "parent verdict=INVERSION-NOT-REPLICATED; child verdict=INVERSION-NOT-REPLICATED; max|parent-child delta|=1.1e-16",
-      "artifacts": {
-        "protocols/x7_monash-protocol.md": "c6a95b36f667313f",
-        "results/x7/preds.json": "5fc2f05dd3d30fa9",
-        "results/x7/x7_results.json": "495d079c385f9a66",
-        "results/x7/deviations.md": "e27639b208bc759c",
-        "audits/parent_x7_check.py": "5ad20417c057fbdc"
-      },
-      "protocol_ref": "x7_monash-protocol.md §Hypotheses (H1 >=4/6); P1-draft v0.4 §3.6",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "parent_verdict": "INVERSION-NOT-REPLICATED",
-        "child_verdict": "INVERSION-NOT-REPLICATED",
-        "verdicts_match": true,
-        "n_holm_sig_inversion": 2,
-        "negative_datasets": [
-          "tourism_monthly",
-          "m3_monthly"
-        ],
-        "max_abs_delta": 1.1102230246251565e-16,
-        "match": true
-      }
-    },
-    {
-      "id": "C10",
-      "claim": "X10 non-overlapping D1 rebuild: INVERSION-ROBUST-TO-OVERLAP — window overlap does NOT explain shipped inversion (deterministic stride grid, asset-disjoint)",
-      "value": "parent verdict=INVERSION-ROBUST-TO-OVERLAP; r_clip=-0.220 CI[-0.281,-0.156]; V_learn=+0.743; r_unclip=+0.198; r_nonfloored=-0.443; max|parent-child delta|=2.78e-17",
-      "artifacts": {
-        "results/x10/x10_results.json": "6a4e0fb677f0a82f",
-        "results/x10/preds_d1_nonoverlap.json": "9d70eea045f9921c",
-        "results/x10/deviations.md": "9070705bd7eeaf60",
-        "audits/parent_x10_check.py": "43e4456c75a3fe4b",
-        "src/x10_d1_nonoverlap.py": "d5091f02d9d8edbb"
-      },
-      "protocol_ref": "x10 protocol §4 (frozen); P1-draft v0.4.1 §3.1/Limitations #1",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "parent_verdict": "INVERSION-ROBUST-TO-OVERLAP",
-        "child_verdict": "INVERSION-ROBUST-TO-OVERLAP",
-        "verdicts_match": true,
-        "max_abs_delta": 2.78e-17,
-        "match": true
-      }
-    },
-    {
-      "id": "C11",
-      "claim": "X8 scale-sweep (Monash x{0.01,1,100}): SCALE-CAUSAL-PARTIAL — scale causally drives clipped-sign asymmetrically; H_scale_rev & H_unclip met, H_scale not met",
-      "value": "parent verdict=SCALE-CAUSAL-PARTIAL; H_scale_rev=True (hospital/nn5 flip at x100); H_unclip=True 18/18; H_scale=False (tourism x0.01 +0.055 Holm p=0.168); max|parent-child delta|=3.33e-16",
-      "artifacts": {
-        "results/x8/x8_results.json": "9ea0c011f2354c62",
-        "results/x8/preds.json": "bc6a46d3c0dea9fc",
-        "results/x8/deviations.md": "6376e0af242492ad",
-        "audits/parent_x8_check.py": "54fa9c8409a10d84",
-        "src/x8_scale_sweep.py": "308ffe9397ac7a4f"
-      },
-      "protocol_ref": "x8 protocol §4 (frozen); P1-draft v0.4.1 §3.6e/Limitations #9",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "parent_verdict": "SCALE-CAUSAL-PARTIAL",
-        "child_verdict": "SCALE-CAUSAL-PARTIAL",
-        "verdicts_match": true,
-        "max_abs_delta": 3.33e-16,
-        "match": true
-      }
-    },
-    {
-      "id": "C12",
-      "claim": "P2-A real-tabular transfer (OpenML LODO, 4 regression datasets): TRANSFER-NOT-REPLICATED — joint pretrain does NOT beat per-dataset specialist; toy tabular NO-GO confirmed on real data",
-      "value": "parent verdict=TRANSFER-NOT-REPLICATED; joint_eq worse than specialist_C 4/4 (boston 1.70/0.14, auto_price 2.80/0.25, tecator 1.39/0.98, strikes 1.28/0.97), 3/4 Holm-sig; worse than ridge 4/4, worse than naive all 4; max|parent-child delta|=0.0",
-      "artifacts": {
-        "results/p2a/p2a_results.json": "cc49a31a9702aabc",
-        "results/p2a/preds.json": "cbd7eb366646db9f",
-        "audits/parent_p2a_check.py": "95199658e374165d",
-        "protocols/p2a_openml_tabular_protocol.md": "a38eaf220591a163",
-        "src/p2a_openml.py": "9f6b66ace77a7dc0"
-      },
-      "protocol_ref": "p2a_openml_tabular_protocol.md (frozen 19facf1); P2-draft v0.4 §4.6",
-      "artifacts_present": true,
-      "independent_recheck": {
-        "parent_verdict": "TRANSFER-NOT-REPLICATED",
-        "child_verdict": "TRANSFER-NOT-REPLICATED",
-        "verdicts_match": true,
-        "max_abs_delta": 0.0,
-        "match": true
-      }
-    }
-  ],
-  "all_artifacts_present": true
+    "match": true
+   }
+  },
+  {
+   "id": "C4",
+   "claim": "Learned verifier positive on both real domains (learnability)",
+   "value": "D1 +0.589, D2 +0.943",
+   "artifacts": {
+    "replication.json": "1099ae6a456df8a6",
+    "run_replication.py": "de28e03a7a88822c"
+   },
+   "protocol_ref": "protocol.md §Верификаторы (V_learn, no-leakage features)",
+   "artifacts_present": true,
+   "independent_recheck": null
+  },
+  {
+   "id": "C5",
+   "claim": "WITHDRAWN (v0.3, wave X): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma); with true I, V_phys = -0.007 +/- 0.037 (3/5 seeds < 0)",
+   "value": "legacy V_phys(as coded) +0.188; corrected V_phys(I) -0.007 (audits/parent_x1_vphys_check.log)",
+   "artifacts": {
+    "replication.json": "1099ae6a456df8a6",
+    "protocol.md": "8643c781a20f2781",
+    "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
+    "audits/parent_revision_X1_X3.md": "f7c0573a0f65cd32"
+   },
+   "protocol_ref": "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "status": "refuted",
+    "withdrawn_in_draft": "v0.3"
+   }
+  },
+  {
+   "id": "C6",
+   "claim": "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
+   "value": "D1 -0.188/-0.080; D2 -0.166/-0.140",
+   "artifacts": {
+    "replication.json": "1099ae6a456df8a6"
+   },
+   "protocol_ref": "protocol.md §Метрики (R2)",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "D1_seeds_4of5": true,
+    "D2_seeds_3of5": true
+   }
+  },
+  {
+   "id": "C7",
+   "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03, parent confirmed +328s); hidden +600s tolerance removed; git commit post hoc",
+   "value": "protocol.md mtime - preds_real.json mtime = +328s (strict before-data: False)",
+   "artifacts": {
+    "protocol.md": "8643c781a20f2781",
+    "preds_real.json": "98cc88f0c6098e49"
+   },
+   "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "protocol_before_data_strict": false,
+    "status": "weakened"
+   }
+  },
+  {
+   "id": "C8",
+   "claim": "Final pre-registered verdict",
+   "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability/boundary",
+   "artifacts": {
+    "replication.json": "1099ae6a456df8a6"
+   },
+   "protocol_ref": "protocol.md §Вердикт",
+   "artifacts_present": true,
+   "independent_recheck": null
+  },
+  {
+   "id": "C9",
+   "claim": "External replication X7 (Monash, 6 datasets, frozen protocol): INVERSION-NOT-REPLICATED — inversion on 2/6 (tourism_monthly, m3_monthly), 4/6 significantly POSITIVE; unclipped r positive 6/6; V_learn positive 6/6 (learnability survives); imported verifier scale-degenerate (V2 fractional share 0.000-0.018)",
+   "value": "parent verdict=INVERSION-NOT-REPLICATED; child verdict=INVERSION-NOT-REPLICATED; max|parent-child delta|=1.1e-16",
+   "artifacts": {
+    "protocols/x7_monash-protocol.md": "c6a95b36f667313f",
+    "results/x7/preds.json": "5fc2f05dd3d30fa9",
+    "results/x7/x7_results.json": "495d079c385f9a66",
+    "results/x7/deviations.md": "e27639b208bc759c",
+    "audits/parent_x7_check.py": "5ad20417c057fbdc"
+   },
+   "protocol_ref": "x7_monash-protocol.md §Hypotheses (H1 >=4/6); P1-draft v0.4 §3.6",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "parent_verdict": "INVERSION-NOT-REPLICATED",
+    "child_verdict": "INVERSION-NOT-REPLICATED",
+    "verdicts_match": true,
+    "n_holm_sig_inversion": 2,
+    "negative_datasets": [
+     "tourism_monthly",
+     "m3_monthly"
+    ],
+    "max_abs_delta": 1.1102230246251565e-16,
+    "match": true
+   }
+  },
+  {
+   "id": "C10",
+   "claim": "X10 non-overlapping D1 (stride=K+M, asset-disjoint): INVERSION-ROBUST-TO-OVERLAP — D1 inversion is NOT a window-overlap artifact; overlap-limitation withdrawn (P1 v0.4.1 §3.1/Limitations #1)",
+   "value": "r_clip=-0.220 CI[-0.281,-0.156]; r_unclip=+0.198; r_nonfloored=-0.443; max|parent-child delta|=2.78e-17; corr_mismatch=0; ref==arima (diff 0.0)",
+   "artifacts": {
+    "protocols/x10_d1-nonoverlap-protocol.md": "3cf586affbb18b15",
+    "results/x10/x10_results.json": "6a4e0fb677f0a82f",
+    "audits/parent_x10_check.py": "43e4456c75a3fe4b",
+    "audits/parent_x10_check.json": "02e79ead8109ab1c"
+   },
+   "protocol_ref": "x10_d1-nonoverlap-protocol.md (frozen); P1-draft v0.4.1 §3.1",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "parent_verdict": "INVERSION-ROBUST-TO-OVERLAP",
+    "child_verdict": "INVERSION-ROBUST-TO-OVERLAP",
+    "verdicts_match": true,
+    "max_abs_delta": 2.7755575615628914e-17,
+    "corr_mismatch_count": 0,
+    "match": true
+   }
+  },
+  {
+   "id": "C11",
+   "claim": "X8 scale-sweep (x{0.01,1,100}, causal mechanism test): SCALE-CAUSAL-PARTIAL — scale causally drives clipped sign asymmetrically (threshold saturation at both extremes), NOT monotonic accuracy alignment; H_scale False, H_scale_rev True, H_unclip True (P1 v0.4.1 §3.6e)",
+   "value": "parent verdict=SCALE-CAUSAL-PARTIAL; H_scale=False, H_scale_rev=True, H_unclip=True; max|parent-child delta|=3.33e-16",
+   "artifacts": {
+    "protocols/x8_scale-sweep-protocol.md": "03785dcbdf4a5b95",
+    "results/x8/x8_results.json": "9ea0c011f2354c62",
+    "audits/parent_x8_check.py": "54fa9c8409a10d84",
+    "audits/parent_x8_check.json": "1dcaafeec4d23867"
+   },
+   "protocol_ref": "x8_scale-sweep-protocol.md (frozen); P1-draft v0.4.1 §3.6e",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "parent_verdict": "SCALE-CAUSAL-PARTIAL",
+    "child_verdict": "SCALE-CAUSAL-PARTIAL",
+    "verdicts_match": true,
+    "H_scale": false,
+    "H_scale_rev": true,
+    "H_unclip": true,
+    "max_abs_delta": 3.3306690738754696e-16,
+    "match": true
+   }
+  },
+  {
+   "id": "C12",
+   "claim": "P2-A real-tabular transfer (OpenML LODO, 4 regression datasets): TRANSFER-NOT-REPLICATED — joint pretrain does NOT beat per-dataset specialist; toy tabular NO-GO confirmed on real data",
+   "value": "parent verdict=TRANSFER-NOT-REPLICATED; joint_eq worse than specialist_C 4/4; worse than ridge 4/4 (H_classical=False); max|parent-child delta|=0.0",
+   "artifacts": {
+    "protocols/p2a_openml_tabular_protocol.md": "a38eaf220591a163",
+    "results/p2a/p2a_results.json": "cc49a31a9702aabc",
+    "results/p2a/preds.json": "cbd7eb366646db9f",
+    "src/p2a_openml.py": "9f6b66ace77a7dc0",
+    "audits/parent_p2a_check.py": "95199658e374165d"
+   },
+   "protocol_ref": "p2a_openml_tabular_protocol.md (frozen 19facf1); P2-draft v0.4 §4.6",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "parent_verdict": "TRANSFER-NOT-REPLICATED",
+    "child_verdict": "TRANSFER-NOT-REPLICATED",
+    "verdicts_match": true,
+    "max_abs_delta": 0.0,
+    "H_classical": false,
+    "match": true
+   }
+  },
+  {
+   "id": "C13",
+   "claim": "X2 ts-sensitivity completion (X9 §7 tail 6): RevIN on 4 seeds reduces NL-ts MASE 3.1-27.6x but stays >1; lr-sweep ts rules out undertraining (higher lr / more epochs worse). NL failure partially confounded by scale/absorbing-state DGP — DIAGNOSTIC, frozen G0v3 verdicts (scoped GO) unchanged",
+   "value": "RevIN raw->norm: s0 58.99->2.14, s1 21.46->4.12 (bit-match orig X2), s2 39.28->6.76, s3 31.52->10.19; reduction 3.09-27.60x, all >1. lr_ts: 3e-4=21.46, 1e-3=38.06, 3e-3=129.63, epochs120=50.83 (NOT undertraining)",
+   "artifacts": {
+    "audits/x2_scripts/x2_ts_sensitivity.py": "84513dc659c34ae5",
+    "audits/x2_scripts/x2_ts_sensitivity.json": "f50b4d460df9feda",
+    "results/x2_ts/x2_ts_sensitivity.json": "f50b4d460df9feda",
+    "results/x2_ts/run.log": "dfcbee5531d05ad0",
+    "audits/parent_x2_ts_check.py": "06844447dfadad10",
+    "results/x2_ts/parent_check.txt": "ff200a982df81c6b"
+   },
+   "protocol_ref": "x2_ts_sensitivity.py (config identical to original X2 revin probe); P2-draft v0.4.1 §3.7/limitations #6/#12",
+   "artifacts_present": true,
+   "independent_recheck": {
+    "child_verdict": "DIAGNOSTIC-COMPLETED",
+    "parent_verdict": "DIAGNOSTIC-COMPLETED (parent_x2_ts_check.py ALL_PASS)",
+    "verdicts_match": true,
+    "seed1_matches_orig_X2": true,
+    "revin_reduces_all": true,
+    "revin_all_gt1": true,
+    "lr_no_undertraining": true,
+    "match": true
+   }
+  }
+ ],
+ "all_artifacts_present": true
 }
