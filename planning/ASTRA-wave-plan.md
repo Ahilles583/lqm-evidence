@@ -22,3 +22,9 @@ Delegation: `deleg_e338ad8d`, модель `gpt-6.2-astra` (verified per child),
 5. Сводный отчёт пользователю: общая картина по направлению, не только changelog.
 
 Бюджет: OpenAI $52, потрачено ~$1–2; волна 6 Astra-критиков — ориентировочно $3–8.
+
+## Родительская работа во время волны (выполнено)
+
+- `3f9e713`: briefing + wave-plan закоммичены до/во время dispatch.
+- `3c3306c`: исправлен рассинхрон версий P3 EN в `src/p1_build_claim_ledger.py` (v0.4.1→v0.4.2, 2670 слов); ledger пересобран; MANIFEST 326/326. ВНИМАНИЕ: MANIFEST мог захватить in-flight файлы детей (`audits/astra_scripts/`, `review/ASTRA-*`) — обязательный rebuild после завершения волны.
+- Отложено до конца волны (дети читают эти файлы): `make reproduce`, vault-синхронизация publications/, финальный MANIFEST.
