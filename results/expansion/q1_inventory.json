@@ -1,0 +1,132 @@
+{
+ "protocol": "expansion-pretraining-protocol.md@5a7bcc1",
+ "generated": "2026-11-20T15:36:15.530171+05:00",
+ "beijing_stations": {
+  "Aotizhongxin": {
+   "rows": 35064,
+   "missing_pm25": 925,
+   "eligible_origins": 26131,
+   "max_nonoverlapping_pairs": 554,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Changping": {
+   "rows": 35064,
+   "missing_pm25": 774,
+   "eligible_origins": 26311,
+   "max_nonoverlapping_pairs": 553,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Dingling": {
+   "rows": 35064,
+   "missing_pm25": 779,
+   "eligible_origins": 26699,
+   "max_nonoverlapping_pairs": 555,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Dongsi": {
+   "rows": 35064,
+   "missing_pm25": 750,
+   "eligible_origins": 26222,
+   "max_nonoverlapping_pairs": 551,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Guanyuan": {
+   "rows": 35064,
+   "missing_pm25": 616,
+   "eligible_origins": 26561,
+   "max_nonoverlapping_pairs": 553,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Gucheng": {
+   "rows": 35064,
+   "missing_pm25": 646,
+   "eligible_origins": 25905,
+   "max_nonoverlapping_pairs": 543,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Huairou": {
+   "rows": 35064,
+   "missing_pm25": 953,
+   "eligible_origins": 24625,
+   "max_nonoverlapping_pairs": 529,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Nongzhanguan": {
+   "rows": 35064,
+   "missing_pm25": 628,
+   "eligible_origins": 26133,
+   "max_nonoverlapping_pairs": 549,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Shunyi": {
+   "rows": 35064,
+   "missing_pm25": 913,
+   "eligible_origins": 24209,
+   "max_nonoverlapping_pairs": 522,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Tiantan": {
+   "rows": 35064,
+   "missing_pm25": 677,
+   "eligible_origins": 26155,
+   "max_nonoverlapping_pairs": 554,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Wanliu": {
+   "rows": 35064,
+   "missing_pm25": 382,
+   "eligible_origins": 27634,
+   "max_nonoverlapping_pairs": 567,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  },
+  "Wanshouxigong": {
+   "rows": 35064,
+   "missing_pm25": 696,
+   "eligible_origins": 26455,
+   "max_nonoverlapping_pairs": 554,
+   "first": "2013-03-01 00:00:00",
+   "last": "2017-02-28 23:00:00"
+  }
+ },
+ "beijing_panel_nonoverlap_pairs": 636,
+ "beijing_panel_split": {
+  "label": "beijing",
+  "train_pairs": 384,
+  "dev_pairs": 121,
+  "test_pairs": 127,
+  "test_14d_blocks": 21,
+  "test_span_days": 288.8
+ },
+ "bike": {
+  "rows": 17379,
+  "missing_calendar_hours": 165,
+  "eligible_origins": 14510,
+  "max_nonoverlapping_pairs": 284,
+  "split": {
+   "label": "bike",
+   "train_pairs": 158,
+   "dev_pairs": 61,
+   "test_pairs": 61,
+   "test_14d_blocks": 11,
+   "test_span_days": 141.0
+  }
+ },
+ "q1_gates": {
+  "beijing_pairs_ge_64": true,
+  "bike_pairs_ge_64": true,
+  "beijing_test_blocks_ge_10": true,
+  "bike_test_blocks_ge_10": true
+ },
+ "q1_pass": true
+}
