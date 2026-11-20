@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-20",
+  "author": "parent (Hermes), Astra full-review wave deleg_e338ad8d",
+  "source": "results/expansion/m4_results.json (_test_corr_v/_test_corr_vf/_test_corr_probe, 3 seeds x 150), results/expansion/m4_summary.json",
+  "method": "paired subtraction of saved test-correctness vectors; row bootstrap n_boot=2000, seed 20261120, percentile 95% CI over 450 pooled rows",
+  "means": {"v": 0.30945651331748436, "vf": 0.30809774539576745, "probe": 0.2600954780116242},
+  "vf_minus_probe": {"mean": 0.048002267384143225, "ci_parent_recomputed": [0.033403590763747125, 0.06280956952446318], "note": "no CI for this contrast in shipped summary; parent bootstrap only"},
+  "v_minus_vf": {"mean": 0.0013587679217168564, "ci_shipped": [-0.006332233226997497, 0.008734253717621154], "ci_parent_recomputed": [-0.006023214744673321, 0.008661876368044325]},
+  "v_minus_probe": {"mean": 0.049361035305860085, "ci_shipped": [0.03559288299795965, 0.06451328264799497], "ci_parent_recomputed": [0.035420934682811094, 0.0648730036086953]},
+  "costs": {"probe": 1.0, "vf_mean": 1.461688888888889, "v_mean_shipped": 1.499377777777778, "vf_per_seed": [1.4946666666666668, 1.3816000000000002, 1.5088000000000004], "v_per_seed": [1.6077333333333335, 1.4240000000000002, 1.4664000000000001]},
+  "caveats": [
+    "V-arm features read unpaid candidate outputs before buy (v_slots -> v_ref_score -> rec[preds][tool], src/m4_cascade_run.py / src/g8_verifiers.py): offline ablation with privileged features, not a legally purchasable verifier; budget cap 3.12 cannot cover the 24 solver cost of scoring all candidates",
+    "VF arm still builds reference_pred and residual-to-reference in probe_stats: 'without V_ref/V_boot slots' is more precise than 'without verifier-like information'",
+    "V-VF CI crossing zero overlaps REDUNDANT and INCONCLUSIVE conditions; code applies REDUNDANT first (m4_results verdict rule)",
+    "no live parity (D-M4-3); heads not retrained in this audit; contrasts recomputed from saved vectors only",
+    "decomposition V-probe = (V-VF) + (VF-probe) is arithmetic on the same tasks, not causal identification",
+    "absolute correctness scale differs from P3 (different eval subset, budgets, comparators); do not compare 0.4452 (P3) with 0.3081 (M4) directly"
+  ],
+  "verdict_unchanged": "M4-REDUNDANT (archival replay only, per ASTRA-arbitration P3-06)"
+}

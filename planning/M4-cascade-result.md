@@ -39,3 +39,18 @@ Replay из g8_preds детерминирован (тулы сохранены �
 Связь с корпусом: P3 (redundancy universal) + M1-v2 (селектор сходится к fixed) + M4 (V-slots redundant в cascade) — три независимых подтверждения «predictiveness ≠ utility» на разных механизмах. Положительный остаток корпуса: escalation работает (+0.049), family-prior r=0.802, metric-sensitivity P1.
 
 Старые verdict codes P3 не изменены. Все deviations зафиксированы до метрик.
+
+---
+
+## PARENT ANNOTATION-REVISION (2026-11-20, после Astra full-review wave `deleg_e338ad8d`)
+
+Источник: `planning/ASTRA-arbitration.md` (коммит `e908331`), независимо пересчитано родителем из `results/expansion/m4_results.json` и трассировки `src/m4_cascade_run.py`. Исходный отчёт выше сохранён без изменений как audit trail.
+
+1. **CRITICAL — unpaid-output leakage (AM-06 / P3-06).** `v_slots()` (строки 48–52) вызывает `v_ref_score(rec, tool, ref)` для ВСЕХ tools, читая `rec["preds"][tool]` — outputs неоплаченных инструментов доступны V-arm ДО решения о покупке. Протокол требовал скрыть неоплаченные outputs. Следствие: контраст **v−vf = +0.0014** характеризует offline-сравнение наборов признаков, а НЕ полезность верификатора при честном лимите 3.12. **M4-REDUNDANT сохраняется как архивный replay-verdict**; бюджетную интерпретацию V-слотов отложить до проверки с физически скрытыми unpaid outputs (отдельный протокол).
+2. **Attribution.** Для cascade БЕЗ верификатора правильное число **vf−probe = +0.0480** (mean cost 1.4617). **+0.0494 относится к V-arm** (v−probe); переносить его CI на verifier-free cascade нельзя. В §§1–2 выше «+0.049 для механизма escalation» читать как +0.0480 (vf) / +0.0494 (v).
+3. **Seed-level uncertainty.** По 3 сидам t-CI для v−vf = [−0.0201, +0.0228] — практически значимый эффект V на НОВОМ обучении не исключён; task-level CI [−0.0063, +0.0087] уже́. Вывод «V избыточны» ограничен данным replay.
+4. **«Три независимых подтверждения» (§Итог) — refuted (P1-07).** P1/M1-v2/M4 измеряют разные контрасты (метрика на фиксированных прогнозах / способ выбора / бюджетное решение), не репликации одного эффекта. Подавать как одну границу вывода, не triple confirmation.
+5. **D-M4-3 (live-parity) — refuted как замена проверки.** Replay ≡ original by construction не выполняет требование протокола о live-вызовах; зафиксировано как ограничение, не как пройденная проверка.
+6. **D3 (escalation как отдельная method paper) — limited.** +0.0480 при росте cost 1→1.462 (+46%) без matched-cost comparator — контрольный результат для P3, не самостоятельная статья об эффективной маршрутизации.
+
+Verdict codes P1–P3 не изменены данной аннотацией. Статус M4: архивный replay, leakage disclosed.

@@ -1,5 +1,7 @@
 # P1 — Evidence Note: Verifier inversion replicates on real numerical domains
 
+> **⚠️ HISTORICAL / SUPERSEDED (2026-11-20, Astra full-review wave, P1-11).** Эта записка сохранена как исторический документ упаковки от 2026-11-17 и НЕ является текущим источником claims. §2 (boundary claim, H как инвариант, r = +0.188) **ОТОЗВАН**: величина H не сохраняется системой (дрейф 2.47 ± 0.05 support-std), ledger C5 = refuted/withdrawn; корректный первый интеграл даёт V_phys_I = −0.0074 ± 0.0366 (null). Актуальные формулировки — `paper/P1-draft.md` v0.4.6 (§3.3, §3.6: инверсия НЕ универсальна на Monash, 2/6; Pearson ≠ ранжирование) и `results/p1/claim_ledger.json`. Числа D1/D2 (§1) и learnability (§3) подтверждены повторными аудитами и остаются в силе.
+
 Дата: 2026-11-17. Статус: evidence note для packaging статьи P1 (TMLR). Все числа — из предрегистрированного прогона `~/lqm-prototype/results/p1_replication/` ($0, локально), вердикт **P1-CLAIM-HOLDS**, claim ledger 8/8 артефактов на месте, независимый пересчёт бит-в-бит.
 
 ## 1. Claim (scoped)

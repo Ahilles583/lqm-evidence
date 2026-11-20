@@ -1,0 +1,50 @@
+{
+ "boston": {
+  "delta": -1.5756323671996075,
+  "ci": [
+   -1.8202054680213176,
+   -1.383708859651278
+  ],
+  "B": 2000,
+  "seed": 20261118,
+  "rows": 77,
+  "seeds": 3,
+  "estimand": "sum(se_sp-se_joint) over seeds / sum(ny) over seeds; resample test rows jointly across seeds"
+ },
+ "auto_price": {
+  "delta": -2.515578591626969,
+  "ci": [
+   -6.510791465709201,
+   -1.5397467406908314
+  ],
+  "B": 2000,
+  "seed": 20261118,
+  "rows": 25,
+  "seeds": 3,
+  "estimand": "sum(se_sp-se_joint) over seeds / sum(ny) over seeds; resample test rows jointly across seeds"
+ },
+ "tecator": {
+  "delta": -0.4163058867842263,
+  "ci": [
+   -0.7654965754962577,
+   0.23241926005291963
+  ],
+  "B": 2000,
+  "seed": 20261118,
+  "rows": 36,
+  "seeds": 3,
+  "estimand": "sum(se_sp-se_joint) over seeds / sum(ny) over seeds; resample test rows jointly across seeds"
+ },
+ "strikes": {
+  "delta": -0.3118816057403554,
+  "ci": [
+   -1.2884171000517601,
+   -0.15582073625643408
+  ],
+  "B": 2000,
+  "seed": 20261118,
+  "rows": 95,
+  "seeds": 3,
+  "estimand": "sum(se_sp-se_joint) over seeds / sum(ny) over seeds; resample test rows jointly across seeds"
+ }
+}

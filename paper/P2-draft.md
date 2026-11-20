@@ -1,15 +1,15 @@
-# Scoped cross-domain transfer for numerical foundation models: a criterion-change reclassification
+# A change of decision criterion reclassifies held-out-family performance in a toy numerical model
 
-> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.4.3 (2026-11-20): волна OpenAI Sol6.2/Astra6.2 (adversarial + counter-review), правки после независимой родительской верификации — GO (scoped) = прохождение cutoff по mean-of-per-seed-ratios против in-sample specialist (не «неразличимость»); CI = 95% Student t по 3 seed-отношениям, не row-bootstrap (§3.3, §3.7); знак Δ раскрыт (`joint_minus_sp` = specialist − joint); P2-A: 4/4 по направлению средних, 3/4 по seed-0 Holm, 0/4 побед H_transfer; pooled Tecator CI — только описательная чувствительность (108 записей = 36 строк × 3 сида), row-clustered bootstrap не проводился (§4.6); P2-A — отдельный эксперимент, не буквальная репликация synthetic INCONCLUSIVE; «modality matters» снят как причинный вывод (конфаунд с данными/задачей/протоколом; G0v3 не тестирует cross-modality). Вердикт-коды не изменены. Отчёты: `review/SOL62-P2-adversarial.md`, `review/SOL62-P2-counter.md`.** v0.4.2 (2026-11-20): правки волны GLM5.3 (G53-4) после независимой родительской перепроверки (`audits/parent_g534_check.json`) — GO (scoped) переформулирован как tolerance-вердикт, per-seed CI и доля порогов внутри CI (§3.3); честный ridge-on-train350: sp/ridge 1.59 вместо 1.89 (§4.4; X2-проба обучала ridge на самих test-50 — oracle-стиль); cf/eq ≈ 1 в GO-ячейках (§3.3); NL ratio: арифметическое 39.86 / геосреднее 28.38 (§3.3); P2-A: row-level bootstrap + Holm disclosure (§4.6). v0.4.1 (2026-11-19): завершены ts-хвосты X2 (X9 §7 п.6) — RevIN на 4 сидах + lr-sweep ts ($0, parent-check PASS); NL-провал частично сконфундирован масштабом (RevIN снижает 3.1–27.6×, но MASE>1), НЕ артефакт недообучения (выше lr/эпох хуже). Диагностика, frozen-вердикты G0v3 не пересмотрены. v0.4 (2026-11-18): добавлена §4.6 — валидация на РЕАЛЬНЫХ табличных данных OpenML (P2-A, LODO, parent-verified max |Δ|=0.0): TRANSFER-NOT-REPLICATED, toy-tabular NO-GO подтверждён на реальных данных. v0.3: правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.
+> Черновик P2 (TMLR). Язык: русский, термины на английском. **v0.4.4 (2026-11-20): волна Astra full-review (`deleg_e338ad8d`, отчёт `review/ASTRA-P2.md`), правки после независимой родительской верификации — метрика единообразно rel-MSE (не классический MASE); «математически необоснованна универсальность» снята (дизайн = held-out family, без cross-modality); capacity matched по суммарным параметрам 2 специалистов (2S/4S), не «per family»; AR(2): преимущество не установлено (eq/AR(2) 0.97–1.16), comparator ≠ AR(2); ridge-oracle = диагностический fit на eval-targets, не нижняя граница класса; знаменатель сокращается в eq/sp внутри сида; eq/honest_ridge 1.012–1.988 против diagnostic oracle 1.813–305.540; Monte Carlo floor ≠ Bayes floor (floor rel 0.934–1.108 / 1.027–2.203); Tecator row-clustered bootstrap проведён родителем: Δ −0.4163 CI [−0.765, +0.232] (B=2000, seed 20261118; воспроизводит расчёт критика [−0.767, +0.207] с точностью до Monte Carlo шума), включает ноль; Tecator min = ridge, не specialist; fewshot ≥20% блокирует только NO-GO-ветку; scope = текущая панель. Вердикт-коды не изменены.** v0.4.3 (2026-11-20): волна OpenAI Sol6.2/Astra6.2 (adversarial + counter-review), правки после независимой родительской верификации — GO (scoped) = прохождение cutoff по mean-of-per-seed-ratios против in-sample specialist (не «неразличимость»); CI = 95% Student t по 3 seed-отношениям, не row-bootstrap (§3.3, §3.7); знак Δ раскрыт (`joint_minus_sp` = specialist − joint); P2-A: 4/4 по направлению средних, 3/4 по seed-0 Holm, 0/4 побед H_transfer; pooled Tecator CI — только описательная чувствительность (108 записей = 36 строк × 3 сида); P2-A — отдельный эксперимент, не буквальная репликация synthetic INCONCLUSIVE; «modality matters» снят как причинный вывод (конфаунд с данными/задачей/протоколом; G0v3 не тестирует cross-modality). Вердикт-коды не изменены. Отчёты: `review/SOL62-P2-adversarial.md`, `review/SOL62-P2-counter.md`.** v0.4.2 (2026-11-20): правки волны GLM5.3 (G53-4) после независимой родительской перепроверки (`audits/parent_g534_check.json`) — GO (scoped) переформулирован как tolerance-вердикт, per-seed CI и доля порогов внутри CI (§3.3); честный ridge-on-train350: sp/ridge 1.59 вместо 1.89 (§4.4; X2-проба обучала ridge на самих test-50 — oracle-стиль); cf/eq ≈ 1 в GO-ячейках (§3.3); NL ratio: арифметическое 39.86 / геосреднее 28.38 (§3.3); P2-A: row-level bootstrap + Holm disclosure (§4.6). v0.4.1 (2026-11-19): завершены ts-хвосты X2 (X9 §7 п.6) — RevIN на 4 сидах + lr-sweep ts ($0, parent-check PASS); NL-провал частично сконфундирован масштабом (RevIN снижает 3.1–27.6×, но MASE>1), НЕ артефакт недообучения (выше lr/эпох хуже). Диагностика, frozen-вердикты G0v3 не пересмотрены. v0.4 (2026-11-18): добавлена §4.6 — валидация на РЕАЛЬНЫХ табличных данных OpenML (P2-A, LODO, parent-verified max |Δ|=0.0): TRANSFER-NOT-REPLICATED, toy-tabular NO-GO подтверждён на реальных данных. v0.3: правки по адверсариальной препроверке X2 (`review/X2-P2-critic-glm.md`) + независимая сверка родителя (`audits/parent_revision_X2.md`). Центральный нарратив «sign flip после фиксов» снят — см. §3.6.
 > Источники: g0v3.json, g0v3_verdict.json, p2_tabular.json, G0v3-protocol.md, G0-gates-results.md, E-wave-review-verdict.md, p2a_results.json, parent_p2a_check.json, x2_ts_sensitivity.json, parent_x2_ts_check.py.
 
 ---
 
 ## Abstract
 
-Предобученные числовые foundation models (numerical FM) сталкиваются с фундаментальным вопросом: возможен ли кросс-доменный перенос (cross-domain transfer) в весах одной модели, или универсальность числовых доменов математически необоснованна? Мы переигрываем эксперимент G0v2 (NO-GO) с двумя исправленными артефактами реализации (support mean-pool → k отдельных токенов; untrained family-embedding → learned UNK через family-dropout 0.25) — G0v3 — и получаем **scoped GO в tolerance-смысле** для held-out семейств SW и AR на timeseries/irregular (прохождение cutoff joint_eq ≤ 1.2 × specialist по mean-of-per-seed-ratios, 2/3 сплитов; v0.4.3: это прохождение порога против **in-sample** specialist, а не доказанная эквивалентность или «неразличимость» — интервалы неопределённости = 95% Student t-CI по трём seed-отношениям (не row-bootstrap), у 3/4 GO-ячеек порог 1.2 внутри t-CI; joint_eq хуже specialist во всех 4 GO-ячейках на 5.6–19.2%; conditioning в этих ячейках не даёт измеримой пользы, cf/eq ∈ [0.948, 1.043]), катастрофический провал для NL (NL-ts: арифметическое среднее по сидам 39.86, геосреднее 28.38, разброс 7.8–70.1; irregular 26.35, tabular 38.55) и отсутствие transfer для tabular. **Ключевая честная оговорка (v0.3):** смена вердикта G0v2 NO-GO → G0v3 GO на ts/irr вызвана **сменой критерия вердикта** (paired z-значимость vs specialist → ratio ≤ 1.2), а не фиксами: сырые G0v2-числа на тех же сплитах уже давали eq/sp = 1.03–1.21, практически идентичные G0v3 (§3.6). Кроме того, «specialist лучше ridge-oracle 9/9» частично in-sample-артефакт (specialist обучается и оценивается на одних 400 примерах; честный сплит 350/50 даёт sp/ridge 1.59 на AR (v0.4.2, независимый родительский пересчёт `audits/parent_g534_check.json`: ridge, обученный на train-350 и оценённый на test-50; прежние 1.89 — X2-проба обучала ridge на самих test-50, oracle-стиль; §4.4), а «joint_eq хуже ridge 1.8–305×» использует oracle-знаменатель; против честного cross-family ridge провал составляет лишь 1.01–1.99×. Методологический вклад пересобран: (а) критерий вердикта сам может менять знак вывода — фиксация критерия до сравнения версий обязательна; (б) MASE-отношения скрывают и знаменатель, и in-sample-статус baseline — отчёт abs MSE vs честные baselines обязателен; (в) независимый аудит кода перед публикацией отрицательного результата.
+Предобученные числовые foundation models (numerical FM) ставят вопрос: возможен ли перенос в весах одной модели между structurally разными числовыми доменами? Мы hold-out-им семейство across modalities и оцениваем каждую модальность отдельно (без cross-modality теста); дизайн не разрешает вопрос математической универсальности. Мы переигрываем эксперимент G0v2 (NO-GO по критерию значимости) с двумя исправленными артефактами реализации (support mean-pool → k отдельных токенов; untrained family-embedding → learned UNK через family-dropout 0.25) — G0v3 — и получаем **scoped GO в tolerance-смысле** для held-out семейств SW и AR на timeseries/irregular (прохождение cutoff joint_eq ≤ 1.2 × specialist по mean-of-per-seed-ratios, 2/3 сплитов; это прохождение порога против **in-sample** specialist, а не доказанная эквивалентность — интервалы неопределённости = 95% Student t-CI по трём seed-отношениям (не row-bootstrap), у 3/4 GO-ячеек порог 1.2 внутри t-CI; joint_eq хуже specialist во всех 4 GO-ячейках на 5.6–19.2%; conditioning в этих ячейках не даёт измеримой пользы, cf/eq ∈ [0.948, 1.043]), катастрофический провал для NL (NL-ts: арифметическое среднее по сидам 39.86, геосреднее 28.38, разброс 7.8–70.1; irregular 26.35, tabular 38.55) и отсутствие transfer для tabular на текущей панели. **Ключевая честная оговорка:** смена вердикта G0v2 NO-GO → G0v3 GO на ts/irr вызвана **сменой критерия вердикта** (paired z-значимость vs specialist → ratio ≤ 1.2), а не фиксами: сырые G0v2-числа на тех же сплитах уже давали eq/sp = 1.03–1.21, практически идентичные G0v3 (§3.6). Кроме того, «specialist лучше ridge-oracle 9/9» частично in-sample-артефакт (specialist обучается и оценивается на одних 400 примерах; честный сплит 350/50 даёт sp/ridge 1.59 на AR — ridge, обученный на train-350 и оценённый на test-50; прежние 1.89 — X2-проба обучала ridge на самих test-50, oracle-стиль; §4.4), а «joint_eq хуже ridge 1.8–305×» использует диагностический oracle-знаменатель, fitted на eval-targets; против честного cross-family ridge с тем же доступом к меткам провал составляет лишь 1.01–1.99×. Внешняя проверка на четырёх реальных OpenML-датасетах (P2-A — отдельный эксперимент, не буквальная репликация synthetic tabular INCONCLUSIVE) даёт **TRANSFER-NOT-REPLICATED**: joint_eq хуже per-dataset specialist по среднему rel-MSE на 4/4 и хуже target-trained ridge на 4/4, побед по предрегистрированным H_transfer — 0/4; row-clustered bootstrap на Tecator не исключает ноль. Synthetic и real эксперименты различаются данными, задачей и протоколом; различие исходов нельзя приписать одной модальности, и сам G0v3 не тестирует cross-modality перенос. Методологический вклад: (а) критерий вердикта сам может менять знак вывода — фиксация критерия до сравнения версий обязательна; (б) rel-MSE-отношения скрывают и знаменатель, и in-sample-статус baseline — отчёт abs MSE vs честные baselines обязателен; (в) на этом toy-масштабе tolerance-прохождения held-out family видны только для SW/AR внутри temporal-модальностей, без предрегистрированного критерия «близости», предсказывающего следующее проходящее семейство.
 
-**Ключевые слова:** numerical foundation models, cross-domain transfer, conditioned pretraining, artifact audit, MASE, negative result.
+**Ключевые слова:** numerical foundation models, cross-domain transfer, conditioned pretraining, artifact audit, rel-MSE, negative result.
 
 ---
 
@@ -17,7 +17,7 @@
 
 Числовые foundation models — быстрорастущее направление: TabPFN [1] для табличных данных, TimesFM [2] и Chronos [3] для временных рядов, MACE [4] для материаловедения. Каждая такая модель обучается на одном домене; гипотеза «универсального» numerical FM, чьи веса переносятся между structurally разными доменами (timeseries, tabular, irregular), остаётся открытой.
 
-Программа LQM тестирует эту гипотезу на toy-масштабе (синтетические семейства AR/NL/SW, n=400, модель ~2.8–11M параметров). Эксперимент G0v2 (источник: `G0-gates-results.md` §4) дал NO-GO: conditioned cross-family transfer не обнаружен, joint_eq MASE > 1.5 × specialist на 2/3 сплитов. Однако аудит E06 (`E-wave-review-verdict.md` §11, `G0v2-normalization-confound-check-by-parent.md`) выявил два артефакта кода:
+Программа LQM проверяет held-out-family generalization на toy-масштабе (синтетические семейства AR/NL/SW, n=400, модель ~2.8–11M параметров); дизайн hold-out-ит семейство across modalities и оценивает модальности отдельно — cross-modality перенос не тестируется. Эксперимент G0v2 (источник: `G0-gates-results.md` §4) дал NO-GO по критерию значимости: joint_eq rel-MSE > 1.5 × specialist на 2/3 сплитов. Однако аудит E06 (`E-wave-review-verdict.md` §11, `G0v2-normalization-confound-check-by-parent.md`) выявил два артефакта кода:
 
 1. **Support mean-pool:** k=16 support-примеров усреднялись в один токен (`model_v2.py:75`), что конструктивно уничтожало ICL-сигнал — joint_eq_fewshot не мог использовать support-примеры.
 2. **Untrained family-embedding:** обучение шло без family-токена (`train_g0v2.py:103`), embedding `fam_cond[C]` никогда не обучался (random init), поэтому conditioning-токен на held-out C был случайным шумом.
@@ -26,7 +26,7 @@
 
 Данная статья (P2) представляет **artifact-fixed rerun** — G0v3 — с двумя исправлениями и с предрегистрированными порогами (протокол `G0v3-protocol.md`, зафиксирован 2026-11-16 до прогонов). Ключевой вопрос (v0.3): **что именно изменилось между G0v2 и G0v3 — сигнал в данных или критерий вердикта?** Ответ (§3.6): на ts/irr — критерий.
 
-Дополнительно мы исследуем tabular-аномалию G0v1/G0v2/G0v3: MASE для tabular экстремально велик (eq/sp ratio 38.6–483.6) и может быть артефактом знаменателя (naive = mean для tabular, низкий знаменатель раздувает MASE). Проверка p2_tabular сравнивает abs MSE моделей с ridge-oracle baseline.
+Дополнительно мы исследуем tabular-аномалию G0v1/G0v2/G0v3: rel-MSE для tabular экстремально велик (eq/sp ratio 38.6–483.6); малый naive-знаменатель может раздувать уровни rel-MSE, но сокращается в eq/sp внутри одного сида (§4.1). Проверка p2_tabular сравнивает abs MSE моделей с диагностическим ridge-oracle fit.
 
 **Вклад (v0.3, пересобран после X2):**
 - Эмпирическая картина conditioned cross-family transfer на toy-масштабе: scoped GO для SW/AR на ts/irr, провал для NL и tabular — **но знак вердикта ts/irr относительно G0v2 объясняется сменой критерия, не фиксами** (§3.6).
@@ -53,7 +53,7 @@
 
 | Arm | Ёмкость (D) | Параметры (M) | Описание |
 |---|---|---|---|
-| `naive` | — | — | Floor: MASE ≡ 1.0 (predict-last для ts/irr, mean для tabular) |
+| `naive` | — | — | Floor: rel-MSE ≡ 1.0 (predict-last для ts/irr, mean для tabular) |
 | `specialist_C` | 192 | 2.81 | Ceiling: обучен и оценен только на C (не transfer, oracle для семейства) |
 | `joint_eq` | 272 | 5.57 | Capacity ≈ 2S: обучен на A,B с conditioning ON; eval на C через UNK (честный conditioned transfer) |
 | `joint_big` | 384 | 11.01 | Capacity ≈ 4S: то же, но большая модель (контроль ёмкости) |
@@ -62,7 +62,7 @@
 
 *Источник:* `g0v3.json` (`dims`, `params_M`); `G0v3-protocol.md` §2.
 
-Capacity-matched per family как в G0v2: specialist D=192, joint_eq округлён до √2 × 192 ≈ 272, joint_big = 2 × 192 = 384.
+joint_eq примерно сопоставим с **суммарными параметрами двух source-специалистов** (D=192 каждый; joint_eq D=272 ≈ √2 × 192, joint_big = 2 × 192 = 384), а не с одним специалистом на семейство. Это aggregate-capacity matching (2S/4S); per-family capacity не matched.
 
 ### 2.3. Сплиты, сиды, данные
 
@@ -74,7 +74,7 @@ Capacity-matched per family как в G0v2: specialist D=192, joint_eq окру�
 | split1 | AR, SW | NL | `split1_AR-SW-NL` |
 | split2 | NL, SW | AR | `split2_NL-SW-AR` |
 
-3 сида на сплит: s₀ (seed = split_idx), s₁ (seed = split_idx + 100), s₂ (seed = split_idx + 200). n = 400 примеров на модальность, epochs = 40. Всего 3 сплита × 3 сида × (3 модальности) = 27 конфигураций.
+3 сида на сплит: s₀ (seed = split_idx), s₁ (seed = split_idx + 100), s₂ (seed = split_idx + 200). n = 400 примеров на модальность, epochs = 40. **Семейство hold-out-ится across modalities сразу; каждая модальность оценивается отдельно** (cross-modality теста нет). Всего 3 сплита × 3 сида × (3 модальности) = 27 конфигураций.
 
 Три модальности: **timeseries** (AR временные ряды), **tabular** (x → y регрессия), **irregular** (нерегулярные наблюдения).
 
@@ -82,13 +82,13 @@ Capacity-matched per family как в G0v2: specialist D=192, joint_eq окру�
 
 ### 2.4. Метрика и пороги
 
-**Относительная ошибка** (в JSON называется `mase`, но по коду `train_g0v3.py::run_timeseries` это **MSE-отношение**, не классический MASE с абсолютными ошибками): rel = MSE(pred, y) / MSE(naive, y), где naive = predict-last для временны́х модальностей (ts/irr) и predict-mean для tabular. Данные сырые, без нормализации. Для joint-модели дополнительно считается MSE-отношение к ridge-per-family oracle (`ratio_to_oracle`).
+**Относительная ошибка** (в JSON называется `mase`, но по коду `train_g0v3.py::run_timeseries` это **MSE-отношение**, не классический MASE с абсолютными ошибками; далее единообразно **rel-MSE**, `mase` — только имя поля JSON): rel = MSE(pred, y) / MSE(naive, y), где naive = predict-last для временны́х модальностей (ts/irr) и predict-mean для tabular. Данные сырые, без нормализации. Для joint-модели дополнительно считается MSE-отношение к per-family ridge oracle (`ratio_to_oracle`).
 
 **Предрегистрированные пороги** (`G0v3-protocol.md` §4):
 
-- **GO:** joint_eq_fewshot MASE < 0.8 ИЛИ joint_eq MASE ≤ 1.2 × specialist_C.
-- **NO-GO:** joint_eq MASE > 1.5 × specialist_C И fewshot improvement < 20% (fs_imp < 0.20).
-- **Промежуточно:** INCONCLUSIVE (transfer есть, но слабее специалиста).
+- **GO:** joint_eq_fewshot rel-MSE < 0.8 ИЛИ joint_eq rel-MSE ≤ 1.2 × specialist_C.
+- **NO-GO:** joint_eq rel-MSE > 1.5 × specialist_C И fewshot improvement < 20% (fs_imp < 0.20). Fewshot-улучшение ≥20% поэтому только **блокирует NO-GO-ветку**; само по себе оно не является GO-критерием.
+- **Промежуточно:** INCONCLUSIVE.
 
 Majority rule: вердикт по модальности определяется по ≥2/3 сплитов.
 
@@ -98,7 +98,7 @@ Majority rule: вердикт по модальности определяетс
 
 ### 3.1. Timeseries
 
-**Таблица 1.** Средняя MASE по 3 сидам, timeseries.
+**Таблица 1.** Средний rel-MSE по 3 сидам, timeseries.
 
 | Arm | split0 (SW) | split1 (NL) | split2 (AR) |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Fewshot не даёт значимого улучшения ни на одном
 
 ### 3.2. Irregular
 
-**Таблица 2.** Средняя MASE по 3 сидам, irregular.
+**Таблица 2.** Средний rel-MSE по 3 сидам, irregular.
 
 | Arm | split0 (SW) | split1 (NL) | split2 (AR) |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Fewshot не даёт значимого улучшения ни на одном
 
 ### 3.3. Tabular
 
-**Таблица 3.** Средняя MASE по 3 сидам, tabular.
+**Таблица 3.** Средний rel-MSE по 3 сидам, tabular.
 
 | Arm | split0 (SW) | split1 (NL) | split2 (AR) |
 |---|---|---|---|
@@ -159,13 +159,13 @@ Fewshot не даёт значимого улучшения ни на одном
 
 **Majority-вердикт: INCONCLUSIVE** (`g0v3_verdict.json` final; 0/3 сплитов GO). Содержательно — NO-GO: ни один arm не приближается к specialist, но формальный вердикт сохраняется (пороги не покрывают случай «fewshot помогает, но не до specialist»). Fewshot даёт улучшение на split0 (+63%) и split2 (+30%), но даже с ним joint_eq_fewshot никогда не приближается к specialist_C (0.007–0.051).
 
-**Предрегистрированные пороги** (`g0v3_verdict.json`): на split0 fewshot улучшает >20% (GO-условие), но eq ≫ 1.5 × sp (NO-GO-условие); split1 — NO-GO (нет fewshot-улучшения, eq ≫ 1.5 × sp); split2 — та же ситуация, что split0. Формально INCONCLUSIVE (пороги не покрывают случай «fewshot помогает, но не до specialist»).
+**Предрегистрированные пороги** (`g0v3_verdict.json`): на split0 fewshot-улучшение >20% **блокирует NO-GO-ветку** (но не является GO-критерием), при eq ≫ 1.5 × sp; split1 — NO-GO (нет fewshot-улучшения, eq ≫ 1.5 × sp); split2 — та же ситуация, что split0. Формально INCONCLUSIVE (пороги не покрывают случай «fewshot помогает, но не до specialist»).
 
-**Важно:** MASE для tabular может быть артефактом знаменателя (naive = mean даёт низкий знаменатель, раздувающий MASE). См. §4.
+**Важно:** rel-MSE для tabular может раздуваться малым знаменателем (naive = mean), но в eq/sp знаменатель сокращается внутри сида. См. §4.
 
 ### 3.4. Capacity и conditioning: joint_big и joint_eq_cf
 
-- **joint_big** (capacity 4S, D=384): не даёт систематического улучшения над joint_eq. Для ts/irr на SW/AR разница < 0.03 MASE; на NL — joint_big чуть лучше (34.36 vs 40.38 ts), но по-прежнему катастрофичен. Для tabular — без изменений.
+- **joint_big** (capacity 4S, D=384): расширение модели не спасло провальные конфигурации. Для ts/irr на SW/AR разница < 0.03 rel-MSE; на NL — joint_big чуть лучше (34.36 vs 40.38 ts), но по-прежнему катастрофичен. Для tabular — без изменений.
 - **joint_eq_cf** (conditioning OFF): не отличается от joint_eq. В 4 GO-ячейках cf/eq ∈ [0.948, 1.043] (12/12 per-seed ≈ 1, `audits/parent_g534_check.json`): удаление conditioning не приводило к последовательному росту loss — эффекты разнонаправленные и малые (v0.4.3). Наблюдаемый перенос в GO-ячейках поэтому связан с multi-family pretraining, а не с явным family-conditioning; это наблюдение абляции, а не доказанный механизм («transfer определяется shared structure данных» — гипотеза, совместимая с ним).
 
 ### 3.5. Итоговый вердикт G0v3
@@ -195,8 +195,8 @@ Fewshot не даёт значимого улучшения ни на одном
 
 ### 3.7. Оговорки к scoped GO (v0.3, X2 P1)
 
-1. **AR(2)-baseline неотличим.** Per-series AR(2) OLS на GO-сплитах даёт eq/AR(2) = 0.97–1.16 (ts) и 0.97–1.12 (irr) (`audits/x2_scripts/x2_ar_baselines.json`, родитель пересчитал). «Scoped GO» означает «не хуже двухпараметровой авторегрессии», а не содержательное преимущество претрейна.
-2. **NL-провал сконфундирован с absorbing-state DGP.** ~45% таргетов NL сидят на клипе −5; RevIN-проба X2 **завершена на 4 сидах** (`audits/x2_scripts/x2_ts_sensitivity.json`, parent-check PASS): NL-ts MASE raw → RevIN = 58.99→2.14 (s0), 21.46→4.12 (s1, бит-в-бит с исходной пробой), 39.28→6.76 (s2), 31.52→10.19 (s3) — снижение 3.1–27.6× на всех сидах (геометрическое среднее фактора **7.1×**, независимый пересчёт `audits/parent_g534_check.json`; остаточный диапазон MASE **2.14–10.19**), **но MASE остаётся >1** (joint всё ещё хуже naive). **GO-сплиты (SW/AR) RevIN-пробой не покрывались** — утверждение «нормализация не меняет GO» является решением о фризинге frozen-вердикта, а не проверенным фактом (v0.4.2, G53-4). «Фундаментальный предел нелинейного transfer» не доказан — часть провала объясняется нормализацией входов при absorbing-state динамике, но не устраняется полностью. **Диагностика, не пересмотр frozen-вердикта G0v3.**
+1. **Преимущество над AR(2)-baseline не установлено.** Per-series AR(2) OLS на GO-сплитах даёт eq/AR(2) = 0.97–1.16 (ts) и 0.97–1.12 (irr); отношения пересекают 1 и доходят до 1.164 (`audits/x2_scripts/x2_ar_baselines.json`, родитель пересчитал). «Scoped GO» означает «не хуже in-sample specialist более чем в 1.2×» — другой comparator, не AR(2); превосходство над двухпараметровой авторегрессией не продемонстрировано.
+2. **NL-провал сконфундирован с absorbing-state DGP.** ~45% таргетов NL сидят на клипе −5; RevIN-проба X2 **завершена на 4 сидах** (`audits/x2_scripts/x2_ts_sensitivity.json`, parent-check PASS): NL-ts rel-MSE raw → RevIN = 58.99→2.14 (s0), 21.46→4.12 (s1, бит-в-бит с исходной пробой), 39.28→6.76 (s2), 31.52→10.19 (s3) — снижение 3.1–27.6× на всех сидах (геометрическое среднее фактора **7.1×**, независимый пересчёт `audits/parent_g534_check.json`; остаточный диапазон rel-MSE **2.14–10.19**), **но rel-MSE остаётся >1** (joint всё ещё хуже naive). **GO-сплиты (SW/AR) RevIN-пробой не покрывались** — утверждение «нормализация не меняет GO» является решением о фризинге frozen-вердикта, а не проверенным фактом (v0.4.2, G53-4). «Фундаментальный предел нелинейного transfer» не доказан — часть провала объясняется нормализацией входов при absorbing-state динамике, но не устраняется полностью. **Диагностика, не пересмотр frozen-вердикта G0v3.**
 3. **Fewshot-зонд скомпрометирован.** Support берётся из eval-множества, канал не тренируется; честный ICL-trained probe X2 (`x2_probes.json`) даёт fs хуже zero-shot на 2/2 проверенных конфигурациях (2.02 vs 1.86; 1.75 vs 1.30). Fewshot-улучшения в Table 3 не свидетельствуют об ICL-способности.
 4. **Порог внутри t-CI.** У 3 из 4 GO-решений порог 1.2 лежит внутри 95% Student t-CI среднего трёх per-seed отношений (mean-of-ratios; не row-bootstrap) — прохождение cutoff статистически не отделено от границы; comparator обучен in-sample. **Conditioning не является измеримым носителем эффекта в GO-ячейках (v0.4.2 G53-4, v0.4.3 уточнение):** cf-абляция на всех 4 GO-ячейках даёт joint_eq_cf/joint_eq ∈ [0.948, 1.043] (12/12 per-seed отношений ≈ 1, `audits/parent_g534_check.json`) — удаление conditioning не приводит к последовательному ухудшению joint на GO-сплитах. Наблюдаемый перенос в GO-ячейках поэтому связан с «multi-family pretraining», а не с «conditioned transfer»; это вывод абляции на 4 ячейках, а не доказанный общий механизм; conditioning может быть важен для NL/табличных конфигураций, но в GO-ячейках его польза не измерима.
 
@@ -206,13 +206,13 @@ Fewshot не даёт значимого улучшения ни на одном
 
 ### 4.1. Мотивация
 
-MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), ratio eq/sp 38.55–483.57 (округлённо 37–484 в прежних формулировках; точные mean-of-ratios: 483.57/38.55/323.69). Возможное объяснение: знаменатель MASE (naive = mean) очень мал для tabular, что раздувает MASE даже при разумной abs MSE. Мы проверяем гипотезу: «NO-GO для tabular — артефакт знаменателя, а не реальный провал».
+rel-MSE для tabular аномален: joint_eq rel-MSE 1.9–7.9 (split0–2), ratio eq/sp 38.55–483.57 (точные mean-of-ratios: 483.57/38.55/323.69). Нужно разделять два вопроса. (а) Раздувает ли малый naive-знаменатель (mean) *абсолютные уровни* rel-MSE даже при разумной abs MSE? Да, возможно. (б) Объясняет ли он *отношение eq/sp*? Нет: внутри одного сида naive-знаменатель сокращается в eq/sp = MSE_eq/MSE_sp, поэтому «NO-GO = артефакт знаменателя» для eq/sp не может быть верен по построению. Проверка p2_tabular работает с abs MSE и diagnostic ridge; гипотеза «уровни раздуты знаменателем» тестируется через train-mean-proxy (§4.4), а не через eq/sp.
 
 ### 4.2. Протокол
 
-Предрегистрированный протокол `p2_run_check.py` (запущен ONCE, ~1 s). Абс. MSE моделей восстановлены как MASE × naive_mse (знаменатель регенерирован тем же seed, что и в G0v3). Сравнение:
+Предрегистрированный протокол `p2_run_check.py` (запущен ONCE, ~1 s). Абс. MSE моделей восстановлены как rel-MSE × naive_mse (знаменатель регенерирован тем же seed, что и в G0v3). Сравнение:
 
-- **ridge-oracle:** OLS (λ = 1) на X → Y — видит eval target. Это нижняя граница линейного класса (помечен «oracle», не честный baseline).
+- **ridge-oracle:** ridge regression (λ = 1) на X → Y — fitted на самих eval-targets. Это диагностический fit к оценённым ответам, **не** нижняя граница линейного класса и не честный baseline (даже unpenalized минимизация empirical error не ограничивала бы ошибку будущего честного алгоритма).
 - **train-mean-proxy:** знаменатель с mean другой выборки того же семейства (seed + 7777) — proxy, не реальные train-данные (C не входил в train).
 - **Пороги:** ARTIFACT-CONFIRMED если ≥2/3 NL-сплитов имеют mase_trainmean < 1 И eq/ridge ≤ 1.2; ARTIFACT-REFUTED если ≥2/3 NL имеют eq/ridge > 2.0.
 
@@ -238,39 +238,40 @@ MASE для tabular аномален: joint_eq MASE 1.9–7.9 (split0–2), rati
 
 **Формальный вердикт: INCONCLUSIVE** (`p2_tabular.json`, `verdict.final`; `RESULTS.md`).
 
-- ARTIFACT-CONFIRMED: 0/3 NL-сплитов (mase_trainmean 1.16–1.77, все > 1).
-- ARTIFACT-REFUTED: 1/3 NL-сплитов (split1_s0 eq/ridge 2.63 > 2.0; split1_s1 1.92, split1_s2 1.81 — оба ≤ 2.0).
+- ARTIFACT-CONFIRMED: 0/3 NL-конфигураций (mase_trainmean 1.16–1.77, все > 1).
+- ARTIFACT-REFUTED: 1/3 NL-конфигураций (split1_s0 eq/ridge 2.63 > 2.0; split1_s1 1.92, split1_s2 1.81 — оба ≤ 2.0).
 - Пороги не достигнуты.
 
 **Содержательные выводы:**
 
-1. **Гипотеза «NO-GO = артефакт знаменателя» не поддержана.** Смена знаменателя eval-mean → train-mean-proxy меняет MASE joint_eq на 0.001–1.03 для NL-конфигураций (NL split1_s0: 2.19 → 1.16, всё равно > 1; все три NL mase_trainmean = 1.16–1.77 > 1) и до 1.86 по всем 9 конфигурациям (максимум — SW split0_s2: 16.87 → 15.01, остаётся ≫ 1). Знаменатель не объясняет NO-GO.
+1. **Гипотеза «tabular-провал = артефакт знаменателя» не поддержана.** Смена знаменателя eval-mean → train-mean-proxy меняет rel-MSE joint_eq на 0.001–1.03 для NL-конфигураций (NL split1_s0: 2.19 → 1.16, всё равно > 1; все три NL mase_trainmean = 1.16–1.77 > 1) и до 1.86 по всем 9 конфигурациям (максимум — SW split0_s2: 16.87 → 15.01, остаётся ≫ 1). Знаменатель не объясняет уровни провала; eq/sp им не объясняется по построению (§4.1).
 
-2. **joint_eq хуже oracle-ridge на всех 9/9** (eq/ridge 1.8–305×) — но знаменатель oracle видит eval target (см. §4.5: против честного cross-family ridge провал лишь 1.01–1.99×).
+2. **joint_eq хуже diagnostic target-trained ridge на всех 9/9** (eq/ridge 1.8–305×) — но ridge обучен на eval-targets и не является честным baseline (см. §4.5: против честного cross-family ridge провал лишь 1.01–1.99×). Крайняя точка 305× — эффект знаменателя, не разрыв моделей: на split2_s0 (AR) ridge-oracle MSE = 0.085 при naive_mse = 10.03, т.е. ridge_oracle/naive = 0.0085 (s1: 0.0139, s2: 0.0100; родительский пересчёт `audits/parent_astra_p2_check.json`) — AR-таргеты почти идеально линейно предсказуемы, и любое отношение к этому почти нулевому знаменателю взрывается.
 
-3. **specialist_C лучше ridge-oracle на 9/9 in-sample** (sp/ridge 0.05–0.69) — **оговорка v0.3 (X2 P0-B):** specialist обучается и оценивается на одних и тех же 400 примерах (`train_g0v3.py:101/110`); это in-sample fit, не генерализация. Честная проба X2 со сплитом 350/50 (`x2_probes.json`, родитель сверил): split2_s1 (AR) sp/ridge(test50) = **1.89** — специалист хуже ridge вне выборки; split1_s1 (NL) sp/ridge(test50) = 0.18 — преимущество сохраняется. «9/9» нельзя интерпретировать как «specialist-обучение генерализуется лучше OLS». **Поправка v0.4.2 (G53-4, независимый родительский пересчёт `audits/parent_g534_check.json`):** ridge в X2-пробе обучен на самих test-50 примерах — это ещё один oracle-стиль baseline. Честный ridge (train-350 → eval test-50) на AR даёт MSE 0.0719 против 0.0608 у probe-варианта, и **sp/ridge = 1.59 вместо 1.89**; на NL честное отношение **0.113 вместо 0.180**. Три ridge-сценария различаются явно: §4.2 oracle (видит eval target), X2-проба (обучен на test-50), §4.5 честный cross-family ridge (train других семейств).
+3. **specialist_C лучше ridge-oracle на 9/9 in-sample** (sp/ridge 0.05–0.69) — **оговорка v0.3 (X2 P0-B):** specialist обучается и оценивается на одних и тех же 400 примерах (`train_g0v3.py:101/110`); это in-sample fit, не генерализация. Честная проба X2 со сплитом 350/50 (`x2_probes.json`, родитель сверил): split2_s1 (AR) sp/ridge(test50) = **1.89** — специалист хуже ridge вне выборки; split1_s1 (NL) sp/ridge(test50) = 0.18 — преимущество сохраняется. «9/9» нельзя интерпретировать как «specialist-обучение генерализуется лучше OLS». **Поправка v0.4.2 (G53-4, независимый родительский пересчёт `audits/parent_g534_check.json`):** ridge в X2-пробе обучен на самих test-50 примерах — это ещё один oracle-стиль baseline. Честный ridge (train-350 → eval test-50) на AR даёт MSE 0.0719 против 0.0608 у probe-варианта, и **sp/ridge = 1.59 вместо 1.89**; на NL честное отношение **0.113 вместо 0.180**. Три ridge-сценария различаются явно: §4.2 diagnostic ridge (видит все 400 eval-targets), X2-проба (обучен на test-50), §4.5 честный cross-family ridge (train других семейств, 800 примеров). При held-out specialist и train-only conditioning-статистиках sp/ridge = **1.63–2.13** (AR s0–s2, `audits/x2_scripts/x2_heldout.json`).
 
 4. **Урок для P2 (v0.3):** tabular-NO-GO сохраняется против честного baseline (§4.5), но его величина на порядок меньше заявленной. Формулировка «артефакты меняют знак вердикта» заменена на «критерий вердикта меняет знак» (§3.6).
 
 ### 4.5. Честные baselines (v0.3, X2 P0-C)
 
-X2 построил честный cross-family ridge (обучен на A+B → eval на C, без доступа к eval target) и байесовский floor задачи (`audits/x2_scripts/x2_baselines.json`; родитель пересчитал отношения независимо):
+X2 построил честный cross-family ridge (обучен на A+B → eval на C, без доступа к eval target) и два Monte Carlo floor-предиктора (`audits/x2_scripts/x2_baselines.json`; родитель пересчитал отношения независимо). В отличие от oracle, честный ridge не видит целевые ответы C; но он обучен на 800 примерах других семейств против 400 in-sample у specialist — сравнение с specialist не capacity-matched.
 
-| Метрика | Заявлено (oracle-знаменатель) | Честно (v0.3) |
+| Метрика | Заявлено (target-trained ridge) | Честно (v0.3) |
 |---|---|---|
 | eq/ridge, 9 конфигураций | 1.8–305× | **1.01–1.99×** (все 9 > 1) |
-| eq/floor_gC (байесовский предел) | — | 1.35–15.3× |
-| floor_gC сам по себе | — | MASE ≈ 0.93–1.11 (задача почти не решаема лучше naive без знания семейства) |
+| eq/floor_gC (MC-предиктор из истинной формулы C) | — | 1.35–15.3× |
+| eq/floor_gAB (MC-предиктор из известных семейств) | — | см. `x2_baselines.json` |
+| floor_gC сам по себе | — | rel-MSE ≈ 0.93–1.11 (задача почти не решаема лучше naive без знания семейства) |
 
-**Интерпретация:** провал joint-претрейна на tabular реален (все 9 конфигураций хуже честного ridge), но «в 305 раз хуже линейного потолка» — артефакт oracle-знаменателя: ridge, видящий eval target, на AR-сплитах достигает MASE 0.09–0.12, что недостижимо ни для одной модели без утечки. Честный разрыв — до 2×, и байесовский floor задачи сам ≈ 1–2.2 MASE: значительная часть «провала» — нерешаемость задачи без family-знания, а не дефект претрейна.
+**Интерпретация:** провал joint-претрейна на tabular реален (все 9 конфигураций хуже честного ridge), но «в 305 раз хуже линейного потолка» — артефакт target-trained ridge: ridge, видящий все eval-targets, на AR-сплитах достигает rel-MSE 0.09–0.12, что недостижимо ни для одной модели без утечки. Честный разрыв — до 2×, а MC-floor задачи сам ≈ 0.93–1.11 rel-MSE: значительная часть «провала» — нерешаемость задачи без family-знания, а не дефект претрейна.
 
 ### 4.6. Валидация на РЕАЛЬНЫХ табличных данных (v0.4, P2-A, OpenML LODO)
 
 Toy-tabular NO-GO (§4.5) мог быть артефактом синтетического генератора `gen_tabular` (family-specific dynamics на латенте). Чтобы проверить, сохраняется ли провал joint-претрейна на реальных данных, мы провели **P2-A** — leave-one-dataset-out (LODO) на четырёх регрессионных датасетах OpenML (протокол `protocols/p2a_openml_tabular_protocol.md`, заморожен ДО прогона, коммит `19facf1`; $0, локальный MPS, 508.5s).
 
-**Данные:** boston (506×11, MEDV), auto_price (159×14, price), tecator (240×124, fat), strikes (625×6, strike_volume). Отбор a priori по правилу ≥6 numeric feats ∧ ≥150 rows ∧ numeric target (НЕ по исходу); sensory/pollen/cpu/election2000 отброшены. Preprocessing fit на train only: first-16 numeric feats (zero-pad до 16 под `tab_embed`), standardize по train-статистикам, split 70/15/15. Каждый датасет = «family»; joint обучается на трёх других, eval на held-out TEST.
+**Данные:** boston (OpenML 531, 506×11, MEDV), auto_price (195, 159×14, price), tecator (505, 240×124, fat), strikes (549, 625×6, strike_volume). Отбор a priori по правилу ≥6 numeric feats ∧ ≥150 rows ∧ numeric target (НЕ по исходу); sensory/pollen/cpu/election2000 отброшены (правила исключения — в протоколе). Preprocessing fit на train only: first-16 numeric feats (zero-pad до 16 под `tab_embed`), standardize по train-статистикам, split 70/15/15. Каждый датасет = «family»; joint обучается на трёх других, eval на held-out TEST.
 
-**Таблица 6.** rel-MSE (mean over 3 seeds; naive=1; ниже = лучше; **bold = минимум строки**). Источник: `results/p2a/p2a_results.json`, родительский пересчёт `audits/parent_p2a_check.json` (max |Δ|=0.0).
+**Таблица 6.** rel-MSE (mean over 3 seeds; naive=1; ниже = лучше; **bold = минимум строки**; ridge = target-trained ridge). Источник: `results/p2a/p2a_results.json`, родительский пересчёт `audits/parent_p2a_check.json` (max |Δ|=0.0 по сохранённым скалярам; parent-recheck читает сохранённый ridge-скаляр, не переобучает ridge построчно).
 
 | dataset | specialist_C | joint_eq | joint_big | joint_eq_cf | fewshot | ridge |
 |---|---|---|---|---|---|---|
@@ -279,11 +280,11 @@ Toy-tabular NO-GO (§4.5) мог быть артефактом синтетич�
 | tecator | 0.976 | 1.392 | 1.339 | 1.371 | 1.295 | **0.871** |
 | strikes | **0.969** | 1.281 | 1.330 | 1.445 | 1.149 | 0.986 |
 
-**Вердикт: TRANSFER-NOT-REPLICATED.** Три слоя нужно разделять (v0.4.3, Sol6.2/Astra6.2). (а) *Направление (средние по 3 сидам):* `joint_eq` хуже `specialist_C` на **4/4**, хуже честного `ridge` на **4/4**, хуже mean-naive (rel-MSE>1) на всех. (б) *Инференциальный тест на seed-0 строках (paired row-bootstrap, `audits/parent_p2a_check.json`; поле `joint_minus_sp` вычисляется как specialist − joint, поэтому отрицательные значения означают «joint хуже»):* Holm-значимы **3/4** — boston Δ −1.613 CI [−1.865, −1.422]; auto_price Δ −2.403 CI [−4.773, −1.342]; strikes Δ −0.328 CI [−0.845, −0.128]; tecator Δ −0.326 CI [−0.713, +0.293], Holm p ≈ 0.104 — ноль не исключён. (в) *Предрегистрированные гипотезы:* H_transfer (joint<specialist на ≥3/4 со значимым CI) → **0/4 побед**; H_classical (joint<ridge) → **0/4**. fewshot (16 support-строк из целевой таблицы) не спасает. **Pooled-вариант — только описательная чувствительность:** pooling строк всех 3 сидов для tecator (`audits/parent_g534_check.json`, 2000 resamples, seed 20261118) даёт Δ = −0.416, CI [−0.660, −0.106], Holm p = 0.008, но эти 108 записей — те же 36 test-строк, повторённые по сидам; ресэмплинг не сохраняет группировку по строке, поэтому прежняя формулировка «4/4 значимы, вердикт устойчив к единице bootstrap» **снимается как инференциальное утверждение**. Row-clustered bootstrap с совместным переносом всех seed-записей каждой строки не проводился и не заявляется выполненным. Итоговый вердикт опирается на слой (а) 4/4 по направлению + ridge 4/4 + mean-naive, при 0/4 побед по предрегистрации.
+**Вердикт: TRANSFER-NOT-REPLICATED.** Три слоя нужно разделять (v0.4.4, Astra full-review). (а) *Направление (средние по 3 сидам):* `joint_eq` хуже `specialist_C` на **4/4**, хуже target-trained `ridge` на **4/4**, хуже mean-naive (rel-MSE>1) на всех. (б) *Инференциальный тест на seed-0 строках (paired row-bootstrap, `audits/parent_p2a_check.json`; поле `joint_minus_sp` вычисляется как specialist − joint, поэтому отрицательные значения означают «joint хуже»):* Holm-значимы **3/4** — boston Δ −1.613 CI [−1.865, −1.422]; auto_price Δ −2.403 CI [−4.773, −1.342]; strikes Δ −0.328 CI [−0.845, −0.128]; tecator Δ −0.326 CI [−0.713, +0.293], Holm p ≈ 0.104 — ноль не исключён. (в) *Предрегистрированные гипотезы:* H_transfer (joint<specialist на ≥3/4 со значимым CI) → **0/4 побед**; H_classical (joint<ridge) → **0/4**. fewshot (16 support-строк из целевой таблицы) не спасает. **Row-clustered bootstrap по всем 3 сидам (v0.4.4, post hoc, conditional on fitted seeds; `audits/astra_tecator_rowclustered.json`, родительский пересчёт воспроизвёл расчёт критика):** при совместной перевыборке test-строк со всеми их seed-предсказаниями (estimand: Σ(se_sp−se_joint) по сидам / Σ ny; B=2000, seed 20261118) интервал на **tecator включает ноль**: Δ −0.416, CI [−0.765, +0.232]; boston [−1.820, −1.384], auto_price [−6.511, −1.540], strikes [−1.288, −0.156] ноль не включают. Наивный pooled-вариант (108 записей = те же 36 test-строк × 3 сида, `audits/parent_g534_check.json`: Δ −0.416, CI [−0.660, −0.106], Holm p = 0.008) **не сохраняет группировку по строке и снимается как инференциальное утверждение**; прежняя формулировка «4/4 значимы, вердикт устойчив к единице bootstrap» снята. Row-clustered интервалы — post hoc, не предрегистрированные и не simultaneous; они описывают неопределённость на этих таблицах при фиксированных сидах, не на новых таблицах. Итоговый вердикт опирается на слой (а) 4/4 по направлению + ridge 4/4 + mean-naive, при 0/4 побед по предрегистрации.
 
-**Значение для P2.** На этих четырёх реальных датасетах toy-архитектура + LODO с 3 источниками **не даёт ни одной победы над target-trained specialist или честным ridge** (0/4 по обеим предрегистрированным гипотезам) — это не утверждение об отсутствии переносимой репрезентации вообще. Specialist на целевой таблице dramatically лучше там, где задача обучаема (boston 0.14 vs 1.72 — 12×). Synthetic ts/irr GO (scoped) и real-tabular провал получены в экспериментах, различающихся данными, задачей, бюджетом целевых меток и протоколом (LODO vs leave-one-family-out); **модальность сконфундирована со всеми этими факторами и не может быть выделена как причина** (v0.4.3; G0v3 также не проводит cross-modality тест). Честный ridge ≤0.99 на всех 4 (лучше naive), joint >1 — классический baseline не побеждён, согласуется с §4.5. P2-A — отдельный эксперимент на реальных данных, а не буквальная репликация synthetic tabular INCONCLUSIVE (§3.3): вердикты дополняют друг друга, но это не один и тот же тест, повторённый дважды.
+**Значение для P2.** На этих четырёх реальных датасетах toy-архитектура + LODO с 3 источниками **не даёт ни одной победы над target-trained specialist или target-trained ridge** (0/4 по обеим предрегистрированным гипотезам) — это не утверждение об отсутствии переносимой репрезентации вообще. Specialist на целевой таблице dramatically лучше там, где задача обучаема (boston 0.14 vs 1.72 — 12×). Synthetic ts/irr GO (scoped) и real-tabular провал получены в экспериментах, различающихся данными, задачей, бюджетом целевых меток и протоколом (LODO vs leave-one-family-out); **модальность сконфундирована со всеми этими факторами и не может быть выделена как причина** (v0.4.3; G0v3 также не проводит cross-modality тест). Ridge ≤0.99 на всех 4 (лучше naive), joint >1 — классический baseline не побеждён, согласуется с §4.5. P2-A — отдельный эксперимент на реальных данных, а не буквальная репликация synthetic tabular INCONCLUSIVE (§3.3): вердикты дополняют друг друга, но это не один и тот же тест, повторённый дважды.
 
-**Оговорки P2-A.** (1) 4 датасета, 3 обучающих источника на LODO — мало для foundation-переноса; это НЕ опровержение LQM-концепции вообще, а фиксация: текущая toy-архитектура + 3-source LODO не даёт tabular-переноса. (2) n_feat=16 (tecator 124→16 first-schema теряет спектральную информацию). (3) Масштабирование (больше источников, pretrained backbone типа TabPFN) — future work; P2-A тестирует именно нашу toy-архитектуру, не SOTA tabular FM.
+**Оговорки P2-A.** (1) 4 датасета, 3 обучающих источника на LODO — мало для foundation-переноса; это НЕ опровержение LQM-концепции вообще, а фиксация: текущая toy-архитектура + 3-source LODO не даёт tabular-переноса. (2) n_feat=16 (tecator 124→16 first-schema теряет спектральную информацию). (3) Масштабирование (больше источников, pretrained backbone типа TabPFN) — future work; P2-A тестирует именно нашу toy-архитектуру, не SOTA tabular FM. (4) **Ridge в Таблице 6 — target-trained** (обучен на целевых ответах), не честный cross-family baseline; «joint хуже ridge 4/4» — сравнение с диагностическим fit, а не с честной линейной моделью. Честный cross-family ridge для P2-A не строился. (5) Row-clustered интервалы (§4.6) — post hoc, conditional on fitted seeds; tecator-интервал включает ноль, поэтому значимость на tecator не заявляется ни в одном варианте агрегации.
 
 ---
 
@@ -305,17 +306,17 @@ Toy-tabular NO-GO (§4.5) мог быть артефактом синтетич�
 
 2. **Синтетические семейства.** AR/NL/SW — три toy-семейства с известной структурой. «Близость» SW/AR vs «далёкость» NL может быть артефактом выбора именно этих трёх семейств, а не общим свойством.
 
-3. **Метрика MASE.** Знаменатель (naive-forecast) может вводить в заблуждение для tabular (низкий знаменатель раздувает ratio) — см. §4. Даже с поправкой на abs MSE tabular-NO-GO сохраняется.
+3. **Метрика rel-MSE (поле JSON `mase`).** Знаменатель (naive-forecast) может раздувать абсолютные уровни для tabular — см. §4; в eq/sp он сокращается внутри сида. Даже с поправкой на abs MSE tabular-провал сохраняется.
 
-4. **Ridge-oracle — не честный baseline.** Видит eval target; это нижняя граница линейного класса, а не достижимый на train baseline. Честный cross-family ridge добавлен в v0.3 (§4.5): разрыв joint_eq сужается с «1.8–305×» до 1.01–1.99×.
+4. **Ridge-oracle — диагностический fit, не честный baseline и не нижняя граница.** Обучен на eval-targets; это diagnostic fit к оценённым ответам, а не достижимый на train baseline и не нижняя граница линейного класса. Честный cross-family ridge добавлен в v0.3 (§4.5): разрыв joint_eq сужается с «1.8–305×» до 1.01–1.99×.
 
 5. **specialist_C — in-sample ceiling.** Обучен и оценен на одних 400 примерах; честный сплит 350/50 на AR даёт sp/ridge 1.59 против честного ridge-on-train350 (1.89 в X2-пробе — ridge обучен на test-50; §4.4, v0.4.2). Полный re-run G0v3 с честным specialist-сплитом не проведён (future work).
 
-6. **NL-провал частично объясняется DGP.** Absorbing-state клип −5 (≈45% таргетов) + отсутствие нормализации входов; RevIN-проба **завершена на 4 сидах** (снижение MASE 3.1–27.6×, но >1 на всех; §3.7 п.2). lr-sweep ts (seed1): 3e-4→21.46, 1e-3→38.06, 3e-3→129.63, epochs120→50.83 — выше lr / дольше обучение = хуже; **недообучение не воспроизводится как объяснение в проверенных точках (lr 3e-4…3e-3, epochs 40/120, один сид)** — скан односидовый, более широкие утверждения данными не поддержаны (v0.4.2, G53-4). «Фундаментальный предел» — сильная формулировка, не доказанная текущим дизайном; нормализация смягчает, но не устраняет провал.
+6. **NL-провал частично объясняется DGP.** Absorbing-state клип −5 (≈45% таргетов) + отсутствие нормализации входов; RevIN-проба **завершена на 4 сидах** (снижение rel-MSE 3.1–27.6×, но >1 на всех; §3.7 п.2). lr-sweep ts (seed1): 3e-4→21.46, 1e-3→38.06, 3e-3→129.63, epochs120→50.83 — выше lr / дольше обучение = хуже; **недообучение не воспроизводится как объяснение в проверенных точках (lr 3e-4…3e-3, epochs 40/120, один сид)** — скан односидовый, более широкие утверждения данными не поддержаны (v0.4.2, G53-4). «Фундаментальный предел» — сильная формулировка, не доказанная текущим дизайном; нормализация смягчает, но не устраняет провал.
 
 7. **Train-mean-proxy — proxy, не реальные train-данные.** Другая выборка того же семейства (seed+7777); C не входил в train G0v3, поэтому реальный train-mean для C не существует.
 
-8. **Абс. MSE восстановлены из MASE × регенерированный naive_mse.** Совпадение seed-логики с `train_g0v3.py` проверено по коду (`data_seed = seed * 100 + gidx`), но не по весам моделей (веса не сохранялись). X2 независимо подтвердил регенерацию: naive_mse_regen_maxdiff = 0.0.
+8. **Абс. MSE восстановлены из rel-MSE × регенерированный naive_mse.** Совпадение seed-логики с `train_g0v3.py` проверено по коду (`data_seed = seed * 100 + gidx`), но не по весам моделей (веса не сохранялись). X2 независимо подтвердил регенерацию: naive_mse_regen_maxdiff = 0.0.
 
 9. **Бюджет $0, локально MPS.** Все прогоны — на одном MacBook Air M5; результаты детерминированы (фиксированные seeds), но аппаратная воспроизводимость не гарантирована.
 
@@ -406,7 +407,7 @@ make reproduce p2_check   # или python3 src/p2_run_check.py
 
 **Подтверждено без изменений:** Tables 1–3 (все arms × все сплиты, бит-в-бит из g0v3.json), eq/sp mean-of-ratios (1.06/39.86/1.16 ts; 1.09/26.35/1.19 irr; 483.57/38.55/323.69 tab), fs_imp (0.004/0.033/0.003 ts; 0.013/−0.018/0.004 irr), Table 4 (все 9 строк abs MSE/ridge/eq/ridge/sp/ridge), вердикты g0v3 (scoped GO ts/irr, INCONCLUSIVE tabular) и p2_tabular (INCONCLUSIVE, artifact_confirmed 0/3, refuted 1/3).
 
-**Исправлено в v0.2:** «7/9» → 9/9 (in-sample, см. v0.3); диапазон tabular ratio 38.55–483.57; «Лоренц» → tanh-квадратичная динамика; Δ MASE ≤1.03 (NL) / ≤1.86 (все 9); определение mean-of-ratios (§3.3).
+**Исправлено в v0.2:** «7/9» → 9/9 (in-sample, см. v0.3); диапазон tabular ratio 38.55–483.57; «Лоренц» → tanh-квадратичная динамика; Δ rel-MSE ≤1.03 (NL) / ≤1.86 (все 9); определение mean-of-ratios (§3.3).
 
 ### Ревизия v0.3 (после адверсариальной препроверки X2, glm-5.3)
 
@@ -420,3 +421,17 @@ make reproduce p2_check   # или python3 src/p2_run_check.py
 **Формальные вердикты по протоколам не изменены** (дети не вправе их менять): G0v3 scoped GO (ts/irr) / INCONCLUSIVE (tabular); p2_tabular INCONCLUSIVE. Изменены причинная атрибуция sign flip, статус baselines и сила формулировок — в сторону ужесточения.
 
 СТАТУС: ЗАВЕРШЁН (ревизия родителя v0.3, 2026-11-18)
+
+### Ревизия v0.4.4 (2026-11-20, волна Astra full-review `deleg_e338ad8d`, отчёт `review/ASTRA-P2.md`)
+
+Правки после независимого родительского пересчёта (`planning/ASTRA-arbitration.md`):
+1. Заголовок сужен до toy-масштаба и смены критерия решения; «fundamental question / universality» убраны из abstract/intro.
+2. Метрика единообразно **rel-MSE** (поле JSON `mase` сохранено как имя поля); capacity matching описан как aggregate (2S/4S), не per-family.
+3. Hold-out семейства across modalities явно; cross-modality теста нет; fewshot >20% блокирует NO-GO-ветку, но не GO-критерий.
+4. ridge-oracle — диагностический fit на eval-targets, не нижняя граница линейного класса; единицы AR oracle добавлены (ridge_oracle/naive = 0.0085/0.0139/0.0100, `audits/parent_astra_p2_check.json`) — 305× есть эффект знаменателя.
+5. P2-A: ridge в Таблице 6 — target-trained; row-clustered bootstrap по 3 сидам выполнен (`audits/astra_tecator_rowclustered.json`, родитель воспроизвёл расчёт критика): tecator Δ −0.416 CI [−0.765, +0.232] включает ноль; наивный pooled [−0.660, −0.106] снят как инференциальное утверждение; «4/4 значимы» снято.
+6. RevIN-проба завершена на 4 сидах (снижение rel-MSE 3.1–27.6×, остаток >1 на всех); формулировки «недообучение исключено» ограничены проверенными точками.
+
+**Формальные вердикты не изменены:** G0v3 scoped GO (ts/irr) / INCONCLUSIVE (tabular); p2_tabular INCONCLUSIVE; P2-A TRANSFER-NOT-REPLICATED.
+
+СТАТУС: ЗАВЕРШЁН (ревизия родителя v0.4.4, 2026-11-20)

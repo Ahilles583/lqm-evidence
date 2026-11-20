@@ -1,0 +1,12 @@
+{
+  "source": "results/p2/p2_tabular.json (ridge_oracle_mse / naive_mse_evalmean, AR split2 = NL-SW-AR)",
+  "parent_recompute": "scratch/astra_p2check2.txt (2026-11-20, parent)",
+  "ar_oracle_over_naive": {
+    "split2_NL-SW-AR_s0": 0.0085,
+    "split2_NL-SW-AR_s1": 0.0139,
+    "split2_NL-SW-AR_s2": 0.0100
+  },
+  "interpretation": "AR targets almost perfectly linearly predictable; ridge-oracle MSE ~0.085 vs naive_mse 10.03 on s0; ratios eq/ridge up to 305x are denominator effects, not model gaps",
+  "joint_eq_ratio_to_ridge": {"n": 9, "min": 1.813, "max": 306.0},
+  "honest_cross_family_ridge_range": "1.01-1.99x (audits/x2_scripts/x2_baselines.json, parent-rederived)"
+}
