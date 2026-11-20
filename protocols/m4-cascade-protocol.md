@@ -38,6 +38,14 @@ Eval 300 задач/сид делятся **по задачам** (seed 20261120
 
 Первые 60 test-задач (по hash seed+idx): явный live-запуск только купленных тулов через `execute_tool`, сверка correctness и cost с replay. Детерминированные тулы → tolerance 1e-6; иначе freeze stochastic seeds. Parity fail → INVALID.
 
+## Output rule после покупки (уточнение до вычислений, deviation D-M4-1)
+
+После покупки тула t выбор между {core_icl, t} делается по **predicted correctness головы** (отдельные строки use_core / use_t с теми же features + V-слоты bought tool), НЕ по realized eval corr и НЕ по v_ref-эвристике. Правило идентично для v_cascade и vf_cascade (отличие только в V-слотах). Train-таргет для buy-действия = max(net gain use_core, net gain use_t) с full-info corr (легально на train). Это устраняет oracle-leak в output selection и делает contrast чистым.
+
+## Бюджет (уточнение до вычислений, deviation D-M4-2)
+
+B_PRIMARY — **полный** cost cap на задачу. probe(1) + cheapest tool knn/ridge(2) + scoring(0.12) = **3.12**. Исходные 2.12 делали ни одну покупку feasible (вырождение в probe_only); исправлено на 3.12 до просмотра test-метрик. Frontier B ∈ {1.5, 3.12, 6, 9} покрывает stop-only / cheapest / mid / all-feasible.
+
 ## Стоимость и stops
 
 CPU/MPS, ≤2 h wall hard stop, RSS >10 GB → INCOMPLETE. Replay из g8_preds (без новых сборов). Parity ≤120 solver calls. $0 API.

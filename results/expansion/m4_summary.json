@@ -1,0 +1,18 @@
+{
+ "protocol": "m4-cascade-protocol.md@52326ca+D-M4-1",
+ "pooled_delta_v_vs_vf": 0.001358767921716908,
+ "ci_lo": -0.006332233226997497,
+ "ci_hi": 0.008734253717621154,
+ "pooled_delta_v_vs_probe": 0.04936103530586017,
+ "ci_probe": [
+  0.03559288299795965,
+  0.06451328264799497
+ ],
+ "mean_cost_v": 1.499377777777778,
+ "budget": 3.12,
+ "threshold": 0.02,
+ "verdict": "M4-REDUNDANT",
+ "n_seeds": 3,
+ "wall_s": 4.4,
+ "peak_rss_mb": 587.5
+}
