@@ -1,0 +1,62 @@
+{
+ "protocol": "m1-dev-gate-protocol.md",
+ "per_dataset": {
+  "tourism_monthly": {
+   "headroom_norm_mean": 0.13213131305726747,
+   "mse_fixed_mean": 599458.6643399668,
+   "mse_oracle_mean": 520251.40389717126,
+   "mse_raw_proxy_mean": 623509.8145419083,
+   "mse_scaled_proxy_mean": 623509.8145419083,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  },
+  "hospital": {
+   "headroom_norm_mean": 0.0268867209698939,
+   "mse_fixed_mean": 843.9588051676034,
+   "mse_oracle_mean": 821.2675202629769,
+   "mse_raw_proxy_mean": 1023.6988466263323,
+   "mse_scaled_proxy_mean": 1023.6988466263323,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  },
+  "fred_md": {
+   "headroom_norm_mean": 0.9511797919517206,
+   "mse_fixed_mean": 47907481551.28665,
+   "mse_oracle_mean": 2338853216.40291,
+   "mse_raw_proxy_mean": 5251532333.467669,
+   "mse_scaled_proxy_mean": 5251532333.467669,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  },
+  "nn5_daily": {
+   "headroom_norm_mean": 0.1418265541077479,
+   "mse_fixed_mean": 67.49168599758957,
+   "mse_oracle_mean": 57.9195727416293,
+   "mse_raw_proxy_mean": 70.6737736926079,
+   "mse_scaled_proxy_mean": 70.6737736926079,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  },
+  "cif_2016": {
+   "headroom_norm_mean": 0.1904965459789303,
+   "mse_fixed_mean": 35085539017.510376,
+   "mse_oracle_mean": 28401865020.865654,
+   "mse_raw_proxy_mean": 28483935384.159035,
+   "mse_scaled_proxy_mean": 28483935384.159035,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  },
+  "m3_monthly": {
+   "headroom_norm_mean": 0.12475307431906957,
+   "mse_fixed_mean": 3948677.7667431175,
+   "mse_oracle_mean": 3456068.0758465556,
+   "mse_raw_proxy_mean": 4111204.197486633,
+   "mse_scaled_proxy_mean": 4111204.197486633,
+   "changed_frac_mean": 0.0,
+   "n_seeds": 5
+  }
+ },
+ "median_headroom_norm": 0.13697893358250768,
+ "gate": "GATE-PASS",
+ "note": "proxy comparisons descriptive only; weak continuity proxy, not a real verifier"
+}

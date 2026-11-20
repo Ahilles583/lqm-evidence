@@ -26,13 +26,14 @@ for ds, d in P["datasets"].items():
         dev, ev = wins[:cut], wins[cut:]
         # per-window arrays
         def mats(ws):
-            Y = np.array([w["y"] for w in ws])
-            PR = np.array([[w["preds"][t] for t in TOOLS] for w in ws])  # (n,T,H)
-            CTX = np.array([w["ctx"] for w in ws])
-            FAIL = np.array([[w["fail"][t] for t in TOOLS] for w in ws])
-            return Y, PR, CTX, FAIL
-        Yd, PRd, CTXd, Fd = mats(dev)
-        Ye, PRe, CTXe, Fe = mats(ev)
+            ok = [w for w in ws if len(w["ctx"]) == 48 and len(w["y"]) == 12
+                  and all(len(w["preds"][t]) == 12 for t in TOOLS)]
+            Y = np.array([w["y"] for w in ok])
+            PR = np.array([[w["preds"][t] for t in TOOLS] for w in ok])  # (n,T,H)
+            FAIL = np.array([[w["fail"][t] for t in TOOLS] for w in ok])
+            return ok, Y, PR, FAIL
+        dev, Yd, PRd, Fd = mats(dev)
+        ev, Ye, PRe, Fe = mats(ev)
         err_d = ((PRd - Yd[:, None, :]) ** 2).mean(2)  # (n,T)
         err_e = ((PRe - Ye[:, None, :]) ** 2).mean(2)
         err_d[Fd] = np.inf
