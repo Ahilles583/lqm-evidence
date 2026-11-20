@@ -1,0 +1,21 @@
+{
+ "protocol": "m1-full-protocol.md@81c9e24",
+ "primary_delta": -3058.022361137146,
+ "ci_lo": -7934.850718647035,
+ "ci_hi": -108.19549657586407,
+ "ci_note": "dataset-cluster bootstrap (6 clusters) over seed-mean series-clustered deltas; conservative",
+ "per_dataset_delta": {
+  "tourism_monthly": -14663.688465862206,
+  "hospital": -3041.1678471310197,
+  "fred_md": -62.83205924672201,
+  "nn5_daily": -2.9475628127655673,
+  "cif_2016": -573.9235043518081,
+  "m3_monthly": -3.5747274183575697
+ },
+ "n_datasets_positive": 0,
+ "n_datasets_ge_003": 0,
+ "placebo_mean_delta": -16614519.808305135,
+ "verdict": "M1-NEGATIVE",
+ "wall_s": 26.7,
+ "peak_rss_mb": 202.0
+}
