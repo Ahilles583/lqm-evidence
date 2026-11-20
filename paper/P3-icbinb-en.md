@@ -1,6 +1,6 @@
 # When Verification Does Not Pay — Verifier Predictiveness ≠ Routing Utility (in the Tested Conversion Channels)
 
-> ICBINB-format English version (4 pp.) derived from P3-draft.md v0.4 (Russian source of record); prepared 2026-11-20; **v0.4.1 (2026-11-20): OpenAI Sol6.2/Astra6.2 adversarial + counter-review wave (review/SOL62-P3-adversarial.md, review/SOL62-P3-counter.md; parent-verified) — CI estimands relabeled, MDE formula corrected, learned-vs-null "within noise" removed, V-router economics restated (both costs, no dominance claim), causal "collapse"/"86% explained" softened to observations, criterion reframed as checklist; verdict P3-INCONCLUSIVE unchanged**; target ICBINB @ ICLR 2027 (CFP expected Nov–Dec 2026, unverified).
+> ICBINB-format English version derived from P3-draft.md v0.4.1 (Russian source of record); prepared 2026-11-20. **v0.4.1: OpenAI Sol6.2/Astra6.2 adversarial + counter-review wave (review/SOL62-P3-adversarial.md, review/SOL62-P3-counter.md; parent-verified) — CI estimands relabeled, MDE formula corrected, learned-vs-null "within noise" removed, V-router economics restated (both costs, no dominance claim), causal "collapse"/"86% explained" softened to observations, criterion reframed as checklist; verdict P3-INCONCLUSIVE unchanged.** Page-limit compliance to be checked against the official ICBINB template before submission.
 
 ## Abstract
 
