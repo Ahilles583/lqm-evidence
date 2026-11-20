@@ -1,0 +1,21 @@
+{
+ "protocol": "m1-v2-protocol.md@e5db09a",
+ "primary_logratio": 0.0,
+ "ci_lo": 0.0,
+ "ci_hi": 0.0,
+ "ci_note": "dataset-cluster bootstrap (6 clusters) over seed-mean series-clustered log-ratios",
+ "per_dataset_logratio": {
+  "tourism_monthly": 0.0,
+  "hospital": 0.0,
+  "fred_md": 0.0,
+  "nn5_daily": 0.0,
+  "cif_2016": 0.0,
+  "m3_monthly": 0.0
+ },
+ "threshold": 0.02955880224154443,
+ "n_datasets_ge_thr": 0,
+ "placebo_mean_logratio": -4.267122439593556,
+ "verdict": "M1V2-INCONCLUSIVE",
+ "wall_s": 29.9,
+ "peak_rss_mb": 193.4
+}
