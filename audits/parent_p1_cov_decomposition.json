@@ -1,0 +1,120 @@
+{
+ "note": "two-term covariance decomposition of clipped pooled sign; parent own impl",
+ "formula": "Cov = wf*wn*(mVn-mVf)*(mCn-mCf) + wf*Cov_f + wn*Cov_n",
+ "results": {
+  "D1": {
+   "seed0": {
+    "between": 0.004038537615546604,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.01211395892615586,
+    "within_total": -0.01211395892615586,
+    "total_cov": -0.008075421310609256,
+    "additivity_err": 0.0,
+    "w_floored": 0.2981132075471698,
+    "gap_V_n_minus_f": 0.12367292772560234,
+    "gap_C_n_minus_f": 0.15606344974646316
+   },
+   "seed1": {
+    "between": 0.001192486146748709,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.0169042483651291,
+    "within_total": -0.0169042483651291,
+    "total_cov": -0.015711762218380398,
+    "additivity_err": 6.938893903907228e-18,
+    "w_floored": 0.26037735849056604,
+    "gap_V_n_minus_f": 0.03241459627329191,
+    "gap_C_n_minus_f": 0.1910290040614272
+   },
+   "seed2": {
+    "between": 0.00021559682472765596,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.015463526848172876,
+    "within_total": -0.015463526848172876,
+    "total_cov": -0.015247930023445223,
+    "additivity_err": 3.469446951953614e-18,
+    "w_floored": 0.2188679245283019,
+    "gap_V_n_minus_f": 0.0065175745460602785,
+    "gap_C_n_minus_f": 0.1934860960575041
+   },
+   "seed3": {
+    "between": 0.002182462489473792,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.014921723261091117,
+    "within_total": -0.014921723261091117,
+    "total_cov": -0.01273926077161733,
+    "additivity_err": 5.204170427930421e-18,
+    "w_floored": 0.27547169811320754,
+    "gap_V_n_minus_f": 0.05263627283105021,
+    "gap_C_n_minus_f": 0.20774439623625493
+   },
+   "seed4": {
+    "between": -0.0028497191131144056,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.01794143174236615,
+    "within_total": -0.01794143174236615,
+    "total_cov": -0.020791150855480556,
+    "additivity_err": 0.0,
+    "w_floored": 0.25660377358490566,
+    "gap_V_n_minus_f": -0.0640396386981188,
+    "gap_C_n_minus_f": 0.233275855711449
+   }
+  },
+  "D2": {
+   "seed0": {
+    "between": -0.0015606934711551708,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.01851804850980704,
+    "within_total": -0.01851804850980704,
+    "total_cov": -0.020078741980962208,
+    "additivity_err": 3.469446951953614e-18,
+    "w_floored": 0.34555555555555556,
+    "gap_V_n_minus_f": -0.020966923064325016,
+    "gap_C_n_minus_f": 0.32914877799247294
+   },
+   "seed1": {
+    "between": 0.0002953174947040875,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.01980122724209159,
+    "within_total": -0.01980122724209159,
+    "total_cov": -0.01950590974738752,
+    "additivity_err": 1.3877787807814457e-17,
+    "w_floored": 0.33666666666666667,
+    "gap_V_n_minus_f": 0.004267210640662156,
+    "gap_C_n_minus_f": 0.30989398977886423
+   },
+   "seed2": {
+    "between": -0.001180823695472344,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.017446798375888313,
+    "within_total": -0.017446798375888313,
+    "total_cov": -0.01862762207136065,
+    "additivity_err": 6.938893903907228e-18,
+    "w_floored": 0.38,
+    "gap_V_n_minus_f": -0.015789473684210575,
+    "gap_C_n_minus_f": 0.31742572458933876
+   },
+   "seed3": {
+    "between": -0.004069003997471007,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.02302297500198413,
+    "within_total": -0.02302297500198413,
+    "total_cov": -0.027091978999455146,
+    "additivity_err": 1.0408340855860843e-17,
+    "w_floored": 0.35,
+    "gap_V_n_minus_f": -0.05663003663003663,
+    "gap_C_n_minus_f": 0.31583472166657234
+   },
+   "seed4": {
+    "between": -0.0005260802873084063,
+    "within_floored_w": 0.0,
+    "within_nonfloored_w": -0.018026158406249812,
+    "within_total": -0.018026158406249812,
+    "total_cov": -0.01855223869355823,
+    "additivity_err": 1.0408340855860843e-17,
+    "w_floored": 0.39444444444444443,
+    "gap_V_n_minus_f": -0.006902700607313461,
+    "gap_C_n_minus_f": 0.31907527721439016
+   }
+  }
+ }
+}

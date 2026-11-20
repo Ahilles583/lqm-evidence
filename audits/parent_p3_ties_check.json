@@ -1,0 +1,32 @@
+{
+ "per_seed": {
+  "seed0": {
+   "n_tasks": 300,
+   "frac_tasks_with_tied_best": 0.016666666666666666,
+   "frac_best_strict_first_argmax": 0.5533333333333333,
+   "frac_best_tie_aware": 0.5666666666666667,
+   "delta": 0.013333333333333308
+  },
+  "seed1": {
+   "n_tasks": 300,
+   "frac_tasks_with_tied_best": 0.0033333333333333335,
+   "frac_best_strict_first_argmax": 0.5733333333333334,
+   "frac_best_tie_aware": 0.5733333333333334,
+   "delta": 0.0
+  },
+  "seed2": {
+   "n_tasks": 300,
+   "frac_tasks_with_tied_best": 0.0033333333333333335,
+   "frac_best_strict_first_argmax": 0.5866666666666667,
+   "frac_best_tie_aware": 0.59,
+   "delta": 0.0033333333333332993
+  }
+ },
+ "aggregate": {
+  "frac_tasks_with_tied_best": 0.007777777777777778,
+  "frac_best_strict_first_argmax": 0.5711111111111111,
+  "frac_best_tie_aware": 0.5766666666666667,
+  "delta": 0.005555555555555536
+ },
+ "source": "results/gates/g8_preds.json; strict rule src/p3_diagnostic_within_task.py:37 and audits/x3_scripts/x3_probes.py:162"
+}
