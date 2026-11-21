@@ -11,10 +11,10 @@
 ```bash
 cd ~/lqm-evidence
 DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib \
-  /Users/sergeiklishin/lqm-prototype/.venv/bin/python paper/latex/build_p1_latex.py
+  /Users/sergeiklishin/lqm-prototype/.venv/bin/python paper/latex/build_latex.py all
 cd paper/latex/p1 && tectonic main.tex
 ```
-Конвертер идемпотентен: читает `paper/P1-draft.md`, strips HTML-комментарии/Status-footer, pandoc → LaTeX, чинит `\tightlist`, longtable-преамбулу (booktabs/longtable/array/calc/graphicx), Unicode → math-команды (−, Δ, ≥, ≤, ≈, ×, →, ±, ∈, ⇒, x̄ → \bar{x} и др.).
+Конвертер идемпотентен (`build_latex.py [p1|p2|all]`): читает markdown-черновик, strips HTML-комментарии/Status-footer, pandoc → LaTeX, чинит `\tightlist`, longtable-преамбулу (booktabs/longtable/array/calc/graphicx), Unicode → math-команды (−, Δ, ≥, ≤, ≈, ×, →, ±, ∈, ⇒, x̄ → \bar{x} и др.).
 
 ### Остаточные задачи до сабмита (не skeleton)
 1. Библиография: собрать `p1.bib` из текстовых ссылок (arXiv ID верифицировать по одному).
@@ -24,8 +24,11 @@ cd paper/latex/p1 && tectonic main.tex
 5. Авторский блок, acknowledgements, ethics statement (TMLR требует).
 6. PDF version warning (1.7 vs 1.5) — cairosvg; для arXiv не критично, при финале переконвертировать.
 
-## P2 — TODO
-Аналогичный конвертер по `paper/P2-draft-en.md` (TMLR). Структура проще (54k chars).
+## P2 — ГОТОВ (skeleton)
+- `p2/main.tex` — TMLR + тело из `paper/P2-draft-en.md` v0.4.4 (version-banner blockquotes вырезаны).
+- `p2/main.pdf` — **компилируется: 12 страниц, 0 errors, 0 missing characters** (2026-11-21).
+- Фигур нет (табличный документ). Авторский блок — placeholder; `p2.bib` — placeholder.
+- Код-блоки (make reproduce и т.п.) рендерятся как verbatim в shaded-рамке (pandoc highlighting tokens определены no-op).
 
 ## P3 — TODO
 Шаблон ICBINB уточняется (год/воркшоп — вопрос пользователю); пока не начат.
