@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build TMLR LaTeX skeletons from P1/P2 markdown drafts.
+"""Build LaTeX skeletons from P1/P2 (TMLR) and P3 (ICLR/ICBINB) markdown drafts.
 
-Usage: DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python paper/latex/build_latex.py [p1|p2|all]
+Usage: DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python paper/latex/build_latex.py [p1|p2|p3|all]
 Steps: strip HTML comments / version-banner blockquotes / Status footer,
-pandoc -> LaTeX body, Unicode/compat fixes, wrap in official TMLR template.
+pandoc -> LaTeX body, Unicode/compat fixes, wrap in official template.
 Author block intentionally LEFT AS PLACEHOLDER (user decision).
+P3 uses the ICBINB@ICLR 2026 style (series baseline; swap to iclr2027 style
+when the 2027 CFP is published) in double-blind submission mode.
 """
 import re, subprocess, pathlib, sys
 
@@ -13,8 +15,9 @@ PAPER = ROOT / "paper"
 LATEX = ROOT / "paper" / "latex"
 
 PAPERS = {
-    "p1": {"src": "P1-draft.md", "figures": True},
-    "p2": {"src": "P2-draft-en.md", "figures": False},
+    "p1": {"src": "P1-draft.md", "figures": True, "style": "tmlr"},
+    "p2": {"src": "P2-draft-en.md", "figures": False, "style": "tmlr"},
+    "p3": {"src": "P3-icbinb-en.md", "figures": False, "style": "iclr"},
 }
 
 FIGMAP = {
@@ -31,6 +34,9 @@ UNICODE = (("−", "$-$"), ("Δ", "$\\Delta$"), ("≥", "$\\geq$"), ("≤", "$\\
            ("≈", "$\\approx$"), ("×", "$\\times$"), ("→", "$\\to$"), ("±", "$\\pm$"),
            ("∈", "$\\in$"), ("∧", "$\\wedge$"), ("≠", "$\\neq$"),
            ("σ", "$\\sigma$"), ("λ", "$\\lambda$"), ("ρ", "$\\rho$"), ("τ", "$\\tau$"),
+           ("δ", "$\\delta$"), ("η", "$\\eta$"), ("ζ", "$\\zeta$"), ("κ", "$\\kappa$"),
+           ("ξ", "$\\xi$"), ("χ", "$\\chi$"), ("ψ", "$\\psi$"), ("Λ", "$\\Lambda$"),
+           ("Σ", "$\\Sigma$"), ("Π", "$\\Pi$"), ("Γ", "$\\Gamma$"), ("Θ", "$\\Theta$"),
            ("–", "--"), ("—", "---"), ("“", "``"), ("”", "''"), ("’", "'"), ("‘", "`"),
            ("°", "$^\\circ$"), ("µ", "$\\mu$"), ("·", "$\\cdot$"), ("∑", "$\\sum$"),
            ("∣", "$|$"), ("√", "$\\sqrt{}$"), ("∞", "$\\infty$"), ("⇒", "$\\Rightarrow$"),
@@ -71,6 +77,42 @@ COMPAT = ("\\usepackage{booktabs}\n\\usepackage{longtable}\n\\usepackage{array}\
           "\\providecommand{\\WarningTok}[1]{#1}\n")
 
 
+def build_iclr(key, out, title, b):
+    """Wrap body in the ICBINB@ICLR 2026 style, double-blind submission mode.
+
+    The style prints 'Anonymous authors / Paper under double-blind review'
+    automatically while \\iclrfinalcopy stays commented out; no author block
+    is emitted at all. Header text still says ICLR 2026 (series baseline);
+    update when the ICLR 2027 workshop CFP/style is published.
+    """
+    style_dir = ROOT / "planning" / "icbinb" / "iclr2026-style"
+    # abstract environment: pull the markdown Abstract section into \begin{abstract}
+    m = re.search(r"\\section\{Abstract\}\n(.*?)(?=\\section\{)", b, flags=re.S)
+    abstract = m.group(1).strip() if m else ""
+    if m:
+        b = b[:m.start()] + b[m.end():]
+    head = (
+        "\\documentclass{article}\n"
+        "\\usepackage{iclr2026_conference,times}\n"
+        "\\input{math_commands.tex}\n"
+        "\\usepackage{hyperref}\n\\usepackage{url}\n"
+        "% DOUBLE-BLIND: \\iclrfinalcopy intentionally commented out (submission mode)\n"
+        "%\\iclrfinalcopy\n"
+        "\\title{" + title.replace("&", "\\&") + "}\n"
+        "% AUTHOR BLOCK: none — style renders 'Anonymous authors' in submission mode\n"
+        "\n% --- pandoc compatibility ---\n" + COMPAT
+    )
+    main_tex = (head + "\\begin{document}\n\n\\maketitle\n\n"
+                "\\begin{abstract}\n" + abstract + "\n\\end{abstract}\n\n" + b +
+                f"\n\n\\bibliographystyle{{iclr2026_conference}}\n\\bibliography{{{key}}}\n\n\\end{{document}}\n")
+    (out / "main.tex").write_text(main_tex)
+    for f in ("iclr2026_conference.sty", "iclr2026_conference.bst",
+              "fancyhdr.sty", "math_commands.tex", "natbib.sty"):
+        subprocess.run(["cp", str(style_dir / f), str(out / f)], check=True)
+    (out / f"{key}.bib").write_text("% placeholder — references to be converted from markdown citations\n")
+    print(f"SKELETON OK [{key}]:", out / "main.tex", len(main_tex), "chars")
+
+
 def build(key):
     cfg = PAPERS[key]
     out = LATEX / key
@@ -80,6 +122,8 @@ def build(key):
     t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     m = re.search(r"^# (.+)$", t, flags=re.M)
     title = m.group(1).strip()
+    for ch, cmd in UNICODE:
+        title = title.replace(ch, cmd)
     rest = t[m.end():]
     rest = re.sub(r"^(?:\s*\n)*((?:^>.*\n?)+)", "", rest, flags=re.M)
     rest = re.sub(r"^\*\*Target:\*\*.*\n", "", rest, flags=re.M)
@@ -108,6 +152,9 @@ def build(key):
                           f"\\caption{{{cap}}}\n\\label{{{lab}}}\n\\end{{figure}}\n")
         b += "\n\n% --- Figure floats (skeleton: placement to be refined) ---\n" + "\n".join(floats)
     body.write_text(b)
+    if cfg["style"] == "iclr":
+        build_iclr(key, out, title, b)
+        return
     tmpl = (LATEX / "tmlr-style-file-main" / "main.tex").read_text()
     head = tmpl.split("\\begin{document}")[0]
     head = re.sub(r"\\title\{.*?\}\n", lambda m: "\\title{" + title.replace("&", "\\&") + "}\n", head, flags=re.S)

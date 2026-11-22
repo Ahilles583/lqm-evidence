@@ -14,7 +14,7 @@
 
 - Общий («не-био») ICBINB на NeurIPS 2026 **не проводится**: в расписании NeurIPS 2026 единственный ICBINB — биологический [15]; серия: NeurIPS 2020–2023 → ICLR 2025 → ICLR 2026 [14].
 - ICBINB-BIO тематически **не подходит** P3 (наш P3 — синтетические regression-задачи, не biology) и приём закрыт.
-- Следующее вероятное окно: **ICBINB@ICLR 2027** (workshops 29–30.04.2027, ICLR 2027 Dates, iclr.cc — место/даты TBA). Call for workshops ещё не опубликован; дедлайн воркшоп-статей обычно ~февраль. **Требует мониторинга.**
+- Следующее вероятное окно: **ICBINB@ICLR 2027** (workshops 29–30.04.2027, San Francisco). Call for Workshops **опубликован** [16]: acceptance notification воркшопов **29.11.2026**, рекомендованный авторский дедлайн **01.02.2027**. Авторский CFP ICBINB 2027 — после acceptance. **Мониторить 29.11.2026.**
 
 ## ICBINB@ICLR 2026 — правила (эталон формата серии) [12]
 
@@ -44,7 +44,37 @@
 2. Текущий EN P3 (2664 слова ≈ 5–6 стр. в ICLR-шаблоне) укладывается в **full ≤8 стр.**; tiny ≤4 стр. потребовал бы сокращения.
 3. LaTeX-скелет P3 делать в **ICLR-шаблоне** (не TMLR): `iclr2026_conference.sty` как база; при выходе CFP 2027 — заменить на iclr2027 style.
 4. До сабмита добавить: LLM-disclosure paragraph (у нас LLM использовались для ревью/арбитража — раскрыть честно), анонимизированные code/data-ссылки (Zenodo anonymous view / anonymous.4open.science), ethics/reproducibility statements.
-5. Альтернативы, если не ждать ICLR 2027: TMLR (rolling, как P1/P2) или NeurIPS 2026 workshops с открытым поздним приёмом — **не проверялись**, отдельная задача.
+5. Альтернативы проверены (см. раздел «Разведка альтернатив» ниже): **открытых тематических окон на 21.11.2026 нет**. Реалистичная цель — ICBINB@ICLR 2027, авторский дедлайн ~01.02.2027 (рекомендованный iclr.cc).
+
+## Разведка альтернатив (2026-11-21): открытых тематических окон НЕТ
+
+Метод: агрегатор aiworkshoptracker (NeurIPS 2026 export, snapshot 2026-11-20, 130 воркшопов) — **только как карта кандидатов**; каждый дедлайн перепроверен по сайту организаторов (первоисточник). Агрегатор НЕ принимается как источник дедлайнов.
+
+**Сводка NeurIPS 2026 (130 воркшопов):** 125 Past, 3 Not running, 1 Deadline-unknown, 1 Open. Единственный Open — «The Smart Buildings Challenge» (competition, дедлайн 15.01.2027) — **тематически не подходит P3** (здания/IoT, не verifier utility). Deadline-unknown — «World Models and Agents for Physical AI» (DALR) — оказался **CVPR 2027** воркшопом (Seattle, июнь 2027; CFP opens 20.01.2027, archival deadline 05.03.2027), тематика robotics/world models — не P3.
+
+**7 тематических кандидатов — все закрыты (verified по сайтам организаторов):**
+
+| Воркшоп | Сайт организаторов | Дедлайн сабмита (verified) | Воркшоп | Релевантность P3 |
+|---|---|---|---|---|
+| Trust-AI-Eval (TAE) | tai-eval.github.io | **29.08.2026 AoE** (past) | 12.12.2026 Sydney | evaluation reliability — высокая, но закрыт |
+| E-values: From Statistics to ML | e-values-workshop.github.io | **05.09.2026 AoE** (extended; past) | 13.12.2026 | inference/uncertainty — средняя, закрыт |
+| Foundation Models for Temporal Systems (FMTS) | fmts-workshop.github.io | **16.09.2026 11:59 UTC** (past) | 11.12.2026 Sydney | time series — средняя, закрыт |
+| Resource-Aware Agentic AI | resource-aware-workshop.github.io | **29.08.2026 AoE**; «Submissions are closed» | 13.12.2026 Atlanta | cost-aware routing — высокая, но закрыт |
+| AI for Meta-Science | ai4metascience.org | **29.08.2026 AoE** (past) | 13.12.2026 Paris | research practice/negative results — средняя, закрыт |
+| Sim2Science | www.sim2science.com | **29.08→02.09.2026 AoE** (past) | 12.12.2026 Paris | imperfect models — средняя, закрыт |
+| ICBINB-BIO | icbinb-bio.github.io | **02.09.2026 AoE** (past) | 11.12.2026 Sydney | biology-only — не подходит |
+
+Вывод: **подать P3 «сейчас» в тематический воркшоп нельзя** — все окна закрыты (дедлайны авг–сен 2026, сегодня 21.11.2026). Ближайшее реалистичное окно — ICBINB@ICLR 2027.
+
+## ICLR 2027 — точные даты (первоисточник iclr.cc/Conferences/2027/CallForWorkshops) [16]
+
+- Workshop Application Open: 08.09.2026; **Application Deadline: 09.10.2026 11:59pm AoE** (для организаторов, прошёл).
+- **Workshop Acceptance Notification: 29.11.2026** — через 8 дней станет известно, принят ли ICBINB@ICLR 2027. **Мониторить.**
+- **Suggested Submission Deadline for Workshop Contributions: 01.02.2027** (рекомендованный авторский дедлайн; каждый воркшоп ставит свой).
+- Mandatory Accepted Paper Notification: 26.02.2027 11:59pm AoE.
+- Workshops: 29–30.04.2027 (на странице опечатка «2026», контекст — ICLR 2027), San Francisco, California, US.
+- OpenReview: `ICLR.cc/2027/Workshop_Proposals` (groups-эндпоинт отвечает). LLM-usage disclosure обязателен и для proposal, и для статей.
+- **Авторский CFP ICBINB@ICLR 2027 ещё не опубликован** (зависит от acceptance 29.11.2026). Формат — по эталону ICBINB@ICLR 2026 (full ≤8 стр., ICLR style, double-blind, non-archival, LLM-disclosure); при выходе CFP 2027 — перепроверить и заменить style на iclr2027.
 
 ## Файлы
 
@@ -57,4 +87,13 @@
 [13] https://icbinb-bio.github.io/submit/ — CFP ICBINB-BIO@NeurIPS 2026 [verified, browser 2026-11-21]
 [14] https://icbinb.cc/workshops.html — серия воркшопов [verified]
 [15] https://neurips.cc/Conferences/2026/Schedule?type=Workshop — расписание NeurIPS 2026 [verified, curl]
+[16] https://iclr.cc/Conferences/2027/CallForWorkshops — Call for Workshops ICLR 2027 [verified, curl 2026-11-21]
+[17] https://tai-eval.github.io — Important Dates [verified, curl 2026-11-21]
+[18] https://e-values-workshop.github.io — CFP, extended deadline [verified, curl 2026-11-21]
+[19] https://fmts-workshop.github.io — Timeline [verified, curl 2026-11-21]
+[20] https://resource-aware-workshop.github.io/ — Key Dates, «Submissions are closed» [verified, curl 2026-11-21]
+[21] https://ai4metascience.org/ — Important Dates [verified, curl 2026-11-21]
+[22] https://www.sim2science.com/ — Important Dates [verified, curl 2026-11-21]
+[23] https://dalr2027.github.io/ — DALR @ CVPR 2027, Key dates [verified, curl 2026-11-21]
+Агрегатор (только карта кандидатов, НЕ источник дедлайнов): https://aiworkshoptracker.com/exports/neurips-2026-workshops.md (snapshot 2026-11-20, 130 workshops).
 Доп.: https://iclr.cc/Conferences/2027/Dates (workshops 29–30.04.2027, TBA) [verified]; OpenReview API groups ICLR.cc/2026/Workshop/ICBINB и NeurIPS.cc/2026/Workshop/ICBINB-BIO [verified, curl].
