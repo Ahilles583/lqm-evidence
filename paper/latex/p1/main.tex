@@ -320,7 +320,7 @@ On D1 the arms are: V\_old\_real $-$0.306, V\_ref +0.004, V\_boot $-$0.199, V\_l
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_D1_arms.pdf}
-\caption{D1 verifier arms: mean r per arm; CI = mean of per-seed 95\% bootstrap bounds (not a pooled CI); V\_phys is withdrawn, V\_phys\_I is diagnostic. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\caption{D1 verifier arms: mean r per arm; V\_old\_real interval = pooled asset-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds (not a pooled CI); V\_phys is withdrawn, V\_phys\_I is diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
 \label{fig:fig3}
 \end{figure}
 
@@ -341,7 +341,7 @@ On D1 the arms are: V\_old\_real $-$0.306, V\_ref +0.004, V\_boot $-$0.199, V\_l
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_D2_arms.pdf}
-\caption{D2 verifier arms: mean r per arm; CI = mean of per-seed 95\% bootstrap bounds; V\_phys withdrawn, V\_phys\_I diagnostic. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\caption{D2 verifier arms: mean r per arm; V\_old\_real interval = pooled task-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds; V\_phys withdrawn, V\_phys\_I diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
 \label{fig:fig6}
 \end{figure}
 
@@ -436,7 +436,7 @@ X7 cif\_2016 & +0.305 & +0.051 & $-$0.160 & 90.5\% & \textbf{+0.258} \\
 
 \subsubsection{3.6 External replication on Monash: the inversion does not travel}\label{external-replication-on-monash-the-inversion-does-not-travel}
 
-Figure 7 (forest with Holm markers) summarizes this section; Figure 8 shows metric sensitivity, Figure 9 the scale sweep, Figure 10 the ts-criterion sensitivity.
+Figure 7 (forest with Holm markers) summarizes this section; Figure 8 shows clipping sensitivity on Monash, Figure 9 the scale sweep, Figure 10 the nonlinear-ts normalization diagnostics (RevIN, lr sweep).
 
 To test transportability beyond our own domain choices, we pre-registered (\texttt{protocols/\allowbreak{}x7\_monash-protocol.md}, frozen \textbf{before} any Monash data was fetched) an external replication on six datasets from the Monash Time Series Forecasting Archive (Godahewa et al.~2021): tourism\_monthly, hospital, fred\_md, nn5\_daily (with missing), cif\_2016, m3\_monthly. Design: context L = 48, horizon H = 12, stride = H (\textbf{non-overlapping eval horizons} --- full context+query records may still overlap; the support/eval split is \textbf{by series} 70/30, which is the dependence-correct separation, seed 20261118), up to 60 series per dataset (42 support / 18 eval); the same six tools as G8 (\texttt{arima}, \texttt{ridge}, \texttt{knn}, \texttt{gp}, \texttt{ode\_solver}, \texttt{core\_icl}), all fit on context only; V\_old\_real \textbf{imported as-is} from \texttt{src/\allowbreak{}g8\_verifiers.py} (protocol forbids modification); correctness c\_clip = clip(1 $-$ MASE, 0, 1) primary and c\_unclip = 1 $-$ MASE co-primary (seasonal-naive denominators m = 12 / m = 7); 5 seeds; \textbf{series-cluster} bootstrap (2000 resamples); Holm--Bonferroni on the six primary tests. Pre-registered decision rule: INVERSION-REPLICATES iff $\geq$4/6 datasets have r(clip) \textless{} 0 with Holm-adjusted CI excluding 0. Deviations (three Zenodo record-id corrections; Zenodo 403 $\to$ content-identical HF parquet mirror \texttt{autogluon/\allowbreak{}chronos\_datasets}; cif\_2016\_12 $\to$ cif\_2016 monthly, the only variant in the archive) were logged \textbf{before} any metric (\texttt{results/\allowbreak{}x7/\allowbreak{}deviations.md}).
 
@@ -489,7 +489,7 @@ Dataset short names: tourism = tourism\_monthly (Monash).
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig5_metric_sensitivity.pdf}
-\caption{Metric sensitivity on X7: pooled r under raw / rank / log / minmax / zscore correctness transforms; sign is stable, magnitude is metric-dependent. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}.}
+\caption{Clipping sensitivity on Monash (X8 s=1.0): pooled r under clipped / unclipped / nonfloored correctness; sign flips are shown honestly (no axis clipping). Source: \texttt{results/\allowbreak{}x8/\allowbreak{}x8\_results.json}.}
 \label{fig:fig8}
 \end{figure}
 
@@ -511,7 +511,7 @@ Dataset short names: tourism = tourism\_monthly (Monash).
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{figures/fig7_X2_ts_sensitivity.pdf}
-\caption{X2 time-series metric sensitivity: per-dataset r under raw vs log correctness; m3\_monthly sign flips (raw $-$0.211 Holm-significant, log +0.153 n.s.). Source: \texttt{results/\allowbreak{}x2/\allowbreak{}x2\_results.json}.}
+\caption{X2 nonlinear time-series diagnostics: raw vs RevIN input normalization MASE per seed (log axis, full values, no caps) and learning-rate/epoch sweep. Source: \texttt{results/\allowbreak{}x2/\allowbreak{}x2\_results.json}.}
 \label{fig:fig10}
 \end{figure}
 

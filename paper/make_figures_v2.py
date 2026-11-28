@@ -73,7 +73,16 @@ def per_tool(dom, dd, fname):
 def arms(dom, dd, fname):
     arms_d = dd["aggregate"]
     names = list(arms_d.keys())
-    vals = [v for a in names for v in (arms_d[a]["mean_r"], arms_d[a]["ci_lo_mean"], arms_d[a]["ci_hi_mean"])]
+    # W3 D3: V_old_real primary interval = pooled asset-cluster CI (X1 recompute5);
+    # other arms keep mean-of-bounds ranges, labeled as such in the title.
+    x1 = json.load(open(os.path.join(REPO, "audits/x1_scripts/x1_recompute5_out.json")))
+    pooled_key = "D1_pooled_asset_cluster" if dom == "D1" else "D2_pooled_task_cluster"
+    pooled_ci = x1[pooled_key]["ci95"]
+    vals = []
+    for a in names:
+        v = arms_d[a]
+        cl, ch = (pooled_ci if a == "V_old_real" else (v["ci_lo_mean"], v["ci_hi_mean"]))
+        vals += [v["mean_r"], cl, ch]
     lo, hi = -0.55, 1.05
     check_range(vals, lo, hi, fname)
     fig, ax = plt.subplots(figsize=(6.5, 0.4 * len(names) + 0.9))
@@ -81,7 +90,8 @@ def arms(dom, dd, fname):
     for i, a in enumerate(names):
         y = len(names) - 1 - i
         v = arms_d[a]
-        m, cl, ch = v["mean_r"], v["ci_lo_mean"], v["ci_hi_mean"]
+        m = v["mean_r"]
+        cl, ch = (pooled_ci if a == "V_old_real" else (v["ci_lo_mean"], v["ci_hi_mean"]))
         withdrawn = a == "V_phys"
         col = OI["gray"] if withdrawn else OI["blue"]
         sig = not (cl <= 0 <= ch)
@@ -94,7 +104,7 @@ def arms(dom, dd, fname):
     ax.set_xlim(lo - 0.30, hi + 0.12)
     ax.set_ylim(-0.6, len(names) - 0.4)
     ax.set_xlabel("Pearson r")
-    ax.set_title(f"{dom}: verifier arms — mean r; CI = mean of per-seed 95% bootstrap bounds (not pooled)", loc="left")
+    ax.set_title(f"{dom}: verifier arms — mean r; V_old_real: pooled cluster 95% CI; other arms: mean of per-seed bounds", loc="left")
     ax.grid(axis="y", visible=False)
     ax.spines["left"].set_visible(False)
     save(fig, os.path.join(FIG, fname))

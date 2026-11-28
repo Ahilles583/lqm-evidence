@@ -97,14 +97,27 @@ marks = ["o", "s", "^", "D", "v", "P"]
 for i, ds in enumerate(DS):
     ys = [X8["datasets"][ds][sc]["r_clip"] for sc in scales]
     ax.plot(xs, ys, color=cols[i % 6], marker=marks[i % 6], ms=5, lw=1.4, label=ds, zorder=3)
-    ax.text(xs[-1] + 0.06, ys[-1], f"{ys[-1]:+.3f}", fontsize=7.5, va="center", color=cols[i % 6])
+# W3 visual: de-overlap end labels (tourism/nn5 and hospital/m3 pairs collided)
+ends = sorted([(X8["datasets"][ds][scales[-1]]["r_clip"], i) for i, ds in enumerate(DS)])
+placed = []
+for y, i in ends:
+    yy = y
+    for py in placed:
+        if abs(yy - py) < 0.055:
+            yy = py + 0.055
+    placed.append(yy)
+    ax.text(xs[-1] + 0.06, yy, f"{y:+.3f}", fontsize=7.5, va="center", color=cols[i % 6])
+    if abs(yy - y) > 0.01:
+        ax.plot([xs[-1] + 0.02, xs[-1] + 0.05], [y, yy], color=cols[i % 6], lw=0.5, zorder=2)
 ax.axvline(0, color="#BBBBBB", lw=0.7, zorder=1)
 ax.set_xticks(xs); ax.set_xticklabels(["s=0.01", "s=1.0", "s=100.0"])
 ax.set_xlim(-2.35, 2.6); ax.set_ylim(lo, hi)
 ax.set_ylabel("r_clip")
 ax.set_title("X8 scale sweep: sign/size of r depends on target scale (log-spaced scales)", loc="left")
-ax.legend(loc="upper left", frameon=False, ncol=2)
+# legend below axes: upper-left placement overlapped the fred_md line
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), frameon=False, ncol=3, fontsize=7.5)
 ax.grid(axis="x", visible=False)
+fig.tight_layout()
 save(fig, os.path.join(FIG, "fig6_X8_scale_sweep.png"))
 
 # ---- Fig7: X2 ts RevIN + lr sweep, log y, full values ----

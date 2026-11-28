@@ -26,14 +26,14 @@ PAPERS = {
 FIGMAP = {
     "fig1_D1_forest": ("Per-seed inversion correlations (D1): V_old_real vs clipped correctness, 95\\% task-bootstrap CIs; the 'mean' row is the mean of per-seed bounds, not a pooled CI. Source: results/p1/replication.json.", "fig:fig1"),
     "fig2_D1_pertools": ("Per-tool mean V_old_real r (D1), mean over 5 seeds; sign is read from position vs the zero line. Source: results/p1/replication.json.", "fig:fig2"),
-    "fig3_D1_arms": ("D1 verifier arms: mean r per arm; CI = mean of per-seed 95\\% bootstrap bounds (not a pooled CI); V_phys is withdrawn, V_phys_I is diagnostic. Source: results/p1/replication.json.", "fig:fig3"),
+    "fig3_D1_arms": ("D1 verifier arms: mean r per arm; V\\_old\\_real interval = pooled asset-cluster 95\\% CI (X1); other arms = mean of per-seed 95\\% bootstrap bounds (not a pooled CI); V_phys is withdrawn, V_phys_I is diagnostic. Sources: results/p1/replication.json; audits/x1_scripts/x1_recompute5_out.json.", "fig:fig3"),
     "fig1_D2_forest": ("Per-seed inversion correlations (D2): V_old_real vs clipped correctness, same estimand as Figure~\\ref{fig:fig1}; 'mean' row = mean of per-seed bounds. Source: results/p1/replication.json.", "fig:fig4"),
     "fig2_D2_pertools": ("Per-tool mean V_old_real r (D2), mean over 5 seeds. Source: results/p1/replication.json.", "fig:fig5"),
-    "fig3_D2_arms": ("D2 verifier arms: mean r per arm; CI = mean of per-seed 95\\% bootstrap bounds; V_phys withdrawn, V_phys_I diagnostic. Source: results/p1/replication.json.", "fig:fig6"),
+    "fig3_D2_arms": ("D2 verifier arms: mean r per arm; V\\_old\\_real interval = pooled task-cluster 95\\% CI (X1); other arms = mean of per-seed 95\\% bootstrap bounds; V_phys withdrawn, V_phys_I diagnostic. Sources: results/p1/replication.json; audits/x1_scripts/x1_recompute5_out.json.", "fig:fig6"),
     "fig4_X7_forest": ("X7 external replication (Monash/UCI, 5 seeds): pooled clipped r with 95\\% CI; unclipped r and V_learn r shown honestly (no axis clipping); * = Holm-significant inversion. Source: results/x7/x7_results.json.", "fig:fig7"),
-    "fig5_metric_sensitivity": ("Metric sensitivity on X7: pooled r under raw / rank / log / minmax / zscore correctness transforms; sign is stable, magnitude is metric-dependent. Source: results/x7/x7_results.json.", "fig:fig8"),
+    "fig5_metric_sensitivity": ("Clipping sensitivity on Monash (X8 s=1.0): pooled r under clipped / unclipped / nonfloored correctness; sign flips are shown honestly (no axis clipping). Source: results/x8/x8_results.json.", "fig:fig8"),
     "fig6_X8_scale_sweep": ("X8 scale intervention: per-domain r at scale $\\times$0.01 / $\\times$1 / $\\times$100 (log$_{10}$ axis); Holm-significant inversions marked *. Source: results/x8/x8_results.json.", "fig:fig9"),
-    "fig7_X2_ts_sensitivity": ("X2 time-series metric sensitivity: per-dataset r under raw vs log correctness; m3_monthly sign flips (raw $-$0.211 Holm-significant, log +0.153 n.s.). Source: results/x2/x2_results.json.", "fig:fig10"),
+    "fig7_X2_ts_sensitivity": ("X2 nonlinear time-series diagnostics: raw vs RevIN input normalization MASE per seed (log axis, full values, no caps) and learning-rate/epoch sweep. Source: results/x2/x2_results.json.", "fig:fig10"),
 }
 FIGMAP_P2 = {
     "p2_f1_g0v3_arms": ("G0v3 held-out family rel-MSE (log scale, naive=1) by split and modality, mean over 3 seeds; specialist_C is the in-sample ceiling. Source: results/gates/g0v3.json.", "fig:p2f1"),

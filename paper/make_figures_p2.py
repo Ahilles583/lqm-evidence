@@ -25,7 +25,7 @@ arms = ["specialist_C", "joint_eq", "joint_big", "joint_eq_fewshot"]
 arm_col = {"specialist_C": OI["gray"], "joint_eq": OI["blue"],
            "joint_big": OI["sky"], "joint_eq_fewshot": OI["orange"]}
 arm_mk = {"specialist_C": "o", "joint_eq": "s", "joint_big": "^", "joint_eq_fewshot": "D"}
-fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.6), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(6.5, 3.1), sharey=True)
 for ax, mod in zip(axes, mods):
     for j, arm in enumerate(arms):
         ys = []
@@ -40,10 +40,13 @@ for ax, mod in zip(axes, mods):
     ax.set_title(mod, loc="left")
     ax.set_yscale("log")
 axes[0].set_ylabel("rel-MSE (log; naive = 1)")
-axes[0].text(-0.45, 1.15, "naive=1", fontsize=7, color=OI["vermillion"])
-axes[0].legend(frameon=False, fontsize=7, loc="upper left")
+axes[0].text(-0.42, 1.7, "naive=1", fontsize=7, color=OI["vermillion"], ha="left", va="bottom")
+# W3 visual: legend BELOW panels — inside-panel legend overlapped split1 peak lines
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, frameon=False, fontsize=7.5, loc="lower center",
+           ncol=4, bbox_to_anchor=(0.5, -0.02))
 fig.suptitle("G0v3: held-out family rel-MSE, mean over 3 seeds (in-sample specialist ceiling shown)", fontsize=9, x=0.02, ha="left")
-fig.tight_layout(rect=[0, 0, 1, 0.94])
+fig.tight_layout(rect=[0, 0.08, 1, 0.94])
 save(fig, os.path.join(FIG, "p2_f1_g0v3_arms.png"))
 
 # ---- F2: ratio_to_ridge log2 diverging bars ----
