@@ -98,7 +98,7 @@ Underfull hbox/vbox многочисленны, но это следствие r
 ## 8. Double-blind (p3) — в целом OK, P2-замечания
 
 - Author block: стиль сам печатает «Anonymous authors / Paper under double-blind review» (`p3/iclr2026_conference.sty:95–100`), `\iclrfinalcopy` закомментирован (`p3/main.tex:11`) — **корректно**, подтверждено рендером.
-- Identity-скан `p3/main.tex` (lqm/klishin/sergei/github/@example/MacBook/Apple//Users/): утечек имён, путей, репозитория **нет**. `p3/main.tex:156`: репо названо «anonymized for review; released with the camera-ready» — корректная формулировка. Hardware «MPS/CPU» — обезличенное указание класса устройства, допустимо.
+- Identity-скан `p3/main.tex` (repo-name/author-surname/author-given-name/github/@example/MacBook/Apple//Users/): утечек имён, путей, репозитория **нет**. `p3/main.tex:156`: репо названо «anonymized for review; released with the camera-ready» — корректная формулировка. Hardware «MPS/CPU» — обезличенное указание класса устройства, допустимо.
 - **P2**: `p3/main.tex:156` seed 20261117 и имена файлов (`g8_preds.json`, `p3_results.json`) — сами по себе не деанонимизируют, но при anonymous-репо ссылки должны вести на анонимный архив (OpenReview supp / anonymous.4open.science), не на именной GitHub.
 - **P2 (F13)**: header «Under review as a workshop paper at ICLR 2026» (`iclr2026_conference.sty:95`) при цели ICBINB@ICLR **2027**.Known limitation конвейера (комментарий `build_latex.py:85–86`); перед сабмитом обновить строку хедера/стиль по CFP 2027.
 - Смежное (F12, p1): `p1/main.tex:74` печатает имя репозитория `lqm-evidence` до abstract; для TMLR double-blind это потенциальный identity-канал (репо гуглится). Заменить на «anonymous evidence repository (supplementary material)» до acceptance.

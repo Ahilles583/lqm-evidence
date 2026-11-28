@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this evidence repository or the accompanying papers, please cite it as below."
+title: "LQM evidence repository: learned verifiers in numerical tool orchestration"
+abstract: >-
+  Protocols, raw artifacts and recompute scripts for three studies on learned
+  verifiers: verifier inversion on real domains (P1), scoped cross-domain
+  transfer and normalization artifacts (P2), and the predictiveness-utility gap
+  in verifier-guided routing (P3). Every claim maps to a pre-registered protocol,
+  a raw JSON artifact and an independent recompute script.
+type: dataset
+authors:
+  - family-names: Klishin
+    given-names: Sergei
+license: Apache-2.0
+license-url: https://www.apache.org/licenses/LICENSE-2.0
+repository-code: https://github.com/Ahilles583/lqm-evidence
+keywords:
+  - learned verifiers
+  - negative results
+  - reproducibility
+  - time series forecasting
+  - cost-aware routing
+  - pre-registration
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.PLACEHOLDER
+    description: "Zenodo concept DOI — reserved at deposit time; replace before release."

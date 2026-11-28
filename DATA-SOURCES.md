@@ -1,0 +1,83 @@
+# DATA-SOURCES — provenance, licences and attribution
+
+Every external dataset shipped in this repository is listed here with its
+upstream source, licence and the attribution required for redistribution.
+Verification trail (primary sources + fetch dates): `planning/LICENSE-audit.md`.
+Machine-readable checksums: `data/p2a/sources.json`,
+`data/expansion/provenance.json`, `data/monash/MANIFEST.json`, and the
+repository-wide `MANIFEST` (sha256 of every shipped file).
+
+Third-party data is **not** relicensed by this repository. Our own generated
+artifacts are CC-BY-4.0 (`LICENSE-DATA`); code is Apache-2.0 (`LICENSE`).
+
+## 1. Tabular regression (P2-A) — `data/p2a/`
+
+| OpenML ID | Name | Target | Licence | Attribution |
+|---|---|---|---|---|
+| 531 | boston | MEDV | Public | Harrison, D. & Rubinfeld, D.L. (1978). Hedonic housing prices and the demand for clean air. *J. Environ. Econ. Manage.* 5:81-102 |
+| 195 | auto_price | price | Public | UCI Machine Learning Repository; donor Jeff Schlimmer (1985) |
+| 505 | tecator | fat | Public + permission note | Tecator AB — see mandatory note below |
+| 549 | strikes | strike_volume | Public + author permission | Bruce Western, StatLib (1999); "Permission is given by the author to freely use and redistribute these data" |
+
+Source of record: `https://www.openml.org/api/v1/json/data/{531,195,505,549}`.
+
+### Tecator — mandatory condition
+
+Redistribution of `dataset_505.pq` is permitted **only** together with the
+verbatim permission statement from Tecator, shipped at
+`planning/tecator-permission-note.txt`. Any archive, dataset card or mirror
+containing this file must include that note. The data were recorded on a
+Tecator Infratec Food and Feed Analyzer (850-1050 nm, Near Infrared
+Transmission principle).
+
+### Boston — ethics note (not a licence condition)
+
+OpenML 531 includes a race-related feature (`B`) criticised in the literature.
+Only the `MEDV` target and numeric predictors are used in this work; the
+feature contributes to no reported result. Downstream users should apply the
+same caution as the scikit-learn deprecation notice.
+
+## 2. Air quality / bike sharing (Q0, M1, M4) — `data/expansion/`
+
+| UCI ID | Name | Licence | Attribution |
+|---|---|---|---|
+| 501 | Beijing Multi-Site Air Quality | CC BY 4.0 | Song Chen. UCI Machine Learning Repository, dataset 501 |
+| 275 | Bike Sharing | CC BY 4.0 | Fanaee-T, H. & Gama, J. UCI Machine Learning Repository, dataset 275 |
+
+Licences read from the dataset HTML pages (`https://archive.ics.uci.edu/dataset/501`,
+`.../275`); the UCI API does not expose a licence field. Original archive
+checksums are pinned in `data/expansion/provenance.json`.
+
+## 3. Monash forecasting series (P1-D2) — `data/monash/`
+
+Six configurations, all **CC BY 4.0**:
+
+`tourism_monthly`, `hospital`, `cif_2016`, `fred_md`, `m3_monthly`, `nn5_daily`.
+
+Attribution: Monash Time Series Forecasting Repository — Godahewa, R.,
+Bergmeir, C., Webb, G.I., Hyndman, R.J. & Montero-Manso, P. (2021),
+*Monash Time Series Forecasting Archive*, arXiv:2105.06643
+(https://arxiv.org/abs/2105.06643 — title verified 2026-11-29).
+
+`nn5_daily` carries no licence field in the HF mirror README; its CC BY 4.0
+terms were confirmed on the original Zenodo deposit (record 4656110,
+"NN5 Daily Dataset (with Missing Values)"). Per-configuration licences take
+precedence over the mirror's repository-level `license: other` tag.
+
+## 4. Crypto daily candles (P1-D1) — NOT shipped
+
+D1 uses daily candles from a separate market-data collection project. Those
+raw candles are **not redistributed here**; only derived per-asset metrics and
+predictions are shipped (`results/p1/`). To re-collect from your own store, set
+`SCREENER_DATA=/path/to/data` and run `make p1_collect` (optional; the shipped
+predictions are sufficient for `make reproduce`).
+
+Asset universe: all assets with contiguous >=58-day stretches (53 assets;
+deviation from the planned 60 is logged in
+`protocols/p1_replication-protocol.md` before any metric was computed).
+
+## 5. Synthetic pools (P1 g0v3, P3, M1, M4) — generated, CC-BY-4.0
+
+Generated deterministically by repository code (`src/train_g0v3.py`,
+`data_seed = seed*100 + gidx`). No third-party content. Licence: CC-BY-4.0
+(`LICENSE-DATA`).

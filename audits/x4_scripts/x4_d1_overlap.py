@@ -1,10 +1,11 @@
+import os
 #!/usr/bin/env python3
 """X4 audit: verify D1 train/eval window overlap (leakage check) by replaying
 the EXACT start-selection logic from p1_collect_real.py on the live candles."""
 import glob, os, json
 import numpy as np
 
-CANDLES = "/Users/sergeiklishin/hermes/crypto-screener/data/candles"
+CANDLES = os.path.join(os.environ.get("SCREENER_DATA", os.path.expanduser("~/crypto-screener/data")), "candles")
 K, M = 32, 16
 N_SEEDS = 5
 

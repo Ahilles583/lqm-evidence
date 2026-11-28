@@ -7,8 +7,30 @@ undertraining (higher lr / more epochs => worse). DIAGNOSTIC ONLY — does NOT
 re-adjudicate frozen G0v3 verdicts.
 """
 import json, os, sys
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-BASE = "/Users/sergeiklishin/lqm-evidence"
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+BASE = _LQM_ROOT
 SRC = f"{BASE}/audits/x2_scripts/x2_ts_sensitivity.json"
 # Original X2 RevIN probe stdout (audits/x2_scripts/revin_out.log), seed1 split1:
 ORIG_RAW_S1 = 21.46

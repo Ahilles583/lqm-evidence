@@ -19,7 +19,7 @@
 % as long as the tmlr package is used without the [accepted] or [preprint] options.
 % Non-anonymous submissions will be rejected without review.
 
-% AUTHOR BLOCK: placeholder — user provides names/affiliations/ORCID
+% AUTHOR BLOCK: anonymous — double-blind submission (TMLR and ICBINB); real names only in preprint mode
 \author{\name Anonymous \email anonymous@example.com \\ \addr Affiliation TBD}
 
 % The \author macro works with any number of authors. Use \AND 
@@ -75,7 +75,7 @@
 Verifier-guided selection is a core mechanism of modern LLM systems: process reward models, outcome verifiers, and best-of-N reranking assume that a higher verifier score indicates a better output. We compare \emph{fixed} tool outputs --- observed crypto prices and simulated Lotka--Volterra trajectories --- and ask whether a cheap label-free score tracks their accuracy; we do not evaluate the loss of selecting a solver by that score. \textbf{Under a clipped point-accuracy correctness metric (26--36\% of outputs floored), the verifier--correctness correlation is negative} (r = $-$0.306 / $-$0.362 on two domains); on the \emph{same predictions} under the unclipped metric the sign reverses (+0.262) or vanishes (+0.003). The affected verifiers --- built from output boundedness and inter-tool agreement --- are a common class in verifier-guided selection for \emph{numerical} solvers. On synthetic numerical tasks the pooled correlation is r = $-$0.158 (3/3 seeds; family-level signs are mixed --- 3/6 families positive, §3.5 --- and the same pool's verifier signal is largely family-profile-level in the companion analysis P3). We pre-registered and replicated the negative clipped-metric correlation on two domains: daily closes of 53 crypto assets (r = $-$0.306 $\pm$ 0.067, pooled asset-cluster CI {[}$-$0.362, $-$0.250{]}; seed-sensitivity mean-of-bounds {[}$-$0.432, $-$0.188{]}) and high-precision Lotka--Volterra trajectories (r = $-$0.362 $\pm$ 0.054, pooled task-cluster CI {[}$-$0.400, $-$0.323{]}; seed-sensitivity mean-of-bounds {[}$-$0.445, $-$0.275{]}). The correlation is \textbf{metric-dependent}: it is a property of the clipped metric at 26--36\% floored outputs, not of the domains alone. Fail/pass decomposition is consistent with \emph{confident-wrong} ranking --- \textbar r\textbar{} is larger on failed outputs than on correct ones --- but we do not measure selection regret: no argmax-policy loss against a fixed baseline is reported here. A learned verifier is positive on both domains (+0.589 / +0.943), establishing in-domain learnability of the score--accuracy association (with a disclosed tool-identity shortcut, §5 item 6); whether this predictiveness converts into routing utility is tested in companion paper P3 and not found in the tested channels. A \textbf{pre-registered external replication on six Monash forecasting datasets does not replicate the inversion} (2/6 negative under the same clipped metric, 4/6 positive at the pre-registered window level --- 3/6 robustly positive + 1 borderline under a stricter series-level test; verdict INVERSION-NOT-REPLICATED): on natural series at raw scales the imported verifier degenerates to near-binary boundedness, and under the unclipped metric its correlation is positive on 6/6. The effect is therefore \textbf{not universal across real domains}: heavy flooring is not sufficient (Monash floored shares 77--94\% coexist with positive correlations), and the sign depends on how the verifier's fixed absolute thresholds interact with series scale --- where boundedness aligns with accuracy, the same construction correlates positively. An invariant-based boundary control did \textbf{not} survive audit: the originally reported positive invariant verifier (+0.188) was built on a non-conserved quantity; with the true first integral its correlation is indistinguishable from zero ($-$0.007 $\pm$ 0.037, now recomputed inside the shipped pipeline with legacy arms bit-for-bit unchanged). We contribute a \textbf{verifier-audit protocol} (fail/pass decomposition, per-tool analysis, correctness-metric sensitivity, scale-compatibility check, pre-registered thresholds), report both confirmed and failed controls, and release all protocols, raw predictions, and recompute scripts. These are score diagnostics; the loss of selecting a solver by this score was not evaluated here.
 \end{abstract}
 
-\textbf{Evidence repository:} \texttt{lqm-evidence} (protocols, raw JSON, recompute scripts, \texttt{make\ reproduce}).
+\textbf{Evidence repository:} anonymized for review (protocols, raw JSON, recompute scripts, \texttt{make\ reproduce}); released with the camera-ready.
 \textbf{Figures:} \texttt{paper/\allowbreak{}figures/\allowbreak{}} --- Figures 1--6 from \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json} (\texttt{paper/\allowbreak{}make\_figures\_v2.py}); Figures 7--10 from \texttt{results/\{x7,x8,x2\}/*.json} (\texttt{paper/\allowbreak{}make\_figures\_x\_v2.py}); matplotlib, Okabe--Ito palette, no axis clamping; regenerated by \texttt{make\ p1\_figures}.
 
 \subsection{1. Introduction}\label{introduction}
@@ -594,7 +594,7 @@ Six adversarial review waves (E06 codebase audit, X-wave pre-review, K03/K05 att
 
 \textbf{LLM usage disclosure.} Large language models were used in the research workflow behind this paper, not in the measured system: (1) adversarial review and arbitration of drafts and claims (multi-model critic waves; the later W2/W3 critic waves ran on a single frontier model, mitigated by deterministic parent-side recomputation of every load-bearing number; every accepted correction was independently re-verified against the shipped JSON artifacts); (2) writing assistance for the English version. No LLM participated in data generation, verifier training, or metric computation --- all reported numbers come from deterministic scripts over precomputed artifacts. The evaluated stack (label-free verifier, learned verifier, classical numerical solvers) contains no LLM component. ``Independent verification'' in this paper means a separately written deterministic recompute script, not a human or external-laboratory replication.
 
-Repository \texttt{lqm-evidence}:
+Evidence repository (anonymized for review):
 
 \begin{Verbatim}[fontsize=\footnotesize]
 make reproduce        # p1_metrics (v2), p1_ledger, p1_figures, p2_check,
@@ -608,7 +608,7 @@ make p1_manifest      # rebuild MANIFEST (sha256 over shipped files;
 \begin{itemize}
 
 \item
-  Raw predictions: \texttt{results/\allowbreak{}p1/\allowbreak{}preds\_real.json} (22 MB) + synthetic \texttt{results/\allowbreak{}gates/\allowbreak{}g8\_preds.json} (20 MB); shipped in-repo (HF hosting added at release; no download step exists yet).
+  Raw predictions: \texttt{results/\allowbreak{}p1/\allowbreak{}preds\_real.json} (22 MB) + synthetic \texttt{results/\allowbreak{}gates/\allowbreak{}g8\_preds.json} (20 MB); shipped with the anonymized supplementary archive for review. A permanent public archive (DOI) and dataset hosting will be added at publication; the link is withheld here to preserve double-blind review.
 \item
   Environment (v0.4.4): \texttt{requirements.txt} --- numpy 2.4.6, scipy 1.17.1, torch 2.15.0, pyarrow 26.0.1, Python 3.11. Device policy: V\_learn trains on MPS when available (§5 item 10); the correlation arms V\_old\_real/V\_ref/V\_boot/V\_phys\_I are device-independent, but the final P1-CLAIM gate consumes V\_learn (\textgreater0.2), so the end-to-end verdict is device-sensitive at the margin (§5 item 10).
 \item
@@ -622,6 +622,25 @@ make p1_manifest      # rebuild MANIFEST (sha256 over shipped files;
 \item
   Audit artifacts, corrected-invariant rerun guards, X7/X8/X10 pipelines and parent recomputes: Appendix B.
 \end{itemize}
+
+\subsection{8. Ethics statement}\label{ethics-statement}
+
+This study uses only public numerical datasets and deterministically generated
+synthetic tasks. No human subjects, personal data or user-generated content are
+involved, so no IRB review was required.
+
+One dataset warrants a specific note: OpenML 531 (boston) contains a race-related
+feature (\texttt{B}) that has been criticised in the literature and deprecated in
+scikit-learn. We use only the \texttt{MEDV} target and numeric predictors; that feature
+contributes to no reported result. Downstream users of the shipped artifacts
+should apply the same caution.
+
+The measured system contains no LLM component and makes no decisions about
+people. The main societal risk we see is misuse of the \emph{negative} result: a
+verifier that correlates negatively with accuracy in this setting should not be
+read as evidence that verification is useless in general. We state the scope
+limits explicitly (§5) for that reason. LLM involvement in the research workflow
+is disclosed in §7.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 

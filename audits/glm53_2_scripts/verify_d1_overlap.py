@@ -8,7 +8,7 @@
 import glob, os, json
 import numpy as np
 
-CANDLES = "/Users/sergeiklishin/hermes/crypto-screener/data/candles"
+CANDLES = os.path.join(os.environ.get("SCREENER_DATA", os.path.expanduser("~/crypto-screener/data")), "candles")
 K, M = 32, 16
 
 def load_d1_assets():
@@ -45,9 +45,31 @@ def load_d1_assets():
 
 assets = load_d1_assets()
 print(f"assets with long runs (live): {len(assets)}")
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
+
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
 
 # shipped tasks per seed (asset set may be 53 at collection time)
-d = json.load(open("/Users/sergeiklishin/lqm-evidence/results/p1/preds_real.json"))
+d = json.load(open(os.path.join(_LQM_ROOT, "results/p1/preds_real.json")))
 shipped_assets = sorted({r["asset"] for r in d["seeds"]["seed0"]["eval"] if r["domain"] == "D1"})
 print(f"shipped D1 eval assets: {len(shipped_assets)}")
 
@@ -84,6 +106,6 @@ for seed in range(5):
     print(f"    seed{seed} shipped eval D1 tasks: {n_ev}")
 
 # 3) impact numbers from parent json
-pj = json.load(open("/Users/sergeiklishin/lqm-evidence/audits/parent_x4_d1_overlap_impact.json"))
+pj = json.load(open(os.path.join(_LQM_ROOT, "audits/parent_x4_d1_overlap_impact.json")))
 print(f"[3] parent: agg r_all={pj['agg_r_all']:.4f} -> agg r_nonoverlap={pj['agg_r_nonoverlap']:.4f} (delta {pj['agg_r_nonoverlap']-pj['agg_r_all']:+.4f})")
 print(f"[3] parent V_learn D1 headline (replication.json): +0.5886; after overlap cleaning (parent replay): {pj['agg_r_nonoverlap']:.4f}")

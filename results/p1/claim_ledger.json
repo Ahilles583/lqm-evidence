@@ -37,7 +37,7 @@
     "protocol.md": "92ed10348d58be09",
     "preds_real.json": "98cc88f0c6098e49",
     "replication.json": "9a3e21b45bee9da0",
-    "collect_real.py": "5dc9712d68e03046",
+    "collect_real.py": "3d0fc2e9d245aebc",
     "run_replication.py": "de28e03a7a88822c"
    },
    "protocol_ref": "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
@@ -101,8 +101,8 @@
     "replication.json": "9a3e21b45bee9da0",
     "protocol.md": "92ed10348d58be09",
     "run_replication_v2.py": "bcc1ec5760ac36e6",
-    "audits/parent_x1_vphys_check.py": "59c7e8abe8086f63",
-    "audits/parent_revision_X1_X3.md": "f7c0573a0f65cd32"
+    "audits/parent_x1_vphys_check.py": "bb5e3297f09f9936",
+    "audits/parent_revision_X1_X3.md": "898880bdb572bf8c"
    },
    "protocol_ref": "X1 P0-1 + parent verification; protocol Deviations-log 2026-11-19 (pre-rerun); P1-draft v0.4.2 §3.3 (negative result)",
    "artifacts_present": true,
@@ -177,8 +177,8 @@
     "protocols/x7_monash-protocol.md": "c6a95b36f667313f",
     "results/x7/preds.json": "5fc2f05dd3d30fa9",
     "results/x7/x7_results.json": "495d079c385f9a66",
-    "results/x7/deviations.md": "e27639b208bc759c",
-    "audits/parent_x7_check.py": "5ad20417c057fbdc"
+    "results/x7/deviations.md": "f686143387bc1fed",
+    "audits/parent_x7_check.py": "9080adf34eafa7e2"
    },
    "protocol_ref": "x7_monash-protocol.md §Hypotheses (H1 >=4/6); P1-draft v0.4 §3.6",
    "artifacts_present": true,
@@ -203,7 +203,7 @@
     "protocols/x10_d1-nonoverlap-protocol.md": "3cf586affbb18b15",
     "results/x10/x10_results.json": "6a4e0fb677f0a82f",
     "audits/parent_x10_check.py": "43e4456c75a3fe4b",
-    "audits/parent_x10_check.json": "02e79ead8109ab1c"
+    "audits/parent_x10_check.json": "4e943a2f3c715751"
    },
    "protocol_ref": "x10_d1-nonoverlap-protocol.md (frozen); P1-draft v0.4.1 §3.1",
    "artifacts_present": true,
@@ -223,7 +223,7 @@
    "artifacts": {
     "protocols/x8_scale-sweep-protocol.md": "03785dcbdf4a5b95",
     "results/x8/x8_results.json": "9ea0c011f2354c62",
-    "audits/parent_x8_check.py": "54fa9c8409a10d84",
+    "audits/parent_x8_check.py": "a0239fb6b6696cf4",
     "audits/parent_x8_check.json": "1dcaafeec4d23867"
    },
    "protocol_ref": "x8_scale-sweep-protocol.md (frozen); P1-draft v0.4.1 §3.6e",
@@ -248,7 +248,7 @@
     "results/p2a/p2a_results.json": "cc49a31a9702aabc",
     "results/p2a/preds.json": "cbd7eb366646db9f",
     "src/p2a_openml.py": "9f6b66ace77a7dc0",
-    "audits/parent_p2a_check.py": "95199658e374165d"
+    "audits/parent_p2a_check.py": "81628e9f30837c66"
    },
    "protocol_ref": "p2a_openml_tabular_protocol.md (frozen 19facf1); P2-draft v0.4 §4.6",
    "artifacts_present": true,
@@ -266,12 +266,12 @@
    "claim": "X2 ts-sensitivity completion (X9 §7 tail 6): RevIN on 4 seeds reduces NL-ts MASE 3.1-27.6x but stays >1; lr-sweep ts rules out undertraining (higher lr / more epochs worse). NL failure partially confounded by scale/absorbing-state DGP — DIAGNOSTIC, frozen G0v3 verdicts (scoped GO) unchanged",
    "value": "RevIN raw->norm: s0 58.99->2.14, s1 21.46->4.12 (bit-match orig X2), s2 39.28->6.76, s3 31.52->10.19; reduction 3.09-27.60x, all >1. lr_ts: 3e-4=21.46, 1e-3=38.06, 3e-3=129.63, epochs120=50.83 (NOT undertraining)",
    "artifacts": {
-    "audits/x2_scripts/x2_ts_sensitivity.py": "84513dc659c34ae5",
+    "audits/x2_scripts/x2_ts_sensitivity.py": "72637ffaa938173c",
     "audits/x2_scripts/x2_ts_sensitivity.json": "f50b4d460df9feda",
     "results/x2_ts/x2_ts_sensitivity.json": "f50b4d460df9feda",
-    "results/x2_ts/run.log": "dfcbee5531d05ad0",
-    "audits/parent_x2_ts_check.py": "06844447dfadad10",
-    "results/x2_ts/parent_check.txt": "ff200a982df81c6b"
+    "results/x2_ts/run.log": "ac5d6df76356f926",
+    "audits/parent_x2_ts_check.py": "16bae90be3ab590a",
+    "results/x2_ts/parent_check.txt": "f2544c38aab45d08"
    },
    "protocol_ref": "x2_ts_sensitivity.py (config identical to original X2 revin probe); P2-draft v0.4.1 §3.7/limitations #6/#12",
    "artifacts_present": true,

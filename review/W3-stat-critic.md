@@ -188,5 +188,5 @@ AGG: r_within_V=0.927925  r_within_Vprior=0.802286  prior_share=0.864629
 
 - Скрипты: `audits/w3_scripts/stat/{d3_p1_ci,d2_monash_clip,d5_g0v3_tci,p3_prior_share}.py` (+ probes `probe_structures.py`, `probe2.py`).
 - Логи реального выполнения: `audits/w3_scripts/stat/{d3,d2,d5,p3}_out.log`; JSON: `*_out.json`.
-- Интерпретатор: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python` (numpy/scipy/torch).
+- Интерпретатор: `<venv>/.venv/bin/python` (numpy/scipy/torch).
 - Запрещённые пути не изменялись; чужие отчёты не тронуты.

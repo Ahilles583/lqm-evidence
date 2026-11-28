@@ -19,7 +19,7 @@
 % as long as the tmlr package is used without the [accepted] or [preprint] options.
 % Non-anonymous submissions will be rejected without review.
 
-% AUTHOR BLOCK: placeholder — user provides names/affiliations/ORCID
+% AUTHOR BLOCK: anonymous — double-blind submission (TMLR and ICBINB); real names only in preprint mode
 \author{\name Anonymous \email anonymous@example.com \\ \addr Affiliation TBD}
 
 % The \author macro works with any number of authors. Use \AND 
@@ -611,7 +611,7 @@ Pinned environment (\texttt{requirements.txt}): Python 3.11, numpy 2.4.6, scipy 
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/lqm{-}evidence}
+\BuiltInTok{cd} \OperatorTok{\textless{}}\NormalTok{repository{-}root}\OperatorTok{\textgreater{}}
 \FunctionTok{make}\NormalTok{ reproduce            }\CommentTok{\# verdict{-}bearing checks; exit 0 verified (REPRODUCE\_EXIT=0 in reproduce.log)}
 \FunctionTok{make}\NormalTok{ verify\_manifest      }\CommentTok{\# every MANIFEST sha256 checked against the working tree}
 \end{Highlighting}
@@ -620,6 +620,18 @@ Pinned environment (\texttt{requirements.txt}): Python 3.11, numpy 2.4.6, scipy 
 Computational budget (single consumer laptop, 16 GB RAM): G0v3 \textasciitilde8141 s; tabular artifact check \textasciitilde1 s; P2-A \textasciitilde508 s; X2 ts-sensitivity \textasciitilde6868 s; total P2 budget \$0. Seeds are fixed (\texttt{config.seeds\ =\ 3}; \texttt{split\_idx} and \texttt{seed\ *\ 100\ +\ gidx} for data generation); determinism within one machine was confirmed (repeated runs give identical results).
 
 \textbf{Version note.} This is a condensed English version (v0.4.5). Formal verdict codes are preserved verbatim: \textbf{GO (scoped)} and \textbf{TRANSFER-NOT-REPLICATED}.
+
+\subsection{8. Ethics statement}\label{ethics-statement}
+
+Only public numerical datasets and deterministically generated synthetic tasks
+are used; no human subjects or personal data, hence no IRB review. OpenML 531
+(boston) contains a race-related feature criticised in the literature and
+deprecated in scikit-learn; we use only its \texttt{MEDV} target and numeric predictors,
+and that feature contributes to no reported result. The toy numerical model
+studied here makes no decisions about people. The risk we flag is
+over-generalisation of a scoped negative result: ``transfer not replicated under
+this criterion'' is not ``cross-domain transfer is impossible''. Scope limits are
+stated in §6, and LLM involvement in the research workflow is disclosed in §7.
 
 
 \bibliographystyle{tmlr}

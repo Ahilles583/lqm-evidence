@@ -1,6 +1,6 @@
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 raw (G0v3-replica) joint_eq NL-ts MASE = 21.46  [G0v3 reported: 43.68]
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 RevIN-style joint_eq NL-ts MASE = 4.12

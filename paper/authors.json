@@ -1,0 +1,13 @@
+{
+  "_comment": "Author metadata for paper builds. VERIFIED 2026-11-29 from https://jmlr.org/tmlr/author-guide.html: TMLR uses DOUBLE-BLIND review, submissions AND supplementary material must be anonymized. Therefore all three targets (P1/P2 TMLR, P3 ICBINB) build anonymously; the real block is applied only in 'preprint' mode (arXiv/Zenodo/HF versions) and at camera-ready. Fill email/orcid when available; null fields are omitted.",
+  "authors": [
+    {
+      "name": "Sergei Klishin",
+      "affiliation": "Independent researcher",
+      "email": null,
+      "orcid": null
+    }
+  ],
+  "anonymous_targets": ["p1", "p2", "p3"],
+  "acknowledgments": null
+}

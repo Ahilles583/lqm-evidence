@@ -7,8 +7,30 @@ cross-seed window overlap on D1, screener asset counts."""
 import json, os, glob
 import numpy as np
 from scipy import stats
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-REPO = os.path.expanduser("~/lqm-evidence")
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+REPO = _LQM_ROOT
 PREDS = os.path.join(REPO, "results/p1/preds_real.json")
 OUT = os.path.join(REPO, "audits/x1_scripts/x1_recompute_out.json")
 N_BOOT = 2000
@@ -140,7 +162,7 @@ def main():
     out["D1_structure"] = d1_struct
     # ---- screener counts ----
     CANDLES = os.path.join(os.environ.get("SCREENER_DATA",
-                        "/Users/sergeiklishin/hermes/crypto-screener/data"), "candles")
+                        os.path.expanduser("~/crypto-screener/data")), "candles")
     prio = {"binance": 0, "bybit": 1, "okx": 2}
     best = {}
     files = glob.glob(CANDLES + "/*/*_1d.json")

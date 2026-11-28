@@ -1,0 +1,27 @@
+{
+  "title": "LQM evidence repository: learned verifiers in numerical tool orchestration",
+  "description": "Protocols, raw artifacts and recompute scripts for three studies on learned verifiers in numerical tool orchestration: (P1) verifier inversion on real domains, (P2) scoped cross-domain transfer and normalization artifacts, (P3) the predictiveness-utility gap in verifier-guided routing. Every claim maps to a pre-registered protocol, a raw JSON artifact and an independent recompute script; `make reproduce` re-runs the full chain from shipped predictions. Includes a claim ledger with independent rechecks, adversarial critic-wave reports, and a sha256 MANIFEST over every shipped file.",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Klishin, Sergei"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "learned verifiers",
+    "negative results",
+    "reproducibility",
+    "time series forecasting",
+    "cost-aware routing",
+    "pre-registration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Ahilles583/lqm-evidence",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code in this deposit is Apache-2.0 (LICENSE); generated data artifacts are CC-BY-4.0 (LICENSE-DATA). Third-party datasets retain upstream licences and attribution requirements — see DATA-SOURCES.md and planning/LICENSE-audit.md. The Tecator permission note (planning/tecator-permission-note.txt) must accompany any redistribution of OpenML 505."
+}

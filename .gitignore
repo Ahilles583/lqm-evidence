@@ -4,3 +4,10 @@ __pycache__/
 reproduce.log
 
 .DS_Store
+
+# Release artifacts are built locally by tools/build_supplementary.py and are
+# too large for git; they are uploaded to OpenReview / Zenodo / HF, not committed.
+release/*.zip
+
+# Preprint LaTeX builds (de-anonymized copies) are generated, not sources.
+paper/latex/*-preprint/

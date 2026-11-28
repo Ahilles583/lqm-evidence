@@ -16,7 +16,29 @@ monthly dataset from the archive table and log in deviations.md BEFORE metrics.
 import hashlib, json, os, time, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0"}
-DATA = os.path.expanduser("~/lqm-evidence/data/monash")
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
+
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+DATA = os.path.join(_LQM_ROOT, "data/monash")
 os.makedirs(DATA, exist_ok=True)
 
 # name -> (zenodo record id verified from live HF loader table, zip file name)

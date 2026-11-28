@@ -1,5 +1,5 @@
 # Pinned environment for lqm-evidence (v0.4.4, 2026-11-20; G53-5/G53-6 finding).
-# Python 3.11 (venv: ~/lqm-prototype/.venv). Install: uv pip install -r requirements.txt
+# Python 3.11. Install: python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 numpy==2.4.6
 scipy==1.17.1
 torch==2.15.0

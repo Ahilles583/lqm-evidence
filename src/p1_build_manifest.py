@@ -17,6 +17,11 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXCLUDE_DIRS = {".git", ".venv", "__pycache__", ".ipynb_checkpoints"}
 EXCLUDE_FILES = {"MANIFEST", "reproduce.log", ".DS_Store"}
+# Generated release bundles and de-anonymized preprint builds are outputs, not
+# shipped evidence: hashing them would make MANIFEST depend on local build state
+# (and the zips are gitignored). Sources under paper/ are hashed as usual.
+EXCLUDE_REL_PREFIXES = ("release/", "paper/latex/p1-preprint/",
+                        "paper/latex/p2-preprint/", "paper/latex/p3-preprint/")
 
 
 def main():
@@ -28,6 +33,8 @@ def main():
                 continue
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, ROOT)
+            if rel.replace(os.sep, "/").startswith(EXCLUDE_REL_PREFIXES):
+                continue
             h = hashlib.sha256()
             with open(full, "rb") as f:
                 for chunk in iter(lambda: f.read(1 << 20), b""):

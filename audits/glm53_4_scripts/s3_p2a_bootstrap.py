@@ -7,8 +7,30 @@ per dataset, Holm-corrected. joint_eq vs ridge compared at seed-mean level (pair
 Own implementation, no author code reuse.
 """
 import json, math, random, statistics as st
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-BASE = "/Users/sergeiklishin/lqm-evidence"
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+BASE = _LQM_ROOT
 p = json.load(open(f"{BASE}/results/p2a/preds.json"))
 fams = ["boston", "auto_price", "tecator", "strikes"]
 random.seed(20261119)

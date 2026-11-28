@@ -11,7 +11,7 @@
 ```bash
 cd ~/lqm-evidence
 DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib \
-  /Users/sergeiklishin/lqm-prototype/.venv/bin/python paper/latex/build_latex.py all
+  <venv>/.venv/bin/python paper/latex/build_latex.py all
 cd paper/latex/p1 && tectonic main.tex
 ```
 Конвертер идемпотентен (`build_latex.py [p1|p2|p3|all]`): читает markdown-черновик, strips HTML-комментарии/Status-footer, pandoc → LaTeX, чинит `\tightlist`, longtable-преамбулу (booktabs/longtable/array/calc/graphicx), Unicode → math-команды (−, Δ, ≥, ≤, ≈, ×, →, ±, ∈, ⇒, x̄ → \bar{x} и др.).

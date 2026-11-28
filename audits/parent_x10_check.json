@@ -1,6 +1,6 @@
 {
- "source_preds": "/Users/sergeiklishin/lqm-evidence/results/x10/preds_d1_nonoverlap.json",
- "source_child_results": "/Users/sergeiklishin/lqm-evidence/results/x10/x10_results.json",
+ "source_preds": "<repo>/results/x10/preds_d1_nonoverlap.json",
+ "source_child_results": "<repo>/results/x10/x10_results.json",
  "n_eval_windows": 189,
  "n_eval_rows": 945,
  "n_eval_assets": 18,

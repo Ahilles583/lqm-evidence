@@ -3,9 +3,31 @@
 import json, os
 import numpy as np
 from scipy import stats
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-EV = "/Users/sergeiklishin/lqm-evidence"
-OUT = "/Users/sergeiklishin/lqm-evidence/results/p1/preds_real.json"
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+EV = _LQM_ROOT
+OUT = os.path.join(_LQM_ROOT, "results/p1/preds_real.json")
 
 # ---- 1. mtime order (5 protocols vs their data) ----
 import datetime

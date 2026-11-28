@@ -4,14 +4,14 @@ D1: real daily candles (60 assets). D2: high-precision Lotka-Volterra trajectori
 Saves raw preds + correctness; NO verifier metrics here (separate script).
 Stdlib + numpy + scipy only (no torch needed for collection).
 """
-import json, os, glob, sys
+import json, os, os, glob, sys
 import numpy as np
 from scipy.integrate import solve_ivp
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "results", "p1")
 os.makedirs(OUT, exist_ok=True)
-CANDLES = os.path.join(os.environ.get("SCREENER_DATA", "/Users/sergeiklishin/hermes/crypto-screener/data"), "candles")
+CANDLES = os.path.join(os.environ.get("SCREENER_DATA", os.path.expanduser("~/crypto-screener/data")), "candles")
 DAY = 86400
 K, M = 32, 16
 N_SEEDS = 5

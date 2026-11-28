@@ -154,7 +154,7 @@ Fig1 D1/D2, Fig2 D1/D2, Fig3 D1/D2 — шесть файлов, в LaTeX (p1_bod
 
 ---
 
-## 5. Единая стилевая спека (matplotlib 3.11.2, `/Users/sergeiklishin/lqm-prototype/.venv/bin/python`)
+## 5. Единая стилевая спека (matplotlib 3.11.2, `<venv>/.venv/bin/python`)
 
 Рендер детерминированный из shipped JSON (политика W2: генеративные модели для data-фигур запрещены). Один модуль `paper/figstyle.py` + `paper/make_figures_v2.py`, вызывается из `make p1_figures`; старые SVG-генераторы сохраняются до арбитража.
 

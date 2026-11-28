@@ -19,7 +19,7 @@ zenodo.org returns HTTP 403 "unusual traffic from your network" for ALL requests
 Alternative source used: HuggingFace parquet mirror `autogluon/chronos_datasets` (configs: monash_tourism_monthly, monash_hospital, monash_fred_md, monash_cif_2016, monash_m3_monthly, nn5). This mirror is AutoGluon's conversion of the SAME Monash zips (target series, original order). Series counts match the archive table exactly: tourism 366, hospital 767, fred_md 107, cif_2016 72, m3_monthly 1428, nn5_daily 111.
 - nn5_daily: chronos config `nn5` = NN5 daily (111 series, len 791) with missing values preserved (float NaN), matching the protocol's "nn5_daily (with missing)".
 - Consequence: SHA-256 in MANIFEST.json is over the HF parquet bytes and extracted JSON, NOT over the original Zenodo zips (unreachable). Format: .tsf parsing replaced by direct series extraction from parquet (content-identical targets; the protocol's .tsf parse instruction is about obtaining the series, and the live page verification requirement was satisfied via forecastingdata.org).
-- pyarrow was not in the pinned venv; installed into a separate scratch venv ($HOME/.hermes/cache/scratch/x7/x7env) used ONLY for parquet->json conversion. All analysis runs on the pinned /Users/sergeiklishin/lqm-prototype/.venv/bin/python.
+- pyarrow was not in the pinned venv; installed into a separate scratch venv ($HOME/.hermes/cache/scratch/x7/x7env) used ONLY for parquet->json conversion. All analysis runs on the pinned <venv>/.venv/bin/python.
 
 ## D3. Series length policy
 

@@ -23,4 +23,4 @@ timeseries split1(NL): [43.4051, 1.9318, 13.9009] mean=19.7460 GO@1.2=False
 irregular  split1(NL): [23.4131, 28.6671, 31.8205] mean=27.9669 GO@1.2=False
 timeseries split2(AR): [1.1395, 1.1808, 1.1385] mean=1.1529 GO@1.2=True
 irregular  split2(AR): [1.1422, 1.2144, 1.2078] mean=1.1881 GO@1.2=True
-saved /Users/sergeiklishin/lqm-evidence/audits/w3_scripts/stat/d5_g0v3_tci_out.json
+saved <repo>/audits/w3_scripts/stat/d5_g0v3_tci_out.json

@@ -12,8 +12,30 @@ corr: clip(1-MASE,0,1); MASE = MAE(pred,y) / in-sample seasonal-naive MAE(ctx).
 import json, os
 import numpy as np
 from scipy import stats
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-REPO = os.path.expanduser("~/lqm-evidence")
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+REPO = _LQM_ROOT
 x7 = json.load(open(f"{REPO}/results/x7/preds.json"))
 x7r = json.load(open(f"{REPO}/results/x7/x7_results.json"))
 

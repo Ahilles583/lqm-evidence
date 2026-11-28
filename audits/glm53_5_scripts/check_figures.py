@@ -6,10 +6,32 @@
 (c) viewBox overflow check: parse each shipped SVG, verify all numeric x/y
     attributes of drawn elements fall within the declared viewBox."""
 import json, os, re, shutil, subprocess, sys, tempfile
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-REPO = os.path.expanduser("~/lqm-evidence")
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+REPO = _LQM_ROOT
 FIG = os.path.join(REPO, "paper", "figures")
-PY = "/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+PY = os.environ.get("LQM_PYTHON", sys.executable)
 SCRATCH = os.path.expanduser("~/.hermes/cache/scratch/g53_5_figcheck")
 os.makedirs(SCRATCH, exist_ok=True)
 

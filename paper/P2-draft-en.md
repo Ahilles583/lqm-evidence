@@ -277,7 +277,7 @@ The toy-tabular NO-GO could have been an artifact of the synthetic `gen_tabular`
 Pinned environment (`requirements.txt`): Python 3.11, numpy 2.4.6, scipy 1.17.1, torch 2.15.0, pyarrow 26.0.1. Device policy: training runs use MPS when available (`torch.backends.mps.is_available()`, `train_g0v3.py`); all verdict-bearing recheck arms (p2 check, P2-A parent recheck, X2 ts recheck) are numpy/scipy-only and device-independent. Reproduction:
 
 ```bash
-cd ~/lqm-evidence
+cd <repository-root>
 make reproduce            # verdict-bearing checks; exit 0 verified (REPRODUCE_EXIT=0 in reproduce.log)
 make verify_manifest      # every MANIFEST sha256 checked against the working tree
 ```
@@ -285,3 +285,15 @@ make verify_manifest      # every MANIFEST sha256 checked against the working tr
 Computational budget (single consumer laptop, 16 GB RAM): G0v3 ~8141 s; tabular artifact check ~1 s; P2-A ~508 s; X2 ts-sensitivity ~6868 s; total P2 budget $0. Seeds are fixed (`config.seeds = 3`; `split_idx` and `seed * 100 + gidx` for data generation); determinism within one machine was confirmed (repeated runs give identical results).
 
 **Version note.** This is a condensed English version (v0.4.5). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
+
+## 8. Ethics statement
+
+Only public numerical datasets and deterministically generated synthetic tasks
+are used; no human subjects or personal data, hence no IRB review. OpenML 531
+(boston) contains a race-related feature criticised in the literature and
+deprecated in scikit-learn; we use only its `MEDV` target and numeric predictors,
+and that feature contributes to no reported result. The toy numerical model
+studied here makes no decisions about people. The risk we flag is
+over-generalisation of a scoped negative result: "transfer not replicated under
+this criterion" is not "cross-domain transfer is impossible". Scope limits are
+stated in §6, and LLM involvement in the research workflow is disclosed in §7.

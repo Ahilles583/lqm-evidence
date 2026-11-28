@@ -1,6 +1,6 @@
 # X2 — Независимые пересчёты (сводка выводов скриптов)
 
-Все скрипты: `~/lqm-evidence/audits/x2_scripts/`. Python: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python`.
+Все скрипты: `~/lqm-evidence/audits/x2_scripts/`. Python: `<venv>/.venv/bin/python`.
 Исходные данные: `results/gates/g0v3.json`, `results/p2/p2_tabular.json`, `results/g0v2_split{0,1,2}.json` (lqm-prototype, G0v2-фон).
 
 ## recompute_all.py (числа G0v3/p2 воспроизведены бит-в-бит)

@@ -14,4 +14,4 @@
  B) pooled cluster CI (750 clusters, 4500 rows): r=-0.361249 CI [-0.398545, -0.324087]
     X1 reference: r=-0.361249 CI [-0.399766, -0.323390] |dr|=0.00e+00
  C) seed-level t-CI (df=4): [-0.437148, -0.286442] width=0.1507 vs A width=0.1698 vs B width=0.0745
-saved /Users/sergeiklishin/lqm-evidence/audits/w3_scripts/stat/d3_p1_ci_out.json
+saved <repo>/audits/w3_scripts/stat/d3_p1_ci_out.json

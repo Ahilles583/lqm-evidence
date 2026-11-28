@@ -1,5 +1,5 @@
 {
- "source": "/Users/sergeiklishin/lqm-evidence/audits/x2_scripts/x2_ts_sensitivity.json",
+ "source": "<repo>/audits/x2_scripts/x2_ts_sensitivity.json",
  "checks": {
   "seed1_matches_orig_X2": true,
   "seed1_raw_delta": 0.0017832283046814723,

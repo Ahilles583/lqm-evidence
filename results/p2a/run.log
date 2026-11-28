@@ -1,21 +1,21 @@
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 [  47.2s] boston_s0            specialist_C=0.115 joint_eq=1.718 joint_big=1.493 joint_eq_cf=1.648 joint_eq_fewshot=1.506 naive=1.000 ridge=0.364
 [  91.9s] boston_s1            specialist_C=0.136 joint_eq=1.818 joint_big=1.700 joint_eq_cf=1.790 joint_eq_fewshot=1.593 naive=1.000 ridge=0.364
 [ 137.3s] boston_s2            specialist_C=0.168 joint_eq=1.610 joint_big=1.637 joint_eq_cf=1.659 joint_eq_fewshot=1.547 naive=1.000 ridge=0.364
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 [ 179.6s] auto_price_s0        specialist_C=0.266 joint_eq=2.308 joint_big=2.575 joint_eq_cf=2.649 joint_eq_fewshot=2.959 naive=1.000 ridge=0.301
 [ 221.5s] auto_price_s1        specialist_C=0.246 joint_eq=2.874 joint_big=2.823 joint_eq_cf=2.207 joint_eq_fewshot=2.308 naive=1.000 ridge=0.301
 [ 263.6s] auto_price_s2        specialist_C=0.246 joint_eq=3.123 joint_big=2.925 joint_eq_cf=2.286 joint_eq_fewshot=3.010 naive=1.000 ridge=0.301
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 [ 306.7s] tecator_s0           specialist_C=0.919 joint_eq=1.289 joint_big=1.226 joint_eq_cf=1.387 joint_eq_fewshot=1.156 naive=1.000 ridge=0.871
 [ 350.0s] tecator_s1           specialist_C=1.028 joint_eq=1.556 joint_big=1.377 joint_eq_cf=1.292 joint_eq_fewshot=1.311 naive=1.000 ridge=0.871
 [ 393.1s] tecator_s2           specialist_C=0.980 joint_eq=1.330 joint_big=1.412 joint_eq_cf=1.433 joint_eq_fewshot=1.419 naive=1.000 ridge=0.871
-/Users/sergeiklishin/lqm-evidence/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+<repo>/src/model_v3.py:34: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.encoder = nn.TransformerEncoder(enc, nlayer)
 [ 432.0s] strikes_s0           specialist_C=0.948 joint_eq=1.180 joint_big=1.491 joint_eq_cf=1.196 joint_eq_fewshot=1.074 naive=1.000 ridge=0.986
 [ 470.3s] strikes_s1           specialist_C=0.976 joint_eq=1.346 joint_big=1.271 joint_eq_cf=1.501 joint_eq_fewshot=1.122 naive=1.000 ridge=0.986

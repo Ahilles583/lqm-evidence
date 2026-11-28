@@ -129,9 +129,46 @@ def build_iclr(key, out, title, b):
     print(f"SKELETON OK [{key}]:", out / "main.tex", len(main_tex), "chars")
 
 
-def build(key):
+def _author_block(key, mode="submission"):
+    """Author block from paper/authors.json.
+
+    VERIFIED (https://jmlr.org/tmlr/author-guide.html): TMLR review is
+    DOUBLE-BLIND and supplementary material must also be anonymized. ICBINB is
+    double-blind as well. So ``mode="submission"`` always renders the anonymous
+    placeholder; ``mode="preprint"`` (arXiv/Zenodo/HF copies, camera-ready)
+    emits the real names. Email/ORCID appear only if present in the JSON.
+    """
+    import json
+
+    meta_path = PAPER / "authors.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    anon = ("% AUTHOR BLOCK: anonymous — double-blind submission "
+            "(TMLR and ICBINB); real names only in preprint mode\n"
+            "\\author{\\name Anonymous \\email anonymous@example.com "
+            "\\\\ \\addr Affiliation TBD}\n\n")
+    if mode != "preprint":
+        return anon
+    authors = meta.get("authors") or []
+    if not authors:
+        return anon
+    parts = []
+    for a in authors:
+        name = a["name"].replace("&", "\\&")
+        seg = "\\name " + name
+        if a.get("email"):
+            seg += " \\email " + a["email"].replace("_", "\\_")
+        addr = a.get("affiliation") or "Independent researcher"
+        seg += " \\\\ \\addr " + addr.replace("&", "\\&")
+        if a.get("orcid"):
+            seg += " \\\\ \\texttt{ORCID: " + a["orcid"] + "}"
+        parts.append(seg)
+    return ("% AUTHOR BLOCK: preprint mode, from paper/authors.json\n"
+            "\\author{" + " \\AND ".join(parts) + "}\n\n")
+
+
+def build(key, mode="submission"):
     cfg = PAPERS[key]
-    out = LATEX / key
+    out = LATEX / (key + ("-preprint" if mode == "preprint" else ""))
     out.mkdir(exist_ok=True)
     t = (PAPER / cfg["src"]).read_text()
     # strip HTML comments, version-banner blockquotes right after title, Status footer
@@ -215,9 +252,12 @@ def build(key):
         b = b[:ma.start()] + b[ma.end():]
     head = tmpl.split("\\begin{document}")[0]
     head = re.sub(r"\\title\{.*?\}\n", lambda m: "\\title{" + title.replace("&", "\\&") + "}\n", head, flags=re.S)
-    author_repl = ("% AUTHOR BLOCK: placeholder — user provides names/affiliations/ORCID\n"
-                   "\\author{\\name Anonymous \\email anonymous@example.com \\\\ \\addr Affiliation TBD}\n\n")
+    author_repl = _author_block(key, mode)
     head = re.sub(r"\\author\{.*?\}\n\n", lambda m: author_repl, head, flags=re.S)
+    if mode == "preprint":
+        # de-anonymized preprint copy: tmlr.sty [preprint] removes the TMLR
+        # banner and the double-blind footer (allowed by TMLR author guide).
+        head = head.replace("\\usepackage{tmlr}", "\\usepackage[preprint]{tmlr}")
     head = head + "\n% --- pandoc compatibility ---\n" + COMPAT
     # W2 typesetting: old fancyvrb in tectonic bundle lacks breaklines; shrink font instead
     b = b.replace("\\begin{verbatim}", "\\begin{Verbatim}[fontsize=\\footnotesize]")
@@ -243,8 +283,13 @@ def build(key):
 
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or ["all"]
+    args = sys.argv[1:]
+    # --preprint: de-anonymized copy for arXiv/Zenodo/HF (TMLR allows named
+    # preprints, but the TMLR submission itself must stay anonymous and must not
+    # link to a named version).
+    mode = "preprint" if "--preprint" in args else "submission"
+    keys = [a for a in args if not a.startswith("--")] or ["all"]
     if keys == ["all"]:
         keys = list(PAPERS)
     for k in keys:
-        build(k)
+        build(k, mode=mode)

@@ -3,8 +3,30 @@
 parent_x1_vphys_check.json), tolerance 1e-12; plus C4/C2/C3/C6/C9/C10/C11/C12
 independent rechecks from raw JSON where feasible read-only."""
 import json, math, os
+# --- portable repo root (see tools/portable_paths.py) ---
+def _lqm_root():
+    import os as _os
+    _env = _os.environ.get("LQM_EVIDENCE_ROOT")
+    if _env:
+        return _os.path.abspath(_os.path.expanduser(_env))
+    _cur = _os.path.dirname(_os.path.abspath(__file__))
+    while True:
+        if _os.path.exists(_os.path.join(_cur, "MANIFEST")) and _os.path.exists(
+            _os.path.join(_cur, "Makefile")
+        ):
+            return _cur
+        _parent = _os.path.dirname(_cur)
+        if _parent == _cur:
+            raise RuntimeError("LQM repo root not found (need MANIFEST + Makefile)")
+        _cur = _parent
 
-REPO = os.path.expanduser("~/lqm-evidence")
+
+_LQM_ROOT = _lqm_root()
+import os  # noqa: E402  (bootstrap guarantees os for joined paths below)
+# --- end portable repo root ---
+
+
+REPO = _LQM_ROOT
 ledger = json.load(open(f"{REPO}/results/p1/claim_ledger.json"))
 repl = json.load(open(f"{REPO}/results/p1/replication.json"))
 vpc = json.load(open(f"{REPO}/audits/parent_x1_vphys_check.json"))

@@ -14,7 +14,7 @@
 
 - Общий («не-био») ICBINB на NeurIPS 2026 **не проводится**: в расписании NeurIPS 2026 единственный ICBINB — биологический [15]; серия: NeurIPS 2020–2023 → ICLR 2025 → ICLR 2026 [14].
 - ICBINB-BIO тематически **не подходит** P3 (наш P3 — синтетические regression-задачи, не biology) и приём закрыт.
-- Следующее вероятное окно: **ICBINB@ICLR 2027** (workshops 29–30.04.2027, San Francisco). Call for Workshops **опубликован** [16]: acceptance notification воркшопов **29.11.2026**, рекомендованный авторский дедлайн **01.02.2027**. Авторский CFP ICBINB 2027 — после acceptance. **Мониторить 29.11.2026.**
+- Следующее вероятное окно: **ICBINB@ICLR 2027** (workshops 29–30.04.2027, San Francisco). Call for Workshops **опубликован** [16]: acceptance notification воркшопов **07.12.2026** (исправлено 29.11 по первоисточнику CallForWorkshops; ранее ошибочно 29.11), рекомендованный авторский дедлайн **01.02.2027**. Авторский CFP ICBINB 2027 — после acceptance. **Мониторить с 07.12.2026** (cron `icbinb-iclr2027-cfp`).
 
 ## ICBINB@ICLR 2026 — правила (эталон формата серии) [12]
 
@@ -69,12 +69,12 @@
 ## ICLR 2027 — точные даты (первоисточник iclr.cc/Conferences/2027/CallForWorkshops) [16]
 
 - Workshop Application Open: 08.09.2026; **Application Deadline: 09.10.2026 11:59pm AoE** (для организаторов, прошёл).
-- **Workshop Acceptance Notification: 29.11.2026** — через 8 дней станет известно, принят ли ICBINB@ICLR 2027. **Мониторить.**
+- **Workshop Acceptance Notification: 07.12.2026** (первоисточник iclr.cc/Conferences/2027/CallForWorkshops, проверено 29.11.2026; прежняя запись 29.11 была ошибочной). **Мониторить cron'ом.**
 - **Suggested Submission Deadline for Workshop Contributions: 01.02.2027** (рекомендованный авторский дедлайн; каждый воркшоп ставит свой).
 - Mandatory Accepted Paper Notification: 26.02.2027 11:59pm AoE.
 - Workshops: 29–30.04.2027 (на странице опечатка «2026», контекст — ICLR 2027), San Francisco, California, US.
 - OpenReview: `ICLR.cc/2027/Workshop_Proposals` (groups-эндпоинт отвечает). LLM-usage disclosure обязателен и для proposal, и для статей.
-- **Авторский CFP ICBINB@ICLR 2027 ещё не опубликован** (зависит от acceptance 29.11.2026). Формат — по эталону ICBINB@ICLR 2026 (full ≤8 стр., ICLR style, double-blind, non-archival, LLM-disclosure); при выходе CFP 2027 — перепроверить и заменить style на iclr2027.
+- **Авторский CFP ICBINB@ICLR 2027 ещё не опубликован** (зависит от acceptance 07.12.2026). Формат — по эталону ICBINB@ICLR 2026 (full ≤8 стр., ICLR style, double-blind, non-archival, LLM-disclosure); при выходе CFP 2027 — перепроверить и заменить style на iclr2027.
 
 ## Файлы
 
@@ -97,3 +97,15 @@
 [23] https://dalr2027.github.io/ — DALR @ CVPR 2027, Key dates [verified, curl 2026-11-21]
 Агрегатор (только карта кандидатов, НЕ источник дедлайнов): https://aiworkshoptracker.com/exports/neurips-2026-workshops.md (snapshot 2026-11-20, 130 workshops).
 Доп.: https://iclr.cc/Conferences/2027/Dates (workshops 29–30.04.2027, TBA) [verified]; OpenReview API groups ICLR.cc/2026/Workshop/ICBINB и NeurIPS.cc/2026/Workshop/ICBINB-BIO [verified, curl].
+## Поправка дат (проверено 29.11.2026, первоисточник CallForWorkshops ICLR 2027)
+
+- Workshop Application Deadline: 09.10.2026 (прошёл).
+- **Workshop Acceptance Notification: 07.12.2026** — НЕ 29.11.2026.
+- Suggested Submission Deadline for Workshop Contributions: **01.02.2027**.
+- Mandatory Accepted Paper Notification: 26.02.2027 AoE.
+- Workshops: 29–30.04.2027, San Francisco (в тексте страницы опечатка «2026»).
+- **OpenReview: создание нового аккаунта может занять 2 недели и более** —
+  организаторам и участникам рекомендуют регистрироваться заранее. Для нас это
+  означает: аккаунт OpenReview нужен ЗАДОЛГО до 01.02.2027.
+- Источники: https://iclr.cc/Conferences/2027/CallForWorkshops ; https://icbinb.cc/
+  (на 29.11.2026 новости ICBINB всё ещё указывают на ICLR 2026 — издания 2027 не анонсировано).
