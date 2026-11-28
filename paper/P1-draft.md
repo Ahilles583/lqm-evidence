@@ -178,7 +178,7 @@ The sign **reverses on D1 and vanishes on D2** when the floor is removed *from t
 | G8 SW | +0.141 | +0.499 | −0.126 | 19.9% | — |
 | D1 real closes | **−0.306** | +0.262 | **−0.499** | 26.2% | +0.033 |
 | D2 LV trajectories | **−0.362** | +0.003 | **−0.494** | 36.1% | −0.020 |
-| X7 tourism_monthly | −0.101 | +0.124 | +0.007 | 94.4% | **−0.111** |
+| X7 tourism | −0.101 | +0.124 | +0.007 | 94.4% | **−0.111** |
 | X7 m3_monthly | −0.211 | +0.194 | −0.140 | 76.9% | **−0.107** |
 | X7 hospital | +0.355 | +0.199 | −0.251 | 80.2% | **+0.274** |
 | X7 fred_md | +0.468 | +0.083 | −0.095 | 83.9% | **+0.296** |
@@ -199,12 +199,14 @@ To test transportability beyond our own domain choices, we pre-registered (`prot
 
 | Dataset | r (clipped) | series-cluster 95% CI | Holm p (inversion direction) | r (unclipped) | c_clip = 0 share |
 |---|---|---|---|---|---|
-| tourism_monthly | **−0.101** | [−0.125, −0.077] | 0.000 | +0.124 | 94.4% |
+| tourism | **−0.101** | [−0.125, −0.077] | 0.000 | +0.124 | 94.4% |
 | m3_monthly | **−0.211** | [−0.274, −0.149] | 0.000 | +0.194 | 76.9% |
 | hospital | +0.355 | [+0.294, +0.424] | 1.000 | +0.199 | 80.2% |
 | fred_md | +0.468 | [+0.349, +0.581] | 1.000 | +0.083 | 83.9% |
 | nn5_daily | +0.105 | [+0.093, +0.120] | 1.000 | +0.823 | 93.2% |
 | cif_2016 | +0.305 | [+0.081, +0.496] | 1.000 | +0.051 | 90.5% |
+
+Dataset short names: tourism = tourism_monthly (Monash).
 
 *Table 5. Holm p is directed at inversion (r < 0); p = 1.000 means no evidence against the inversion-direction null, not a test of positive association. A displayed 0.000 means no bootstrap draws fell in the opposing tail, not a literal zero probability. Source: `results/x7/x7_results.json`; Figure 7 (`fig4_X7_forest`); every headline r and CI independently recomputed from raw `results/x7/preds.json` (29.8 MB) by the orchestrating researcher with a separate implementation (`audits/parent_x7_check.py`); max |Δ| ≈ 1e-16 across all 12 dataset×metric cells. Controls: V_learn positive on 6/6 (+0.153…+0.591; reference AR(p=5), no tool-identity channels, series-disjoint training — the X3 leak fix applied by design); V_ref weakly positive on 6/6 (+0.029…+0.184).*
 

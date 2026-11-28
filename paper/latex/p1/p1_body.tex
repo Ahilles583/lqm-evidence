@@ -346,7 +346,7 @@ G8 NL & +0.108 & +0.446 & $-$0.117 & 21.6\% & --- \\
 G8 SW & +0.141 & +0.499 & $-$0.126 & 19.9\% & --- \\
 D1 real closes & \textbf{$-$0.306} & +0.262 & \textbf{$-$0.499} & 26.2\% & +0.033 \\
 D2 LV trajectories & \textbf{$-$0.362} & +0.003 & \textbf{$-$0.494} & 36.1\% & $-$0.020 \\
-X7 tourism\_monthly & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
+X7 tourism & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
 X7 m3\_monthly & $-$0.211 & +0.194 & $-$0.140 & 76.9\% & \textbf{$-$0.107} \\
 X7 hospital & +0.355 & +0.199 & $-$0.251 & 80.2\% & \textbf{+0.274} \\
 X7 fred\_md & +0.468 & +0.083 & $-$0.095 & 83.9\% & \textbf{+0.296} \\
@@ -393,7 +393,7 @@ c\_clip = 0 share
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-tourism\_monthly & \textbf{$-$0.101} & {[}$-$0.125, $-$0.077{]} & 0.000 & +0.124 & 94.4\% \\
+tourism & \textbf{$-$0.101} & {[}$-$0.125, $-$0.077{]} & 0.000 & +0.124 & 94.4\% \\
 m3\_monthly & \textbf{$-$0.211} & {[}$-$0.274, $-$0.149{]} & 0.000 & +0.194 & 76.9\% \\
 hospital & +0.355 & {[}+0.294, +0.424{]} & 1.000 & +0.199 & 80.2\% \\
 fred\_md & +0.468 & {[}+0.349, +0.581{]} & 1.000 & +0.083 & 83.9\% \\
@@ -401,6 +401,8 @@ nn5\_daily & +0.105 & {[}+0.093, +0.120{]} & 1.000 & +0.823 & 93.2\% \\
 cif\_2016 & +0.305 & {[}+0.081, +0.496{]} & 1.000 & +0.051 & 90.5\% \\
 \end{longtable}
 }
+
+Dataset short names: tourism = tourism\_monthly (Monash).
 
 \emph{Table 5. Holm p is directed at inversion (r \textless{} 0); p = 1.000 means no evidence against the inversion-direction null, not a test of positive association. A displayed 0.000 means no bootstrap draws fell in the opposing tail, not a literal zero probability. Source: \texttt{results/x7/x7\_results.json}; Figure 7 (\texttt{fig4\_X7\_forest}); every headline r and CI independently recomputed from raw \texttt{results/x7/preds.json} (29.8 MB) by the orchestrating researcher with a separate implementation (\texttt{audits/parent\_x7\_check.py}); max \textbar $\Delta$\textbar{} $\approx$ 1e-16 across all 12 dataset$\times$metric cells. Controls: V\_learn positive on 6/6 (+0.153\ldots+0.591; reference AR(p=5), no tool-identity channels, series-disjoint training --- the X3 leak fix applied by design); V\_ref weakly positive on 6/6 (+0.029\ldots+0.184).}
 

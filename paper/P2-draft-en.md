@@ -35,7 +35,7 @@ This paper (P2) presents the artifact-fixed rerun, G0v3, with the two fixes abov
 | # | G0v2 artifact | Code location | Effect | G0v3 fix |
 |---|---|---|---|---|
 | 1 | Support mean-pool into one token | `model_v2.py:75` | ICL signal nearly destroyed; fewshot arm non-functional | k=16 support examples -> k separate tokens (x-embedding + y-embedding) |
-| 2 | Untrained family-embedding on held-out C | `train_g0v2.py:103` | Conditioning token is random noise | Train with family token + random family-dropout p=0.25 (replaced by a learned UNK); eval on C goes through UNK |
+| 2 | Untrained family-embedding on held-out C | `train_g0v2.py:103` | Conditioning token is random noise | Family token + family-dropout p=0.25 (learned UNK); eval on C via UNK |
 
 Target normalization was absent in G0v2 across the whole pipeline -- verified by the parent against the code; the G0v2 NO-GO is not a target-normalization artifact.
 
@@ -138,7 +138,7 @@ The NL spread across seeds is large: per-seed 70.1/41.7/7.8 (max/min 8.9x); the 
 |---|---|---|---|---|
 | timeseries | GO (1.06) | NO-GO (39.86) | GO (1.16) | **GO (scoped)** |
 | irregular | GO (1.09) | NO-GO (26.35) | GO (1.19) | **GO (scoped)** |
-| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **INCONCLUSIVE** (substantively NO-GO) |
+| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **INCONCLUSIVE** (≈ NO-GO) |
 
 Source: `g0v3_verdict.json`. Figure 1 shows the per-split arm rel-MSE behind this verdict.
 

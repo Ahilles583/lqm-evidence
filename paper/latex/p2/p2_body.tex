@@ -65,7 +65,7 @@ G0v3 fix
 \bottomrule\noalign{}
 \endlastfoot
 1 & Support mean-pool into one token & \texttt{model\_v2.py:75} & ICL signal nearly destroyed; fewshot arm non-functional & k=16 support examples -\textgreater{} k separate tokens (x-embedding + y-embedding) \\
-2 & Untrained family-embedding on held-out C & \texttt{train\_g0v2.py:103} & Conditioning token is random noise & Train with family token + random family-dropout p=0.25 (replaced by a learned UNK); eval on C goes through UNK \\
+2 & Untrained family-embedding on held-out C & \texttt{train\_g0v2.py:103} & Conditioning token is random noise & Family token + family-dropout p=0.25 (learned UNK); eval on C via UNK \\
 \end{longtable}
 }
 
@@ -246,7 +246,7 @@ Majority
 \endlastfoot
 timeseries & GO (1.06) & NO-GO (39.86) & GO (1.16) & \textbf{GO (scoped)} \\
 irregular & GO (1.09) & NO-GO (26.35) & GO (1.19) & \textbf{GO (scoped)} \\
-tabular & INCONCLUSIVE & NO-GO (38.55) & INCONCLUSIVE & \textbf{INCONCLUSIVE} (substantively NO-GO) \\
+tabular & INCONCLUSIVE & NO-GO (38.55) & INCONCLUSIVE & \textbf{INCONCLUSIVE} ($\approx$ NO-GO) \\
 \end{longtable}
 }
 

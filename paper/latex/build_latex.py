@@ -222,6 +222,10 @@ def build(key):
     # W2 typesetting: old fancyvrb in tectonic bundle lacks breaklines; shrink font instead
     b = b.replace("\\begin{verbatim}", "\\begin{Verbatim}[fontsize=\\footnotesize]")
     b = b.replace("\\end{verbatim}", "\\end{Verbatim}")
+    # W2: wide pandoc tables overflow by a few pt; render all longtables at
+    # footnotesize (standard practice for dense results tables).
+    b = b.replace("\\begin{longtable}", "{\\footnotesize\\begin{longtable}")
+    b = b.replace("\\end{longtable}", "\\end{longtable}}")
     # long \texttt paths: allow breaks after / and _ (zero-width breakpoint)
     def _break_tt(m):
         inner = m.group(1)

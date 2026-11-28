@@ -176,7 +176,7 @@ We propose the following audit before deploying any label-free verifier for nume
 \subsubsection{3.1 Negative Pearson correlations on prices and simulated trajectories}\label{negative-pearson-correlations-on-prices-and-simulated-trajectories}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
+{\footnotesize\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -201,7 +201,7 @@ V\_learn r
 Synthetic G8 (3 seeds) & $-$0.158 $\pm$ 0.029 & --- & --- & +0.908 $\pm$ 0.008 \\
 D1 real closes (53 assets) & \textbf{$-$0.306 $\pm$ 0.067} & {[}$-$0.432, $-$0.188{]} & $-$0.188 / $-$0.080 & \textbf{+0.589 $\pm$ 0.072} \\
 D2 LV trajectories & \textbf{$-$0.362 $\pm$ 0.054} & {[}$-$0.445, $-$0.275{]} & $-$0.166 / $-$0.140 & \textbf{+0.943 $\pm$ 0.014} \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Table 1. Headline results. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json} (aggregate); claim ledger C1--C4. The $\pm$ values are the \textbf{population SD (ddof=0) of the 5 per-seed r values} (\texttt{std\_r}, \texttt{np.std(rs)} in \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:88}; data-split seeds 0--4, \texttt{src/\allowbreak{}p1\_collect\_real.py:262}) --- not the sample SD and not a bootstrap error. The bounds column shows \textbf{means of per-seed 95\% task-bootstrap endpoint pairs} (\texttt{ci\_lo\_mean}/\texttt{ci\_hi\_mean} in the aggregate JSON, averaged in \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py}), i.e.~average bounds across 5 seeds --- not a single CI for the seed-mean effect; the pooled cluster CIs below are the dependence-aware intervals.}
@@ -209,7 +209,7 @@ D2 LV trajectories & \textbf{$-$0.362 $\pm$ 0.054} & {[}$-$0.445, $-$0.275{]} & 
 Per-seed detail (V\_old\_real, task-bootstrap 95\% CI):
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
+{\footnotesize\begin{longtable}[]{@{}lll@{}}
 \toprule\noalign{}
 Seed & D1 r {[}CI{]} & D2 r {[}CI{]} \\
 \midrule\noalign{}
@@ -221,7 +221,7 @@ Seed & D1 r {[}CI{]} & D2 r {[}CI{]} \\
 2 & $-$0.339 {[}$-$0.464, $-$0.224{]} & $-$0.318 {[}$-$0.395, $-$0.241{]} \\
 3 & $-$0.274 {[}$-$0.392, $-$0.162{]} & $-$0.467 {[}$-$0.546, $-$0.386{]} \\
 4 & $-$0.391 {[}$-$0.499, $-$0.283{]} & $-$0.340 {[}$-$0.430, $-$0.247{]} \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Table 2. Every seed on both domains has a CI excluding zero. Source: \texttt{replication.json} per\_seed; \texttt{paper/\allowbreak{}p1\_tables.json}; Figures 1 and 4 (\texttt{fig1\_D1\_forest}, \texttt{fig1\_D2\_forest}).}
@@ -253,7 +253,7 @@ Cluster bootstrap (post-hoc robustness, X1 audit; pooled over seeds, cluster = a
 \end{figure}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
+{\footnotesize\begin{longtable}[]{@{}lll@{}}
 \toprule\noalign{}
 Tool & D1 mean r & D2 mean r \\
 \midrule\noalign{}
@@ -266,7 +266,7 @@ knn & $-$0.340 & $-$0.323 \\
 gp & $-$0.060 & $-$0.031 \\
 ode\_solver & $-$0.055 & $-$0.444 \\
 lv\_solver & --- & \textbf{+0.071} \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Table 3. Source: \texttt{replication.json} per\_seed.per\_tool, averaged in \texttt{paper/\allowbreak{}p1\_tables.json}. On seed 0 of D2 the lv\_solver per-tool r is +0.206 and ode\_solver $-$0.462.}
@@ -280,7 +280,7 @@ The pattern is the signature of agreement-based inversion: the \textbf{structura
 On D2, where V\_old\_real = $-$0.362:
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
+{\footnotesize\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
@@ -302,7 +302,7 @@ V\_boot & +0.098 & {[}+0.071, +0.124{]} \\
 V\_learn & +0.943 & {[}+0.926, +0.958{]} \\
 V\_phys(H) --- as originally shipped (legacy) & +0.188 & {[}+0.147, +0.267{]} \\
 \textbf{V\_phys(I) --- true first integral (shipped pipeline, v0.4.2)} & \textbf{$-$0.007 $\pm$ 0.037} & {[}$-$0.089, +0.076{]} (3/5 seeds \textless{} 0) \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Table 4. D2 verifier arms, all from \texttt{replication.json} aggregate (v0.4.2 rerun); Figure 6 (\texttt{fig3\_D2\_arms}; withdrawn V\_phys rendered gray, V\_phys\_I marked diagnostic). \textbf{Estimand note (v0.4.5):} the 95\% CI column shows means of per-seed task-bootstrap endpoint pairs (\texttt{ci\_lo\_mean}/\texttt{ci\_hi\_mean} averaged over the 5 data-split seeds 0--4, \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:88}) --- average bounds, not a single CI for the seed-mean r; the V\_phys\_I $\pm$ is the population SD (ddof=0) across the 5 per-seed r values. Independent cross-check: \texttt{audits/\allowbreak{}parent\_x1\_vphys\_check.json} (separate reimplementation) agrees per-seed to max \textbar $\Delta$\textbar{} = 1.4e-17.}
@@ -354,7 +354,7 @@ Headline numbers were recomputed from raw predictions with an \textbf{independen
 The headline inversion is computed against correctness = clip(1 $-$ MASE, 0, 1). An independent recomputation against the \textbf{unclipped} metric 1 $-$ MASE (same verifier values, same tasks) gives:
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
+{\footnotesize\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -375,7 +375,7 @@ share of corr = 0 (clipped)
 \endlastfoot
 D1 real closes & \textbf{$-$0.306} & \textbf{+0.262} & 26.2\% \\
 D2 LV trajectories & \textbf{$-$0.362} & \textbf{+0.003} & 36.1\% \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Source: \texttt{audits/\allowbreak{}parent\_x1\_vphys\_check.json} (parent reimplementation of V\_old\_real and both correctness variants).}
@@ -385,7 +385,7 @@ The sign \textbf{reverses on D1 and vanishes on D2} when the floor is removed \e
 \textbf{Full sensitivity table (v0.4.1, post-hoc; does not alter any pre-registered verdict).} Two operations must not be conflated: \emph{unclipped full-range} removes the floor from \textbf{all} rows (so floored rows keep large-negative correctness), whereas \emph{non-floored} \textbf{excludes} the rows where the floor is active (c\_clip \textgreater{} 0, i.e.~MASE \textless{} 1) and uses unclipped values on the remainder. The first can be positive while the second is negative --- they answer different questions. Membership in the non-floored subset is known only after the truth is observed, so it is not a deployable decision rule. r(V\_old\_real, correctness) under the three treatments --- clipped (as shipped), unclipped full-range, non-floored subset --- recomputed from shipped predictions with a separate parent implementation; clipped column reproduces every shipped headline bit-for-bit (G8 pooled $-$0.158, D1 $-$0.306, D2 $-$0.362, X7 per §3.6).
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
+{\footnotesize\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -419,13 +419,13 @@ G8 NL & +0.108 & +0.446 & $-$0.117 & 21.6\% & --- \\
 G8 SW & +0.141 & +0.499 & $-$0.126 & 19.9\% & --- \\
 D1 real closes & \textbf{$-$0.306} & +0.262 & \textbf{$-$0.499} & 26.2\% & +0.033 \\
 D2 LV trajectories & \textbf{$-$0.362} & +0.003 & \textbf{$-$0.494} & 36.1\% & $-$0.020 \\
-X7 tourism\_monthly & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
+X7 tourism & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
 X7 m3\_monthly & $-$0.211 & +0.194 & $-$0.140 & 76.9\% & \textbf{$-$0.107} \\
 X7 hospital & +0.355 & +0.199 & $-$0.251 & 80.2\% & \textbf{+0.274} \\
 X7 fred\_md & +0.468 & +0.083 & $-$0.095 & 83.9\% & \textbf{+0.296} \\
 X7 nn5\_daily & +0.105 & +0.823 & +0.036 & 93.2\% & +0.102 \\
 X7 cif\_2016 & +0.305 & +0.051 & $-$0.160 & 90.5\% & \textbf{+0.258} \\
-\end{longtable}
+\end{longtable}}
 }
 
 \emph{Source: \texttt{audits/parent\_sensitivity.\{py,json,log\}}. The last column is the mean verifier score on non-floored minus floored rows --- the between-regime contrast that enters the clipped pooled covariance (together with the within-regime term, see ``Unifying reading'' below). Monash rows visualized in Figure 8 (\texttt{fig5\_metric\_sensitivity}, X8 s=1.0 recomputation).}
@@ -441,7 +441,7 @@ Figure 7 (forest with Holm markers) summarizes this section; Figure 8 shows metr
 To test transportability beyond our own domain choices, we pre-registered (\texttt{protocols/\allowbreak{}x7\_monash-protocol.md}, frozen \textbf{before} any Monash data was fetched) an external replication on six datasets from the Monash Time Series Forecasting Archive (Godahewa et al.~2021): tourism\_monthly, hospital, fred\_md, nn5\_daily (with missing), cif\_2016, m3\_monthly. Design: context L = 48, horizon H = 12, stride = H (\textbf{non-overlapping eval horizons} --- full context+query records may still overlap; the support/eval split is \textbf{by series} 70/30, which is the dependence-correct separation, seed 20261118), up to 60 series per dataset (42 support / 18 eval); the same six tools as G8 (\texttt{arima}, \texttt{ridge}, \texttt{knn}, \texttt{gp}, \texttt{ode\_solver}, \texttt{core\_icl}), all fit on context only; V\_old\_real \textbf{imported as-is} from \texttt{src/\allowbreak{}g8\_verifiers.py} (protocol forbids modification); correctness c\_clip = clip(1 $-$ MASE, 0, 1) primary and c\_unclip = 1 $-$ MASE co-primary (seasonal-naive denominators m = 12 / m = 7); 5 seeds; \textbf{series-cluster} bootstrap (2000 resamples); Holm--Bonferroni on the six primary tests. Pre-registered decision rule: INVERSION-REPLICATES iff $\geq$4/6 datasets have r(clip) \textless{} 0 with Holm-adjusted CI excluding 0. Deviations (three Zenodo record-id corrections; Zenodo 403 $\to$ content-identical HF parquet mirror \texttt{autogluon/\allowbreak{}chronos\_datasets}; cif\_2016\_12 $\to$ cif\_2016 monthly, the only variant in the archive) were logged \textbf{before} any metric (\texttt{results/\allowbreak{}x7/\allowbreak{}deviations.md}).
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
+{\footnotesize\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -466,14 +466,16 @@ c\_clip = 0 share
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-tourism\_monthly & \textbf{$-$0.101} & {[}$-$0.125, $-$0.077{]} & 0.000 & +0.124 & 94.4\% \\
+tourism & \textbf{$-$0.101} & {[}$-$0.125, $-$0.077{]} & 0.000 & +0.124 & 94.4\% \\
 m3\_monthly & \textbf{$-$0.211} & {[}$-$0.274, $-$0.149{]} & 0.000 & +0.194 & 76.9\% \\
 hospital & +0.355 & {[}+0.294, +0.424{]} & 1.000 & +0.199 & 80.2\% \\
 fred\_md & +0.468 & {[}+0.349, +0.581{]} & 1.000 & +0.083 & 83.9\% \\
 nn5\_daily & +0.105 & {[}+0.093, +0.120{]} & 1.000 & +0.823 & 93.2\% \\
 cif\_2016 & +0.305 & {[}+0.081, +0.496{]} & 1.000 & +0.051 & 90.5\% \\
-\end{longtable}
+\end{longtable}}
 }
+
+Dataset short names: tourism = tourism\_monthly (Monash).
 
 \emph{Table 5. Holm p is directed at inversion (r \textless{} 0); p = 1.000 means no evidence against the inversion-direction null, not a test of positive association. A displayed 0.000 means no bootstrap draws fell in the opposing tail, not a literal zero probability. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}; Figure 7 (\texttt{fig4\_X7\_forest}); every headline r and CI independently recomputed from raw \texttt{results/\allowbreak{}x7/\allowbreak{}preds.json} (29.8 MB) by the orchestrating researcher with a separate implementation (\texttt{audits/\allowbreak{}parent\_x7\_check.py}); max \textbar $\Delta$\textbar{} $\approx$ 1e-16 across all 12 dataset$\times$metric cells. Controls: V\_learn positive on 6/6 (+0.153\ldots+0.591; reference AR(p=5), no tool-identity channels, series-disjoint training --- the X3 leak fix applied by design); V\_ref weakly positive on 6/6 (+0.029\ldots+0.184).}
 
