@@ -121,18 +121,46 @@ def main():
             ["replication.json", "protocol.md", "audits/parent_x1_vphys_check.py", "audits/parent_revision_X1_X3.md"],
             "X1 P0-1 + parent verification; P1-draft v0.3 §3.3 (negative result)",
             {"status": "refuted", "withdrawn_in_draft": "v0.3"})
+    # W3 M5.2: C6 per-seed mechanism counts COMPUTED from replication.json (was hardcoded)
+    def _mech_counts(dom):
+        ps = rep["results"][dom]["per_seed"]
+        n = sum(1 for s in ps.values()
+                if abs(s["V_old_real"]["r_fail"]) > abs(s["V_old_real"]["r_pass"]))
+        return n, len(ps)
+    n1, t1 = _mech_counts("D1"); n2, t2 = _mech_counts("D2")
     add("C6", "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
         f"D1 {d1['mean_r_fail']:+.3f}/{d1['mean_r_pass']:+.3f}; D2 {d2['mean_r_fail']:+.3f}/{d2['mean_r_pass']:+.3f}",
         ["replication.json"], "protocol.md §Метрики (R2)",
-        {"D1_seeds_4of5": True, "D2_seeds_3of5": True})
+        {"D1_seeds": f"{n1}/{t1}", "D2_seeds": f"{n2}/{t2}",
+         "computed_from_per_seed": True,
+         "match": (n1 == 4 and t1 == 5 and n2 == 3 and t2 == 5)})
     _dt = os.path.getmtime(_resolve("protocol.md")) - os.path.getmtime(os.path.join(HERE, "preds_real.json"))
     add("C7", "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
         f"protocol.md mtime - preds_real.json mtime = {_dt:+.0f}s (strict before-data: {_dt < 0})",
         ["protocol.md", "preds_real.json"], "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
         {"protocol_before_data_strict": bool(_dt < 0), "tolerance_seconds": 0,
          "checked_live_at_build": True, "status": "weakened"})
+    # W3 M5.1: C8 final verdict INDEPENDENTLY recomputed from per-seed aggregates
+    # by protocol rules (mr < -0.1 and |r_fail| > |r_pass| => CONFIRMED; mr > 0.1
+    # => REFUTED; learnability gate V_learn > 0.2 on a confirmed domain).
+    _v = {}
+    for _dom in ("D1", "D2"):
+        _a = rep["results"][_dom]["aggregate"]["V_old_real"]
+        _mr = _a["mean_r"]
+        _mech = abs(_a["mean_r_fail"]) > abs(_a["mean_r_pass"])
+        _v[_dom] = ("INVERSION-CONFIRMED" if (_mr < -0.1 and _mech)
+                    else "INVERSION-REFUTED" if _mr > 0.1 else "INCONCLUSIVE")
+    _conf = [d for d in _v if _v[d] == "INVERSION-CONFIRMED"]
+    _refu = [d for d in _v if _v[d] == "INVERSION-REFUTED"]
+    _holds = any(rep["results"][d]["aggregate"].get("V_learn", {}).get("mean_r", 0.0) > 0.2
+                 for d in _conf)
+    _final = ("P1-DOWNGRADE" if len(_refu) == 2
+              else "P1-CLAIM-HOLDS" if _holds else "P1-INCONCLUSIVE")
     add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
-        "protocol.md §Вердикт", None)
+        "protocol.md §Вердикт",
+        {"recomputed_per_domain": _v, "recomputed_final_code": _final,
+         "shipped_final_code": rep["final"].split(":")[0],
+         "match": _final == rep["final"].split(":")[0]})
     # C9 (v0.4): external replication X7 — parent-recomputed from raw preds
     x7p = os.path.join(REPO, "results", "x7", "x7_results.json")
     x7check = os.path.join(REPO, "audits", "parent_x7_check.json")

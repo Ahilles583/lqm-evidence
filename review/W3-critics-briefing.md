@@ -29,6 +29,6 @@
 | w3-premise | red-team программы | D7, D8 + публикуемость, venue-fit | review/W3-premise-critic.md |
 
 ## Статус
-- [x] spawn
+- [x] spawn (deleg_23787ccc, 3 ребёнка: stat/method/premise)
 - [ ] reports in
 - [ ] parent verification + arbitration

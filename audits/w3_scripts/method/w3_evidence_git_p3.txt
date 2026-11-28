@@ -1,0 +1,36 @@
+== git chronology ==
+fda4674 P1/P2/P3 evidence: protocols, raw results, recompute scripts, make reproduce verified
+381397f P1 draft v0.2: full text, tables from raw JSON, 6 SVG figures
+05c7ada P2/P3 drafts: parent independent revision
+060c034 Wave X adversarial pre-review: P1/P2/P3 v0.3, parent verifications, claim ledger C5 refuted/C7 weakened, MANIFEST 119, X7 pre-registration
+c857e8a X7 external Monash replication: INVERSION-NOT-REPLICATED (2/6), parent-verified bit-for-bit; P1 v0.4 (claim narrowed, audit step 8, ledger C9); MANIFEST 131
+ff1104d P1 v0.4.1: full clip/unclip/non-floored sensitivity table (parent-recomputed, regime-contrast reading); X8 scale-sweep + X10 non-overlap D1 pre-registrations frozen
+2880dba P1 related-work: cite Checking the Checkers 2610.17824 [verified], position audit-protocol vs survey (X5 P0-9); gap softened to orchestration-replication
+613e787 F4 B0 seed-level parent check verified (k=32: NL 4.738/SW 1.743/ODE 3.831); X9 tails 3-4 closed; MANIFEST rebuilt
+0a05978 X8 scale-sweep + X10 non-overlap: parent-verified bit-for-bit, P1 v0.4.1, ledger C10/C11, MANIFEST 153
+19facf1 P2-A: freeze OpenML tabular LODO protocol + 4 real regression datasets (before any run)
+e033d32 P2
+
+first commit files (protocols vs results):
+first=fda4674fb15b8c6a04eff0137a4744f005fee44c
+n protocol files in first commit: 5
+n results files in first commit: 18
+n src files in first commit: 14
+19facf1 exists? commit
+19facf1 P2-A: freeze OpenML tabular LODO protocol + 4 real regression datasets (before any run)
+e033d32 P2-A real-tabular OpenML LODO: TRANSFER-NOT-REPLICATED (parent max|delta|=0.0); P2 v0.4 §4.6; ledger restored C10/C11 + C12 (12/12); MANIFEST 165; reproduce exit 0
+
+== P3 shipped verdict ==
+{
+ "final": "P3-INCONCLUSIVE",
+ "pooled_delta_wv0.1": 0.0003801385561625163,
+ "positive_families": [],
+ "criterion": "delta>=0.02 & r_resid>=0.1 & oracle_delta>=0.02"
+}
+pooled  d0.1=+0.0004 oracle=+0.0650 r_resid=+0.898 r_pool=+0.908
+AR      d0.1=+0.0000 oracle=+0.0315 r_resid=+0.958 r_pool=+0.955
+GP      d0.1=-0.0003 oracle=+0.0735 r_resid=+0.778 r_pool=+0.847
+NL      d0.1=-0.0059 oracle=+0.0704 r_resid=+0.808 r_pool=+0.819
+ODE     d0.1=-0.0040 oracle=+0.0449 r_resid=+0.918 r_pool=+0.917
+SCM     d0.1=+0.0000 oracle=+0.0349 r_resid=+0.927 r_pool=+0.928
+SW      d0.1=+0.0000 oracle=+0.0587 r_resid=+0.799 r_pool=+0.807

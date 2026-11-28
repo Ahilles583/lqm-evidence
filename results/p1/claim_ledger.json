@@ -127,8 +127,10 @@
    "protocol_ref": "protocol.md §Метрики (R2)",
    "artifacts_present": true,
    "independent_recheck": {
-    "D1_seeds_4of5": true,
-    "D2_seeds_3of5": true
+    "D1_seeds": "4/5",
+    "D2_seeds": "3/5",
+    "computed_from_per_seed": true,
+    "match": true
    }
   },
   {
@@ -157,7 +159,15 @@
    },
    "protocol_ref": "protocol.md §Вердикт",
    "artifacts_present": true,
-   "independent_recheck": null
+   "independent_recheck": {
+    "recomputed_per_domain": {
+     "D1": "INVERSION-CONFIRMED",
+     "D2": "INVERSION-CONFIRMED"
+    },
+    "recomputed_final_code": "P1-CLAIM-HOLDS",
+    "shipped_final_code": "P1-CLAIM-HOLDS",
+    "match": true
+   }
   },
   {
    "id": "C9",

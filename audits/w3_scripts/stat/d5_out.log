@@ -1,0 +1,26 @@
+== G0v3 per-seed eq/sp ratios and t-CI (df=2, own code) ==
+timeseries split0(SW): ratios [np.float64(1.04), np.float64(1.0362), np.float64(1.0908)] mean=1.0557 tCI=[0.9799,1.1314] GO@1.2=True 1.2inCI=False shipped_mor=1.06 match=True
+timeseries split1(NL): ratios [np.float64(70.0768), np.float64(41.6712), np.float64(7.8313)] mean=39.8598 tCI=[-37.5516,117.2711] GO@1.2=False 1.2inCI=True shipped_mor=39.86 match=True
+timeseries split2(AR): ratios [np.float64(1.1373), np.float64(1.1927), np.float64(1.1413)] mean=1.1571 tCI=[1.0803,1.2339] GO@1.2=True 1.2inCI=True shipped_mor=1.16 match=True
+irregular  split0(SW): ratios [np.float64(1.1458), np.float64(1.0849), np.float64(1.0362)] mean=1.0889 tCI=[0.9525,1.2254] GO@1.2=True 1.2inCI=True shipped_mor=1.09 match=True
+irregular  split1(NL): ratios [np.float64(43.0817), np.float64(19.8949), np.float64(16.0661)] mean=26.3476 tCI=[-9.9658,62.6610] GO@1.2=False 1.2inCI=True shipped_mor=26.35 match=True
+irregular  split2(AR): ratios [np.float64(1.16), np.float64(1.2102), np.float64(1.2063)] mean=1.1922 tCI=[1.1229,1.2615] GO@1.2=True 1.2inCI=True shipped_mor=1.19 match=True
+tabular    split0(SW): ratios [np.float64(212.3798), np.float64(434.8114), np.float64(803.5235)] mean=483.5716 tCI=[-258.1251,1225.2683] GO@1.2=False 1.2inCI=True shipped_mor=483.57 match=True
+tabular    split1(NL): ratios [np.float64(51.1317), np.float64(36.5997), np.float64(27.9281)] mean=38.5532 tCI=[9.4278,67.6785] GO@1.2=False 1.2inCI=False shipped_mor=38.55 match=True
+tabular    split2(AR): ratios [np.float64(541.6439), np.float64(152.4815), np.float64(276.9368)] mean=323.6874 tCI=[-170.0319,817.4067] GO@1.2=False 1.2inCI=True shipped_mor=323.69 match=True
+
+== threshold sensitivity (GO cells among SW/AR on ts/irr, mean-of-ratios) ==
+thr=1.10: GO 2/4 ['timeseries/split0(SW)', 'irregular/split0(SW)']; thr inside tCI: 3/4
+thr=1.15: GO 2/4 ['timeseries/split0(SW)', 'irregular/split0(SW)']; thr inside tCI: 3/4
+thr=1.20: GO 4/4 ['timeseries/split0(SW)', 'timeseries/split2(AR)', 'irregular/split0(SW)', 'irregular/split2(AR)']; thr inside tCI: 3/4
+thr=1.25: GO 4/4 ['timeseries/split0(SW)', 'timeseries/split2(AR)', 'irregular/split0(SW)', 'irregular/split2(AR)']; thr inside tCI: 1/4
+thr=1.30: GO 4/4 ['timeseries/split0(SW)', 'timeseries/split2(AR)', 'irregular/split0(SW)', 'irregular/split2(AR)']; thr inside tCI: 0/4
+
+== G0v2 retrospective (would 1.2 have passed pre-fix?) ==
+timeseries split0(SW): [1.063, 1.0378, 1.1106] mean=1.0705 GO@1.2=True
+irregular  split0(SW): [1.1346, 1.0654, 1.0256] mean=1.0752 GO@1.2=True
+timeseries split1(NL): [43.4051, 1.9318, 13.9009] mean=19.7460 GO@1.2=False
+irregular  split1(NL): [23.4131, 28.6671, 31.8205] mean=27.9669 GO@1.2=False
+timeseries split2(AR): [1.1395, 1.1808, 1.1385] mean=1.1529 GO@1.2=True
+irregular  split2(AR): [1.1422, 1.2144, 1.2078] mean=1.1881 GO@1.2=True
+saved /Users/sergeiklishin/lqm-evidence/audits/w3_scripts/stat/d5_g0v3_tci_out.json

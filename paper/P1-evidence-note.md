@@ -8,8 +8,8 @@
 
 Верификаторы «old-class» (boundedness + inter-tool agreement, без структурного знания домена) для числовых решателей **систематически инвертированы**: corr(verifier score, correctness) < 0. Эффект:
 - **синтетика (G8, 6 семейств):** r = −0.158 ± 0.029, 3/3 сида;
-- **реальные дневные close 53 крипто-активов (D1):** r = **−0.306 ± 0.067**, 5/5 сидов, task-bootstrap CI [−0.432, −0.188], asset-cluster CI [−0.432, −0.189];
-- **реальные Lotka–Volterra траектории (D2, RK45 rtol=1e-9, шум N(0,0.02)):** r = **−0.362 ± 0.054**, 5/5 сидов, CI [−0.445, −0.275].
+- **реальные дневные close 53 крипто-активов (D1):** r = **−0.306 ± 0.067**, 5/5 сидов; primary — pooled asset-cluster CI [−0.362, −0.250] (X1); seed-sensitivity mean-of-bounds [−0.432, −0.188] — вторичный диапазон, не CI (W3 D3); per-seed task-bootstrap и asset-cluster интервалы см. `results/p1/replication.json`;
+- **реальные Lotka–Volterra траектории (D2, RK45 rtol=1e-9, шум N(0,0.02)):** r = **−0.362 ± 0.054**, 5/5 сидов; primary pooled asset-cluster CI [−0.400, −0.323]; seed-sensitivity mean-of-bounds [−0.445, −0.275] — вторичный диапазон (W3 D3).
 
 Инверсия на реальных доменах **сильнее** синтетики. Механизм «confident-wrong»: |r_fail| > |r_pass| (D1 −0.188/−0.080; D2 −0.166/−0.140).
 

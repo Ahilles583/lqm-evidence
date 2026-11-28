@@ -1,0 +1,74 @@
+{
+ "per_seed": {
+  "seed0": {
+   "prior_policy": {
+    "corr": 0.4434545721487303,
+    "cost": 2.1066666666666665
+   },
+   "vinput_policy": {
+    "corr": 0.4514928424820685,
+    "cost": 2.04
+   },
+   "delta_vinput_minus_prior": 0.008038270333338204,
+   "ci95_famcluster": [
+    0.0,
+    0.020449329064033406
+   ],
+   "cost_gap": -0.06666666666666643,
+   "choice_agreement": 0.9066666666666666
+  },
+  "seed1": {
+   "prior_policy": {
+    "corr": 0.4625686019886736,
+    "cost": 2.1333333333333333
+   },
+   "vinput_policy": {
+    "corr": 0.47658863449958866,
+    "cost": 2.07
+   },
+   "delta_vinput_minus_prior": 0.014020032510915048,
+   "ci95_famcluster": [
+    0.0010974060807332209,
+    0.028476817208094363
+   ],
+   "cost_gap": -0.06333333333333346,
+   "choice_agreement": 0.9133333333333333
+  },
+  "seed2": {
+   "prior_policy": {
+    "corr": 0.4296250115344667,
+    "cost": 2.12
+   },
+   "vinput_policy": {
+    "corr": 0.44065704409224904,
+    "cost": 2.066666666666667
+   },
+   "delta_vinput_minus_prior": 0.011032032557782345,
+   "ci95_famcluster": [
+    0.0,
+    0.02246495509058455
+   ],
+   "cost_gap": -0.05333333333333323,
+   "choice_agreement": 0.9166666666666666
+  }
+ },
+ "config": {
+  "w4": 0.05,
+  "n_boot": 2000,
+  "boot_seed": 20261128,
+  "hypothesis": "V-as-input policy beats prior-only policy at equal cost (untested channel)"
+ },
+ "aggregate": {
+  "prior_policy": {
+   "corr": 0.4452160618906235,
+   "cost": 2.12
+  },
+  "vinput_policy": {
+   "corr": 0.4562461736913021,
+   "cost": 2.0588888888888888
+  },
+  "delta_mean": 0.011030111800678533,
+  "ci_lo_mean": 0.0003658020269110736,
+  "ci_hi_mean": 0.02379703378757077
+ }
+}

@@ -1,0 +1,47 @@
+== ledger builder: imports & C6/C7/C8 blocks ==
+#!/usr/bin/env python3
+"""P1-replication step 3: claim ledger — every paper claim -> artifact/script/protocol line.
+Verifies artifacts exist and recomputes headline numbers from raw data. Run anytime."""
+import json, os, hashlib
+import numpy as np
+from scipy import stats
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.join(REPO, "results", "p1")
+R = REPO
+VAULT = os.environ.get("LQM_VAULT", "")
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()[:16] if os.path.exists(p) else "MISSING"
+
+def v_old(rec, tool):
+    sy = np.array(rec["sy"]); pred = np.array(rec["preds"][tool])
+    lo, hi = sy.min() - 3 * sy.std(), sy.max() + 3 * sy.std()
+    v1 = float(np.all((pred >= lo) & (pred <= hi)) and np.all(np.abs(pred) < 1e3))
+    others = [t for t in rec["preds"] if t != tool]
+    agree = sum(int(np.abs(pred - np.array(rec["preds"][o])).mean() < 0.5) for o in others)
+    return 0.5 * v1 + 0.5 * agree / len(others)
+
+def recompute():
+    d = json.load(open(os.path.join(HERE, "preds_real.json")))
+    out = {}
+    for dom in ["D1", "D2"]:
+        rs, rf, rp = [], [], []
+
+124:    add("C6", "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
+127:        {"D1_seeds_4of5": True, "D2_seeds_3of5": True})
+129:    add("C7", "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
+132:        {"protocol_before_data_strict": bool(_dt < 0), "tolerance_seconds": 0,
+134:    add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
+217:              "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
+
+4:import json, os, hashlib
+5:import numpy as np
+6:from scipy import stats
+16:def v_old(rec, tool):
+144:        add("C9", "External replication X7 (Monash, 6 datasets, frozen protocol): INVERSION-NOT-REPLICATED — inversion on 2/6 (tourism_monthly, m3_monthly), 4/6 significantly POSITIVE; unclipped r positive 6/6; V_learn positive 6/6 (learnability survives); imported verifier scale-degenerate (V2 fractional share 0.000-0.018)",
+
+
+== P3 draft disclosure line 66 area (channel construction caveat) ==
+66:**No conversion in the tested policy class; cost suppression not supported.** The wv = 1.0 probe refutes the v0.2 "cost weight suppresses signal" story: choices change, correctness does not. Two caveats bound the causal reading: (a) the policy never sees instance scores at selection time — V enters only the training reward (`src/p3_run_p3.py`), so this channel cannot exploit instance signal at eval by construction; (b) the init seed co-varies with wv (`seed + int(wv*1000)`), confounding reward weight with initialization. For SCM and SW at wv = 0/0.1 the policy always picks the in-context linear tool (Δ = 0 identically). Whether an instance-aware policy class converts the +0.021 component is untested.
+76:5. **Scope negative claims to the tested channels.** Both tested conversions (verifier-in-reward softmax policy; direct argmax(V − λ·cost)) fell below δ. Contextual bandits, explicit cost-constrained solutions, and two-stage screening remain untested future work. Verdict P3-INCONCLUSIVE: empirically redundant in this pool, not proven universally. The title's qualifier "(in the Tested Conversion Channels)" delimits exactly this.

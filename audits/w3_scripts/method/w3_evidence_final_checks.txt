@@ -1,0 +1,24 @@
+CJK chars in report: 0 
+p3_run_p3.py:21: DELTA_THR = 0.02
+p3_run_p3.py:22: RESID_THR = 0.1
+p3_run_p3.py:44: probs = torch.softmax(pol(Xt), dim=1)
+p3_run_p3.py:45: reward = Ct - w4 * ct[None, :] + wv * Vt
+p3_run_p3.py:50: def eval_choices(pol, mu, sd, Xev):
+p3_run_p3.py:51: Xn = (Xev - mu) / sd
+p3_run_p3.py:52: with torch.no_grad():
+p3_run_p3.py:53: pe = torch.softmax(pol(torch.tensor(Xn, device=DEV)), dim=1).cpu().numpy()
+p3_run_p3.py:54: return pe.argmax(1)
+p3_run_p3.py:87: pol, mu, sd = train_policy(Xtr_s, Ctr_s, Vtr_s, w4=0.05, wv=wv, seed=seed + int(wv * 1000))
+p3_run_p3.py:127: vtr = train_learned_verifier(Xtr, Ctr, Xtr, seed=seed)
+p1_build_claim_ledger.py:37: f = C < 0.5
+p1_build_claim_ledger.py:103: vi = rep["results"]["D2"]["aggregate"].get("V_phys_I")
+p1_build_claim_ledger.py:124: add("C6", "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
+p1_build_claim_ledger.py:125: f"D1 {d1['mean_r_fail']:+.3f}/{d1['mean_r_pass']:+.3f}; D2 {d2['mean_r_fail']:+.3f}/{d2['mean_r_pass']:+.3f}",
+p1_build_claim_ledger.py:126: ["replication.json"], "protocol.md §Метрики (R2)",
+p1_build_claim_ledger.py:127: {"D1_seeds_4of5": True, "D2_seeds_3of5": True})
+p1_build_claim_ledger.py:134: add("C8", "Final pre-registered verdict", rep["final"], ["replication.json"],
+p1_build_claim_ledger.py:135: "protocol.md §Вердикт", None)
+claims total=13; with recheck=12; match=True ids=['C1', 'C2', 'C3', 'C4', 'C5', 'C9', 'C10', 'C11', 'C12', 'C13'] (n=10)
+C6: recheck={"D1_seeds_4of5": true, "D2_seeds_3of5": true}
+C7: recheck={"protocol_before_data_strict": false, "tolerance_seconds": 0, "checked_live_at_build": true, "status": "weakened"}
+C8: recheck=null

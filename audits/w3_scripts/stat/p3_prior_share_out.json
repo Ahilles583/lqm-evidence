@@ -1,0 +1,68 @@
+{
+ "seed0": {
+  "r_within_V": 0.9189987394440677,
+  "r_within_Vprior": 0.7962486449246287,
+  "prior_share": 0.8664306170934526,
+  "greedy_V": 0.4586442792589185,
+  "greedy_Vprior": 0.4435494337286742,
+  "greedy_diff_V_minus_Vprior": 0.01509484553024426,
+  "family_prior_baseline_corr": 0.4435494337286742,
+  "family_prior_cost": 3.3333333333333335,
+  "guard_greedyV_vs_x3_probes": 2.005117606840301e-06,
+  "guard_fp_vs_x3_probes": 2.0483514495683863e-08,
+  "guard_rwithinV_vs_family_prior_json": 3.055287177522459e-05,
+  "guard_rwithinVp_vs_family_prior_json": 0.0
+ },
+ "seed1": {
+  "r_within_V": 0.9298879155845153,
+  "r_within_Vprior": 0.8127357509868502,
+  "prior_share": 0.8740147466869437,
+  "greedy_V": 0.48009201904155474,
+  "greedy_Vprior": 0.4625903367507191,
+  "greedy_diff_V_minus_Vprior": 0.017501682290835652,
+  "family_prior_baseline_corr": 0.4625903367507191,
+  "family_prior_cost": 3.1666666666666665,
+  "guard_greedyV_vs_x3_probes": 0.0016700027384592975,
+  "guard_fp_vs_x3_probes": 4.890249316602535e-11,
+  "guard_rwithinV_vs_family_prior_json": 0.00021325062544630402,
+  "guard_rwithinVp_vs_family_prior_json": 0.0
+ },
+ "seed2": {
+  "r_within_V": 0.9348877802673022,
+  "r_within_Vprior": 0.7978726173734649,
+  "prior_share": 0.8534421287925466,
+  "greedy_V": 0.46454866444074905,
+  "greedy_Vprior": 0.4353045824529564,
+  "greedy_diff_V_minus_Vprior": 0.02924408198779266,
+  "family_prior_baseline_corr": 0.4353045824529564,
+  "family_prior_cost": 3.1666666666666665,
+  "guard_greedyV_vs_x3_probes": 0.00010548318422043401,
+  "guard_fp_vs_x3_probes": 3.0136290740667704e-08,
+  "guard_rwithinV_vs_family_prior_json": 2.3556252709111547e-05,
+  "guard_rwithinVp_vs_family_prior_json": 0.0
+ },
+ "aggregate": {
+  "r_within_V": 0.9279248117652951,
+  "r_within_Vprior": 0.8022856710949813,
+  "prior_share": 0.864629164190981,
+  "greedy_V": 0.4677616542470741,
+  "greedy_Vprior": 0.44714811764411655,
+  "greedy_diff_V_minus_Vprior": 0.020613536602957522,
+  "family_prior_baseline_corr": 0.44714811764411655,
+  "trained_policy_corr_shipped": 0.4452160795529683,
+  "greedyV_minus_policy": 0.022545574694105786,
+  "greedyV_minus_policy_per_seed": [
+   0.0151896858388898,
+   0.01752340813495379,
+   0.03492363010847366
+  ],
+  "greedyV_minus_policy_t_ci_df2": [
+   -0.0042409591761910816,
+   0.04933210856440258
+  ],
+  "greedy_diff_t_ci_df2": [
+   0.0018072931765678278,
+   0.03941978002934722
+  ]
+ }
+}

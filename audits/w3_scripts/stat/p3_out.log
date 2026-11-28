@@ -1,0 +1,32 @@
+seed0: r_within V=0.918999 Vp=0.796249 share=0.8664 | greedy V=0.458644 Vp=0.443549 diff=+0.015095
+   guards: greedyV dr=2.01e-06 fp dr=2.05e-08 rwV dr=3.06e-05 rwVp dr=0.00e+00
+seed1: r_within V=0.929888 Vp=0.812736 share=0.8740 | greedy V=0.480092 Vp=0.462590 diff=+0.017502
+   guards: greedyV dr=1.67e-03 fp dr=4.89e-11 rwV dr=2.13e-04 rwVp dr=0.00e+00
+seed2: r_within V=0.934888 Vp=0.797873 share=0.8534 | greedy V=0.464549 Vp=0.435305 diff=+0.029244
+   guards: greedyV dr=1.05e-04 fp dr=3.01e-08 rwV dr=2.36e-05 rwVp dr=0.00e+00
+
+AGG: {
+ "r_within_V": 0.9279248117652951,
+ "r_within_Vprior": 0.8022856710949813,
+ "prior_share": 0.864629164190981,
+ "greedy_V": 0.4677616542470741,
+ "greedy_Vprior": 0.44714811764411655,
+ "greedy_diff_V_minus_Vprior": 0.020613536602957522,
+ "family_prior_baseline_corr": 0.44714811764411655,
+ "trained_policy_corr_shipped": 0.4452160795529683,
+ "greedyV_minus_policy": 0.022545574694105786,
+ "greedyV_minus_policy_per_seed": [
+  0.0151896858388898,
+  0.01752340813495379,
+  0.03492363010847366
+ ],
+ "greedyV_minus_policy_t_ci_df2": [
+  -0.0042409591761910816,
+  0.04933210856440258
+ ],
+ "greedy_diff_t_ci_df2": [
+  0.0018072931765678278,
+  0.03941978002934722
+ ]
+}
+saved /Users/sergeiklishin/lqm-evidence/audits/w3_scripts/stat/p3_prior_share_out.json

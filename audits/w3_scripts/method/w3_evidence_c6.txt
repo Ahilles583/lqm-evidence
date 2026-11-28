@@ -1,0 +1,17 @@
+== C6 recompute from replication.json per-seed (independent of builder hardcode) ==
+D1 per-seed arm keys: ['V_old_real', 'V_ref', 'V_boot', 'V_learn']
+  seed0: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed1: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed2: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed3: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed4: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  D1 |r_fail|>|r_pass|: 4/5 ; ledger hardcodes D1=4/5, D2=3/5
+  details: [('seed0', -0.007, -0.158, False), ('seed1', -0.184, -0.122, True), ('seed2', -0.219, -0.115, True), ('seed3', -0.211, -0.158, True), ('seed4', -0.32, 0.152, True)]
+D2 per-seed arm keys: ['V_old_real', 'V_ref', 'V_boot', 'V_learn', 'V_phys', 'V_phys_I']
+  seed0: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed1: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed2: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed3: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  seed4: keys=['label', 'n', 'r', 'p', 'rho', 'ci95_task_bootstrap', 'r_fail', 'r_pass', 'n_fail', 'n_pass', 'per_tool']
+  D2 |r_fail|>|r_pass|: 3/5 ; ledger hardcodes D1=4/5, D2=3/5
+  details: [('seed0', -0.18, -0.09, True), ('seed1', -0.12, -0.129, False), ('seed2', -0.185, -0.118, True), ('seed3', -0.245, -0.214, True), ('seed4', -0.099, -0.147, False)]

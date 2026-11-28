@@ -1,0 +1,99 @@
+HEAD: a59f4ac
+diff fe83481..HEAD names:
+MANIFEST
+paper/P1-draft.md
+paper/P2-draft-en.md
+paper/figures/p3_f1_headroom_conversion.pdf
+paper/figures/p3_f1_headroom_conversion.png
+paper/latex/build_latex.py
+paper/latex/p1/main.pdf
+paper/latex/p1/main.tex
+paper/latex/p1/p1_body.tex
+paper/latex/p1/p1_body_pre.md
+paper/latex/p2/main.pdf
+paper/latex/p2/main.tex
+paper/latex/p2/p2_body.tex
+paper/latex/p2/p2_body_pre.md
+paper/latex/p3/figures/p3_f1_headroom_conversion.pdf
+paper/latex/p3/main.pdf
+paper/make_figures_p3.py
+review/W2-visual-verification.md
+review/W3-critics-briefing.md
+
+G0v3 code thresholds:
+3:GO (modality): fewshot MASE<0.8 OR joint_eq<=1.2*specialist (majority of splits/seeds).
+4:NO-GO: joint_eq>1.5*specialist AND fewshot improvement<20%.
+26:        ratio = eq / sp if sp > 1e-9 else float("inf")
+28:        go = (fs < 0.8) or (eq <= 1.2 * sp)
+30:        verdict = "GO" if go else ("NO-GO" if nogo else "INCONCLUSIVE")
+32:        print(f"{split} {m:11s} eq={eq:.3f} fs={fs:.3f} sp={sp:.3f} ratio={ratio:.2f} fs_imp={fs_imp:+.2f} -> {verdict}")
+38:    ngo = vs.count("GO"); nno = vs.count("NO-GO")
+39:    v = "GO" if ngo >= 2 else ("NO-GO" if nno >= 2 else "INCONCLUSIVE")
+44:print("\n=== G0v2 -> G0v3 timeseries joint_eq/specialist ratio (artifact-fix effect) ===")
+45:print("G0v2 (mean splits): ratio ~1.1-1.2 (NO-GO per modality criteria were different)")
+49:    print(f"G0v3 {split}: eq={eq:.3f} sp={sp:.3f} ratio={eq/sp:.2f}")
+53:           "criteria": "GO: fs<0.8 OR eq<=1.2*sp; NO-GO: eq>1.5*sp AND fs_imp<0.20"},
+
+
+P1 protocol thresholds:
+5:Цель: проверить, воспроизводится ли verifier-inversion (B3/G8: V_old_real r=−0.158±0.029 на синтетике) на РЕАЛЬНЫХ доменах, и найти границу эффекта (physical-invariant verifier).
+9:- **D2 — реальные ODE-траектории (Lotka–Volterra, высокоточная интеграция):** 300 train / 150 eval задач на сид, параметры a∈[0.5,1.5], b∈[0.1,0.5], prey0∈[0.5,2], predator0∈[0.5,2] (rng per seed), predator-динамика c=0.8, d=0.4 фиксирована; solve_ivp RK45 rtol=1e-9 atol=1e-12, t∈[0,4] равномерно 48 точек, наблюдения prey с шумом N(0,0.02), clip≥1e-3. Support = 32 точки (t≤2), query = 16 точек (t>2). Ground truth query = noisy obs (реалистично); noiseless траектории сохраняются в meta для V_phys. Физический инвариант LV: H = b·prey − ln(prey) + a·pred − ln(pred) сохраняется вдоль истинной траектории.
+15:- **V_old_real** — точно как `g8_verifiers.py:69–81` (0.5·V1_bounded + 0.5·V2_agreement), на реальных предсказаниях.
+21:## Метрики и пороги (предрегистрированы, не менять post-hoc)
+22:- correctness = clip(1−MASE,0,1), MASE base = mean|qy−mean(sy)| (как G8).
+23:- Per-arm: pooled Pearson r(score, correctness) на EVAL + per-family/per-tool breakdown; corr|fail vs corr|pass (fail = correctness<0.5).
+24:- **INVERSION-CONFIRMED** на домене: V_old_real pooled r < −0.1 (p<0.05) И |corr|fail| > |corr|pass| (механизм).
+25:- **INVERSION-REFUTED** на домене: V_old_real pooled r > +0.1.
+26:- Промежуточное (−0.1≤r≤+0.1) → INCONCLUSIVE на домене.
+29:- Сиды: **5** (seed0..4), train 60 задач/актив-группа или 300 D2-задач, eval 30/150. Пороги применяются к pooled по сидам (mean r), GO-seeds репортятся.
+34:- 2026-11-19, ДО расчёта метрик rerun v0.4.2 (X9 §7 остаток, corrected-invariant): волна X1 P0-1 опровергла boundary-claim — кодовый H = b·x − ln x + a·y − ln y НЕ является инвариантом системы x' = a·x − b·x·y, y' = −c·y + d·x·y (c=0.8, d=0.4); истинный интеграл I = d·x − c·ln x + b·y − a·ln y (parent drift H 2.47σ vs I 0.0006σ). В shipped pipeline (`src/p1_run_replication_v2.py`, цель `p1_metrics`) добавляется **диагностический arm V_phys_I** на истинном интеграле, нормировка std(I_support)+1e-6 (та же рецептура, что у legacy V_phys). Legacy V_phys сохраняется для истории и обязан совпасть бит-в-бит (guard max|Δr|<1e-9); вердикт-логика и пороги НЕ меняются; boundary-claim остаётся WITHDRAWN независимо от знака V_phys_I. Frozen-протокол не редактируется по существу — запись документирует расширение arm-набора до rerun.
+35:- 2026-11-17, до расчёта метрик: D1 активы с непрерывными участками ≥58 дней — фактически **53** (не 60): 7 активов не имеют достаточно длинных непрерывных дневных рядов (пробелы в данных screener). На сид: D1 train=106 задач (2 окна/актив), eval=53 (1 окно/актив); D2 300/150 как в спеке. Изменение вызвано доступностью данных, пороги не менялись.
+
+
+P3 protocol thresholds:
+3:Зафиксирован: 2026-11-17, ДО любых прогонов. Основание: `06-My-Solutions-and-Publication-Plan.md` §2 P3; G8-usefulness NO-GO (Δ+0.0004 при пороге +0.02, pooled 6 семейств).
+11:- Порог: Δ ≥ +0.02 (как G8) при r_resid ≥ 0.1 → «верификация окупается»; r_resid < 0.1 → redundancy предсказывается независимо от pooled r верификатора.
+14:1. **Pooled (репликация G8):** все 6 семейств, wv ∈ {0, 0.05, 0.1, 0.2}, w4=0.05, 3 сида → ожидаем Δ≈0 (redundancy).
+15:2. **Per-family routing (НОВОЕ, положительный случай):** для каждого семейства отдельно (ODE, AR, SW, GP, NL, SCM) обучаем policy на train-задачах этого семейства, eval на eval-задачах этого семейства, wv ∈ {0, 0.1}. V_learn обучается на train-строках ВСЕХ семейств (как G8), но policy — per-family. Ожидание: на ODE/AR (где V_old_real сильно инвертирован, а learned verifier силён) Δ может быть > 0, если task-features не различают тулзы внутри семейства.
+20:- **P3-CRITERION-CONFIRMED:** pooled Δ < 0.02 AND существует ≥1 семейство с Δ ≥ +0.02 при r_resid ≥ 0.1 AND oracle Δ этого семейства ≥ +0.02.
+21:- **P3-REDUNDANCY-UNIVERSAL:** pooled Δ < 0.02 AND все per-family Δ < 0.02 AND oracle Δ < 0.02 везде → верификация не окупается нигде в этом пуле (сильный negative result).
+
+
+ledger builder recheck implementation (how computed):
+            ev = [r for r in sd["eval"] if r["domain"] == dom]
+            S, C = [], []
+            for rec in ev:
+                for tool in rec["preds"]:
+                    S.append(v_old(rec, tool)); C.append(rec["corr"][tool])
+            S, C = np.array(S), np.array(C)
+            rs.append(stats.pearsonr(S, C)[0])
+            f = C < 0.5
+            rf.append(stats.pearsonr(S[f], C[f])[0]); rp.append(stats.pearsonr(S[~f], C[~f])[0])
+        out[dom] = {"mean_r": float(np.mean(rs)), "std_r": float(np.std(rs)),
+                    "mean_r_fail": float(np.mean(rf)), "mean_r_pass": float(np.mean(rp)),
+                    "n_seeds": len(rs)}
+    return out
+
+def main():
+    rep = json.load(open(os.path.join(HERE, "replication.json")))
+    recomp = recompute()
+    claims = []
+    ALIAS = {"protocol.md": os.path.join(REPO, "protocols", "p1_replication-protocol.md"),
+             "G8-protocol.md": os.path.join(REPO, "protocols", "G8-protocol.md"),
+             "g8_verifiers.json": os.path.join(REPO, "results", "gates", "g8_verifiers.json"),
+             "collect_real.py": os.path.join(REPO, "src", "p1_collect_real.py"),
+             "run_replication.py": os.path.join(REPO, "src", "p1_run_replication.py"),
+             "run_replication_v2.py": os.path.join(REPO, "src", "p1_run_replication_v2.py")}
+    def _resolve(a):
+        if a in ALIAS: return ALIAS[a]
+        for base in (HERE, R, os.path.join(R, "results", "gates"), os.path.join(R, "protocols"), VAULT):
+            p = os.path.join(base, a)
+            if os.path.exists(p): return p
+        return os.path.join(HERE, a)
+    def add(cid, claim, value, artifacts, protocol_ref, check=None):
+        paths = [_resolve(a) for a in artifacts]
+        ok = all(os.path.exists(p) for p in paths)
+        claims.append({"id": cid, "claim": claim, "value": value,
+                       "artifacts": {a: sha(p) for a, p in zip(artifacts, paths)},
+                       "protocol_ref": protocol_ref, "artifacts_present": ok,
+                       "independent_recheck": check})

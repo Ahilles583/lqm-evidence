@@ -1,0 +1,68 @@
+== x3_family_prior keys ==
+['per_seed', 'aggregate']
+{
+ "r_within_V": 0.9279778589322825,
+ "r_within_Vprior": 0.8022856710949813,
+ "greedy_V": 0.46835281489522984,
+ "frac_best_V": 0.5711111111111111,
+ "greedy_Vprior": 0.44714811764411655,
+ "frac_best_Vprior": 0.5122222222222222,
+ "r_resid_feats_only": 0.8982395239001907,
+ "r_resid_fam_only": 0.9042615108691225,
+ "r_resid_fam_plus_feats": 0.8989178151612816,
+ "r_instance_deviation": 0.769342253193749
+}
+
+== P3 paper: tested channels / disclosure ==
+7:Learned verifiers that predict the correctness of numerical solvers are widely seen as a natural signal for cost-aware routing. We test this assumption on 6 families of numerical tasks (900 eval tasks = 300 × 3 seeds) where a learned verifier reaches pooled Pearson r = +0.908 ± 0.008 and show that it does not convert into routing utility in the two channels we test: (1) verifier signal in the reward of a trained softmax policy and (2) a direct argmax(V − λ·cost) V-router. Channel 1 yields Δcorr = +0.0004, roughly 50× below the pre-registered δ = +0.02, while the oracle policy yields Δ = +0.065, so headroom exists. The best direct-channel point (λ = 0.05, chosen post hoc on eval) reaches Δ = +0.0145 over the signed wv = 0 baseline at chosen-tool cost 2.09, but scoring all candidates costs 24 vs 2.12 for the cost-only policy — higher quality at higher total cost, no Pareto dominance; the λ-scan is descriptive, not a registered test. Post-hoc diagnostics point to partial redundancy: a constant family×tool profile reproduces within-task correlation +0.802 of the verifier's +0.928 (a ratio of correlations, not explained variance); greedy argmax V exceeds the trained cost-only policy by ≈ +0.023 mean correctness, of which the prior reproduces only ≈ +0.002 — the remaining ≈ +0.021 is a selector-mean difference, not demonstrated instance-information value at equal cost. We propose a diagnostic checklist: oracle_gap, residual_predictiveness, policy_sensitivity. Verdict: P3-INCONCLUSIVE — empirically redundant in this pool, not proven universally; the design cannot separate the learned verifier from a trivial family-prior null (Δ = +0.0018 vs +0.0004, no paired CI).
+13:Concretely, a task (e.g., forecast a time series) comes with several candidate tools (ARIMA, Gaussian process, ODE solver, etc.); the policy must pick one tool maximizing expected correctness under a compute-cost budget. Our central finding: a learned verifier with pooled r = +0.908 ± 0.008 brings no measurable routing utility — Δ = +0.0004 (pooled, wv = 0.1, 3 seeds) against the pre-registered threshold +0.02, roughly 50× below it. This is not an artifact of a weak verifier: the oracle policy (V = correctness) attains Δ = +0.065 [0.053, 0.078], confirming that headroom exists. Nor is the pooled correlation an artifact of task difficulty: an independent covariance decomposition attributes only 14.4% of Cov(V, C) to between-task variation — the signal is within-task rather than difficulty-driven — though most of that within-task correlation is reproduced by a constant family×tool profile (see Reason for Failure), so "within-task" does not imply instance-specific information — and it does not convert in the tested channels.
+17:The learned verifier is an MLP (23→64→64→1) trained on (task, tool) train rows across all families to predict correctness, with inputs of 9 task features, a tool one-hot, three reference signals, and 5 prediction statistics. It never sees correctness labels as inputs (non-circular design, with the caveat that reference features coincide with two of the evaluated tools; an ablation without reference features costs only −0.006 pooled r). Predictive power: pooled r = +0.908 ± 0.008 (`g8_verifiers.json`, aggregate V_learn).
+21:**Conversion channel 1 — verifier signal in the reward of a trained policy.** The policy is an MLP (9 task features → 64 → 64 → 6, softmax) trained by gradient ascent to maximize E[correctness − w4·cost + wv·V], with w4 = 0.05 fixed from an earlier pre-registered usefulness gate on the same pool and wv ∈ {0, 0.05, 0.1, 0.2}; wv = 0 is the cost-only baseline and the oracle (argmax correctness at eval) an unreachable upper bound. Pooled policies train on all families' train tasks; per-family policies train on their own family; the verifier is always trained on all train rows. Thresholds were pre-registered: Δ ≥ +0.02 for significant routing utility, r_resid ≥ 0.1 for residual predictiveness after linear control of task features, oracle Δ ≥ +0.02 for existing headroom.
+23:**Conversion channel 2 — direct V-router.** A trained softmax policy is not the only way to convert verifier signal into routing. The direct V-router picks argmax(V − λ·cost) with no training at all, scanned over λ ∈ {0.02, 0.05, 0.1, 0.2} (`x3_probes.json`, aggregate). This channel isolates the verifier signal itself from any policy-learning artifacts.
+25:**Mechanism probes (post-hoc, marked as such; they do not change the pre-registered verdict).** An independent covariance decomposition Cov(V, C) = Cov(task means) + E[within-task cov]; a family-prior control predictor (constant per (family, tool), no instance knowledge) scored on the same eval tasks; a null-verifier probe feeding the family-prior itself as "verifier" into the routing pipeline; wv = 1.0 probes testing whether the trained policy class can use verifier signal when it dominates the reward; and an aggregate paired bootstrap (n_boot = 2000, seed 20261117) giving the design's minimum detectable effect MDE_80% = 0.0010.
+58:The best direct-channel point, λ = 0.05 (selected post hoc on eval — not an independent test), beats the trained policy on quality (0.4597 vs 0.4452) at slightly lower *chosen-tool* cost (2.09 vs 2.12) — not dominance: the verifier's features require all candidates' predictions (`src/g8_verifiers.py`), so total solver cost is 24 vs 2.12. Every scanned λ either loses on quality (λ = 0.2) or buys a sub-δ gain (+0.0145 < δ = 0.02) for ~11× total cost; δ was registered for the trained channel, and this scan is post-hoc descriptive. We claim no Pareto dominance in either direction. Check order for any routing claim: availability → full price → gain. Neither tested conversion channel shows a registered-threshold pay-off.
+60:**Diagnostic checklist** (proposed, not a proven necessary condition): verification pays in cost-aware routing when (1) oracle_gap ≥ δ, (2) residual predictiveness ≥ ρ beyond task features, (3) the policy class converts signal into better choices. Here: (1) holds by point estimates (+0.031…+0.073) but 3/6 families (AR, ODE, SCM) have mean bootstrap lower endpoints below δ (0.0114 / 0.0160 / 0.0196); (2) passes with margin (+0.778…+0.958) yet is uninformative — a linear control cannot capture the categorical family profile, and the trivial null-verifier passes too; (3) fails (Δ ≈ 0). The checklist is exercised only on the negative side (0/6); a confirmed positive case remains undemonstrated.
+66:**No conversion in the tested policy class; cost suppression not supported.** The wv = 1.0 probe refutes the v0.2 "cost weight suppresses signal" story: choices change, correctness does not. Two caveats bound the causal reading: (a) the policy never sees instance scores at selection time — V enters only the training reward (`src/p3_run_p3.py`), so this channel cannot exploit instance signal at eval by construction; (b) the init seed co-varies with wv (`seed + int(wv*1000)`), confounding reward weight with initialization. For SCM and SW at wv = 0/0.1 the policy always picks the in-context linear tool (Δ = 0 identically). Whether an instance-aware policy class converts the +0.021 component is untested.
+76:5. **Scope negative claims to the tested channels.** Both tested conversions (verifier-in-reward softmax policy; direct argmax(V − λ·cost)) fell below δ. Contextual bandits, explicit cost-constrained solutions, and two-stage screening remain untested future work. Verdict P3-INCONCLUSIVE: empirically redundant in this pool, not proven universally. The title's qualifier "(in the Tested Conversion Channels)" delimits exactly this.
+
+
+== waves models (correlated errors) ==
+review/W3-critics-briefing.md:4:Модель детей: qwen4-max (шлюз qwencloud/alibaba). OpenAI — только по явной команде (не давалась).
+review/W3-critics-briefing.md:20:- D6. «LLM-disclosure достаточно» — раскрытие роли LLM в workflow. Достаточно ли для TMLR/ICBINB политик? Не является ли «multi-model critic waves» itself методологическим риском (correlated errors)?
+
+E-wave-review-verdict.md
+F-wave-final-verdict.md
+G0-gates-results.md
+K-wave-critics-verdict.md
+astra_scripts
+astra_tecator_rowclustered.json
+glm53_1_scripts
+glm53_2_scripts
+glm53_3_scripts
+glm53_4_scripts
+glm53_5_scripts
+glm53_6_scripts
+parent_astra_p2_check.json
+parent_astra_p3_m4_check.json
+parent_f4_b0_check.md
+parent_g534_check.json
+parent_g534_check.py
+parent_g536_check.json
+parent_p1_cov_decomposition.json
+parent_p1_cov_decomposition.py
+parent_p2a_check.json
+parent_p2a_check.py
+parent_p2a_holm_check.json
+parent_p3_ties_check.json
+parent_p3_ties_check.py
+parent_revision_X1_X3.md
+parent_revision_X2.md
+parent_revision_X4.md
+parent_sensitivity.json
+parent_sensitivity.log
+
+66:                       "independent_recheck": check})
+72:    # recompute was performed independently by G53-1 (bit-for-bit) and is
+99:         "independent_recompute": "G53-2 audit re-derived V_learn from raw preds_real.json (D1 +0.589 / D2 +0.943, bit-match); scripts audits/glm53_2_scripts/",
+105:        # v0.4.2: corrected-invariant rerun IN shipped pipeline (src/p1_run_replication_v2.py)
+188:             "results/p2a/preds.json", "src/p2a_openml.py", "audits/parent_p2a_check.py"],

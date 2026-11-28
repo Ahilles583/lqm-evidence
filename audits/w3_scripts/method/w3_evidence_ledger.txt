@@ -1,0 +1,21 @@
+== LEDGER ==
+C1   status=?                    recheck=Y match=None
+C2   status=?                    recheck=Y match=None
+C3   status=?                    recheck=Y match=None
+C4   status=?                    recheck=Y match=None
+C5   status=?                    recheck=Y match=None
+C6   status=?                    recheck=Y match=None
+C7   status=?                    recheck=Y match=None
+C8   status=?                    recheck=NULL match=None
+C9   status=?                    recheck=Y match=None
+C10  status=?                    recheck=Y match=None
+C11  status=?                    recheck=Y match=None
+C12  status=?                    recheck=Y match=None
+C13  status=?                    recheck=Y match=None
+keys of a claim: ['id', 'claim', 'value', 'artifacts', 'protocol_ref', 'artifacts_present', 'independent_recheck']
+--- C6: claim=Mechanism: confident-wrong |r_fail|>|r_pass| on both domains
+    recheck detail: {"D1_seeds_4of5": true, "D2_seeds_3of5": true}
+--- C7: claim=WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s to
+    recheck detail: {"protocol_before_data_strict": false, "tolerance_seconds": 0, "checked_live_at_build": true, "status": "weakened"}
+--- C8: claim=Final pre-registered verdict
+    recheck detail: null

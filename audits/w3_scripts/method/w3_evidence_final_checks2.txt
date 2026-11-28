@@ -1,0 +1,29 @@
+"seed0"
+"seed1"
+"seed2"
+---- files in method dir ----
+w3_d1_vinput_policy.json
+w3_d1_vinput_policy.py
+w3_d4_costmatched.json
+w3_d4_costmatched.py
+w3_evidence_builder.txt
+w3_evidence_c6.txt
+w3_evidence_final_checks.txt
+w3_evidence_fp_waves.txt
+w3_evidence_git_p3.txt
+w3_evidence_ledger.txt
+w3_evidence_ledger2.txt
+w3_evidence_probes.txt
+w3_evidence_thr.txt
+
+---- git status (porcelain) ----
+ M paper/latex/p1/main.aux
+ M paper/latex/p2/main.aux
+ M paper/latex/p3/main.pdf
+ M review/W3-critics-briefing.md
+?? audits/w3_scripts/
+?? review/W3-method-critic.md
+?? review/W3-stat-critic.md
+
+---- HEAD ----
+a59f4ac

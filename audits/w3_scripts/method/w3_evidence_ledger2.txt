@@ -1,0 +1,36 @@
+C1: match-fields={'match': True} | all keys=['per_seed_pooled_r', 'recomputed_mean', 'recomputed_std', 'level', 'match']
+C2: match-fields={'match': True} | all keys=['recomputed', 'match']
+C3: match-fields={'match': True} | all keys=['recomputed', 'match']
+C4: match-fields={'match': True} | all keys=['shipped_D1', 'shipped_D2', 'independent_recompute', 'level', 'match']
+C5: match-fields={'match': True} | all keys=['status', 'withdrawn_in_draft', 'rerun_in_pipeline', 'V_phys_I_mean_r', 'negative_seeds', 'legacy_guard_max_abs_delta_r', 'verdict_code_unchanged', 'match']
+C6: match-fields={} | all keys=['D1_seeds_4of5', 'D2_seeds_3of5']
+C7: match-fields={} | all keys=['protocol_before_data_strict', 'tolerance_seconds', 'checked_live_at_build', 'status']
+C8: ir=None
+C9: match-fields={'verdicts_match': True, 'match': True} | all keys=['parent_verdict', 'child_verdict', 'verdicts_match', 'n_holm_sig_inversion', 'negative_datasets', 'max_abs_delta', 'match']
+C10: match-fields={'verdicts_match': True, 'corr_mismatch_count': 0, 'match': True} | all keys=['parent_verdict', 'child_verdict', 'verdicts_match', 'max_abs_delta', 'corr_mismatch_count', 'match']
+C11: match-fields={'verdicts_match': True, 'match': True} | all keys=['parent_verdict', 'child_verdict', 'verdicts_match', 'H_scale', 'H_scale_rev', 'H_unclip', 'max_abs_delta', 'match']
+C12: match-fields={'verdicts_match': True, 'match': True} | all keys=['parent_verdict', 'child_verdict', 'verdicts_match', 'max_abs_delta', 'H_classical', 'match']
+C13: match-fields={'verdicts_match': True, 'seed1_matches_orig_X2': True, 'match': True} | all keys=['child_verdict', 'parent_verdict', 'verdicts_match', 'seed1_matches_orig_X2', 'revin_reduces_all', 'revin_all_gt1', 'lr_no_undertraining', 'match']
+
+== C1 ir full ==
+{
+ "per_seed_pooled_r": [
+  -0.11715778138555072,
+  -0.1764287378899292,
+  -0.17975516337073616
+ ],
+ "recomputed_mean": -0.157780560882072,
+ "recomputed_std": 0.02875672602061512,
+ "level": "aggregate-from-per-seed of frozen artifact; raw preds shipped, G53-1 raw recheck bit-for-bit",
+ "match": true
+}
+
+== ledger top-level keys ==
+['paper', 'date', 'draft_version', 'publication_formats', 'wave_x_revision', 'x7_revision', 'claims', 'all_artifacts_present']
+paper: "P1 \u2014 Verifier inversion in numerical tool orchestration"
+date: "2026-11-20"
+draft_version: "P1 v0.4.5 / P2 v0.4.3 / P3 v0.4.1 (EN v0.4.2)"
+publication_formats: "EN: paper/P1-draft.md v0.4.5, paper/P2-draft-en.md v0.4.3 (TMLR condensation of P2 v0.4.3), paper/P3-icbinb-en.md v0.4.2 (ICBINB from P3 v0.4.1; length trim 2670 words); OpenAI Sol6.2/Astra6.2 adversarial+counter wave applied parent-verified 2026-11-20; verdict codes unchanged"
+wave_x_revision: "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)"
+x7_revision: "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 \u00a73.6)"
+all_artifacts_present: true
