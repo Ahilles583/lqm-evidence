@@ -18,8 +18,11 @@ p1_ledger:
 	$(PY) $(SRC)/p1_build_claim_ledger.py
 
 p1_figures:
-	$(PY) paper/make_figures.py
-	$(PY) paper/make_figures_x.py
+	$(PY) paper/make_figures_v2.py
+	$(PY) paper/make_figures_x_v2.py
+	$(PY) paper/make_figures_p2.py
+	$(PY) paper/make_figures_p3.py
+	$(PY) paper/figures_to_pdf.py
 
 p1_manifest:
 	$(PY) $(SRC)/p1_build_manifest.py

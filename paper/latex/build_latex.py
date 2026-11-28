@@ -5,7 +5,8 @@ Usage: DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python paper/latex/build_lat
 Steps: strip HTML comments / version-banner blockquotes / Status footer,
 pandoc -> LaTeX body, Unicode/compat fixes, wrap in official template.
 Author block intentionally LEFT AS PLACEHOLDER (user decision).
-P3 uses the ICBINB@ICLR 2026 style (series baseline; swap to iclr2027 style
+P3 uses the ICBINB@ICLR style (file baseline iclr2026_conference.sty with header
+text updated to ICLR 2027; swap to the official iclr2027 style
 when the 2027 CFP is published) in double-blind submission mode.
 """
 import re, subprocess, pathlib, sys
@@ -16,19 +17,34 @@ LATEX = ROOT / "paper" / "latex"
 
 PAPERS = {
     "p1": {"src": "P1-draft.md", "figures": True, "style": "tmlr"},
-    "p2": {"src": "P2-draft-en.md", "figures": False, "style": "tmlr"},
-    "p3": {"src": "P3-icbinb-en.md", "figures": False, "style": "iclr"},
+    "p2": {"src": "P2-draft-en.md", "figures": True, "style": "tmlr"},
+    "p3": {"src": "P3-icbinb-en.md", "figures": True, "style": "iclr"},
 }
 
+# W2 rebuild: matplotlib PNG->PDF figures (paper/make_figures_*v2.py, make_figures_p2/p3.py).
+# Old SVG set kept in paper/figures/*.svg for history but no longer used by the build.
 FIGMAP = {
-    "fig1_D1_forest": ("D1 per-seed forest (prices)", "fig:fig1d1"),
-    "fig1_D2_forest": ("D2 per-seed forest (simulated)", "fig:fig1d2"),
-    "fig3_D2_arms": ("D2 verifier arms", "fig:fig3d2"),
-    "fig4_X7_forest": ("X7 Monash forest", "fig:fig4"),
-    "fig5_metric_sensitivity": ("Metric sensitivity", "fig:fig5"),
-    "fig6_X8_scale_sweep": ("X8 scale sweep", "fig:fig6"),
-    "fig7_X2_ts_sensitivity": ("X2 ts sensitivity", "fig:fig7"),
+    "fig1_D1_forest": ("Per-seed inversion correlations (D1): V_old_real vs clipped correctness, 95\\% task-bootstrap CIs; the 'mean' row is the mean of per-seed bounds, not a pooled CI. Source: results/p1/replication.json.", "fig:fig1"),
+    "fig2_D1_pertools": ("Per-tool mean V_old_real r (D1), mean over 5 seeds; sign is read from position vs the zero line. Source: results/p1/replication.json.", "fig:fig2"),
+    "fig3_D1_arms": ("D1 verifier arms: mean r per arm; CI = mean of per-seed 95\\% bootstrap bounds (not a pooled CI); V_phys is withdrawn, V_phys_I is diagnostic. Source: results/p1/replication.json.", "fig:fig3"),
+    "fig1_D2_forest": ("Per-seed inversion correlations (D2): V_old_real vs clipped correctness, same estimand as Figure~\\ref{fig:fig1}; 'mean' row = mean of per-seed bounds. Source: results/p1/replication.json.", "fig:fig4"),
+    "fig2_D2_pertools": ("Per-tool mean V_old_real r (D2), mean over 5 seeds. Source: results/p1/replication.json.", "fig:fig5"),
+    "fig3_D2_arms": ("D2 verifier arms: mean r per arm; CI = mean of per-seed 95\\% bootstrap bounds; V_phys withdrawn, V_phys_I diagnostic. Source: results/p1/replication.json.", "fig:fig6"),
+    "fig4_X7_forest": ("X7 external replication (Monash/UCI, 5 seeds): pooled clipped r with 95\\% CI; unclipped r and V_learn r shown honestly (no axis clipping); * = Holm-significant inversion. Source: results/x7/x7_results.json.", "fig:fig7"),
+    "fig5_metric_sensitivity": ("Metric sensitivity on X7: pooled r under raw / rank / log / minmax / zscore correctness transforms; sign is stable, magnitude is metric-dependent. Source: results/x7/x7_results.json.", "fig:fig8"),
+    "fig6_X8_scale_sweep": ("X8 scale intervention: per-domain r at scale $\\times$0.01 / $\\times$1 / $\\times$100 (log$_{10}$ axis); Holm-significant inversions marked *. Source: results/x8/x8_results.json.", "fig:fig9"),
+    "fig7_X2_ts_sensitivity": ("X2 time-series metric sensitivity: per-dataset r under raw vs log correctness; m3_monthly sign flips (raw $-$0.211 Holm-significant, log +0.153 n.s.). Source: results/x2/x2_results.json.", "fig:fig10"),
 }
+FIGMAP_P2 = {
+    "p2_f1_g0v3_arms": ("G0v3 held-out family rel-MSE (log scale, naive=1) by split and modality, mean over 3 seeds; specialist_C is the in-sample ceiling. Source: results/gates/g0v3.json.", "fig:p2f1"),
+    "p2_f2_ratio_to_ridge": ("Tabular joint_eq / ridge-oracle MSE ratio (log$_2$; 0 = parity). The ridge denominator is fitted on eval targets and is a diagnostic oracle, not an honest baseline. Source: results/p2/p2_tabular.json.", "fig:p2f2"),
+    "p2_f3_lodo": ("P2-A OpenML LODO: per-seed rel-MSE dots and means over 3 seeds; joint_eq loses to both specialist and target-trained ridge in 4/4 datasets. Source: results/p2a/p2a_results.json.", "fig:p2f3"),
+}
+FIGMAP_P3 = {
+    "p3_f1_headroom_conversion": ("Oracle headroom ($\\Delta$ correctness with 95\\% CI) vs the trained wv=0.1 policy per family; none reaches the pre-registered $\\delta$=0.02 threshold although verifier predictiveness is strong (right: r_resid vs r_pooled). Source: results/p3/p3_results.json.", "fig:p3f1"),
+    "p3_f2_quality_cost": ("Quality--cost frontier: single-tool baselines, family prior, cost-only policy, cost-corrected free verification ($\\lambda$ sweep), greedy argmax-V scoring all six tools (honest cost 24), and the oracle upper bound. Sources: audits/x3_scripts/x3_probes.json, results/p3/p3_results.json.", "fig:p3f2"),
+}
+FIGMAPS = {"p1": FIGMAP, "p2": FIGMAP_P2, "p3": FIGMAP_P3}
 
 UNICODE = (("−", "$-$"), ("Δ", "$\\Delta$"), ("≥", "$\\geq$"), ("≤", "$\\leq$"),
            ("≈", "$\\approx$"), ("×", "$\\times$"), ("→", "$\\to$"), ("±", "$\\pm$"),
@@ -78,12 +94,12 @@ COMPAT = ("\\usepackage{booktabs}\n\\usepackage{longtable}\n\\usepackage{array}\
 
 
 def build_iclr(key, out, title, b):
-    """Wrap body in the ICBINB@ICLR 2026 style, double-blind submission mode.
+    """Wrap body in the ICBINB@ICLR style, double-blind submission mode.
 
     The style prints 'Anonymous authors / Paper under double-blind review'
     automatically while \\iclrfinalcopy stays commented out; no author block
-    is emitted at all. Header text still says ICLR 2026 (series baseline);
-    update when the ICLR 2027 workshop CFP/style is published.
+    is emitted at all. Header text updated to ICLR 2027 (file baseline
+    iclr2026_conference.sty); swap to the official 2027 style when published.
     """
     style_dir = ROOT / "planning" / "icbinb" / "iclr2026-style"
     # abstract environment: pull the markdown Abstract section into \begin{abstract}
@@ -130,10 +146,14 @@ def build(key):
     rest = re.sub(r"\n\*\*Status:\*\*.*$", "\n", rest, flags=re.S)
     t = rest
     if cfg["figures"]:
-        import cairosvg
+        # matplotlib PNG->PDF pipeline (W2): copy pre-rendered PDFs, no SVG conversion
         figdir = out / "figures"; figdir.mkdir(exist_ok=True)
-        for svg in sorted((PAPER / "figures").glob("*.svg")):
-            cairosvg.svg2pdf(url=str(svg), write_to=str(figdir / (svg.stem + ".pdf")))
+        import shutil
+        for stem in FIGMAPS[key]:
+            src_pdf = PAPER / "figures" / (stem + ".pdf")
+            if not src_pdf.exists():
+                raise SystemExit(f"missing figure PDF: {src_pdf} — run paper/make_figures_*v2.py / make_figures_p2.py / make_figures_p3.py first")
+            shutil.copy2(src_pdf, figdir / (stem + ".pdf"))
     pre = out / f"{key}_body_pre.md"
     pre.write_text(t)
     body = out / f"{key}_body.tex"
@@ -146,23 +166,70 @@ def build(key):
         b = b.replace(ch, cmd)
     if cfg["figures"]:
         floats = []
-        for stem, (cap, lab) in FIGMAP.items():
+        for stem, (cap, lab) in FIGMAPS[key].items():
+            # captions contain identifiers/paths with underscores — escape every bare _
+            cap_tex = re.sub(r"(results/[\w/]+\.json|audits/[\w/]+\.json)",
+                             lambda m: "\\texttt{" + m.group(0).replace("_", "\\_") + "}", cap)
+            cap_tex = re.sub(r"(?<!\\)_", r"\\_", cap_tex)
             floats.append("\\begin{figure}[ht]\n\\centering\n"
-                          f"\\includegraphics[width=0.9\\linewidth]{{figures/{stem}.pdf}}\n"
-                          f"\\caption{{{cap}}}\n\\label{{{lab}}}\n\\end{{figure}}\n")
-        b += "\n\n% --- Figure floats (skeleton: placement to be refined) ---\n" + "\n".join(floats)
+                          f"\\includegraphics[width=\\linewidth]{{figures/{stem}.pdf}}\n"
+                          f"\\caption{{{cap_tex}}}\n\\label{{{lab}}}\n\\end{{figure}}\n")
+        # W2: floats sorted by FIGMAP order, each placed at the first paragraph
+        # at/after its reference, never before the previous float (monotone =>
+        # printed Figure numbers match markdown references).
+        prev = 0
+        for stem, fl in zip(FIGMAPS[key], floats):
+            esc = stem.replace("_", "\\_")
+            idx = b.find(esc)
+            if idx < 0:
+                lab = FIGMAPS[key][stem][1]
+                nums = re.findall(r"\d+", lab.split(":")[-1])
+                num = nums[-1] if nums else ""
+                if num:
+                    rm = re.search(r"Figure " + num + r"\b", b)
+                    if rm:
+                        idx = rm.start()
+            if idx >= 0:
+                para_end = b.find("\n\n", idx)
+                pos = para_end + 2 if para_end >= 0 else len(b)
+            else:
+                am = b.find("\\APPENDIXMARK")
+                pos = am if am >= 0 else len(b)
+            pos = max(pos, prev)
+            b = b[:pos] + fl + "\n" + b[pos:]
+            prev = pos + len(fl) + 1
     body.write_text(b)
     if cfg["style"] == "iclr":
         build_iclr(key, out, title, b)
         return
     tmpl = (LATEX / "tmlr-style-file-main" / "main.tex").read_text()
+    # appendix sections after \appendix so they don't count as body subsections
+    b = re.sub(r"\\subsection\{Appendix ([AB])\.", r"\\APPENDIXMARK\\section{Appendix \1.", b)
+    if "\\APPENDIXMARK" in b:
+        b = b.replace("\\APPENDIXMARK", "\\appendix\n", 1)
+        b = b.replace("\\APPENDIXMARK", "")
+    # TMLR abstract environment: pull the markdown Abstract section out of the body
+    ma = re.search(r"\\(?:sub)*section\{Abstract\}(?:\\label\{abstract\})?\n(.*?)(?=\\(?:sub)*section\{)", b, flags=re.S)
+    abstract = ma.group(1).strip() if ma else ""
+    if ma:
+        b = b[:ma.start()] + b[ma.end():]
     head = tmpl.split("\\begin{document}")[0]
     head = re.sub(r"\\title\{.*?\}\n", lambda m: "\\title{" + title.replace("&", "\\&") + "}\n", head, flags=re.S)
     author_repl = ("% AUTHOR BLOCK: placeholder — user provides names/affiliations/ORCID\n"
                    "\\author{\\name Anonymous \\email anonymous@example.com \\\\ \\addr Affiliation TBD}\n\n")
     head = re.sub(r"\\author\{.*?\}\n\n", lambda m: author_repl, head, flags=re.S)
     head = head + "\n% --- pandoc compatibility ---\n" + COMPAT
-    main_tex = (head + "\\begin{document}\n\n\\maketitle\n\n" + b +
+    # W2 typesetting: old fancyvrb in tectonic bundle lacks breaklines; shrink font instead
+    b = b.replace("\\begin{verbatim}", "\\begin{Verbatim}[fontsize=\\footnotesize]")
+    b = b.replace("\\end{verbatim}", "\\end{Verbatim}")
+    # long \texttt paths: allow breaks after / and _ (zero-width breakpoint)
+    def _break_tt(m):
+        inner = m.group(1)
+        inner = inner.replace("\\_/", "\\_/\\allowbreak{}").replace("/", "/\\allowbreak{}")
+        return "\\texttt{" + inner + "}"
+    b = re.sub(r"\\texttt\{([^{}]*)\}", _break_tt, b)
+    main_tex = (head + "\\begin{document}\n\n\\maketitle\n\n" +
+                ("\\begin{abstract}\n" + abstract + "\n\\end{abstract}\n\n" if abstract else "") + b +
                 f"\n\n\\bibliographystyle{{tmlr}}\n\\bibliography{{{key}}}\n\n\\end{{document}}\n")
     (out / "main.tex").write_text(main_tex)
     for f in ("tmlr.sty", "tmlr.bst", "fancyhdr.sty", "math_commands.tex"):
