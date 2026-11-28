@@ -34,7 +34,18 @@ EXCLUDE_PREFIXES = (
     "results/x8/preds.json",
     "paper/latex/",          # build outputs; sources ship as markdown
     "release/",
+    # Public-release metadata: these name the author and the GitHub repo, so
+    # they must NOT travel inside a double-blind review archive. The licence
+    # texts themselves are shipped in anonymized form (see ANON_LICENSE below).
+    ".zenodo.json",
+    "CITATION.cff",
+    "paper/authors.json",
+    "tools/build_supplementary.py",   # contains the identity regex itself
+    "tools/portable_paths.py",
 )
+# Files whose identity-bearing lines are legitimate in the PUBLIC repo but are
+# stripped/anonymized when packed for review.
+ANON_LICENSE = {"LICENSE", "LICENSE-DATA"}
 IDENTITY = re.compile(
     r"sergeiklishin|Ahilles|Klishin|/Users/[a-z]|@users\.noreply\.github\.com",
     re.I,
@@ -44,9 +55,17 @@ TEXT_EXT = {".md", ".py", ".json", ".txt", ".sh", ".tex", ".cff", ".yaml",
 
 
 def tracked():
-    raw = subprocess.run(["git", "ls-files", "-z"], cwd=REPO,
+    """Files to ship: tracked + newly added but not yet committed.
+
+    Using only `git ls-files` silently dropped LICENSE / DATA-SOURCES.md /
+    CITATION.cff while they were still untracked, which would have shipped an
+    archive without its licence files. Untracked-but-not-ignored files are
+    included; gitignored paths (release zips, preprint builds) are not.
+    """
+    raw = subprocess.run(["git", "ls-files", "-z", "--cached", "--others",
+                          "--exclude-standard"], cwd=REPO,
                          capture_output=True, text=True, check=True).stdout
-    return [f for f in raw.split("\0") if f]
+    return sorted({f for f in raw.split("\0") if f})
 
 
 def main(keys):
@@ -54,7 +73,7 @@ def main(keys):
     files = tracked()
     kept, skipped = [], []
     for f in files:
-        if any(f.startswith(p) for p in EXCLUDE_PREFIXES):
+        if any(f.startswith(p) for p in EXCLUDE_PREFIXES) or f in ANON_LICENSE:
             skipped.append(f)
             continue
         kept.append(f)
@@ -106,6 +125,32 @@ def main(keys):
         raise SystemExit(1)
     print(f"ledger artifacts: all {len(needed)} included")
 
+    # licence/attribution files must ship with the data (Tecator condition).
+    # CITATION.cff / .zenodo.json name the author, so an anonymized citation
+    # stub is written into the archive instead.
+    REQUIRED = ["DATA-SOURCES.md",
+                "planning/tecator-permission-note.txt", "requirements.txt",
+                "Makefile", "MANIFEST"]
+    missing_req = [f for f in REQUIRED if f not in kept]
+    if missing_req:
+        print("REQUIRED FILES MISSING:", missing_req)
+        raise SystemExit(1)
+    print(f"required attribution files: all {len(REQUIRED)} included")
+
+    # anonymized copies of the copyright-bearing licence files: the archive
+    # must carry the licence terms, but not the author's name.
+    anon_files = {}
+    for f in sorted(ANON_LICENSE):
+        t = (REPO / f).read_text()
+        t = re.sub(r"Copyright \d{4} [^\n]*",
+                   "Copyright 2026 The Authors (identity withheld for review)", t)
+        t = re.sub(r"Klishin, S\. \(\d{4}\)\.", "The Authors (2026).", t)
+        if IDENTITY.search(t):
+            print(f"ANON LICENSE STILL LEAKS: {f}")
+            raise SystemExit(1)
+        anon_files[f] = t
+    print(f"anonymized licence copies: {len(anon_files)}")
+
     readme = OUT / "SUPPLEMENTARY-README.md"
     readme.write_text(
         "# Anonymized supplementary material\n\n"
@@ -141,6 +186,8 @@ def main(keys):
         total = 0
         with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             z.write(readme, "SUPPLEMENTARY-README.md")
+            for f, t in sorted(anon_files.items()):
+                z.writestr(f, t)
             for f in kept:
                 p = REPO / f
                 if p.is_file():
@@ -148,7 +195,8 @@ def main(keys):
                     total += p.stat().st_size
         mb = zp.stat().st_size / 1e6
         print(f"{zp.name}: {mb:.1f} MB compressed "
-              f"({total/1e6:.1f} MB raw, {len(kept)+1} entries) "
+              f"({total/1e6:.1f} MB raw, "
+              f"{len(kept)+1+len(anon_files)} entries) "
               f"{'OK' if mb < 100 else 'OVER 100MB LIMIT'}")
 
 
