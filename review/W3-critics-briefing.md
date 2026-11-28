@@ -30,5 +30,5 @@
 
 ## Статус
 - [x] spawn (deleg_23787ccc, 3 ребёнка: stat/method/premise)
-- [ ] reports in
-- [ ] parent verification + arbitration
+- [x] reports in (stat/method — файлы детей; premise — записан родителем из task-2.log)
+- [x] parent verification + arbitration (review/W3-arbitration.md; применено в 2ac5012 + 30d3910; reproduce PASS, MANIFEST 499 all OK)

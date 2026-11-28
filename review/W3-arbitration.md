@@ -50,7 +50,7 @@ evidence-артефактов детей ДО принятия решений.
    EN submission (внутренняя деталь).
 8. **Premise P1 (P1 кодовые имена)** — «GLM5.3 final-critic wave», G53, Astra →
    нейтральные описания («a final multi-model critic wave», «critic finding»)
-   в EN submission;内部审计 имена остаются в repo/audit trail.
+   в EN submission;внутренние аудитные имена остаются в repo/audit trail.
 9. **S2 (P1, D3 estimand)** — primary CI в headline-таблицах P1 → pooled
    asset-cluster [−0.362,−0.250] (уже используется в тексте); mean-of-bounds
    [−0.432,−0.188] пометить как secondary seed-sensitivity interval. Проверить
@@ -83,3 +83,13 @@ evidence-артефактов детей ДО принятия решений.
   отдельная авторизация пользователя (бюджет $0, локально, но это новые
   experiments после STOP — не запускать без команды).
 - Cron на 29.11 (ICLR workshop notification) — ждёт ответа пользователя.
+## Итог применения (2026-11-28, коммиты 2ac5012 + 30d3910)
+- Все ACCEPT-пункты применены в EN/RU черновиках, ledger, фигурах и captions.
+- P3: Related Work (Elkan 2001 pp. 973–977 verified ijcai.org; FrugalGPT
+  arXiv:2305.05176 verified) вынесен в конец; тело ≤5 стр. (Related Work на 5-й).
+- Elkan pages: ребёнок заявил 973–978; первоисточник ijcai.org/Proceedings/01 →
+  973–977 (исправлено, M6).
+- Визуальная верификация 15/15 (review/W2-visual-verification.md): fig6 и p2_f1
+  исправлены (наложения), fig3 pooled CI, fig5/fig7 captions исправлены.
+- PDF: p1 24 / p2 13 / p3 5 стр.; errors=0, Overfull=0; CJK=0 везде.
+- make reproduce PASS; MANIFEST 499 all OK; vault publications+critics synced.
