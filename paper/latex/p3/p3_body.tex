@@ -1,6 +1,6 @@
 \subsection{Abstract}\label{abstract}
 
-Learned verifiers that predict the correctness of numerical solvers are widely seen as a natural signal for cost-aware routing. We test this assumption on 6 families of numerical tasks (900 eval tasks = 300 $\times$ 3 seeds) where a learned verifier reaches pooled Pearson r = +0.908 $\pm$ 0.008 and show that it does not convert into routing utility in the two channels we test: (1) verifier signal in the reward of a trained softmax policy and (2) a direct argmax(V $-$ $\lambda$$\cdot$cost) V-router. Channel 1 yields $\Delta$corr = +0.0004, roughly 50$\times$ below the pre-registered $\delta$ = +0.02, while the oracle policy yields $\Delta$ = +0.065, so headroom exists. The best direct-channel point ($\lambda$ = 0.05, chosen post hoc on eval) reaches $\Delta$ = +0.0145 over the signed wv = 0 baseline at chosen-tool cost 2.09, but scoring all candidates costs 24 vs 2.12 for the cost-only policy --- higher quality at higher total cost, no Pareto dominance; the $\lambda$-scan is descriptive, not a registered test. Post-hoc diagnostics point to partial redundancy: a constant family$\times$tool profile reproduces within-task correlation +0.802 of the verifier's +0.928 (a ratio of correlations, not explained variance); greedy argmax V exceeds the trained cost-only policy by $\approx$ +0.023 mean correctness (point estimate; seed-level t-CI {[}$-$0.004, +0.049{]} includes zero), of which the prior reproduces only $\approx$ +0.002 --- the remaining $\approx$ +0.021 is a selector-mean difference, not demonstrated instance-information value at equal cost. A post-hoc cost-matched probe (V-as-input policy, same reward and splits) gains +0.011 at lower chosen cost: the informational channel is not dead --- what fails is the economics of obtaining instance scores. We propose a diagnostic checklist: oracle\_gap, residual\_predictiveness, policy\_sensitivity. Verdict: P3-INCONCLUSIVE --- empirically redundant in this pool, not proven universally; the design cannot separate the learned verifier from a trivial family-prior null ($\Delta$ = +0.0018 vs +0.0004, no paired CI).
+Learned verifiers that predict the correctness of numerical solvers are widely seen as a natural signal for cost-aware routing. We test this assumption on 6 families of numerical tasks (900 eval tasks = 300 $\times$ 3 seeds) where a learned verifier reaches pooled Pearson r = +0.908 $\pm$ 0.008 and show that it does not convert into routing utility in the two channels we test: (1) verifier signal in the reward of a trained softmax policy and (2) a direct argmax(V $-$ $\lambda$$\cdot$cost) V-router. Channel 1 yields $\Delta$corr = +0.0004, roughly 50$\times$ below the pre-registered $\delta$ = +0.02, while the oracle policy yields $\Delta$ = +0.065, so headroom exists. The best direct-channel point ($\lambda$ = 0.05, chosen post hoc on eval) reaches $\Delta$ = +0.0145 over the signed wv = 0 baseline at chosen-tool cost 2.09, but scoring all candidates costs 24 vs 2.12 for the cost-only policy --- higher quality at higher total cost, no Pareto dominance; the $\lambda$-scan is descriptive, not a registered test. Post-hoc diagnostics point to partial redundancy: a constant family$\times$tool profile reproduces within-task correlation +0.802 of the verifier's +0.928 (a ratio of correlations, not explained variance); greedy argmax V exceeds the trained cost-only policy by $\approx$ +0.023 mean correctness (point estimate; seed-level t-CI {[}$-$0.004, +0.049{]} includes zero), of which the prior reproduces only $\approx$ +0.002 --- the remaining $\approx$ +0.021 is a selector-mean difference, not demonstrated instance-information value at equal cost. A post-hoc cost-matched probe (V-as-input policy, same reward and splits) gains +0.011 at lower chosen cost: the informational channel is not dead --- what fails is the economics of obtaining instance scores. We propose a diagnostic checklist: oracle\_gap, residual\_predictiveness, policy\_sensitivity. Verdict: P3-INCONCLUSIVE --- empirically redundant in this pool, not proven universally; the design cannot separate the learned verifier from a trivial family-prior null ($\Delta$ = +0.0019 vs +0.0004, no paired CI).
 
 \subsection{Problem}\label{problem}
 
@@ -11,6 +11,46 @@ A task comes with candidate tools (ARIMA, GP, ODE solver, \ldots); the policy pi
 The design follows a pre-registered protocol (\texttt{protocols/p3\_routing-protocol.md}, fixed 2026-11-17 before any runs) within a larger pre-registered audit program on verifier correlation, transfer, and routing utility (companion studies, cited anonymously in the submission artifact). The evaluation pool comprises 6 families of numerical tasks --- AR(2) extrapolation, Gaussian-process regression with composite kernels, a nonlinear feature map, logistic-growth ODE extrapolation, a random nonlinear SCM function, and a switching-regime process --- 100 train / 50 eval tasks per family per seed, all 6 tools executed on every task. Correctness is C = clip(1 $-$ MASE, 0, 1), where MASE is the mean absolute scaled error (MAE divided by the in-sample naive-forecast MAE); tool costs are fixed values matching latency order (in-context linear 1, kNN 2, ridge 2, GP 6, ARIMA 5, ODE solver 8 ms). Three seeds (0/1/2) are independent task generations, not splits of one pool.
 
 The verifier is an MLP (23$\to$64$\to$64$\to$1) on (task, tool) rows: 9 task features, tool one-hot, three reference signals, 5 prediction statistics; no correctness labels as inputs (reference features coincide with two evaluated tools; their ablation costs $-$0.006 pooled r). Pooled r = +0.908 $\pm$ 0.008 (\texttt{g8\_verifiers.json}).
+
+\subsection{Related Work}\label{related-work}
+
+\textbf{Cost-sensitive selection.} \citet{elkan2001cost} gives the optimal
+cost-sensitive decision rule --- maximize expected utility net of cost --- which is
+exactly the argmax(V $-$ $\lambda$$\cdot$cost) channel we test. Our negative result concerns the
+\emph{price of the inputs} to that rule: when computing V requires running every
+candidate, the cost-aware rule defeats its own purpose. The rule is sound; the
+accounting of what it costs to obtain its inputs is what fails here.
+
+\textbf{Cascade and routing systems.} FrugalGPT \citep{chen2023frugalgpt} cascades
+language models under a budget, using cheap quality proxies to decide when to
+stop. RouteLLM \citep{ong2024routellm} routes between a strong and a weak model
+from preference data. Switchcraft \citep{agarwal2026switchcraft} is the closest
+work to ours: a calibrated router for agentic tool calling that optimizes
+\emph{tool-call correctness} at lower cost. In all three, the quality signal is
+either binary or available cheaply at decision time, and verifier accuracy is
+reported without separating it from the routing gain it produces. Our setting
+differs on both counts: correctness is continuous, and the verifier's features
+require every candidate's prediction, so the signal is expensive precisely
+where the budget is tight. Residual predictiveness asks whether a verifier adds
+anything over a cheap proxy \emph{before} paying for it.
+
+\textbf{Strong verifiers in other domains.} Process- and outcome-reward models
+achieve high predictive accuracy in math reasoning and code, where correctness
+labels exist for training. The companion inversion study (P1, cited anonymously
+in the submission artifact) shows that a scalar verifier can even correlate
+\emph{negatively} with accuracy on numerical solvers. The present result is the
+complementary failure mode: the verifier is \emph{not} inverted (pooled r = +0.908),
+yet its signal is largely redundant with a family-level profile and does not
+convert into routing utility. Predictiveness and utility can come apart in
+either direction.
+
+\textbf{Negative results.} We follow the ICBINB tradition of reporting a
+pre-registered test that did not produce the expected effect, with the design's
+resolving power stated explicitly. We do not claim that learned verifiers are
+useless for routing; we report a pool and two conversion channels in which they
+did not pay, and a checklist that makes the failure diagnosable. We know of no
+prior pre-registered negative \emph{conversion} result for learned verifiers in
+numerical tool routing.
 
 \subsection{Solution (What We Tried)}\label{solution-what-we-tried}
 
@@ -91,7 +131,7 @@ The best direct-channel point, $\lambda$ = 0.05 (selected post hoc on eval --- n
 
 \textbf{No conversion in the tested policy class.} The wv = 1.0 probe refutes the ``cost weight suppresses signal'' story: choices change, correctness does not. Caveats: (a) the policy never sees instance scores at selection --- V enters only the training reward (\texttt{src/p3\_run\_p3.py}), so this channel cannot exploit instance signal at eval by construction; (b) the init seed co-varies with wv (\texttt{seed\ +\ int(wv*1000)}), confounding reward weight with initialization. For SCM and SW at wv = 0/0.1 the policy always picks the in-context linear tool ($\Delta$ = 0 identically). Whether an instance-aware policy class converts the +0.021 component is untested in the shipped pipeline; the post-hoc V-as-input probe above (+0.011, 3/3 seeds) is a first, non-preregistered indication that it can.
 
-\textbf{Small oracle-gap; resolution blind zone.} The oracle gains only +0.031\ldots+0.073 (per-seed bootstrap endpoint pairs) at cost 3.33 --- not available at the working budget; for 3/6 families not separated from $\delta$. MDE\_80\% = 0.0010 ($\delta$ is 20$\times$ MDE) makes ``$\Delta$ $\approx$ 0 $\ll$ $\delta$'' solid for the trained-policy mean effect, but does not cover learned-vs-null: family-prior null $\Delta$ = +0.0018 vs learned +0.0004, no paired difference bootstrap (shipped CI95 half-width 0.00056 is the learned arm's own) --- the design cannot separate them.
+\textbf{Small oracle-gap; resolution blind zone.} The oracle gains only +0.031\ldots+0.073 (per-seed bootstrap endpoint pairs) at cost 3.33 --- not available at the working budget; for 3/6 families not separated from $\delta$. MDE\_80\% = 0.0010 ($\delta$ is 20$\times$ MDE) makes ``$\Delta$ $\approx$ 0 $\ll$ $\delta$'' solid for the trained-policy mean effect, but does not cover learned-vs-null: family-prior null $\Delta$ = +0.0019 vs learned +0.0004, no paired difference bootstrap (shipped CI95 half-width 0.00056 is the learned arm's own) --- the design cannot separate them.
 
 \subsection{Lessons + Reproducibility}\label{lessons-reproducibility}
 
@@ -103,7 +143,7 @@ The best direct-channel point, $\lambda$ = 0.05 (selected post hoc on eval --- n
 \item
   \textbf{Check what the baseline already extracts, in the right order.} Availability and full price first, then gain: the V-router needs all candidates' predictions (full cost 24), so its +0.0145 chosen-cost gain is not economically available. The cost-only policy reached 0.4452 of the oracle's 0.510 --- near family-prior greedy (0.4471, cost 3.22 vs 2.12); equal means do not imply identical choices. Benchmark against the strongest verifier-free baseline at full price.
 \item
-  \textbf{Redundancy gates must match the nuisance structure.} The $\rho$-gate (partial correlation after \emph{linear} control) passed (+0.778\ldots+0.958) yet carried no instance information: linear control cannot remove a categorical family profile. Calibrate gates against a family-prior null ($\Delta$ = +0.0018 vs learned +0.0004; no paired CI --- ``indistinguishable'' not established).
+  \textbf{Redundancy gates must match the nuisance structure.} The $\rho$-gate (partial correlation after \emph{linear} control) passed (+0.778\ldots+0.958) yet carried no instance information: linear control cannot remove a categorical family profile. Calibrate gates against a family-prior null ($\Delta$ = +0.0019 vs learned +0.0004; no paired CI --- ``indistinguishable'' not established).
 \item
   \textbf{Report resolving power with its scope.} MDE\_80\% = 0.0010 makes ``trained-policy $\Delta$ $\approx$ 0 vs $\delta$ = 0.02'' safe; it does not cover learned-vs-null (no paired bootstrap). State which comparisons the design decides.
 \item
@@ -111,12 +151,6 @@ The best direct-channel point, $\lambda$ = 0.05 (selected post hoc on eval --- n
 \end{enumerate}
 
 \textbf{Cost-model limitation.} Costs are nominal constants in latency order, not measured; totals assume sequential execution. Parallel scoring changes the economics.
-
-\subsubsection{Related Work}\label{related-work}
-
-Elkan (2001) gives the optimal cost-sensitive decision rule --- maximize expected utility net of cost, exactly the argmax(V $-$ $\lambda$$\cdot$cost) channel tested here. Our negative result concerns the \emph{price of the inputs}: when computing V requires running all candidates, the cost-aware rule defeats itself. Cascade/routing systems (FrugalGPT, Chen et al.~2023, arXiv:2305.05176) assume cheap quality proxies; residual-predictiveness asks whether a verifier adds anything over such a proxy before paying for it. We know of no prior pre-registered negative conversion result for learned verifiers in numerical tool routing.
-
-References: C. Elkan. The Foundations of Cost-Sensitive Learning. IJCAI 2001, pp.~973--977. L. Chen, M. Zaharia, J. Zou. FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. arXiv:2305.05176 (2023).
 
 \textbf{LLM usage.} LLMs assisted the workflow (adversarial review re-verified against shipped JSON; English writing), not the measured system. W3 probes (\texttt{audits/w3\_scripts/}) are post-hoc, non-preregistered, re-run against shipped artifacts.
 

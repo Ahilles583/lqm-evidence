@@ -133,7 +133,7 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 **[snippet] Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges** (2026). arXiv:2604.13602.
 — Обзор reward hacking в RLHF и alignment. Механизмы, emergent misalignment. **Не рассматривает verifier inversion для числовых solver'ов, но даёт теоретическую рамку (Goodhart's law: «when a measure becomes a target, it ceases to be a good measure»).**
 
-**[snippet] Catastrophic Goodhart: regularizing RLHF with KL divergence does not mitigate heavy-tailed reward misspecification** (2024). arXiv:2407.14503.
+**[verified] Catastrophic Goodhart: regularizing RLHF with KL divergence does not mitigate heavy-tailed reward misspecification** — Kwa T., Thomas D., Garriga-Alonso A. (2024). arXiv:2407.14503.
 — KL-регуляризация не спасает от catastrophic Goodhart при heavy-tailed reward misspecification. **Релевантно как теоретический фон: почему наивные верификаторы могут быть инвертированы (misspecification).**
 
 ### Post-Publication Decay (финансовый аналог)

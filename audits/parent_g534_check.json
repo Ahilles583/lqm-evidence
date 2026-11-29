@@ -100,8 +100,8 @@
   "parent_r_prior": 0.44714811764411655,
   "child_r_prior": 0.44714811764411655,
   "match": true,
-  "trained_wv0_corr": 0.4453957974910736,
-  "null_verifier_delta": 0.001752320153042941
+  "trained_wv0_corr": 0.4452160795529683,
+  "null_verifier_delta": 0.0019320380911482249
  },
  "oracle_ci_lo": {
   "AR": 0.011361519495646158,
@@ -120,7 +120,7 @@
   "raw_corr": 0.4683528145154317,
   "lam0.05_corr": 0.4597301185131073,
   "lam0.05_cost": 2.091111111111111,
-  "delta_vs_wv0": 0.014334321022033691,
+  "delta_vs_wv0": 0.014514038960138975,
   "cost_honest_all6": 24.0,
   "trained_cost": 2.12
  },
@@ -188,5 +188,17 @@
    "sig_holm_0.05": true
   }
  },
- "p2a_note": "shipped parent_p2a_check.json bootstraps seed0 rows only (tecator CI includes 0); pooled-over-seeds row bootstrap (this check) gives tecator CI excluding 0, Holm 4/4 \u2014 matches child s3_p2a_bootstrap. Verdict unchanged: 4/4."
+ "p2a_note": "shipped parent_p2a_check.json bootstraps seed0 rows only (tecator CI includes 0); pooled-over-seeds row bootstrap (this check) gives tecator CI excluding 0, Holm 4/4 \u2014 matches child s3_p2a_bootstrap. Verdict unchanged: 4/4.",
+ "baseline_correction": {
+  "issue": "trained_wv0_corr held arms['0.2'] instead of the signed primary arms['0.0']",
+  "wrong_baseline": 0.4453957974910736,
+  "correct_baseline": 0.4452160795529683,
+  "source": "results/p3/p3_results.json::aggregate.pooled.arms['0.0'].mean_corr",
+  "null_verifier_delta_old": 0.001752320153042941,
+  "null_verifier_delta_new": 0.0019320380911482249,
+  "v_router_delta_old": 0.014334321022033691,
+  "v_router_delta_new": 0.014514038960138975,
+  "agrees_with_child": "audits/glm53_4_scripts/s4_gates.json::weak_verifier_delta",
+  "verdict_impact": "none: both deltas remain << delta = 0.02"
+ }
 }

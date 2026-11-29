@@ -447,30 +447,25 @@ LaTeX Font Warning: Font shape `TU/pcr/m/n' undefined
 
 [1
 
-]
+] [2]
+File: figures/p3_f1_headroom_conversion.pdf Graphic file (type pdf)
+<use figures/p3_f1_headroom_conversion.pdf>
+File: figures/p3_f2_quality_cost.pdf Graphic file (type pdf)
+<use figures/p3_f2_quality_cost.pdf>
+
 
 LaTeX Font Warning: Font shape `TU/pcr/m/it' undefined
-(Font)              using `TU/pcr/m/n' instead on input line 96.
+(Font)              using `TU/pcr/m/n' instead on input line 152.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/b/n' instead on input line 96.
+(Font)              using `TU/ptm/b/n' instead on input line 152.
 
-[2] [3]
-Underfull \hbox (badness 1028) in paragraph at lines 129--130
-[]\TU/pcr/m/it/10 Small oracle-gap and a resolution blind zone. Even the oracle
- policy gains only
- []
-
-[4] (main.bbl
-
-Package natbib Warning: Empty `thebibliography' environment on input line 8.
-
-) [5] (main.aux)
+[3] [4] [5] (main.bbl) [6] (main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C2740A73C9C1EDC868E2E68AB18C8AB2;1174.
+(rerunfilecheck)             Checksum: 27C8CAAA51BD9BA47570A10027EFB45C;871.
  )
-Output written on main.xdv (5 pages, 192412 bytes).
+Output written on main.xdv (6 pages, 201336 bytes).

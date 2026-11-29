@@ -1,8 +1,124 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2026)Agarwal, Namyar, Wolman, Ambavat, Gupta, and
+  Zhang]{agarwal2026switchcraft}
+Sharad Agarwal, Pooria Namyar, Alec Wolman, Rahul Ambavat, Ankur Gupta, and
+  Qizheng Zhang.
+\newblock Switchcraft: {AI} model router for agentic tool calling, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.07112}.
+
+\bibitem[Aggarwal et~al.(2023)Aggarwal, Madaan, Anand, Potharaju, Mishra, Zhou,
+  Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Faruqui, and
+  Mausam]{aggarwal2023automix}
+Pranjal Aggarwal, Aman Madaan, Ankit Anand, Srividya~Pranavi Potharaju, Swaroop
+  Mishra, Pei Zhou, Aditya Gupta, Dheeraj Rajagopal, Karthik Kappaganthu,
+  Yiming Yang, Shyam Upadhyay, Manaal Faruqui, and Mausam.
+\newblock {AutoMix}: Automatically mixing language models, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.12963}.
+
+\bibitem[Angelopoulos \& Bates(2021)Angelopoulos and
+  Bates]{angelopoulos2021gentle}
+Anastasios~N. Angelopoulos and Stephen Bates.
+\newblock A gentle introduction to conformal prediction and {Distribution-Free}
+  uncertainty quantification, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.07511}.
+
+\bibitem[Barber et~al.(2022)Barber, Candes, Ramdas, and
+  Tibshirani]{barber2022conformal}
+Rina~Foygel Barber, Emmanuel~J. Candes, Aaditya Ramdas, and Ryan~J. Tibshirani.
+\newblock Conformal prediction beyond exchangeability, 2022.
+\newblock URL \url{https://arxiv.org/abs/2202.13415}.
+
+\bibitem[Chen \& Ong(2022)Chen and Ong]{chen2022m3gnet}
+Chi Chen and Shyue~Ping Ong.
+\newblock A universal graph deep learning interatomic potential for the
+  periodic table, 2022.
+\newblock URL \url{https://arxiv.org/abs/2202.02450}.
+
+\bibitem[Godahewa et~al.(2021)Godahewa, Bergmeir, Webb, Hyndman, and
+  Montero-Manso]{godahewa2021monash}
+Rakshitha Godahewa, Christoph Bergmeir, Geoffrey~I. Webb, Rob~J. Hyndman, and
+  Pablo Montero-Manso.
+\newblock Monash time series forecasting archive, 2021.
+\newblock URL \url{https://arxiv.org/abs/2105.06643}.
+\newblock Neural Information Processing Systems Track on Datasets and
+  Benchmarks (2021) - forthcoming.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks, 2017.
+\newblock URL \url{https://arxiv.org/abs/1706.04599}.
+
+\bibitem[Gupta \& Joshi(2026)Gupta and Joshi]{gupta2026checkers}
+Savyasachi Gupta and Aniruddha~Srinivas Joshi.
+\newblock Checking the checkers: A synthesis of verifier noise and robustness
+  in {RLVR}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.17824}.
+
+\bibitem[Khalifa et~al.(2025)Khalifa, Agarwal, Logeswaran, Kim, Peng, Lee, Lee,
+  and Wang]{khalifa2025thinkprm}
+Muhammad Khalifa, Rishabh Agarwal, Lajanugen Logeswaran, Jaekyeom Kim, Hao
+  Peng, Moontae Lee, Honglak Lee, and Lu~Wang.
+\newblock Process reward models that think, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.16828}.
+
+\bibitem[Kwa et~al.(2024)Kwa, Thomas, and Garriga-Alonso]{kwa2024goodhart}
+Thomas Kwa, Drake Thomas, and Adrià Garriga-Alonso.
+\newblock Catastrophic goodhart: regularizing {RLHF} with {KL} divergence does
+  not mitigate heavy-tailed reward misspecification, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.14503}.
+
+\bibitem[Lightman et~al.(2023)Lightman, Kosaraju, Burda, Edwards, Baker, Lee,
+  Leike, Schulman, Sutskever, and Cobbe]{lightman2023verify}
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy
+  Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe.
+\newblock Let's verify step by step, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.20050}.
+
+\bibitem[Musah(2026)]{musah2026pinn}
+Rabiu Musah.
+\newblock Inverted model selection in physics-informed neural networks: when a
+  lower residual selects a worse solution, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.21683}.
+
+\bibitem[Ong et~al.(2024)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica]{ong2024routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E.
+  Gonzalez, M~Waleed Kadous, and Ion Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.18665}.
+
+\bibitem[Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez]{patil2023gorilla}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez.
+\newblock Gorilla: Large language model connected with massive {APIs}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.15334}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dessì, Raileanu, Lomeli,
+  Zettlemoyer, Cancedda, and Scialom]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli,
+  Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.04761}.
+
+\bibitem[Wang et~al.(2023)Wang, Li, Shao, Xu, Dai, Li, Chen, Wu, and
+  Sui]{wang2024mathshepherd}
+Peiyi Wang, Lei Li, Zhihong Shao, R.~X. Xu, Damai Dai, Yifei Li, Deli Chen,
+  Y.~Wu, and Zhifang Sui.
+\newblock {Math-Shepherd}: Verify and reinforce {LLMs} step-by-step without
+  human annotations, 2023.
+\newblock URL \url{https://arxiv.org/abs/2312.08935}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Hosseini, Bansal, Kazemi, Kumar, and
+  Agarwal]{zhang2024genrm}
+Lunjun Zhang, Arian Hosseini, Hritik Bansal, Mehran Kazemi, Aviral Kumar, and
+  Rishabh Agarwal.
+\newblock Generative verifiers: Reward modeling as {Next-Token} prediction,
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2408.15240}.
 
 \end{thebibliography}

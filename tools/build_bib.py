@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Generate verified .bib files for P1/P2/P3 from the arXiv/publisher store.
+
+Every entry is emitted ONLY from a record whose status == "verified" in
+planning/bib-verified.json (itself produced by queries against the arXiv API,
+ijcai.org JSON-LD and nature.com citation_* meta). No id, page range or DOI is
+ever invented here: unknown fields are simply omitted.
+
+Usage: python tools/build_bib.py            # writes paper/latex/<key>/<key>.bib
+"""
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+STORE = ROOT / "planning" / "bib-verified.json"
+LATEX = ROOT / "paper" / "latex"
+
+# key -> (store id, cite key). Keys are surname+year+topic, natbib-friendly.
+P1 = [
+    ("2305.20050", "lightman2023verify"),
+    ("2312.08935", "wang2024mathshepherd"),
+    ("2408.15240", "zhang2024genrm"),
+    ("2504.16828", "khalifa2025thinkprm"),
+    ("2610.17824", "gupta2026checkers"),
+    ("2302.04761", "schick2023toolformer"),
+    ("2305.15334", "patil2023gorilla"),
+    ("2310.12963", "aggarwal2023automix"),
+    ("2406.18665", "ong2024routellm"),
+    ("2605.07112", "agarwal2026switchcraft"),
+    ("2608.21683", "musah2026pinn"),
+    ("1706.04599", "guo2017calibration"),
+    ("2202.13415", "barber2022conformal"),
+    ("2107.07511", "angelopoulos2021gentle"),
+    ("2202.02450", "chen2022m3gnet"),
+    ("2407.14503", "kwa2024goodhart"),
+    ("2105.06643", "godahewa2021monash"),
+]
+P2 = [
+    ("2207.01848", "hollmann2022tabpfn"),
+    ("2310.10688", "das2023timesfm"),
+    ("2403.07815", "ansari2024chronos"),
+    ("2206.07697", "batatia2022mace"),
+    ("hollmann2025nature", "hollmann2025tabpfnnature"),
+    ("2402.02592", "woo2024moirai"),
+    ("2003.12206", "pineau2020reproducibility"),
+]
+P3 = [
+    ("elkan2001", "elkan2001cost"),
+    ("2305.05176", "chen2023frugalgpt"),
+    ("2605.07112", "agarwal2026switchcraft"),
+    ("2406.18665", "ong2024routellm"),
+]
+SETS = {"p1": P1, "p2": P2, "p3": P3}
+
+
+def esc(s):
+    """BibTeX-safe text: protect capitals in titles, escape specials."""
+    for a, b in (("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_")):
+        s = s.replace(a, b)
+    return s
+
+
+def brace_title(t):
+    """Wrap acronyms/all-caps tokens in braces so .bst keeps their case."""
+    import re
+    return re.sub(r"\b([A-Z][A-Za-z0-9\-]*[A-Z][A-Za-z0-9\-]*)\b",
+                  lambda m: "{" + m.group(1) + "}", t)
+
+
+def fmt_author(name):
+    """'Given Family' -> 'Family, Given'; already-inverted stays as is."""
+    if "," in name:
+        return name
+    parts = name.split()
+    if len(parts) == 1:
+        return parts[0]
+    return parts[-1] + ", " + " ".join(parts[:-1])
+
+
+def entry(sid, key, rec):
+    if rec.get("status") != "verified":
+        raise SystemExit(f"REFUSING unverified record: {sid}")
+    authors = " and ".join(fmt_author(a) for a in rec["authors"])
+    title = brace_title(esc(rec["title"]))
+    lines = []
+    if rec.get("kind") == "inproceedings":
+        lines.append(f"@inproceedings{{{key},")
+        lines.append(f"  title     = {{{title}}},")
+        lines.append(f"  author    = {{{authors}}},")
+        lines.append(f"  booktitle = {{{esc(rec['booktitle'])}}},")
+        lines.append(f"  year      = {{{rec['year']}}},")
+        lines.append(f"  pages     = {{{rec['pages']}}},")
+        lines.append(f"  publisher = {{{esc(rec['publisher'])}}},")
+        lines.append(f"  url       = {{{rec['url']}}}")
+    elif rec.get("kind") == "article":
+        lines.append(f"@article{{{key},")
+        lines.append(f"  title   = {{{title}}},")
+        lines.append(f"  author  = {{{authors}}},")
+        lines.append(f"  journal = {{{rec['journal']}}},")
+        lines.append(f"  year    = {{{rec['year'][:4]}}},")
+        lines.append(f"  volume  = {{{rec['volume']}}},")
+        lines.append(f"  pages   = {{{rec['pages']}}},")
+        lines.append(f"  doi     = {{{rec['doi']}}},")
+        lines.append(f"  url     = {{{rec['url']}}}")
+    else:
+        year = rec["published"][:4]
+        lines.append(f"@misc{{{key},")
+        lines.append(f"  title         = {{{title}}},")
+        lines.append(f"  author        = {{{authors}}},")
+        lines.append(f"  year          = {{{year}}},")
+        lines.append(f"  eprint        = {{{sid}}},")
+        lines.append("  archivePrefix = {arXiv},")
+        cat = rec.get("primary_cat") or "cs.LG"
+        lines.append(f"  primaryClass  = {{{cat}}},")
+        if rec.get("journal_ref"):
+            lines.append(f"  note          = {{{esc(rec['journal_ref'])}}},")
+        if rec.get("doi"):
+            lines.append(f"  doi           = {{{rec['doi']}}},")
+        lines.append(f"  url           = {{https://arxiv.org/abs/{sid}}}")
+    lines.append("}")
+    return "\n".join(lines)
+
+
+def main():
+    store = json.loads(STORE.read_text())
+    total = 0
+    for key, pairs in SETS.items():
+        out = []
+        out.append("% Verified bibliography — generated by tools/build_bib.py")
+        out.append("% Source of every field: planning/bib-verified.json")
+        out.append("% (arXiv API id_list / title search, ijcai.org JSON-LD,")
+        out.append("%  nature.com citation_* meta). Do not hand-edit; regenerate.")
+        out.append("")
+        for sid, ck in pairs:
+            if sid not in store:
+                raise SystemExit(f"missing store record {sid} for {key}")
+            out.append(entry(sid, ck, store[sid]))
+            out.append("")
+            total += 1
+        for mode in ("", "-preprint"):
+            d = LATEX / (key + mode)
+            d.mkdir(exist_ok=True)
+            (d / f"{key}.bib").write_text("\n".join(out))
+        print(f"{key}.bib: {len(pairs)} entries")
+    # mapping for the in-text citation substitution step
+    mapping = {}
+    for key, pairs in SETS.items():
+        mapping[key] = {sid: ck for sid, ck in pairs}
+    (ROOT / "planning" / "bib-citekeys.json").write_text(
+        json.dumps(mapping, indent=1))
+    print("total entries written:", total)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

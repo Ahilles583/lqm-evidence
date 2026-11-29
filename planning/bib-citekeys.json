@@ -1,0 +1,36 @@
+{
+ "p1": {
+  "2305.20050": "lightman2023verify",
+  "2312.08935": "wang2024mathshepherd",
+  "2408.15240": "zhang2024genrm",
+  "2504.16828": "khalifa2025thinkprm",
+  "2610.17824": "gupta2026checkers",
+  "2302.04761": "schick2023toolformer",
+  "2305.15334": "patil2023gorilla",
+  "2310.12963": "aggarwal2023automix",
+  "2406.18665": "ong2024routellm",
+  "2605.07112": "agarwal2026switchcraft",
+  "2608.21683": "musah2026pinn",
+  "1706.04599": "guo2017calibration",
+  "2202.13415": "barber2022conformal",
+  "2107.07511": "angelopoulos2021gentle",
+  "2202.02450": "chen2022m3gnet",
+  "2407.14503": "kwa2024goodhart",
+  "2105.06643": "godahewa2021monash"
+ },
+ "p2": {
+  "2207.01848": "hollmann2022tabpfn",
+  "2310.10688": "das2023timesfm",
+  "2403.07815": "ansari2024chronos",
+  "2206.07697": "batatia2022mace",
+  "hollmann2025nature": "hollmann2025tabpfnnature",
+  "2402.02592": "woo2024moirai",
+  "2003.12206": "pineau2020reproducibility"
+ },
+ "p3": {
+  "elkan2001": "elkan2001cost",
+  "2305.05176": "chen2023frugalgpt",
+  "2605.07112": "agarwal2026switchcraft",
+  "2406.18665": "ong2024routellm"
+ }
+}

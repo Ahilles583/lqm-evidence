@@ -1,8 +1,36 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{4}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2026)Agarwal, Namyar, Wolman, Ambavat, Gupta, and
+  Zhang]{agarwal2026switchcraft}
+Sharad Agarwal, Pooria Namyar, Alec Wolman, Rahul Ambavat, Ankur Gupta, and
+  Qizheng Zhang.
+\newblock Switchcraft: {AI} model router for agentic tool calling, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.07112}.
+
+\bibitem[Chen et~al.(2023)Chen, Zaharia, and Zou]{chen2023frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and
+  improving performance, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.05176}.
+
+\bibitem[Elkan(2001)]{elkan2001cost}
+Charles Elkan.
+\newblock The foundations of {Cost-Sensitive} learning.
+\newblock In \emph{Proceedings of the Seventeenth International Joint
+  Conference on Artificial Intelligence}, pp.\  973--977. International Joint
+  Conferences on Artificial Intelligence, 2001.
+\newblock URL \url{https://www.ijcai.org/proceedings/2001/133}.
+
+\bibitem[Ong et~al.(2024)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica]{ong2024routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E.
+  Gonzalez, M~Waleed Kadous, and Ion Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.18665}.
 
 \end{thebibliography}

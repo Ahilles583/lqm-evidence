@@ -1,0 +1,895 @@
+{
+ "2305.05176": {
+  "status": "verified",
+  "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+  "authors": [
+   "Lingjiao Chen",
+   "Matei Zaharia",
+   "James Zou"
+  ],
+  "published": "2023-05-09",
+  "updated": "2023-05-09",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P3-icbinb-en.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "1706.04599": {
+  "status": "verified",
+  "title": "On Calibration of Modern Neural Networks",
+  "authors": [
+   "Chuan Guo",
+   "Geoff Pleiss",
+   "Yu Sun",
+   "Kilian Q. Weinberger"
+  ],
+  "published": "2017-06-14",
+  "updated": "2017-08-03",
+  "comment": "ICML 2017",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2202.13415": {
+  "status": "verified",
+  "title": "Conformal prediction beyond exchangeability",
+  "authors": [
+   "Rina Foygel Barber",
+   "Emmanuel J. Candes",
+   "Aaditya Ramdas",
+   "Ryan J. Tibshirani"
+  ],
+  "published": "2022-02-27",
+  "updated": "2023-03-17",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "stat.ME",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2302.04761": {
+  "status": "verified",
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "authors": [
+   "Timo Schick",
+   "Jane Dwivedi-Yu",
+   "Roberto Dessì",
+   "Roberta Raileanu",
+   "Maria Lomeli",
+   "Luke Zettlemoyer",
+   "Nicola Cancedda",
+   "Thomas Scialom"
+  ],
+  "published": "2023-02-09",
+  "updated": "2023-02-09",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2305.15334": {
+  "status": "verified",
+  "title": "Gorilla: Large Language Model Connected with Massive APIs",
+  "authors": [
+   "Shishir G. Patil",
+   "Tianjun Zhang",
+   "Xin Wang",
+   "Joseph E. Gonzalez"
+  ],
+  "published": "2023-05-24",
+  "updated": "2023-05-24",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2202.02450": {
+  "status": "verified",
+  "title": "A Universal Graph Deep Learning Interatomic Potential for the Periodic Table",
+  "authors": [
+   "Chi Chen",
+   "Shyue Ping Ong"
+  ],
+  "published": "2022-02-05",
+  "updated": "2022-08-14",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "10.1038/s43588-022-00349-3",
+  "primary_cat": "cond-mat.mtrl-sci",
+  "cited_in": [
+   "paper/P1-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2207.01848": {
+  "status": "verified",
+  "title": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second",
+  "authors": [
+   "Noah Hollmann",
+   "Samuel Müller",
+   "Katharina Eggensperger",
+   "Frank Hutter"
+  ],
+  "published": "2022-07-05",
+  "updated": "2023-09-16",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P2-draft-en.md",
+   "paper/P2-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2107.07511": {
+  "status": "verified",
+  "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+  "authors": [
+   "Anastasios N. Angelopoulos",
+   "Stephen Bates"
+  ],
+  "published": "2021-07-15",
+  "updated": "2022-12-07",
+  "comment": "Blog and tutorial video at http://angelopoulos.ai/blog/posts/gentle-intro/ ; Code is available at https://github.com/aangelopoulos/conformal-prediction",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2402.06457": {
+  "status": "verified",
+  "title": "V-STaR: Training Verifiers for Self-Taught Reasoners",
+  "authors": [
+   "Arian Hosseini",
+   "Xingdi Yuan",
+   "Nikolay Malkin",
+   "Aaron Courville",
+   "Alessandro Sordoni",
+   "Rishabh Agarwal"
+  ],
+  "published": "2024-02-09",
+  "updated": "2024-08-14",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2401.12187": {
+  "status": "verified",
+  "title": "WARM: On the Benefits of Weight Averaged Reward Models",
+  "authors": [
+   "Alexandre Ramé",
+   "Nino Vieillard",
+   "Léonard Hussenot",
+   "Robert Dadashi",
+   "Geoffrey Cideron",
+   "Olivier Bachem",
+   "Johan Ferret"
+  ],
+  "published": "2024-01-22",
+  "updated": "2024-01-22",
+  "comment": "14 pages, 9 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2305.20050": {
+  "status": "verified",
+  "title": "Let's Verify Step by Step",
+  "authors": [
+   "Hunter Lightman",
+   "Vineet Kosaraju",
+   "Yura Burda",
+   "Harri Edwards",
+   "Bowen Baker",
+   "Teddy Lee",
+   "Jan Leike",
+   "John Schulman",
+   "Ilya Sutskever",
+   "Karl Cobbe"
+  ],
+  "published": "2023-05-31",
+  "updated": "2023-05-31",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2307.16789": {
+  "status": "verified",
+  "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+  "authors": [
+   "Yujia Qin",
+   "Shihao Liang",
+   "Yining Ye",
+   "Kunlun Zhu",
+   "Lan Yan",
+   "Yaxi Lu",
+   "Yankai Lin",
+   "Xin Cong",
+   "Xiangru Tang",
+   "Bill Qian",
+   "Sihan Zhao",
+   "Lauren Hong",
+   "Runchu Tian",
+   "Ruobing Xie",
+   "Jie Zhou",
+   "Mark Gerstein",
+   "Dahai Li",
+   "Zhiyuan Liu",
+   "Maosong Sun"
+  ],
+  "published": "2023-07-31",
+  "updated": "2023-10-03",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.AI",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2402.04253": {
+  "status": "verified",
+  "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+  "authors": [
+   "Yu Du",
+   "Fangyun Wei",
+   "Hongyang Zhang"
+  ],
+  "published": "2024-02-06",
+  "updated": "2024-02-06",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2312.08935": {
+  "status": "verified",
+  "title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations",
+  "authors": [
+   "Peiyi Wang",
+   "Lei Li",
+   "Zhihong Shao",
+   "R. X. Xu",
+   "Damai Dai",
+   "Yifei Li",
+   "Deli Chen",
+   "Y. Wu",
+   "Zhifang Sui"
+  ],
+  "published": "2023-12-14",
+  "updated": "2024-02-19",
+  "comment": "Add Step-by-Step reinforcement learning results",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.AI",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2310.12963": {
+  "status": "verified",
+  "title": "AutoMix: Automatically Mixing Language Models",
+  "authors": [
+   "Pranjal Aggarwal",
+   "Aman Madaan",
+   "Ankit Anand",
+   "Srividya Pranavi Potharaju",
+   "Swaroop Mishra",
+   "Pei Zhou",
+   "Aditya Gupta",
+   "Dheeraj Rajagopal",
+   "Karthik Kappaganthu",
+   "Yiming Yang",
+   "Shyam Upadhyay",
+   "Manaal Faruqui",
+   " Mausam"
+  ],
+  "published": "2023-10-19",
+  "updated": "2025-01-19",
+  "comment": "38th Conference on Neural Information Processing Systems (NeurIPS 2024). The first two authors contributed equally. Work started and partly done during Aman's internship at Google. This version adds results on additional models and datasets",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2406.03816": {
+  "status": "verified",
+  "title": "ReST-MCTS*: LLM Self-Training via Process Reward Guided Tree Search",
+  "authors": [
+   "Dan Zhang",
+   "Sining Zhoubian",
+   "Ziniu Hu",
+   "Yisong Yue",
+   "Yuxiao Dong",
+   "Jie Tang"
+  ],
+  "published": "2024-06-06",
+  "updated": "2024-11-18",
+  "comment": "Accepted to NeurIPS 2024",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2406.06592": {
+  "status": "verified",
+  "title": "Improve Mathematical Reasoning in Language Models by Automated Process Supervision",
+  "authors": [
+   "Liangchen Luo",
+   "Yinxiao Liu",
+   "Rosanne Liu",
+   "Samrat Phatale",
+   "Meiqi Guo",
+   "Harsh Lara",
+   "Yunxuan Li",
+   "Lei Shu",
+   "Yun Zhu",
+   "Lei Meng",
+   "Jiao Sun",
+   "Abhinav Rastogi"
+  ],
+  "published": "2024-06-05",
+  "updated": "2024-12-11",
+  "comment": "17 pages, 5 figures, 2 table",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2501.04519": {
+  "status": "verified",
+  "title": "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking",
+  "authors": [
+   "Xinyu Guan",
+   "Li Lyna Zhang",
+   "Yifei Liu",
+   "Ning Shang",
+   "Youran Sun",
+   "Yi Zhu",
+   "Fan Yang",
+   "Mao Yang"
+  ],
+  "published": "2025-01-08",
+  "updated": "2025-01-08",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2407.14503": {
+  "status": "verified",
+  "title": "Catastrophic Goodhart: regularizing RLHF with KL divergence does not mitigate heavy-tailed reward misspecification",
+  "authors": [
+   "Thomas Kwa",
+   "Drake Thomas",
+   "Adrià Garriga-Alonso"
+  ],
+  "published": "2024-07-19",
+  "updated": "2024-11-08",
+  "comment": "Mechanistic Interpretability workshop at ICML 2024; Main conference poster at NeurIPS 2024",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2408.15240": {
+  "status": "verified",
+  "title": "Generative Verifiers: Reward Modeling as Next-Token Prediction",
+  "authors": [
+   "Lunjun Zhang",
+   "Arian Hosseini",
+   "Hritik Bansal",
+   "Mehran Kazemi",
+   "Aviral Kumar",
+   "Rishabh Agarwal"
+  ],
+  "published": "2024-08-27",
+  "updated": "2025-02-22",
+  "comment": "ICLR 2025",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2510.08049": {
+  "status": "verified",
+  "title": "A Survey of Process Reward Models: From Outcome Signals to Process Supervisions for Large Language Models",
+  "authors": [
+   "Congmin Zheng",
+   "Jiachen Zhu",
+   "Zhuoying Ou",
+   "Yuxiang Chen",
+   "Kangning Zhang",
+   "Rong Shan",
+   "Zeyu Zheng",
+   "Mengyue Yang",
+   "Jianghao Lin",
+   "Yong Yu",
+   "Weinan Zhang"
+  ],
+  "published": "2025-10-09",
+  "updated": "2026-04-29",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2408.02666": {
+  "status": "verified",
+  "title": "Self-Taught Evaluators",
+  "authors": [
+   "Tianlu Wang",
+   "Ilia Kulikov",
+   "Olga Golovneva",
+   "Ping Yu",
+   "Weizhe Yuan",
+   "Jane Dwivedi-Yu",
+   "Richard Yuanzhe Pang",
+   "Maryam Fazel-Zarandi",
+   "Jason Weston",
+   "Xian Li"
+  ],
+  "published": "2024-08-05",
+  "updated": "2024-08-08",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2504.16828": {
+  "status": "verified",
+  "title": "Process Reward Models That Think",
+  "authors": [
+   "Muhammad Khalifa",
+   "Rishabh Agarwal",
+   "Lajanugen Logeswaran",
+   "Jaekyeom Kim",
+   "Hao Peng",
+   "Moontae Lee",
+   "Honglak Lee",
+   "Lu Wang"
+  ],
+  "published": "2025-04-23",
+  "updated": "2025-12-08",
+  "comment": "Add new ablation and minor writing fixes",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2406.18665": {
+  "status": "verified",
+  "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+  "authors": [
+   "Isaac Ong",
+   "Amjad Almahairi",
+   "Vincent Wu",
+   "Wei-Lin Chiang",
+   "Tianhao Wu",
+   "Joseph E. Gonzalez",
+   "M Waleed Kadous",
+   "Ion Stoica"
+  ],
+  "published": "2024-06-26",
+  "updated": "2025-02-23",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md",
+   "paper/P3-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2610.17824": {
+  "status": "verified",
+  "title": "Checking the Checkers: A Synthesis of Verifier Noise and Robustness in RLVR",
+  "authors": [
+   "Savyasachi Gupta",
+   "Aniruddha Srinivas Joshi"
+  ],
+  "published": "2026-10-13",
+  "updated": "2026-10-13",
+  "comment": "Accepted at the International Conference on Artificial Intelligence Centric Systems, Services, and Applications (AISSA 2026)",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2608.21683": {
+  "status": "verified",
+  "title": "Inverted model selection in physics-informed neural networks: when a lower residual selects a worse solution",
+  "authors": [
+   "Rabiu Musah"
+  ],
+  "published": "2026-08-21",
+  "updated": "2026-08-21",
+  "comment": "11 pages, 6 pages,",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "physics.comp-ph",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md",
+   "paper/P3-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2604.13602": {
+  "status": "verified",
+  "title": "Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges",
+  "authors": [
+   "Xiaohua Wang",
+   "Muzhao Tian",
+   "Yuqi Zeng",
+   "Zisu Huang",
+   "Jiakang Yuan",
+   "Bowen Chen",
+   "Jingwen Xu",
+   "Mingbo Zhou",
+   "Wenhao Liu",
+   "Muling Wu",
+   "Zhengkang Guo",
+   "Qi Qian",
+   "Yifei Wang",
+   "Feiran Zhang",
+   "Ruicheng Yin",
+   "Shihan Dou",
+   "Changze Lv",
+   "Tao Chen",
+   "Kaitao Song",
+   "Xu Tan",
+   "Tao Gui",
+   "Xiaoqing Zheng",
+   "Xuanjing Huang"
+  ],
+  "published": "2026-04-15",
+  "updated": "2026-04-15",
+  "comment": "42 pages, 5 figures, 2 tables",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "paper/P1-related-work.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2605.07112": {
+  "status": "verified",
+  "title": "Switchcraft: AI Model Router for Agentic Tool Calling",
+  "authors": [
+   "Sharad Agarwal",
+   "Pooria Namyar",
+   "Alec Wolman",
+   "Rahul Ambavat",
+   "Ankur Gupta",
+   "Qizheng Zhang"
+  ],
+  "published": "2026-05-08",
+  "updated": "2026-10-30",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.AI",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "paper/P1-related-work.md",
+   "paper/P3-draft.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2403.07815": {
+  "status": "verified",
+  "title": "Chronos: Learning the Language of Time Series",
+  "authors": [
+   "Abdul Fatir Ansari",
+   "Lorenzo Stella",
+   "Caner Turkmen",
+   "Xiyuan Zhang",
+   "Pedro Mercado",
+   "Huibin Shen",
+   "Oleksandr Shchur",
+   "Syama Sundar Rangapuram",
+   "Sebastian Pineda Arango",
+   "Shubham Kapoor",
+   "Jasper Zschiegner",
+   "Danielle C. Maddix",
+   "Hao Wang",
+   "Michael W. Mahoney",
+   "Kari Torkkola",
+   "Andrew Gordon Wilson",
+   "Michael Bohlke-Schneider",
+   "Yuyang Wang"
+  ],
+  "published": "2024-03-12",
+  "updated": "2024-11-04",
+  "comment": "Code and model checkpoints available at https://github.com/amazon-science/chronos-forecasting",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "title-search"
+  ],
+  "key_hint": "chronos",
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2206.07697": {
+  "status": "verified",
+  "title": "MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields",
+  "authors": [
+   "Ilyes Batatia",
+   "Dávid Péter Kovács",
+   "Gregor N. C. Simm",
+   "Christoph Ortner",
+   "Gábor Csányi"
+  ],
+  "published": "2022-06-15",
+  "updated": "2023-01-26",
+  "comment": "Advances in Neural Information Processing Systems, 2022",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "stat.ML",
+  "cited_in": [
+   "title-search"
+  ],
+  "key_hint": "mace",
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2310.10688": {
+  "status": "verified",
+  "title": "A decoder-only foundation model for time-series forecasting",
+  "authors": [
+   "Abhimanyu Das",
+   "Weihao Kong",
+   "Rajat Sen",
+   "Yichen Zhou"
+  ],
+  "published": "2023-10-14",
+  "updated": "2024-04-17",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.CL",
+  "cited_in": [
+   "title-search"
+  ],
+  "key_hint": "timesfm",
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2003.12206": {
+  "status": "verified",
+  "title": "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)",
+  "authors": [
+   "Joelle Pineau",
+   "Philippe Vincent-Lamarre",
+   "Koustuv Sinha",
+   "Vincent Larivière",
+   "Alina Beygelzimer",
+   "Florence d'Alché-Buc",
+   "Emily Fox",
+   "Hugo Larochelle"
+  ],
+  "published": "2020-03-27",
+  "updated": "2020-12-30",
+  "comment": "To appear at JMLR, 16 pages + Appendix",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "title-search"
+  ],
+  "key_hint": "pineau",
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2402.02592": {
+  "status": "verified",
+  "title": "Unified Training of Universal Time Series Forecasting Transformers",
+  "authors": [
+   "Gerald Woo",
+   "Chenghao Liu",
+   "Akshat Kumar",
+   "Caiming Xiong",
+   "Silvio Savarese",
+   "Doyen Sahoo"
+  ],
+  "published": "2024-02-04",
+  "updated": "2024-05-22",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary_cat": "cs.LG",
+  "cited_in": [
+   "title-search"
+  ],
+  "key_hint": "moirai",
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "2105.06643": {
+  "status": "verified",
+  "title": "Monash Time Series Forecasting Archive",
+  "authors": [
+   "Rakshitha Godahewa",
+   "Christoph Bergmeir",
+   "Geoffrey I. Webb",
+   "Rob J. Hyndman",
+   "Pablo Montero-Manso"
+  ],
+  "published": "2021-05-14",
+  "updated": "2021-05-14",
+  "comment": "33 pages, 3 figures, 15 tables",
+  "journal_ref": "Neural Information Processing Systems Track on Datasets and Benchmarks (2021) - forthcoming",
+  "doi": "",
+  "primary_cat": "",
+  "cited_in": [
+   "paper/P1-draft.md",
+   "DATA-SOURCES.md"
+  ],
+  "source": "arxiv API id_list",
+  "verified_on": "2026-11-29"
+ },
+ "elkan2001": {
+  "status": "verified",
+  "kind": "inproceedings",
+  "title": "The Foundations of Cost-Sensitive Learning",
+  "authors": [
+   "Charles Elkan"
+  ],
+  "year": "2001",
+  "pages": "973--977",
+  "booktitle": "Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence",
+  "publisher": "International Joint Conferences on Artificial Intelligence",
+  "url": "https://www.ijcai.org/proceedings/2001/133",
+  "source": "ijcai.org JSON-LD",
+  "cited_in": [
+   "paper/P3-icbinb-en.md"
+  ],
+  "verified_on": "2026-11-29"
+ },
+ "hollmann2025nature": {
+  "status": "verified",
+  "kind": "article",
+  "title": "Accurate predictions on small data with a tabular foundation model",
+  "authors": [
+   "Hollmann, Noah",
+   "Müller, Samuel",
+   "Purucker, Lennart",
+   "Krishnakumar, Arjun",
+   "Körfer, Max",
+   "Hoo, Shi Bin",
+   "Schirrmeister, Robin Tibor",
+   "Hutter, Frank"
+  ],
+  "year": "2025",
+  "journal": "Nature",
+  "volume": "637",
+  "pages": "319--326",
+  "doi": "10.1038/s41586-024-08328-6",
+  "url": "https://www.nature.com/articles/s41586-024-08328-6",
+  "source": "nature.com citation_* meta",
+  "cited_in": [
+   "paper/P2-draft-en.md"
+  ],
+  "verified_on": "2026-11-29"
+ }
+}

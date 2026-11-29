@@ -1,8 +1,64 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ansari et~al.(2024)Ansari, Stella, Turkmen, Zhang, Mercado, Shen,
+  Shchur, Rangapuram, Arango, Kapoor, Zschiegner, Maddix, Wang, Mahoney,
+  Torkkola, Wilson, Bohlke-Schneider, and Wang]{ansari2024chronos}
+Abdul~Fatir Ansari, Lorenzo Stella, Caner Turkmen, Xiyuan Zhang, Pedro Mercado,
+  Huibin Shen, Oleksandr Shchur, Syama~Sundar Rangapuram, Sebastian~Pineda
+  Arango, Shubham Kapoor, Jasper Zschiegner, Danielle~C. Maddix, Hao Wang,
+  Michael~W. Mahoney, Kari Torkkola, Andrew~Gordon Wilson, Michael
+  Bohlke-Schneider, and Yuyang Wang.
+\newblock Chronos: Learning the language of time series, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.07815}.
+
+\bibitem[Batatia et~al.(2022)Batatia, Kovács, Simm, Ortner, and
+  Csányi]{batatia2022mace}
+Ilyes Batatia, Dávid~Péter Kovács, Gregor N.~C. Simm, Christoph Ortner, and
+  Gábor Csányi.
+\newblock {MACE}: Higher order equivariant message passing neural networks for
+  fast and accurate force fields, 2022.
+\newblock URL \url{https://arxiv.org/abs/2206.07697}.
+
+\bibitem[Das et~al.(2023)Das, Kong, Sen, and Zhou]{das2023timesfm}
+Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou.
+\newblock A decoder-only foundation model for time-series forecasting, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.10688}.
+
+\bibitem[Hollmann et~al.(2022)Hollmann, Müller, Eggensperger, and
+  Hutter]{hollmann2022tabpfn}
+Noah Hollmann, Samuel Müller, Katharina Eggensperger, and Frank Hutter.
+\newblock {TabPFN}: A transformer that solves small tabular classification
+  problems in a second, 2022.
+\newblock URL \url{https://arxiv.org/abs/2207.01848}.
+
+\bibitem[Hollmann et~al.(2025)Hollmann, Müller, Purucker, Krishnakumar,
+  Körfer, Hoo, Schirrmeister, and Hutter]{hollmann2025tabpfnnature}
+Noah Hollmann, Samuel Müller, Lennart Purucker, Arjun Krishnakumar, Max
+  Körfer, Shi~Bin Hoo, Robin~Tibor Schirrmeister, and Frank Hutter.
+\newblock Accurate predictions on small data with a tabular foundation model.
+\newblock \emph{Nature}, 637:\penalty0 319--326, 2025.
+\newblock \doi{10.1038/s41586-024-08328-6}.
+\newblock URL \url{https://www.nature.com/articles/s41586-024-08328-6}.
+
+\bibitem[Pineau et~al.(2020)Pineau, Vincent-Lamarre, Sinha, Larivière,
+  Beygelzimer, d'Alché Buc, Fox, and Larochelle]{pineau2020reproducibility}
+Joelle Pineau, Philippe Vincent-Lamarre, Koustuv Sinha, Vincent Larivière,
+  Alina Beygelzimer, Florence d'Alché Buc, Emily Fox, and Hugo Larochelle.
+\newblock Improving reproducibility in machine learning research (a report from
+  the {NeurIPS} 2019 reproducibility program), 2020.
+\newblock URL \url{https://arxiv.org/abs/2003.12206}.
+
+\bibitem[Woo et~al.(2024)Woo, Liu, Kumar, Xiong, Savarese, and
+  Sahoo]{woo2024moirai}
+Gerald Woo, Chenghao Liu, Akshat Kumar, Caiming Xiong, Silvio Savarese, and
+  Doyen Sahoo.
+\newblock Unified training of universal time series forecasting transformers,
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2402.02592}.
 
 \end{thebibliography}
