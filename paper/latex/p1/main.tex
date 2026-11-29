@@ -206,32 +206,7 @@ D2 LV trajectories & \textbf{$-$0.362 $\pm$ 0.054} & {[}$-$0.400, $-$0.323{]} & 
 
 \emph{Table 1. Headline results. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json} (aggregate); claim ledger C1--C4. The $\pm$ values are the \textbf{population SD (ddof=0) of the 5 per-seed r values} (\texttt{std\_r}, \texttt{np.std(rs)} in \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:88}; data-split seeds 0--4, \texttt{src/\allowbreak{}p1\_collect\_real.py:262}) --- not the sample SD and not a bootstrap error. The bounds column shows \textbf{pooled dependence-aware cluster-bootstrap 95\% CIs} (D1: cluster = asset, {[}$-$0.362, $-$0.250{]}; D2: cluster = task, {[}$-$0.400, $-$0.323{]}; X1 audit, W3 S2 arbitration). The secondary seed-sensitivity intervals (means of per-seed bootstrap endpoint pairs, \texttt{ci\_lo\_mean}/\texttt{ci\_hi\_mean}) are D1 {[}$-$0.432, $-$0.188{]}, D2 {[}$-$0.445, $-$0.275{]} --- these average bounds across 5 seeds and are \textbf{not} CIs for the seed-mean effect; the sign conclusion is unchanged under all three interval constructions.}
 
-Per-seed detail (V\_old\_real, task-bootstrap 95\% CI):
-
-{\def\LTcaptype{none} % do not increment counter
-{\footnotesize\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
-Seed & D1 r {[}CI{]} & D2 r {[}CI{]} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-0 & $-$0.194 {[}$-$0.329, $-$0.063{]} & $-$0.355 {[}$-$0.437, $-$0.275{]} \\
-1 & $-$0.334 {[}$-$0.478, $-$0.210{]} & $-$0.328 {[}$-$0.418, $-$0.229{]} \\
-2 & $-$0.339 {[}$-$0.464, $-$0.224{]} & $-$0.318 {[}$-$0.395, $-$0.241{]} \\
-3 & $-$0.274 {[}$-$0.392, $-$0.162{]} & $-$0.467 {[}$-$0.546, $-$0.386{]} \\
-4 & $-$0.391 {[}$-$0.499, $-$0.283{]} & $-$0.340 {[}$-$0.430, $-$0.247{]} \\
-\end{longtable}}
-}
-
-\emph{Table 2. Every seed on both domains has a CI excluding zero. Source: \texttt{replication.json} per\_seed; \texttt{paper/\allowbreak{}p1\_tables.json}; Figures 1 and 4 (\texttt{fig1\_D1\_forest}, \texttt{fig1\_D2\_forest}).}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig1_D1_forest.pdf}
-\caption{Per-seed inversion correlations (D1): V\_old\_real vs clipped correctness, 95\% task-bootstrap CIs; the 'mean' row is the mean of per-seed bounds, not a pooled CI. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
-\label{fig:fig1}
-\end{figure}
+Per-seed detail (all five seeds on both domains, task-bootstrap 95\% CIs) is given in Appendix B; every seed's CI excludes zero on both domains (\texttt{replication.json} per\_seed; Figures 1 and 4).
 
 The inversion is \textbf{stronger on real domains} than on the synthetic pool under the clipped metric ($-$0.306 / $-$0.362 vs $-$0.158). Real domains are harder: failed-output share is 92\% on D1 (e.g.~243/265 on seed 0) and 81\% on D2 (727/900 on seed 0), versus a more balanced synthetic pool. The higher failed-output share coincides with more mass at the correctness floor. Floored mass alone does not determine the sign: Monash datasets with 77--94\% floored outputs correlate positively (§3.6), and on D1/D2 the anti-correlation persists within the non-floored regime (§3.5).
 
@@ -243,33 +218,7 @@ Cluster bootstrap (post-hoc robustness, X1 audit; pooled over seeds, cluster = a
 
 \textbf{Fail/pass decomposition.} \textbar r\_fail\textbar{} \textgreater{} \textbar r\_pass\textbar{} on both domains in aggregate (D1: 0.188 vs 0.080; D2: 0.166 vs 0.140). Per-seed the mechanism condition holds 4/5 on D1 and 3/5 on D2 --- the aggregate condition is satisfied, per-seed consistency is partial and reported as such. We do not attribute the remaining seeds to low power as an established cause: per-seed subsets are small (n\_pass $\approx$ 22--44 on D1), and splitting on the dependent variable changes the range, so the \textbar r\_fail\textbar{} vs \textbar r\_pass\textbar{} contrast is descriptive, not a significance test of a difference.
 
-\textbf{Per-tool analysis} (mean across 5 seeds; Figure 2, D1; Figure 5, D2):
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig2_D1_pertools.pdf}
-\caption{Per-tool mean V\_old\_real r (D1), mean over 5 seeds; sign is read from position vs the zero line. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
-\label{fig:fig2}
-\end{figure}
-
-{\def\LTcaptype{none} % do not increment counter
-{\footnotesize\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
-Tool & D1 mean r & D2 mean r \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-arima & $-$0.427 & $-$0.247 \\
-ridge & $-$0.393 & $-$0.426 \\
-knn & $-$0.340 & $-$0.323 \\
-gp & $-$0.060 & $-$0.031 \\
-ode\_solver & $-$0.055 & $-$0.444 \\
-lv\_solver & --- & \textbf{+0.071} \\
-\end{longtable}}
-}
-
-\emph{Table 3. Source: \texttt{replication.json} per\_seed.per\_tool, averaged in \texttt{paper/\allowbreak{}p1\_tables.json}. On seed 0 of D2 the lv\_solver per-tool r is +0.206 and ode\_solver $-$0.462.}
+\textbf{Per-tool analysis} (mean across 5 seeds; full table in Appendix B; Figure 2, D1; Figure 5, D2): the inversion is carried by the generic extrapolators --- arima $-$0.427 / ridge $-$0.393 / knn $-$0.340 on D1, ode\_solver $-$0.444 on D2 --- while gp is near zero on both domains and the structurally correct lv\_solver is the only positive tool (+0.071 on D2).
 
 The pattern is the signature of agreement-based inversion: the \textbf{structurally correct solver is the only tool with positive correlation} (lv\_solver on D2), while generic regressors that fail in similar plausible ways are rewarded by agreement. On D1 no tool is structurally correct for price series, and all per-tool correlations are $\leq$ 0 --- consistent with the mechanism rather than with a tool-specific artifact.
 
@@ -305,7 +254,7 @@ V\_phys(H) --- as originally shipped (legacy) & +0.188 & {[}+0.147, +0.267{]} \\
 \end{longtable}}
 }
 
-\emph{Table 4. D2 verifier arms, all from \texttt{replication.json} aggregate (v0.4.2 rerun); Figure 6 (\texttt{fig3\_D2\_arms}; withdrawn V\_phys rendered gray, V\_phys\_I marked diagnostic). \textbf{Estimand note (v0.4.5):} the 95\% CI column shows means of per-seed task-bootstrap endpoint pairs (\texttt{ci\_lo\_mean}/\texttt{ci\_hi\_mean} averaged over the 5 data-split seeds 0--4, \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:88}) --- average bounds, not a single CI for the seed-mean r; the V\_phys\_I $\pm$ is the population SD (ddof=0) across the 5 per-seed r values. Independent cross-check: \texttt{audits/\allowbreak{}parent\_x1\_vphys\_check.json} (separate reimplementation) agrees per-seed to max \textbar $\Delta$\textbar{} = 1.4e-17.}
+\emph{Table 2. D2 verifier arms, all from \texttt{replication.json} aggregate (v0.4.2 rerun); Figure 6 (\texttt{fig3\_D2\_arms}; withdrawn V\_phys rendered gray, V\_phys\_I marked diagnostic). \textbf{Estimand note (v0.4.5):} the 95\% CI column shows means of per-seed task-bootstrap endpoint pairs (\texttt{ci\_lo\_mean}/\texttt{ci\_hi\_mean} averaged over the 5 data-split seeds 0--4, \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:88}) --- average bounds, not a single CI for the seed-mean r; the V\_phys\_I $\pm$ is the population SD (ddof=0) across the 5 per-seed r values. Independent cross-check: \texttt{audits/\allowbreak{}parent\_x1\_vphys\_check.json} (separate reimplementation) agrees per-seed to max \textbar $\Delta$\textbar{} = 1.4e-17.}
 
 \textbf{Corrected rerun in the shipped pipeline.} \texttt{src/\allowbreak{}p1\_run\_replication\_v2.py} computes the corrected invariant V\_phys\_I inside the shipped metrics code (deviation pre-registered before the rerun); Run-ONCE guards passed (legacy arms bit-for-bit, max \textbar $\Delta$r\textbar{} = 0.0; verdict code unchanged). Result: mean r = $-$0.0074 $\pm$ 0.0366, CI {[}$-$0.089, +0.076{]} --- indistinguishable from zero. Guard mechanics and history: Appendix B.
 
@@ -316,34 +265,6 @@ V\_phys(H) --- as originally shipped (legacy) & +0.188 & {[}+0.147, +0.267{]} \\
 V\_ref shows domain dependence: +0.319 on smooth ODE trajectories (an AR(3) reference is informative there) but +0.004 on real prices (CI {[}$-$0.132, +0.092{]}, indistinguishable from zero). Cheap model-based verifiers are not universally safe either --- their sign depends on whether the reference model class matches the domain.
 
 On D1 the arms are: V\_old\_real $-$0.306, V\_ref +0.004, V\_boot $-$0.199, V\_learn +0.589 (Figure 3, \texttt{fig3\_D1\_arms}). V\_boot is also inverted on real prices --- bootstrap spread rewards tools whose re-fits are stable, which again selects confident wrongness when the model class is misspecified.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig3_D1_arms.pdf}
-\caption{D1 verifier arms: mean r per arm; V\_old\_real interval = pooled asset-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds (not a pooled CI); V\_phys is withdrawn, V\_phys\_I is diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
-\label{fig:fig3}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig1_D2_forest.pdf}
-\caption{Per-seed inversion correlations (D2): V\_old\_real vs clipped correctness, same estimand as Figure~\ref{fig:fig1}; 'mean' row = mean of per-seed bounds. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
-\label{fig:fig4}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig2_D2_pertools.pdf}
-\caption{Per-tool mean V\_old\_real r (D2), mean over 5 seeds. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
-\label{fig:fig5}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig3_D2_arms.pdf}
-\caption{D2 verifier arms: mean r per arm; V\_old\_real interval = pooled task-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds; V\_phys withdrawn, V\_phys\_I diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
-\label{fig:fig6}
-\end{figure}
 
 \subsubsection{3.4 Independent verification and claim ledger}\label{independent-verification-and-claim-ledger}
 
@@ -382,55 +303,7 @@ D2 LV trajectories & \textbf{$-$0.362} & \textbf{+0.003} & 36.1\% \\
 
 The sign \textbf{reverses on D1 and vanishes on D2} when the floor is removed \emph{from the full range}. Mechanism: clipping collapses all outputs with MASE $\geq$ 1 to correctness 0; the pooled sign under each metric is set by the contrast between the floored mass (correctness tied at 0, or large-negative unclipped) and the accurate mass. \textbf{v0.4.1 refinement (post-hoc, \texttt{audits/\allowbreak{}parent\_sensitivity.py}):} restricting to the \textbf{non-floored subset} (c\_clip \textgreater{} 0, i.e.~MASE \textless{} 1) the anti-correlation \emph{persists} on D1 ($-$0.499), D2 ($-$0.494) and G8 pooled ($-$0.333) --- so the effect is not merely a floor artifact; within the accurate regime agreement still anti-ranks outputs. The unclipped full-range positive sign on D1 (+0.262) is driven by the floored rows' extreme negative correctness values, not by agreement predicting accuracy across the full error range.
 
-\textbf{Full sensitivity table (v0.4.1, post-hoc; does not alter any pre-registered verdict).} Two operations must not be conflated: \emph{unclipped full-range} removes the floor from \textbf{all} rows (so floored rows keep large-negative correctness), whereas \emph{non-floored} \textbf{excludes} the rows where the floor is active (c\_clip \textgreater{} 0, i.e.~MASE \textless{} 1) and uses unclipped values on the remainder. The first can be positive while the second is negative --- they answer different questions. Membership in the non-floored subset is known only after the truth is observed, so it is not a deployable decision rule. r(V\_old\_real, correctness) under the three treatments --- clipped (as shipped), unclipped full-range, non-floored subset --- recomputed from shipped predictions with a separate parent implementation; clipped column reproduces every shipped headline bit-for-bit (G8 pooled $-$0.158, D1 $-$0.306, D2 $-$0.362, X7 per §3.6).
-
-{\def\LTcaptype{none} % do not increment counter
-{\footnotesize\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Config
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-r (clipped)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-r (unclipped)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-r (non-floored)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-c\_clip = 0 share
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-mean V gap (nonfloored $-$ floored)
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-G8 pooled (synthetic) & \textbf{$-$0.158} & +0.169 & \textbf{$-$0.333} & 29.3\% & +0.077 \\
-G8 AR & $-$0.754 & $-$0.561 & $-$0.806 & 25.8\% & --- \\
-G8 ODE & $-$0.152 & +0.022 & $-$0.097 & 53.7\% & --- \\
-G8 GP & $-$0.060 & +0.486 & $-$0.266 & 36.6\% & --- \\
-G8 SCM & +0.309 & +0.519 & +0.071 & 18.4\% & --- \\
-G8 NL & +0.108 & +0.446 & $-$0.117 & 21.6\% & --- \\
-G8 SW & +0.141 & +0.499 & $-$0.126 & 19.9\% & --- \\
-D1 real closes & \textbf{$-$0.306} & +0.262 & \textbf{$-$0.499} & 26.2\% & +0.033 \\
-D2 LV trajectories & \textbf{$-$0.362} & +0.003 & \textbf{$-$0.494} & 36.1\% & $-$0.020 \\
-X7 tourism & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
-X7 m3\_monthly & $-$0.211 & +0.194 & $-$0.140 & 76.9\% & \textbf{$-$0.107} \\
-X7 hospital & +0.355 & +0.199 & $-$0.251 & 80.2\% & \textbf{+0.274} \\
-X7 fred\_md & +0.468 & +0.083 & $-$0.095 & 83.9\% & \textbf{+0.296} \\
-X7 nn5\_daily & +0.105 & +0.823 & +0.036 & 93.2\% & +0.102 \\
-X7 cif\_2016 & +0.305 & +0.051 & $-$0.160 & 90.5\% & \textbf{+0.258} \\
-\end{longtable}}
-}
-
-\emph{Source: \texttt{audits/parent\_sensitivity.\{py,json,log\}}. The last column is the mean verifier score on non-floored minus floored rows --- the between-regime contrast that enters the clipped pooled covariance (together with the within-regime term, see ``Unifying reading'' below). Monash rows visualized in Figure 8 (\texttt{fig5\_metric\_sensitivity}, X8 s=1.0 recomputation).}
-
-\textbf{Unifying reading.} Within the accurate (non-floored) regime the verifier anti-correlates with correctness on 7/9 configs (D1, D2, G8 pooled, hospital, fred\_md, cif, m3) and is $\approx$0 on tourism/nn5. The \emph{clipped} pooled sign is \textbf{not} set by the between-regime V gap alone: it is the sum of two terms (parent recomputation, \texttt{audits/parent\_p1\_cov\_decomposition.\{py,json\}}, additivity error $\leq$ 1.4e-17 across D1/D2 seeds): Cov(V, c\_clip) = w\_f$\cdot$w\_n$\cdot$($\bar{V}$\_n $-$ $\bar{V}$\_f)$\cdot$($\bar{c}$\_n $-$ $\bar{c}$\_f) + w\_f$\cdot$Cov(V,c \textbar{} floored) + w\_n$\cdot$Cov(V,c \textbar{} non-floored). Floored rows have constant clipped correctness, so their within-term is exactly 0; the between-term carries the regime contrast, and the non-floored within-term carries the accurate-regime anti-correlation. On D1 seed 0 the between-term is \textbf{positive} (+0.0040) yet the pooled covariance is negative ($-$0.0081) because the within-term ($-$0.0121) dominates; on D2 seed 0 both terms are negative ($-$0.0016 / $-$0.0185). Across Monash, where floored rows carry \textbf{higher} V (tourism/m3, gap \textless{} 0), the between-term is negative and can flip the pooled sign even when the within-term is $\approx$0; where non-floored rows carry higher V (hospital/fred/cif, gap \textgreater{} 0), the between-term is positive and outweighs the negative within-term. D1/D2 have near-zero \emph{pooled} gap (+0.033/$-$0.020) yet negative clipped r because their inversion is within-regime, not contrast-driven. This reconciles §3.5 (metric scoping) with §3.6 (scale-dependent non-replication): the same construction yields opposite clipped signs depending on how absolute thresholds interact with series scale, while the within-accurate-regime anti-correlation is the more stable component.
+\textbf{Full sensitivity analysis: Appendix C.1.} The complete 16-configuration table (clipped / unclipped full-range / non-floored subset across G8, D1, D2 and all six Monash datasets), the between-regime verifier gaps, and the two-term covariance decomposition that reconciles the clipped and unclipped signs are given in Appendix C.1 (\texttt{audits/parent\_sensitivity.\{py,json\}}, \texttt{audits/parent\_p1\_cov\_decomposition.\{py,json\}}); the clipped column reproduces every shipped headline bit-for-bit. Two operations must not be conflated: \emph{unclipped full-range} removes the floor from \textbf{all} rows (floored rows keep large-negative correctness), whereas \emph{non-floored} \textbf{excludes} the rows where the floor is active (c\_clip \textgreater{} 0) and uses unclipped values on the remainder. The first can be positive while the second is negative --- they answer different questions, and membership in the non-floored subset is known only after the truth is observed, so it is not a deployable decision rule. The key reading: within the accurate regime the anti-correlation persists (D1 $-$0.499, D2 $-$0.494, G8 pooled $-$0.333), while the \emph{pooled clipped} sign is regime-contrast-dependent and can flip with series scale.
 
 \textbf{Scoping consequence.} The paper's claim is: \emph{boundedness+agreement verifiers anti-rank numerical outputs within the accurate regime, and their pooled clipped-metric sign is regime-contrast-dependent (scale-sensitive)} --- a configuration common in practice (any accuracy metric with a floor). It is \textbf{not} a claim that agreement universally anti-predicts correctness across the full error range (unclipped full-range is positive on D1 and on 6/6 Monash datasets). This post-hoc table is disclosed as sensitivity analysis; it does not change the pre-registered verdicts, which were computed on the pre-registered clipped metric.
 
@@ -477,21 +350,7 @@ cif\_2016 & +0.305 & {[}+0.081, +0.496{]} & 1.000 & +0.051 & 90.5\% \\
 
 Dataset short names: tourism = tourism\_monthly (Monash).
 
-\emph{Table 5. Holm p is directed at inversion (r \textless{} 0); p = 1.000 means no evidence against the inversion-direction null, not a test of positive association. A displayed 0.000 means no bootstrap draws fell in the opposing tail, not a literal zero probability. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}; Figure 7 (\texttt{fig4\_X7\_forest}); every headline r and CI independently recomputed from raw \texttt{results/\allowbreak{}x7/\allowbreak{}preds.json} (29.8 MB) by the orchestrating researcher with a separate implementation (\texttt{audits/\allowbreak{}parent\_x7\_check.py}); max \textbar $\Delta$\textbar{} $\approx$ 1e-16 across all 12 dataset$\times$metric cells. Controls: V\_learn positive on 6/6 (+0.153\ldots+0.591; reference AR(p=5), no tool-identity channels, series-disjoint training --- the X3 leak fix applied by design); V\_ref weakly positive on 6/6 (+0.029\ldots+0.184).}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_X7_forest.pdf}
-\caption{X7 external replication (Monash/UCI, 5 seeds): pooled clipped r with 95\% CI; unclipped r and V\_learn r shown honestly (no axis clipping); * = Holm-significant inversion. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}.}
-\label{fig:fig7}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig5_metric_sensitivity.pdf}
-\caption{Clipping sensitivity on Monash (X8 s=1.0): pooled r under clipped / unclipped / nonfloored correctness; sign flips are shown honestly (no axis clipping). Source: \texttt{results/\allowbreak{}x8/\allowbreak{}x8\_results.json}.}
-\label{fig:fig8}
-\end{figure}
+\emph{Table 3. Holm p is directed at inversion (r \textless{} 0); p = 1.000 means no evidence against the inversion-direction null, not a test of positive association. A displayed 0.000 means no bootstrap draws fell in the opposing tail, not a literal zero probability. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}; Figure 7 (\texttt{fig4\_X7\_forest}); every headline r and CI independently recomputed from raw \texttt{results/\allowbreak{}x7/\allowbreak{}preds.json} (29.8 MB) by the orchestrating researcher with a separate implementation (\texttt{audits/\allowbreak{}parent\_x7\_check.py}); max \textbar $\Delta$\textbar{} $\approx$ 1e-16 across all 12 dataset$\times$metric cells. Controls: V\_learn positive on 6/6 (+0.153\ldots+0.591; reference AR(p=5), no tool-identity channels, series-disjoint training --- the X3 leak fix applied by design); V\_ref weakly positive on 6/6 (+0.029\ldots+0.184).}
 
 \textbf{Verdict: INVERSION-NOT-REPLICATED} (2/6 \textless{} 4/6 for H1; 4/6 significantly positive satisfies H0 at the pre-registered window level --- under the stricter series-level cluster-robust test of v0.4.3 this reads 3/6 robustly positive + cif\_2016 positive-but-not-significant, see below; the non-replication verdict is unchanged either way). The inversion survives only on tourism\_monthly and m3\_monthly; on the other four datasets the same imported verifier correlates \textbf{positively and significantly} with clipped correctness --- despite floored shares (77--94\%) far exceeding D1/D2 (26--36\%). Floored mass alone is therefore not sufficient for inversion; the design does not establish that flooring is necessary (the non-floored conditional analysis of §3.5 is a separate, post-truth operation). \textbf{Cluster-robust refinement (v0.4.3, final-wave critic 3 recompute, parent-rerun \texttt{audits/\allowbreak{}glm53\_3\_scripts/\allowbreak{}cluster\_robust\_5c.py}):} the effective cluster count is 18 series per dataset, and the 5 seeds duplicate identical eval windows (deviations D5), so pooled row counts are not sample sizes and naive pooled p-values are pseudo-replicated. A per-series group-level analysis preserves all six signs (tourism $-$0.090, m3 $-$0.272; hospital +0.386, fred\_md +0.557, nn5 +0.105, cif +0.275 mean per-series r) but weakens significance: cif\_2016 loses it (sign-test p = 0.146, t-test p = 0.034 before multiplicity correction). Under the strict group-level reading, three positive associations are robust under the series-level sensitivity analysis (hospital, fred\_md, nn5\_daily); the fourth (cif\_2016) is test-dependent (9/12 finite per-series r positive, sign p = 0.146). The pre-registered Holm/series-cluster verdict (4/6) stands as the protocol-level result --- the non-replication conclusion is unchanged either way. Note the estimand shifts between analyses: pooled rows weight long series more heavily than a mean of per-series r does, and the nominal seeds duplicate identical eval windows rather than adding independent observations. \textbf{Clip-floor robustness (W3 D2 recheck).} The sign pattern does not depend on the correctness floor: recomputing all six Monash correlations under floors \{0, $-$0.5, $-$2\} preserves 6/6 signs (max \textbar $\Delta$r\textbar{} \textless{} 0.001 vs shipped); removing the clip entirely reverses exactly the two inversion datasets (tourism $-$0.1015 $\to$ +0.1237, m3 $-$0.2105 $\to$ +0.1938), reproducing the shipped unclipped values bit-for-bit (\texttt{audits/\allowbreak{}w3\_scripts/\allowbreak{}stat/\allowbreak{}}).
 
@@ -499,21 +358,7 @@ Dataset short names: tourism = tourism\_monthly (Monash).
 
 \textbf{Consequences for the claim.} (i) The inversion is \textbf{not a universal property of boundedness+agreement verifiers on real data}: it did not replicate on a pre-registered external archive under the frozen construction. (ii) The v0.3 metric scoping is confirmed externally (unclipped positive everywhere); heavy flooring is not sufficient for inversion, and necessity is not established by this design. (iii) The construction is \textbf{scale-sensitive}: with fixed absolute thresholds, cross-tool agreement dies at raw scales and the verifier's behavior changes qualitatively --- a deployment hazard the audit protocol must check (new step 8, §2.4). (iv) Learnability is unaffected: V\_learn is positive on all six external datasets with the leak-fixed feature set. The historical universality falsifier of §6 (``a real domain where V\_old\_real \textgreater{} 0 under the same construction'') \textbf{triggered on 4/6 external datasets}; we narrow the claim rather than defend it, and ship the non-replication with full raw predictions.
 
-\textbf{Caveats.} (a) The verdict describes the \emph{imported, unmodified} verifier --- a scale-adapted re-calibration was forbidden by the freeze and is future work, not a rescue attempted here. (b) Tools are deterministic given (context, support pool); the 5 seeds enter only via core\_icl pool resampling, V\_learn training, and bootstrap --- per-seed r(V\_old\_real) is identical across seeds, so effective seed uncertainty is lower than ``5 runs'' suggests (deviations D5). (c) m3\_monthly has only 18 eval windows/seed (540 rows); its CI is wider but Holm-significant. (d) Data came from the HF parquet mirror (Zenodo unreachable, 403); series counts/lengths match the archive table exactly, SHA-256 logged over parquet bytes. (e) Scale and dataset identity are confounded in this 6-dataset sample; the clean follow-up --- a controlled scale-sweep (same series rescaled $\times$\{0.01, 1, 100\}) --- was \textbf{pre-registered as X8 and completed (v0.4.1)}, isolating scale from dataset identity by holding series fixed. \textbf{X8 verdict: SCALE-CAUSAL-PARTIAL (parent-verified, max \textbar $\Delta$\textbar{} = 3.3e-16).} The reverse direction is confirmed: the prespecified drop test passed for hospital (+0.355 $\to$ $-$0.160) and nn5 (+0.105 $\to$ $-$0.086) (H\_scale\_rev met --- it tests positivity of the \emph{drop} in r, not negativity of the final value); fred\_md also changed sign descriptively (+0.468 $\to$ $-$0.034) but is not part of that confirmatory contrast. At raw scales $\gg$ 1e3 the boundedness flag degenerates to a near-constant-0, so the score loses variation rather than tracking accuracy. The forward direction is only partial: $\times$0.01 flips m3 ($-$0.211 $\to$ +0.229, Holm p = 0.000) but tourism only in point-estimate sign (+0.055, CI {[}$-$0.066, +0.166{]} includes 0, Holm p = 0.168) --- at tiny scales \emph{both} thresholds saturate (V1 $\to$ 1, V2 $\to$ trivially true), so the verifier loses variation in that direction too rather than aligning with accuracy. H\_scale (both tourism and m3 significantly positive at $\times$0.01) is therefore \textbf{not met}; H\_unclip holds on \textbf{18/18} cells (r\_unclip \textgreater{} 0 at every scale). \textbf{Reading:} scale causally governs the clipped sign, but asymmetrically --- the inversion is manufactured by threshold saturation at either extreme, not by a monotone scale--accuracy alignment. This refines, and does not rescue, the §3.6 non-replication. Figure 9 (\texttt{fig6\_X8\_scale\_sweep}). Audit: \texttt{audits/parent\_x8\_check.\{py,json\}}, \texttt{results/\allowbreak{}x8/\allowbreak{}}, \texttt{review/\allowbreak{}X8-scale-sweep-results.md}.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig6_X8_scale_sweep.pdf}
-\caption{X8 scale intervention: per-domain r at scale $\times$0.01 / $\times$1 / $\times$100 (log$\_{10}$ axis); Holm-significant inversions marked *. Source: \texttt{results/\allowbreak{}x8/\allowbreak{}x8\_results.json}.}
-\label{fig:fig9}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{figures/fig7_X2_ts_sensitivity.pdf}
-\caption{X2 nonlinear time-series diagnostics: raw vs RevIN input normalization MASE per seed (log axis, full values, no caps) and learning-rate/epoch sweep. Source: \texttt{results/\allowbreak{}x2/\allowbreak{}x2\_results.json}.}
-\label{fig:fig10}
-\end{figure}
+\textbf{Caveats and scale-sweep follow-up (details: Appendix C.2).} The verdict describes the \emph{imported, unmodified} verifier --- scale-adapted re-calibration was forbidden by the freeze. Nominal seeds duplicate identical eval windows (deviations D5), and data came from the content-identical HF parquet mirror with SHA-256 logged. Scale and dataset identity are confounded in the 6-dataset sample; the pre-registered controlled scale-sweep \textbf{X8 was completed} (verdict \textbf{SCALE-CAUSAL-PARTIAL}, parent-verified max \textbar $\Delta$\textbar{} = 3.3e-16): the prespecified reverse-direction drop test passed for hospital (+0.355 $\to$ $-$0.160) and nn5 (+0.105 $\to$ $-$0.086), while the forward direction is only partial --- at tiny scales \emph{both} thresholds saturate, so the verifier loses variation in that direction too. Full caveat list, per-dataset numbers and the H\_scale/H\_unclip outcomes: Appendix C.2.
 
 \subsection{4. Related Work}\label{related-work}
 
@@ -671,6 +516,100 @@ is disclosed in §7.
 
 \textbf{Timestamp-caveat audit history (§2.3).} - \textbf{Pre-registration timestamp caveat (v0.3, audit X4-03; v0.4.2 strict check).} The original ledger's protocol-before-data check used a +600 s tolerance; the protocol file's mtime was 328 s \emph{after} the predictions file's mtime, consistent with a post-collection deviations-log edit but not provably benign from filesystem evidence alone. \textbf{As of v0.4.2 the tolerance is removed:} the ledger computes the strict mtime difference live at every build (current value: protocol $-$ predictions = +155 124 s, i.e.~the protocol file post-dates the data because deviations-log entries legitimately update its mtime). Strict before-data ordering is therefore \textbf{not provable from mtimes at all}; the pre-registration claim rests on the deviations-log content (authored before metrics) and the frozen git history, not on file ordering. A hash-anchored external timestamp (e.g.~OSF) remains required for the next protocol version.
 
+\textbf{Per-seed headline detail (§3.1).}
+
+Per-seed detail (V\_old\_real, task-bootstrap 95\% CI):
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Seed & D1 r {[}CI{]} & D2 r {[}CI{]} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & $-$0.194 {[}$-$0.329, $-$0.063{]} & $-$0.355 {[}$-$0.437, $-$0.275{]} \\
+1 & $-$0.334 {[}$-$0.478, $-$0.210{]} & $-$0.328 {[}$-$0.418, $-$0.229{]} \\
+2 & $-$0.339 {[}$-$0.464, $-$0.224{]} & $-$0.318 {[}$-$0.395, $-$0.241{]} \\
+3 & $-$0.274 {[}$-$0.392, $-$0.162{]} & $-$0.467 {[}$-$0.546, $-$0.386{]} \\
+4 & $-$0.391 {[}$-$0.499, $-$0.283{]} & $-$0.340 {[}$-$0.430, $-$0.247{]} \\
+\end{longtable}}
+}
+
+\emph{Table B1. Every seed on both domains has a CI excluding zero. Source: \texttt{replication.json} per\_seed; \texttt{paper/\allowbreak{}p1\_tables.json}; Figures 1 and 4 (\texttt{fig1\_D1\_forest}, \texttt{fig1\_D2\_forest}).}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_D1_forest.pdf}
+\caption{Per-seed inversion correlations (D1): V\_old\_real vs clipped correctness, 95\% task-bootstrap CIs; the 'mean' row is the mean of per-seed bounds, not a pooled CI. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\label{fig:fig1}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_D1_pertools.pdf}
+\caption{Per-tool mean V\_old\_real r (D1), mean over 5 seeds; sign is read from position vs the zero line. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\label{fig:fig2}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_D1_arms.pdf}
+\caption{D1 verifier arms: mean r per arm; V\_old\_real interval = pooled asset-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds (not a pooled CI); V\_phys is withdrawn, V\_phys\_I is diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
+\label{fig:fig3}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_D2_forest.pdf}
+\caption{Per-seed inversion correlations (D2): V\_old\_real vs clipped correctness, same estimand as Figure~\ref{fig:fig1}; 'mean' row = mean of per-seed bounds. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\label{fig:fig4}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_D2_pertools.pdf}
+\caption{Per-tool mean V\_old\_real r (D2), mean over 5 seeds. Source: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}.}
+\label{fig:fig5}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_D2_arms.pdf}
+\caption{D2 verifier arms: mean r per arm; V\_old\_real interval = pooled task-cluster 95\% CI (X1); other arms = mean of per-seed 95\% bootstrap bounds; V\_phys withdrawn, V\_phys\_I diagnostic. Sources: \texttt{results/\allowbreak{}p1/\allowbreak{}replication.json}; \texttt{audits/\allowbreak{}x1\_scripts/\allowbreak{}x1\_recompute5\_out.json}.}
+\label{fig:fig6}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_X7_forest.pdf}
+\caption{X7 external replication (Monash/UCI, 5 seeds): pooled clipped r with 95\% CI; unclipped r and V\_learn r shown honestly (no axis clipping); * = Holm-significant inversion. Source: \texttt{results/\allowbreak{}x7/\allowbreak{}x7\_results.json}.}
+\label{fig:fig7}
+\end{figure}
+
+\textbf{Per-tool correlations (§3.2).}
+
+\textbf{Per-tool analysis} (mean across 5 seeds; Figure 2, D1; Figure 5, D2):
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Tool & D1 mean r & D2 mean r \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+arima & $-$0.427 & $-$0.247 \\
+ridge & $-$0.393 & $-$0.426 \\
+knn & $-$0.340 & $-$0.323 \\
+gp & $-$0.060 & $-$0.031 \\
+ode\_solver & $-$0.055 & $-$0.444 \\
+lv\_solver & --- & \textbf{+0.071} \\
+\end{longtable}}
+}
+
+\emph{Table B2. Source: \texttt{replication.json} per\_seed.per\_tool, averaged in \texttt{paper/\allowbreak{}p1\_tables.json}. On seed 0 of D2 the lv\_solver per-tool r is +0.206 and ode\_solver $-$0.462.}
+
 \textbf{Audit-artifact inventory (from §7).}
 
 \begin{itemize}
@@ -696,6 +635,85 @@ is disclosed in §7.
 \textbf{Expansion boundary (§5 item 7).} \textbf{Association $\neq$ selection utility; the expansion is one boundary of this claim, not independent replications.} The present experiment measures score--accuracy association on fixed predictions, not selection regret (D1 seed 0: Pearson $-$0.194 while Spearman +0.051 on the same rows --- the terms are not interchangeable). Companion experiments change \emph{different} things: M1-v2 changes the selection rule on Monash (the trained context-only selector reproduced the fixed baseline's actions exactly, $\Delta$ = 0, changed\_frac = 0 on 30/30 --- a null for \emph{this} selector, not a proof that no cheap signal can help); M4 changes the budgeted purchase decision (escalation without verifier features gains +0.0480 correctness over probe-only at mean cost 1 $\to$ 1.462; adding V-slots gains only +0.00136, CI {[}$-$0.00633, +0.00873{]}, below the prespecified +0.02). \textbf{M4 caveat (full-review wave, parent-confirmed):} the V-arm scored \emph{unpaid} tool outputs before the purchase decision (feature leakage across the pre-buy boundary), so M4-REDUNDANT is an archival replay verdict; the budgeted interpretation of V-slot redundancy is deferred until a hidden-output rerun. These contrasts concern particular policies under particular costs and do not replicate the correlation experiment; no meta-estimate across them is claimed. Whether fixing the verifier improves \emph{routing} is P3's subject, where the tested policies' gains over the family-prior baseline are small (the prior itself recovers only \textasciitilde8--13\% of greedy-V's gain) and do not pass the prespecified utility threshold. Q2 (learned transfer) was stopped for power (0.417/0.117 \textless{} 0.80) and adds no domains to the X7 denominator. Sources: \texttt{results/expansion/\{m1v2\_summary,m4\_summary,m4\_results\}.json}, \texttt{planning/\allowbreak{}ASTRA-arbitration.md}.
 
 \textbf{Device dependence (§5 item 10).} \textbf{Device dependence of the V\_learn arm (v0.4.4, final-wave reproducibility review).} \texttt{train\_learned} selects MPS when available, else CPU (\texttt{src/\allowbreak{}p1\_run\_replication.py:109}); all shipped numbers were produced on Apple-Silicon MPS (float32). Bit-for-bit reproduction is guaranteed on the same device class; on CPU-only hardware the V\_learn head may differ in low-order digits (torch kernel differences). All verdict-bearing correlation arms (V\_old\_real, V\_ref, V\_boot, V\_phys\_I) are numpy/scipy-only and device-independent. The final \texttt{P1-CLAIM-HOLDS} verdict \textbf{does} consume V\_learn through the learnability gate: \texttt{p1\_holds\ =\ any(d{[}\textquotesingle{}V\_learn\_mean\_r\textquotesingle{}{]}\ \textgreater{}\ 0.2\ for\ d\ in\ conf)} (\texttt{src/\allowbreak{}p1\_run\_replication\_v2.py:120}, protocol ``Metrics and thresholds'', P1-CLAIM rule), so on CPU-only hardware the gate margin should be re-checked --- shipped margins are large (D1 +0.589, D2 +0.943 vs threshold 0.2) and low-order torch differences are not expected to flip them, but this is an assumption, not a verified guarantee. The per-domain INVERSION-CONFIRMED verdict itself uses only V\_old\_real and the mechanism condition. Environment pinned in \texttt{requirements.txt} (numpy 2.4.6, scipy 1.17.1, torch 2.15.0, pyarrow 26.0.1; Python 3.11).
+
+\subsection{Appendix C. Sensitivity and replication details}\label{appendix-c.-sensitivity-and-replication-details}
+
+\subsubsection{C.1 Full correctness-metric sensitivity table (§3.5)}\label{c.1-full-correctness-metric-sensitivity-table-3.5}
+
+\textbf{Full sensitivity table (v0.4.1, post-hoc; does not alter any pre-registered verdict).} Two operations must not be conflated: \emph{unclipped full-range} removes the floor from \textbf{all} rows (so floored rows keep large-negative correctness), whereas \emph{non-floored} \textbf{excludes} the rows where the floor is active (c\_clip \textgreater{} 0, i.e.~MASE \textless{} 1) and uses unclipped values on the remainder. The first can be positive while the second is negative --- they answer different questions. Membership in the non-floored subset is known only after the truth is observed, so it is not a deployable decision rule. r(V\_old\_real, correctness) under the three treatments --- clipped (as shipped), unclipped full-range, non-floored subset --- recomputed from shipped predictions with a separate parent implementation; clipped column reproduces every shipped headline bit-for-bit (G8 pooled $-$0.158, D1 $-$0.306, D2 $-$0.362, X7 per §3.6).
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Config
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r (clipped)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r (unclipped)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+r (non-floored)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c\_clip = 0 share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean V gap (nonfloored $-$ floored)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G8 pooled (synthetic) & \textbf{$-$0.158} & +0.169 & \textbf{$-$0.333} & 29.3\% & +0.077 \\
+G8 AR & $-$0.754 & $-$0.561 & $-$0.806 & 25.8\% & --- \\
+G8 ODE & $-$0.152 & +0.022 & $-$0.097 & 53.7\% & --- \\
+G8 GP & $-$0.060 & +0.486 & $-$0.266 & 36.6\% & --- \\
+G8 SCM & +0.309 & +0.519 & +0.071 & 18.4\% & --- \\
+G8 NL & +0.108 & +0.446 & $-$0.117 & 21.6\% & --- \\
+G8 SW & +0.141 & +0.499 & $-$0.126 & 19.9\% & --- \\
+D1 real closes & \textbf{$-$0.306} & +0.262 & \textbf{$-$0.499} & 26.2\% & +0.033 \\
+D2 LV trajectories & \textbf{$-$0.362} & +0.003 & \textbf{$-$0.494} & 36.1\% & $-$0.020 \\
+X7 tourism & $-$0.101 & +0.124 & +0.007 & 94.4\% & \textbf{$-$0.111} \\
+X7 m3\_monthly & $-$0.211 & +0.194 & $-$0.140 & 76.9\% & \textbf{$-$0.107} \\
+X7 hospital & +0.355 & +0.199 & $-$0.251 & 80.2\% & \textbf{+0.274} \\
+X7 fred\_md & +0.468 & +0.083 & $-$0.095 & 83.9\% & \textbf{+0.296} \\
+X7 nn5\_daily & +0.105 & +0.823 & +0.036 & 93.2\% & +0.102 \\
+X7 cif\_2016 & +0.305 & +0.051 & $-$0.160 & 90.5\% & \textbf{+0.258} \\
+\end{longtable}}
+}
+
+\emph{Source: \texttt{audits/parent\_sensitivity.\{py,json,log\}}. The last column is the mean verifier score on non-floored minus floored rows --- the between-regime contrast that enters the clipped pooled covariance (together with the within-regime term, see ``Unifying reading'' below). Monash rows visualized in Figure 8 (\texttt{fig5\_metric\_sensitivity}, X8 s=1.0 recomputation).}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_metric_sensitivity.pdf}
+\caption{Clipping sensitivity on Monash (X8 s=1.0): pooled r under clipped / unclipped / nonfloored correctness; sign flips are shown honestly (no axis clipping). Source: \texttt{results/\allowbreak{}x8/\allowbreak{}x8\_results.json}.}
+\label{fig:fig8}
+\end{figure}
+
+\textbf{Unifying reading.} Within the accurate (non-floored) regime the verifier anti-correlates with correctness on 7/9 configs (D1, D2, G8 pooled, hospital, fred\_md, cif, m3) and is $\approx$0 on tourism/nn5. The \emph{clipped} pooled sign is \textbf{not} set by the between-regime V gap alone: it is the sum of two terms (parent recomputation, \texttt{audits/parent\_p1\_cov\_decomposition.\{py,json\}}, additivity error $\leq$ 1.4e-17 across D1/D2 seeds): Cov(V, c\_clip) = w\_f$\cdot$w\_n$\cdot$($\bar{V}$\_n $-$ $\bar{V}$\_f)$\cdot$($\bar{c}$\_n $-$ $\bar{c}$\_f) + w\_f$\cdot$Cov(V,c \textbar{} floored) + w\_n$\cdot$Cov(V,c \textbar{} non-floored). Floored rows have constant clipped correctness, so their within-term is exactly 0; the between-term carries the regime contrast, and the non-floored within-term carries the accurate-regime anti-correlation. On D1 seed 0 the between-term is \textbf{positive} (+0.0040) yet the pooled covariance is negative ($-$0.0081) because the within-term ($-$0.0121) dominates; on D2 seed 0 both terms are negative ($-$0.0016 / $-$0.0185). Across Monash, where floored rows carry \textbf{higher} V (tourism/m3, gap \textless{} 0), the between-term is negative and can flip the pooled sign even when the within-term is $\approx$0; where non-floored rows carry higher V (hospital/fred/cif, gap \textgreater{} 0), the between-term is positive and outweighs the negative within-term. D1/D2 have near-zero \emph{pooled} gap (+0.033/$-$0.020) yet negative clipped r because their inversion is within-regime, not contrast-driven. This reconciles §3.5 (metric scoping) with §3.6 (scale-dependent non-replication): the same construction yields opposite clipped signs depending on how absolute thresholds interact with series scale, while the within-accurate-regime anti-correlation is the more stable component.
+
+\subsubsection{C.2 External-replication caveats and the X8 scale sweep (§3.6)}\label{c.2-external-replication-caveats-and-the-x8-scale-sweep-3.6}
+
+\textbf{Caveats.} (a) The verdict describes the \emph{imported, unmodified} verifier --- a scale-adapted re-calibration was forbidden by the freeze and is future work, not a rescue attempted here. (b) Tools are deterministic given (context, support pool); the 5 seeds enter only via core\_icl pool resampling, V\_learn training, and bootstrap --- per-seed r(V\_old\_real) is identical across seeds, so effective seed uncertainty is lower than ``5 runs'' suggests (deviations D5). (c) m3\_monthly has only 18 eval windows/seed (540 rows); its CI is wider but Holm-significant. (d) Data came from the HF parquet mirror (Zenodo unreachable, 403); series counts/lengths match the archive table exactly, SHA-256 logged over parquet bytes. (e) Scale and dataset identity are confounded in this 6-dataset sample; the clean follow-up --- a controlled scale-sweep (same series rescaled $\times$\{0.01, 1, 100\}) --- was \textbf{pre-registered as X8 and completed (v0.4.1)}, isolating scale from dataset identity by holding series fixed. \textbf{X8 verdict: SCALE-CAUSAL-PARTIAL (parent-verified, max \textbar $\Delta$\textbar{} = 3.3e-16).} The reverse direction is confirmed: the prespecified drop test passed for hospital (+0.355 $\to$ $-$0.160) and nn5 (+0.105 $\to$ $-$0.086) (H\_scale\_rev met --- it tests positivity of the \emph{drop} in r, not negativity of the final value); fred\_md also changed sign descriptively (+0.468 $\to$ $-$0.034) but is not part of that confirmatory contrast. At raw scales $\gg$ 1e3 the boundedness flag degenerates to a near-constant-0, so the score loses variation rather than tracking accuracy. The forward direction is only partial: $\times$0.01 flips m3 ($-$0.211 $\to$ +0.229, Holm p = 0.000) but tourism only in point-estimate sign (+0.055, CI {[}$-$0.066, +0.166{]} includes 0, Holm p = 0.168) --- at tiny scales \emph{both} thresholds saturate (V1 $\to$ 1, V2 $\to$ trivially true), so the verifier loses variation in that direction too rather than aligning with accuracy. H\_scale (both tourism and m3 significantly positive at $\times$0.01) is therefore \textbf{not met}; H\_unclip holds on \textbf{18/18} cells (r\_unclip \textgreater{} 0 at every scale). \textbf{Reading:} scale causally governs the clipped sign, but asymmetrically --- the inversion is manufactured by threshold saturation at either extreme, not by a monotone scale--accuracy alignment. This refines, and does not rescue, the §3.6 non-replication. Figure 9 (\texttt{fig6\_X8\_scale\_sweep}). Audit: \texttt{audits/parent\_x8\_check.\{py,json\}}, \texttt{results/\allowbreak{}x8/\allowbreak{}}, \texttt{review/\allowbreak{}X8-scale-sweep-results.md}.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_X8_scale_sweep.pdf}
+\caption{X8 scale intervention: per-domain r at scale $\times$0.01 / $\times$1 / $\times$100 (log$\_{10}$ axis); Holm-significant inversions marked *. Source: \texttt{results/\allowbreak{}x8/\allowbreak{}x8\_results.json}.}
+\label{fig:fig9}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_X2_ts_sensitivity.pdf}
+\caption{X2 nonlinear time-series diagnostics: raw vs RevIN input normalization MASE per seed (log axis, full values, no caps) and learning-rate/epoch sweep. Source: \texttt{results/\allowbreak{}x2/\allowbreak{}x2\_results.json}.}
+\label{fig:fig10}
+\end{figure}
+
 
 
 \bibliographystyle{tmlr}

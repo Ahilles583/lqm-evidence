@@ -81,7 +81,19 @@ Figure 1 contrasts the oracle headroom with the trained-policy conversion per fa
 
 The pre-registered verdict is **P3-INCONCLUSIVE**: pooled Δ < 0.02 holds, no family satisfies (Δ ≥ 0.02 AND r_resid ≥ 0.1 AND oracle Δ ≥ 0.02), and oracle Δ ≥ 0.02 everywhere rules out P3-REDUNDANCY-UNIVERSAL — no measurable utility in any family, but the pool is not proven headroom-free. All three wv values give practically zero effect (pooled +0.0002 / +0.0004 / +0.0002 for wv = 0.05 / 0.1 / 0.2; mean endpoint pairs [0, 0.0007] / [0, 0.0011] / [0, 0.0005] — lower endpoints touch 0).
 
-**Table 2. Direct V-router: argmax(V − λ·cost), aggregate over 3 seeds.**
+**Table 2. Sensitivity to the verifier reward weight (pooled, mean over 3 seeds).**
+
+| wv | mean Δ | std Δ | mean per-seed bootstrap endpoints |
+|----|--------|-------|-----------------------------------|
+| 0.05 | +0.0002 | 0.0003 | [0.0, 0.0007] |
+| 0.1 | +0.0004 | 0.0003 | [0.0, 0.0011] |
+| 0.2 | +0.0002 | 0.0003 | [0.0, 0.0005] |
+
+*Source: `p3_results.json`, `aggregate.pooled.deltas`. The interval column averages per-seed 95% task-bootstrap endpoints (`ci_lo_mean`/`ci_hi_mean`), not a single CI for the seed-mean effect.*
+
+Lower endpoints touch zero at every weight: raising the verifier's reward weight does not change the picture. One design caveat bounds the comparison between wv points: each policy is trained with an initialization shift `seed + int(wv*1000)` (`src/p3_run_p3.py`), so initialization co-varies with the reward weight and these are not common-random-number comparisons on a fixed initialization. At effects this close to zero the verdict is unaffected, but differences *between* wv points should not be read as weight effects.
+
+**Table 3. Direct V-router: argmax(V − λ·cost), aggregate over 3 seeds.**
 
 | λ | corr | Δ vs trained wv = 0 (0.4452) | cost (chosen-only) |
 |---|------|------------------------------|--------------------|
@@ -100,7 +112,35 @@ The best direct-channel point, λ = 0.05 (selected post hoc on eval — not an i
 
 **Family-prior redundancy (observation, not a proven cause).** The post-hoc decomposition (independently recomputed; additivity residual < 1e-16) puts the between-task covariance share at 14.4% — not difficulty-inflated. Within-task r = +0.928, but a constant family×tool profile reproduces +0.802: ≈ 86% is a ratio of correlations, not explained variance. Greedy argmax V reaches 0.4684, ≈ +0.023 above the trained policy (point estimate; seed-level t-CI [−0.004, +0.049] over 3 seeds includes zero — not statistically separated), of which the prior accounts for ≈ +0.002; the remaining ≈ +0.021 is a difference of selector means, not demonstrated instance-information value at equal cost (oracle 0.510 at cost 3.33 vs baseline 2.12; gap 0.042). Two post-hoc probes (W3 critic wave, non-preregistered, `audits/w3_scripts/`) bound this reading: (i) cost-matched argmax(V − λc) vs argmax(V_prior − λc) at λ = 0.02: Δcorr = +0.017, CI [+0.003, +0.032], cost gap −0.07 — instance information is *not* redundant when free; (ii) a V-as-input policy (same reward/splits/budget): +0.011 at lower chosen cost, 3/3 seeds. What fails is the economics of obtaining the signal (scoring cost 24 vs 2.12), not its existence. Trainer nondeterminism ~0.002 (re-run guard 1.67e-03); smaller differences are not interpreted. Argmax-best agreement: 0.571 strict; 0.577 tie-aware (0.8% tied; not compared against the strictly computed prior). Most correlation is family-level; the instance-level advantage is small and unconverted.
 
+**Table 4. Post-hoc decomposition of the pooled correlation (mean over 3 seeds).**
+
+| Metric | Value |
+|--------|-------|
+| within-task Spearman ρ (mean ± std) | +0.719 ± 0.367 |
+| between-task r (mean V vs mean C) | +0.810 |
+| greedy argmax V corr | 0.468 |
+| oracle corr | 0.510 |
+| fraction of tasks where argmax V is best | 0.571 strict / 0.577 tie-aware |
+
+*Source: `diagnostic_within_task.json`, aggregate. Ties occur in 0.8% of tasks (`audits/parent_p3_ties_check.json`); the strict count uses the first argmax index of C.*
+
+The covariance decomposition (independent recomputation, `results/p3/parent_cov_decomposition.json`; additivity residual < 1e-16) splits Cov(V, C) into a between-task term and the expected within-task covariance. The between-task share of covariance is only 14.4% (per seed: 15.3 / 13.4 / 14.6%), so the high pooled r is not a task-difficulty artifact. Within-task centered Pearson r = +0.928 (per seed: 0.919 / 0.930 / 0.935); Spearman ρ is lower because ranks span only six tools on noisy tasks, but the sign and ordering survive.
+
+**Table 5. What a verifier-free control reproduces (same eval tasks).**
+
+| Predictor | r within (centered) | greedy argmax corr | frac best | oracle |
+|-----------|--------------------|--------------------|-----------|--------|
+| family-prior (constant per family×tool) | **+0.802** | **0.447** | 0.512 | 0.510 |
+| V_learn (MLP, 23 features) | +0.928 | 0.468 | 0.571 | 0.510 |
+| trained policy, wv = 0 | — | 0.4452 | — | 0.510 |
+
+*Sources: `audits/parent_x3_family_prior_check.json`, `audits/parent_g534_check.json`, `p3_results.json`. The family-prior uses train-mean correctness per (family, tool) and no instance features.*
+
 **No conversion in the tested policy class.** The wv = 1.0 probe refutes the "cost weight suppresses signal" story: choices change, correctness does not. Caveats: (a) the policy never sees instance scores at selection — V enters only the training reward (`src/p3_run_p3.py`), so this channel cannot exploit instance signal at eval by construction; (b) the init seed co-varies with wv (`seed + int(wv*1000)`), confounding reward weight with initialization. For SCM and SW at wv = 0/0.1 the policy always picks the in-context linear tool (Δ = 0 identically). Whether an instance-aware policy class converts the +0.021 component is untested in the shipped pipeline; the post-hoc V-as-input probe above (+0.011, 3/3 seeds) is a first, non-preregistered indication that it can.
+
+**A budgeted-purchase variant fails for a different reason: pre-buy leakage.** A separate archived experiment (`protocols/m4-cascade-protocol.md`, `results/expansion/m4_results.json`, 3 seeds × 150 held-out tasks) tested a probe-then-escalate cascade under a hard per-action budget. Mean correctness for the three arms is 0.3095 (V) / 0.3081 (VF) / 0.2601 (probe); the paired contrasts are VF − probe = +0.0480 [+0.0334, +0.0628] (parent bootstrap), V − VF = +0.0014 [−0.0063, +0.0087], and V − probe = +0.0494 [+0.0356, +0.0645] (shipped CIs), at accounted costs 1.0 / 1.4617 / 1.4994 — again higher quality at higher spend, not dominance.
+
+The apparent escalation gain does not license a purchase claim: before `select` runs, the feature builder reads every candidate's stored prediction (`src/g8_verifiers.py::v_ref_score` reads `rec["preds"][tool]`), so predictions of *unpaid* candidates already enter the head's input. This is not correctness leakage but access to outputs before paying for them; paying for all of them would cost 24 in solver time against a 3.12 action cap. The +0.0014 contrast therefore measures an offline ablation with privileged features, not the effect of legally buying a verifier, and the sign of the bias relative to a legal feature set is not identified by these data. We report it as an archived replay (M4-REDUNDANT) and defer the budgeted interpretation to a rerun with physically hidden unpaid outputs. Two further caveats: the VF arm still builds reference predictions and residuals, so "without V slots" is more accurate than "without verifier-like information"; and the action cap differs from the observed mean cost of the main experiment, so the two correctness scales are not directly comparable. The identity V − probe = (V − VF) + (VF − probe) is arithmetic on the same tasks, not causal identification.
 
 **Small oracle-gap; resolution blind zone.** The oracle gains only +0.031…+0.073 (per-seed bootstrap endpoint pairs) at cost 3.33 — not available at the working budget; for 3/6 families not separated from δ. MDE_80% = 0.0010 (δ is 20× MDE) makes "Δ ≈ 0 ≪ δ" solid for the trained-policy mean effect, but does not cover learned-vs-null: family-prior null Δ = +0.0019 vs learned +0.0004, no paired difference bootstrap (shipped CI95 half-width 0.00056 is the learned arm's own) — the design cannot separate them.
 
@@ -115,5 +155,7 @@ The best direct-channel point, λ = 0.05 (selected post hoc on eval — not an i
 **Cost-model limitation.** Costs are nominal constants in latency order, not measured; totals assume sequential execution. Parallel scoring changes the economics.
 
 **LLM usage.** LLMs assisted the workflow (adversarial review re-verified against shipped JSON; English writing), not the measured system. W3 probes (`audits/w3_scripts/`) are post-hoc, non-preregistered, re-run against shipped artifacts.
+
+**Ethics statement.** The measured system contains no LLM component and makes no decisions about people; all data are public benchmark series (attribution in the artifact). The negative result is scoped to the tested conversion channels and pool (§Limitations); it is not a claim that verification is useless in general. Costs are nominal latency-order constants, not measured wall-clock or energy figures. This workshop submission is non-archival; the authors retain the right to submit extended versions elsewhere.
 
 **Reproducibility.** `make reproduce p3_routing p3_diag` from the anonymized artifact (precomputed `g8_preds.json`, 3 seeds × 900 tasks × 6 tools). Protocol fixed before runs (δ = 0.02, ρ = 0.1; bootstrap n = 2000, seed 20261117). Verdict `p3_results.json`: `P3-INCONCLUSIVE, pooled Δ=0.0004`. Number-to-source map ships with the artifact.

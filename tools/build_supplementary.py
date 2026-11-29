@@ -40,6 +40,11 @@ EXCLUDE_PREFIXES = (
     ".zenodo.json",
     "CITATION.cff",
     "paper/authors.json",
+    # Internal release/ops documents: they name the author, the GitHub account
+    # and local paths. Legitimate in the private repo, never in a review archive.
+    "planning/RELEASE-accounts-instruction.md",
+    "planning/SECRET-scan-verdict.md",
+    "planning/RELEASE-platforms-plan.md",
     "tools/build_supplementary.py",   # contains the identity regex itself
     "tools/portable_paths.py",
 )
