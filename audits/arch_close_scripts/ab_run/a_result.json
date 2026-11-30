@@ -1,0 +1,59 @@
+{
+  "experiment": "A",
+  "env": {
+    "python": "3.11.16",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "numpy": "2.4.6",
+    "git_rev": "4da01504b413f8c35032222b09d7f05e1c7b400b",
+    "prereg_sha256": "339d9e5d9632872a5769498c6a33cf278a52827d55734f936295e0fcb8cfccb4",
+    "panel_sha256": "59fb3f4e63bf888f8bb5877a24506ed1691161501c80293b1de089a1d9956e03",
+    "g8_verifiers_sha256": "e1f24833cfa0471c7dd214a68a18a5600df82e219961c8e32d88527db08dd47f",
+    "torch": "2.15.0",
+    "device": "mps"
+  },
+  "controls": [
+    "X",
+    "placebo"
+  ],
+  "per_seed": {
+    "seed0": {
+      "deltas": {
+        "X": 0.018380442288450285,
+        "placebo": 0.02049357613866294
+      },
+      "seconds": 6.630825996398926
+    },
+    "seed1": {
+      "deltas": {
+        "X": 0.012655046220561616,
+        "placebo": 0.014981997081844856
+      },
+      "seconds": 5.6087751388549805
+    },
+    "seed2": {
+      "deltas": {
+        "X": 0.013807662018002924,
+        "placebo": 0.016679892206590437
+      },
+      "seconds": 5.597589015960693
+    }
+  },
+  "delta": {
+    "X": 0.014947716842338275,
+    "placebo": 0.017385155142366077
+  },
+  "L": {
+    "X": 0.00997856188653137,
+    "placebo": 0.012125432024218986
+  },
+  "U": {
+    "X": 0.020213294832641414,
+    "placebo": 0.02300867331461824
+  },
+  "n_boot": 10000,
+  "delta_min": 0.01,
+  "verdict": "PASS",
+  "wall_seconds": 18.671606063842773,
+  "script_sha256": "58b69407e1d82de0f73a8f0f5dccf3f6df082da96eb423fd88468493a974ad6b",
+  "common_sha256": "9e053301e6a70ae5eab1b8fab1b7969d59f6fa0a2410400ebba5be400fd106f0"
+}
