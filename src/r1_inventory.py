@@ -241,7 +241,7 @@ def main():
            "S1": inventory_s1(), "S2": inventory_s2(), "S4": inventory_s4(),
            "S3": inventory_s3()}
     (OUT / "q1_inventory.json").write_text(json.dumps(inv, indent=2))
-    for s in ("S1", "S2", "S4"):
+    for s in ("S1", "S2"):
         if not isinstance(inv[s], dict) or "status" in inv[s]:
             print(s, inv[s].get("status", "n/a")); continue
         tot_w = sum(v.get("eval", {}).get("windows", 0)
