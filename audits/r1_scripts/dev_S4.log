@@ -1,0 +1,17 @@
+{
+  "stratum": "S4",
+  "n_dev_tasks": 1863,
+  "n_eval_clusters": 57,
+  "X": {
+    "n_dev_clusters": 10,
+    "sd_cluster": 0.01027182924343139,
+    "MDE_80": 0.003811680514999978,
+    "delta_dev": 0.0025296770733328213
+  },
+  "placebo": {
+    "n_dev_clusters": 10,
+    "sd_cluster": 0.011154559055317636,
+    "MDE_80": 0.004139244763220717,
+    "delta_dev": 0.002509558154575995
+  }
+}

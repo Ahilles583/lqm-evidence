@@ -1,4 +1,38 @@
 {
+  "S3": {
+    "stratum": "S3",
+    "n_dev_tasks": 3118,
+    "n_eval_clusters": 105,
+    "X": {
+      "n_dev_clusters": 26,
+      "sd_cluster": 0.010258172295155254,
+      "MDE_80": 0.0028046680576995636,
+      "delta_dev": 0.0032128466495214025
+    },
+    "placebo": {
+      "n_dev_clusters": 26,
+      "sd_cluster": 0.010224403125721735,
+      "MDE_80": 0.0027954352910701742,
+      "delta_dev": 0.0030092969083858616
+    }
+  },
+  "S4": {
+    "stratum": "S4",
+    "n_dev_tasks": 1863,
+    "n_eval_clusters": 57,
+    "X": {
+      "n_dev_clusters": 10,
+      "sd_cluster": 0.01027182924343139,
+      "MDE_80": 0.003811680514999978,
+      "delta_dev": 0.0025296770733328213
+    },
+    "placebo": {
+      "n_dev_clusters": 10,
+      "sd_cluster": 0.011154559055317636,
+      "MDE_80": 0.004139244763220717,
+      "delta_dev": 0.002509558154575995
+    }
+  },
   "not_shipped": {
     "S2": "S2 (macro, FRED-derived) is NOT SHIPPED in the public delivery (user decision 2026-12-19, DEEP-VERIFY B03/B02): FRED Terms II prohibits ML-training use and the S2 heads (MLP + ridge) train on FRED series; the right to train / to licence S2 derivatives CC BY is not established. Historical S2 numbers remain cited in the papers as an underpowered descriptor (INCONCLUSIVE, Delta_X=-0.00604); they are NOT recomputable from this archive. Local repository and the separate NC deposit retain the historical artefacts; frozen protocol/verdicts unchanged."
   }
