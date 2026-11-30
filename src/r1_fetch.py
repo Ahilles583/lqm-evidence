@@ -17,7 +17,7 @@ VISION = "https://data.binance.vision"
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 STABLES = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "EURS", "USDS", "BUSD",
            "UST", "USTC", "GUSD", "PYUSD", "USDD", "FRAX", "LUSD", "SUSD",
-           "AEUR", "EURI", "USD1", "XUSD"}
+           "AEUR", "EURI", "USD1", "XUSD", "EUR", "PAX", "USDT"}
 WRAPPED = {"WBTC", "WBETH", "BNSOL", "STETH", "WETH", "CBBTC", "RENBTC"}
 POW = {"btc", "ltc", "doge", "dash", "xmr", "zec", "etc", "bch"}
 CM_ASSETS = ["btc", "eth", "ltc", "doge", "xrp", "dash", "xmr", "zec",

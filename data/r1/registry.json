@@ -1,0 +1,3399 @@
+{
+ "rule": "top-40 USDT spot, listing<=2020-01, median hourly quote volume 2020-01..2021-12, exclude stables/leveraged/wrapped",
+ "frozen_at": "2026-11-30T21:16:17Z",
+ "protocol_sha256": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+ "top40": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "ADAUSDT",
+  "LINKUSDT",
+  "LTCUSDT",
+  "EOSUSDT",
+  "BCHUSDT",
+  "TRXUSDT",
+  "VETUSDT",
+  "ETCUSDT",
+  "XLMUSDT",
+  "THETAUSDT",
+  "ATOMUSDT",
+  "XTZUSDT",
+  "MATICUSDT",
+  "ZECUSDT",
+  "OMGUSDT",
+  "NEOUSDT",
+  "ALGOUSDT",
+  "XMRUSDT",
+  "DASHUSDT",
+  "ONTUSDT",
+  "DOGEUSDT",
+  "ZILUSDT",
+  "QTUMUSDT",
+  "KAVAUSDT",
+  "IOSTUSDT",
+  "BTTUSDT",
+  "WAVESUSDT",
+  "IOTAUSDT",
+  "FTMUSDT",
+  "BANDUSDT",
+  "CHZUSDT",
+  "HBARUSDT",
+  "ENJUSDT",
+  "ICXUSDT",
+  "BATUSDT",
+  "RENUSDT"
+ ],
+ "ranked": [
+  {
+   "symbol": "BTCUSDT",
+   "median_quote_volume_2020_2021": 56285012.0247783,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ETHUSDT",
+   "median_quote_volume_2020_2021": 30570846.3321968,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "XRPUSDT",
+   "median_quote_volume_2020_2021": 7221384.2212,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BNBUSDT",
+   "median_quote_volume_2020_2021": 5977422.3520246,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ADAUSDT",
+   "median_quote_volume_2020_2021": 4778368.506966,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "LINKUSDT",
+   "median_quote_volume_2020_2021": 4242972.814856,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "LTCUSDT",
+   "median_quote_volume_2020_2021": 2933260.7037,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "EOSUSDT",
+   "median_quote_volume_2020_2021": 2135155.305642,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BCHUSDT",
+   "median_quote_volume_2020_2021": 1923757.0992,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "TRXUSDT",
+   "median_quote_volume_2020_2021": 1817758.344977,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "VETUSDT",
+   "median_quote_volume_2020_2021": 1704373.610696,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ETCUSDT",
+   "median_quote_volume_2020_2021": 1147903.206072,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "XLMUSDT",
+   "median_quote_volume_2020_2021": 1074050.403094,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "THETAUSDT",
+   "median_quote_volume_2020_2021": 943894.018064,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "median_quote_volume_2020_2021": 877171.994387,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "XTZUSDT",
+   "median_quote_volume_2020_2021": 813041.181451,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "MATICUSDT",
+   "median_quote_volume_2020_2021": 744633.355327,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ZECUSDT",
+   "median_quote_volume_2020_2021": 743290.88648,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "OMGUSDT",
+   "median_quote_volume_2020_2021": 615405.375901,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "NEOUSDT",
+   "median_quote_volume_2020_2021": 592393.343104,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "median_quote_volume_2020_2021": 562502.015976,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "XMRUSDT",
+   "median_quote_volume_2020_2021": 556400.1045,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DASHUSDT",
+   "median_quote_volume_2020_2021": 549659.699,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ONTUSDT",
+   "median_quote_volume_2020_2021": 533676.898878,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "median_quote_volume_2020_2021": 532597.6667916,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ZILUSDT",
+   "median_quote_volume_2020_2021": 453116.683063,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "QTUMUSDT",
+   "median_quote_volume_2020_2021": 405022.0652,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "KAVAUSDT",
+   "median_quote_volume_2020_2021": 376983.499938,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "IOSTUSDT",
+   "median_quote_volume_2020_2021": 359301.356476,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BTTUSDT",
+   "median_quote_volume_2020_2021": 301296.5755883,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "WAVESUSDT",
+   "median_quote_volume_2020_2021": 300813.432572,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "IOTAUSDT",
+   "median_quote_volume_2020_2021": 291630.661046,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "FTMUSDT",
+   "median_quote_volume_2020_2021": 278420.835123,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BANDUSDT",
+   "median_quote_volume_2020_2021": 270395.675777,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "CHZUSDT",
+   "median_quote_volume_2020_2021": 249424.427305,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "HBARUSDT",
+   "median_quote_volume_2020_2021": 242315.312841,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ENJUSDT",
+   "median_quote_volume_2020_2021": 241129.6369,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ICXUSDT",
+   "median_quote_volume_2020_2021": 239597.415771,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BATUSDT",
+   "median_quote_volume_2020_2021": 235496.022186,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "RENUSDT",
+   "median_quote_volume_2020_2021": 196307.34392,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "TFUELUSDT",
+   "median_quote_volume_2020_2021": 164821.993795,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ANKRUSDT",
+   "median_quote_volume_2020_2021": 164625.166253,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "FETUSDT",
+   "median_quote_volume_2020_2021": 164093.505879,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "OGNUSDT",
+   "median_quote_volume_2020_2021": 160272.591323,
+   "n_hours": 17319,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ONEUSDT",
+   "median_quote_volume_2020_2021": 142643.23804,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ZRXUSDT",
+   "median_quote_volume_2020_2021": 141509.753112,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "RVNUSDT",
+   "median_quote_volume_2020_2021": 135080.222851,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "TOMOUSDT",
+   "median_quote_volume_2020_2021": 120140.7213,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "FTTUSDT",
+   "median_quote_volume_2020_2021": 115028.461837,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "HOTUSDT",
+   "median_quote_volume_2020_2021": 101617.233828,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "RLCUSDT",
+   "median_quote_volume_2020_2021": 98083.207018,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "WINUSDT",
+   "median_quote_volume_2020_2021": 96947.9773783,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "STXUSDT",
+   "median_quote_volume_2020_2021": 86753.5199,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "CELRUSDT",
+   "median_quote_volume_2020_2021": 85485.866991,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ARPAUSDT",
+   "median_quote_volume_2020_2021": 84880.480899,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "CVCUSDT",
+   "median_quote_volume_2020_2021": 80102.8434,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "NANOUSDT",
+   "median_quote_volume_2020_2021": 75934.333202,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "IOTXUSDT",
+   "median_quote_volume_2020_2021": 56321.937828,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ERDUSDT",
+   "median_quote_volume_2020_2021": 46590.5206544,
+   "n_hours": 5823,
+   "missing_pre_months": [
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ]
+  },
+  {
+   "symbol": "PERLUSDT",
+   "median_quote_volume_2020_2021": 43403.735416,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "KEYUSDT",
+   "median_quote_volume_2020_2021": 43176.194153,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "MITHUSDT",
+   "median_quote_volume_2020_2021": 37088.056051,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "BEAMUSDT",
+   "median_quote_volume_2020_2021": 37044.115891,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DOCKUSDT",
+   "median_quote_volume_2020_2021": 36947.000808,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "MTLUSDT",
+   "median_quote_volume_2020_2021": 35810.058614,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "MFTUSDT",
+   "median_quote_volume_2020_2021": 34064.436589,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "COSUSDT",
+   "median_quote_volume_2020_2021": 33397.24706,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "TROYUSDT",
+   "median_quote_volume_2020_2021": 28938.913045,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "WANUSDT",
+   "median_quote_volume_2020_2021": 28529.999329,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "ONGUSDT",
+   "median_quote_volume_2020_2021": 27739.2487,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "COCOSUSDT",
+   "median_quote_volume_2020_2021": 27260.412821,
+   "n_hours": 17418,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DUSKUSDT",
+   "median_quote_volume_2020_2021": 27078.580037,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "NKNUSDT",
+   "median_quote_volume_2020_2021": 23960.705336,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "FUNUSDT",
+   "median_quote_volume_2020_2021": 23322.317015,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "NULSUSDT",
+   "median_quote_volume_2020_2021": 21751.176114,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "CTXCUSDT",
+   "median_quote_volume_2020_2021": 20185.684055,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DREPUSDT",
+   "median_quote_volume_2020_2021": 19970.141107,
+   "n_hours": 17044,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "DENTUSDT",
+   "median_quote_volume_2020_2021": 19968.6555787,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "GTOUSDT",
+   "median_quote_volume_2020_2021": 19607.604981,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "TCTUSDT",
+   "median_quote_volume_2020_2021": 19581.476774,
+   "n_hours": 17020,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "VITEUSDT",
+   "median_quote_volume_2020_2021": 18872.334428,
+   "n_hours": 17514,
+   "missing_pre_months": []
+  },
+  {
+   "symbol": "NPXSUSDT",
+   "median_quote_volume_2020_2021": 7373.3085007,
+   "n_hours": 11026,
+   "missing_pre_months": [
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ]
+  },
+  {
+   "symbol": "MCOUSDT",
+   "median_quote_volume_2020_2021": 4236.700524,
+   "n_hours": 7104,
+   "missing_pre_months": [
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ]
+  },
+  {
+   "symbol": "HCUSDT",
+   "median_quote_volume_2020_2021": 3388.269375,
+   "n_hours": 7536,
+   "missing_pre_months": [
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ]
+  },
+  {
+   "symbol": "STORMUSDT",
+   "median_quote_volume_2020_2021": 1578.572402,
+   "n_hours": 3810,
+   "missing_pre_months": [
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "symbol": "0GUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "1000CATUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "1000CHEEMSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "1000SATSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "1INCHDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "1INCHUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "1INCHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "1MBABYDOGEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "2ZUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "A2ZUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AAOIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AAPLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AAVEDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "AAVEUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ACXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ADADOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "ADAUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "ADBEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ADXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AERGOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AEROUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AEURUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "AEVOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AGIXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AGLDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AGPUBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AIGENSYNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AIONUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AIXBTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AKROUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALABBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALCXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALICEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALLOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALPACAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALPHAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALPINEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ALTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMATBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMCBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMDBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AMZNBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ANCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ANIMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ANTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ANYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "APEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "API3USDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "APPBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "APTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARDRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARKMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ARUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASMLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASTERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASTRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASTSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ASTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ATAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ATMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ATUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AUCTIONUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AUDIOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AUDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AUTOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AVAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AVAXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AVGOBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AVNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AWEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AXLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AXSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "AXTIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BABABUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BABYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BADGERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BAKEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BANANAS31USDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BANANAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BANKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BARDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BARUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BBBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BCCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BCHABCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BCHDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BCHSVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BCHUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BEAMXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BEARUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BELUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BERAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BETAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BETHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BFUSDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BICOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BIFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BIGTIMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BIOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BKRWUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BLURUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BLZUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BMNRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BMTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BNBBEARUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BNBBULLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BNBDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BNBUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BNCBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BNSOLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BNXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BOMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BONDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BONKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BOTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BREVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BRKBBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BROCCOLI714USDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BSPBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BSWUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BTCDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BTCSTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BTCUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BTGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BTSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BTTCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BULLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BURGERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "BUSDUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "BZRXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "C98USDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CAKEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CATIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CBRSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CELOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CETUSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CFGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CFXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CGPTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CHESSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CHIPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CHRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CITYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CKBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CLVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COHRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COINBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COMBOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COMPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COOKIEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COTIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "COWUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRCLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRDOBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CREAMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRWDBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CRWVBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CTKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CTSIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CVPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CVXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CYBERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "CYPHBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DAIUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "DARUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DATAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DCRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DEGOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DELLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DEXEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DGBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DIAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DJTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DODOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DOGSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DOLOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DOTDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "DOTUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "DOTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DRAMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DYDXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "DYMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EDENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EDUUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EGLDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EIGENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ELFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ENAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ENSOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ENSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EOSBEARUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EOSBULLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EOSDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EOSUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EPICUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EPSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EPXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ERAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ERNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ESPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ETHBEARUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "ETHBULLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "ETHDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "ETHFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ETHUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EULUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EURIUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "EWYBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FARMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FDUSDUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "FFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FIDAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FILDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "FILUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "FILUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FIOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FIROUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FISUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FLMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FLNCBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FLOKIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FLOWUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FLUXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FOGOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FORMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FORTHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FORUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FRAXUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "FRONTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FWDIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "FXSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GALAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GASUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GBPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GENIUSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GEVBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GFTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GHSTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GIGGLEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GLMRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GLMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GLWBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GMEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GMTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GMXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GNOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GNSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GOOGLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GPROBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GPSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GRAMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GRTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GTCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GUNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "GXSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HAEDALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HARDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HEIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HEMIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HFTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HIFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HIGHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HIMSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HIVEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HMSTRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HOLOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HOMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HOODBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HOOKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HPEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HUMAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HYPERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "HYPEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IBMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ICPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IDEXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ILVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IMXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "INITUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "INJUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "INTCBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "INTWBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IQUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IRENBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "IRISUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JASMYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JOEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JPMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JSTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JTOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "JUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "JUVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KAIAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KAITOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KATUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KDAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KEEPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KERNELUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KGSTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KITEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KLAYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KMDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KMNOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KNCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KORUBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KP3RUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KSMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "KSTRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LAYERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LAZIOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LDOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LENDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LEVERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LINAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LINEAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LINKDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "LINKUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "LISTAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LITEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LITUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LLYBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LOKAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LOOMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LPTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LQTYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LRCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LSKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LTCDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "LTCUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "LTOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LUMIAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LUNAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "LUNCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MAGICUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MANAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MANTAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MANTRAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MARSCOINUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MASKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MAVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MBLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MBOXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MDBBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MDTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MDXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MEGAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MEMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "METABUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "METISUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "METUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MINAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MIRAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MIRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MITOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MKRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MLNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MMTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MOBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MORPHOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MOVEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MOVRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MRNABUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MRVLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MSFTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MSTRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MUBARAKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MUBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MULTIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MUUBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "MVLLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NBISBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NBSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NBTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NEARUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NEBLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NEIROUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NEWTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NEXOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NFLXBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NFPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NIGHTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NILUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NMRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NOKBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NOMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NOTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NTRNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NUUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NVDABUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "NXPCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OAXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OCEANUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OMNIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ONDOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OOKIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OPENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OPGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OPNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ORCAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ORCLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ORDIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ORNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OSMOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "OXTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PARTIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PAXGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PDAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PDDBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PENDLEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PENGBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PENGUUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PEOPLEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PEPEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PERPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PHAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PHBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PIVXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PIXELUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PLAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PLTRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PLUMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PNUTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "POLSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "POLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "POLYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "POLYXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PONDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PORTALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PORTOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "POWRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PROMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PROSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PROVEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PSGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PUMPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PUNDIXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PYPLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PYRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "PYTHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QCOMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QKCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QNTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QQQBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "QUICKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RADUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RAMPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RAREUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RAYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RDDTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RDNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REEFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RENDERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REQUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RESOLVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "REZUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RGTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RIFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RKLBBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RLUSDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RNDRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ROBOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RONINUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ROSEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RPLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RSRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RUNEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "RWUSDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SAGAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SAHARAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SANDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SANTOSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SAPIENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SCRTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SCRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SECZBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SEIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SENTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SFPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SHAZBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SHELLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SHIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SIGNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SKDDBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SKHYBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SKLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SKUUBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SKYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SLFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SLPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SMCIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SMHBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SNDKBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SNTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SNXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SNXXBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOLVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOMIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOPHUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOXLBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SOXSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SPCXBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SPELLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SPKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SPYBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SQQQBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SRMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SSVUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STEEMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STMXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STORJUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STPTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STRATUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STRAXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STRKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "STXBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SUIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SUNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SUPERUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SUSDUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SUSHIDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SUSHIUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SUSHIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SXPDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SXPUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SXPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SXTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SYNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "SYRUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "SYSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TAOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "THEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TIAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TKOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TLMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TMFBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TNSRUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TONUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TORNUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TOWNSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TQQQBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TRBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TREEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TRIBEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TRUMPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TRUUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TRXDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "TRXUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "TSLABUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TSMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TSTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TURBOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TURTLEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TUSDUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "TUTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TVKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "TWTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UFTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UMAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UNFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UNIDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "UNIUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "UNIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USARBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USD1USDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USDCUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USDEBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USDEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USDPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USDSBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USDSOLDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "USDSUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USTCUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USTUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "USUALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UTKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "UVXYBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VANAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VANRYUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VELODROMEUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VGXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VIBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VICUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VIDTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VIRTUALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VOXELUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VSTBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "VTHOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WALUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WAXPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WBETHUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "WBTCUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "WCTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WDCBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WENBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WIFUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WINGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WLDUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WLFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WNXMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WOOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WRXUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WTCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "WUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XAIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XAUTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XECUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XEMUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XLMDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XLMUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XNOUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XPLUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XRPBEARUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XRPBULLUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XRPDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XRPUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XTZDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XTZUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XUSDUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "XVGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XVSUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "XZCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "YBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "YFIDOWNUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "YFIIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "YFIUPUSDT",
+   "reason": "stable/leveraged/wrapped"
+  },
+  {
+   "symbol": "YFIUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "YGGUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZAMAUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZBTUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZENUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZKCUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZKPUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZKUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZMBUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "ZROUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "\u725b\u6765USDT",
+   "reason": "no 2020-01 archive (listing > 2020-01)"
+  },
+  {
+   "symbol": "EURUSDT",
+   "reason": "stable/leveraged/wrapped (post-freeze eligibility fix, pre-eval)"
+  },
+  {
+   "symbol": "PAXUSDT",
+   "reason": "stable/leveraged/wrapped (post-freeze eligibility fix, pre-eval)"
+  }
+ ]
+}
