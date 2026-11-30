@@ -132,18 +132,27 @@ def stage_registry():
     syms = sorted({p.rstrip("/").split("/")[-1] for p in prefixes
                    if p.rstrip("/").split("/")[-1].endswith("USDT")})
     cands, excluded = [], []
-    for s in syms:
+    t0 = time.time()
+    for si, s in enumerate(syms):
         base = s[:-4]
         if base in STABLES or base in WRAPPED or re.search(
                 r"(UP|DOWN|BULL|BEAR)$", base):
             excluded.append({"symbol": s, "reason": "stable/leveraged/wrapped"})
             continue
-        keys, _ = s3_list(f"data/spot/monthly/klines/{s}/1h/", max_keys=1)
+        try:
+            keys, _ = s3_list(f"data/spot/monthly/klines/{s}/1h/", max_keys=1)
+        except Exception as e:
+            log(f"listing retry-fail {s}: {e}; retry once")
+            time.sleep(5)
+            keys, _ = s3_list(f"data/spot/monthly/klines/{s}/1h/", max_keys=1)
         first = month_from_key(keys[0]) if keys else None
         if not first or first > "2020-01":
             excluded.append({"symbol": s, "reason": f"listing {first}"})
-            continue
-        cands.append(s)
+        else:
+            cands.append(s)
+        if si % 50 == 0:
+            log(f"listing {si}/{len(syms)} elapsed {time.time()-t0:.0f}s "
+                f"cands {len(cands)}")
         time.sleep(0.1)
     log(f"candidates listed<=2020-01: {len(cands)}")
     ranked = []
