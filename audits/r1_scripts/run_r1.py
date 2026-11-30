@@ -257,7 +257,11 @@ def stage_dev(s):
             d_by_cluster[c].setdefault(tk["cluster"], []).append(rv - rc)
     inv = json.loads((ROOT / "results/r1/q1_inventory.json").read_text())
     if s == "S1":
-        n_eval = inv["S1"].get("eval_clusters", 0) or 0
+        cl = set()
+        for v in inv["S1"].values():
+            if isinstance(v, dict) and "eval" in v:
+                cl |= set(v["eval"].get("clusters", {}))
+        n_eval = len(cl)
     else:
         n_eval = len({t["cluster"] for t in d["tasks"]["eval"]})
     out = {"stratum": s, "n_dev_tasks": len(dv), "n_eval_clusters": n_eval}
