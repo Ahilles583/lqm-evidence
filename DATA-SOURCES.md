@@ -81,3 +81,23 @@ deviation from the planned 60 is logged in
 Generated deterministically by repository code (`src/train_g0v3.py`,
 `data_seed = seed*100 + gidx`). No third-party content. Licence: CC-BY-4.0
 (`LICENSE-DATA`).
+
+## 6. R1 real-domain replication — NC component (approved 2026-12-01, option (a))
+
+R1 (`protocols/R1-protocol.md`, frozen 2026-12-01) introduces external data
+whose licences are **non-commercial**. Per the user's decision of 2026-12-01
+these artifacts are released as a **separate NC component** (HF dataset repo +
+Zenodo deposit), never merged into the CC-BY-4.0 component above:
+
+| Source | Raw + derived artefacts | Licence | Attribution |
+|---|---|---|---|
+| Binance Vision monthly klines (`data.binance.vision`) | raw zips, windows, predictions, labels | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0, updated 2026-08-26; §2.4 extends terms to derivative data) | Binance Vision / binance-public-data |
+| Coin Metrics Community (API + frozen GitHub CSV archive) | raw series, windows, predictions, labels | **CC BY-NC 4.0** | Coin Metrics |
+| UCI 321 ElectricityLoadDiagrams20112014 | raw + derived | CC BY 4.0 (may ship in the main component) | UCI ML Repository, dataset 321, DOI 10.24432/C58C86 |
+| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | per-series licence audit before release | per-series (US gov data public domain; VIX © CBOE) | St. Louis Fed / series owner |
+| Blockchain.com charts | **never redistributed** (terms prohibit); local cross-check only, provenance = url + sha256 without the data file | — | — |
+
+Rules: fetch scripts + checksums always ship; NC data and derivatives must not
+be used for commercial trading activity; code and our models stay Apache-2.0.
+Until the R1 fetch is executed, `data/r1/` does not exist and nothing from this
+section is shipped.

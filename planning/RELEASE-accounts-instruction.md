@@ -137,6 +137,22 @@ Verified 2026-11-29: `help.zenodo.org/docs/github/enable-repository/`,
 **Анонимность:** HF-репозитории под вашим namespace тоже деанонимизируют.
 В сабмит их не ссылаем; рецензенту — анонимный zip / Zenodo anonymous link.
 
+### 3a. R1 NC-компонент — ТРЕТИЙ HF repo + отдельный Zenodo deposit (решение (a), 2026-12-01)
+
+По утверждённому варианту (a) (`protocols/R1-protocol.md` §9) крипто/onchain-
+данные R1 выпускаются отдельным компонентом, НЕ в двух repo выше:
+
+- HF dataset repo `<namespace>/lqm-r1-nc-data` с двумя подпапками:
+  `binance/` — raw+derived под **CC BY-NC-SA 4.0** (Vision Terms v1.0 §2.4,
+  attribution Binance Vision) и `coinmetrics/` — raw+derived под
+  **CC BY-NC 4.0** (attribution Coin Metrics). В карточке — явный NC-баннер и
+  запрет коммерческого использования данных и производных.
+- Отдельный Zenodo deposit с теми же лицензиями per-folder; в основной
+  CC-BY компонент эти файлы не класть. Blockchain.com — никогда не публиковать.
+- Write-токен тот же (`HF_TOKEN`); дополнительных аккаунтов не требуется.
+- Публикация компонента — только после явного «да» на релиз (как и весь §1–3);
+  до этого NC-данные живут локально в `data/r1/` с provenance.
+
 ---
 
 ## 4. OpenReview — ЗАВЕСТИ (TMLR + ICBINB) — самый срочный шаг

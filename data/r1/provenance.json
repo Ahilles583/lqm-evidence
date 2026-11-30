@@ -1,0 +1,11 @@
+{
+  "protocol": "protocols/R1-protocol.md",
+  "protocol_sha256": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+  "frozen_at": "2026-12-01",
+  "base_rev": "2e27285",
+  "user_decisions": {
+    "domains": "D-A primary + D-B + D-C + D-F; D-D exploratory (2026-12-01)",
+    "nc_license": "option (a): separate NC component (2026-12-01)"
+  },
+  "sources": []
+}
