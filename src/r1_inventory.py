@@ -73,7 +73,7 @@ def count_windows(ts_list, period, L, H, stride, cluster_fn,
             return True
         key = lambda i: cluster_fn(ts_list[i + L])
     clusters, wins = {}, 0
-    for i in range(0, n - L - H + 1, stride):
+    for i in range(n - L - H + 1):
         if ok(i):
             wins += 1
             k = key(i)
