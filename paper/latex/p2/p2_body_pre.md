@@ -134,7 +134,7 @@ The NL spread across seeds is large: per-seed 70.1/41.7/7.8 (max/min 8.9x); the 
 |---|---|---|---|---|
 | timeseries | GO (1.06) | NO-GO (39.86) | GO (1.16) | **GO (scoped)** |
 | irregular | GO (1.09) | NO-GO (26.35) | GO (1.19) | **GO (scoped)** |
-| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **INCONCLUSIVE** (≈ NO-GO) |
+| tabular | INCONCLUSIVE | NO-GO (38.55) | INCONCLUSIVE | **INCONCLUSIVE** (fewshot ≥ 20% blocks the NO-GO branch) |
 
 Source: `g0v3_verdict.json`. Figure 1 shows the per-split arm rel-MSE behind this verdict.
 
@@ -233,7 +233,7 @@ The toy-tabular NO-GO could have been an artifact of the synthetic `gen_tabular`
 
 ## 5. Related work
 
-**Tabular foundation models.** TabPFN \citep{hollmann2022tabpfn}  is the best-known example: a transformer pretrained on synthetic data from a Bayesian neural network prior, competitive with tuned ML on real tabular tasks. TabPFN v2 \citep{hollmann2025tabpfnnature} scales to 10M rows (the later TabPFN-3.5 release advertises larger scales, but we have not verified that claim against a primary source). Unlike our work, TabPFN operates in a single domain (tabular) and does not test cross-domain transfer.
+**Tabular foundation models.** TabPFN \citep{hollmann2022tabpfn}  is the best-known example: a transformer pretrained on synthetic data from a Bayesian neural network prior, competitive with tuned ML on real tabular tasks. TabPFN v2 \citep{hollmann2025tabpfnnature} scales to 10M rows. Unlike our work, TabPFN operates in a single domain (tabular) and does not test cross-domain transfer.
 
 **Multi-task and multi-domain transfer.** Training one model on several structurally different domains has been studied for time series: TimesFM \citep{das2023timesfm} (Google, decoder-only on synthetic + real series), Chronos \citep{ansari2024chronos} (Amazon, T5 on quantized series), MOIRAI \citep{woo2024moirai} (masked encoder, universal TS FM). All stay within the time-series domain -- cross-modality transfer (timeseries -> tabular -> irregular) is not their goal. **Scope note (ARCH wave):** our own design likewise does not test cross-modality transfer (it holds out a *family* across modalities and scores each modality separately); the absence of such work in the reviewed corpus is an observation about our survey, not a proof that none exists.
 
@@ -280,7 +280,7 @@ make verify_manifest      # every MANIFEST sha256 checked against the working tr
 
 Computational budget (single consumer laptop, 16 GB RAM): G0v3 ~8141 s; tabular artifact check ~1 s; P2-A ~508 s; X2 ts-sensitivity ~6868 s; total P2 budget $0. Seeds are fixed (`config.seeds = 3`; `split_idx` and `seed * 100 + gidx` for data generation); determinism within one machine was confirmed (repeated runs give identical results).
 
-**Version note.** This is a condensed English version (v0.4.5). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
+**Version note.** This is a condensed English version (v0.4.8). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
 
 ## 8. Ethics statement
 

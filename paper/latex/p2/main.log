@@ -516,7 +516,11 @@ File: figures/p2_f3_lodo.pdf Graphic file (type pdf)
  [9]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 541.
- [10] [11] [12]
+ [10]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11]
+[12]
 Underfull \hbox (badness 10000) in paragraph at lines 595--597
 []\T1/lmr/bx/n/10 P2-A (real tab-u-lar): \T1/lmtt/m/n/10 results/p2a/preds.json
  \T1/lmr/m/n/10 (per-row pre-dic-tions), \T1/lmtt/m/n/10 results/
@@ -551,4 +555,4 @@ mtt/m/n/10 src/model_v3.py \T1/lmr/m/n/10 (artifact-fixed ar-chi-tec-ture), \T1
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3A87A048586D536317D52A99484189DD;5334.
  )
-Output written on main.xdv (14 pages, 84416 bytes).
+Output written on main.xdv (14 pages, 84316 bytes).

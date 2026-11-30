@@ -438,16 +438,18 @@ LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
 LaTeX Font Warning: Font shape `TU/ptm/m/it' undefined
 (Font)              using `TU/ptm/m/n' instead on input line 58.
 
+[1
+
+]
 LaTeX Font Info:    Trying to load font information for TU+pcr on input line 62
 .
 LaTeX Font Info:    No file TUpcr.fd. on input line 62.
 
+
 LaTeX Font Warning: Font shape `TU/pcr/m/n' undefined
 (Font)              using `TU/lmr/m/n' instead on input line 62.
 
-[1
-
-] [2]
+[2]
 File: figures/p3_f1_headroom_conversion.pdf Graphic file (type pdf)
 <use figures/p3_f1_headroom_conversion.pdf>
 File: figures/p3_f2_quality_cost.pdf Graphic file (type pdf)
@@ -461,7 +463,7 @@ LaTeX Font Warning: Font shape `TU/pcr/m/it' undefined
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
 (Font)              using `TU/ptm/b/n' instead on input line 152.
 
-[3] [4]
+[3] [4] [5]
 Underfull \hbox (badness 3780) in paragraph at lines 227--228
 []\TU/pcr/m/it/10 Source: diagnostic_within_task.json, aggregate. Ties occur in
  0.8% of tasks
@@ -478,7 +480,7 @@ Underfull \hbox (badness 1803) in paragraph at lines 229--230
 e-16) splits Cov(V,
  []
 
-[5]
+
 Overfull \hbox (0.94214pt too wide) in paragraph at lines 256--256
 \TU/pcr/m/it/10 family$\OMS/cmsy/m/n/10 ^^B$\TU/pcr/m/it/10 tool)|  
  []
@@ -501,11 +503,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 266--267
 col.md, re-
  []
 
-[6] (main.bbl [7]) [8] (main.aux)
+[6] [7] (main.bbl) [8] (main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 27C8CAAA51BD9BA47570A10027EFB45C;871.
  )
-Output written on main.xdv (8 pages, 254668 bytes).
+Output written on main.xdv (8 pages, 262644 bytes).

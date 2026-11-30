@@ -8,8 +8,9 @@ experiments,papers,redteam}.md`. Скрипты: `audits/arch_scripts/<role>/`.
    парсер `dict(reversed(...))` путал hash/name. Фикс `tools/build_supplementary.py`:
    `import hashlib`, явный парсинг `{name: hash}`, манифест ПОСЛЕ анонимизации по
    содержимому ZIP. Проверка: распаковка → `shasum -c` exit 0, identity-скан 0,
-   `make reproduce` в распакованном архиве PASS. Текущая сборка: 458 entries,
-   внутренний MANIFEST verified.
+   `make reproduce` в распакованном архиве PASS. Сборка на момент фикса: 458 entries
+   (включая декоративные тизеры); после исключения `paper/graphics/concepts*/` —
+   **453 entries (452 файла + MANIFEST)**, внутренний MANIFEST verified.
 2. **`make verify` «зелёный по умолчанию»** (architecture): recheck без поля `match`
    проходил как успех; C7 weakened не раскрывался. Фикс Makefile: списки
    failed/weakened/unchecked, `sys.exit(1 if failed or unchecked else 0)`,
@@ -89,9 +90,49 @@ experiments,papers,redteam}.md`. Скрипты: `audits/arch_scripts/<role>/`.
 - CJK = 0, Cyrillic = 0 во всех трёх PDF.
 - `make p1_ledger p1_manifest verify_manifest verify`: exit 0; MANIFEST all OK;
   recheck WEAKENED ['C7'] раскрыт.
-- Supplementary: 458 entries, внутренний MANIFEST verified, identity 0.
+- Supplementary: 453 entries (452 файла + MANIFEST; декоративные тизеры исключены),
+  внутренний MANIFEST verified, identity 0.
 - CJK-аудит 6 отчётов + briefing + wave-plan: 0.
 
 ## Статус
 P0/P1-фиксы применены и верифицированы. Новые опыты A–E ждут авторизации пользователя.
 Q2 STOP в силе; M4 fix/rerun, очереди 3–4, Appliances Energy не авторизованы.
+
+## Волна 2 ARCH-CLOSE (deleg_37da838f, 4/4, 103s; отчёты review/ARCH-CLOSE-*.md)
+
+1. **verify-fixes — CONFIRMED ×4.** Независимый пересчёт ребёнка
+   (`audits/arch_close_scripts/verify-fixes/check.py`): overlap 54/265 forward,
+   97/265 both; baseline arms['0.0'] → Δ +0.0019320381 / router +0.0145140390;
+   `make verify` WEAKENED/UNCHECKED коды 1/2; все 452 SHA ZIP совпали.
+   Расхождение «453 vs 458» объяснено родителем: 458 — сборка ДО исключения
+   декоративных тизеров; 453 = 452 файла + MANIFEST после исключения. Арбитраж обновлён.
+2. **prereg-ab — READY (протокол, не запуск).** B первым (knn/ridge, расход 2+2
+   во всех arms, 4 контроля, placebo-перестановка V внутри family), A вторым
+   (полная покупка 24, reranking после покупки, 2 контроля). PASS: Δ_c ≥ 0.010
+   и Bonferroni-граница L_c > 0 против КАЖДОГО контроля; 10000 реплик,
+   PCG64(7103); STOP-правила и append-only deviations-лог. Запуск — только
+   по явному «да» пользователя; результат на панели G8 = retrospective gate.
+3. **appendix-drafts — числа верифицированы родителем, в статьи НЕ вносились.**
+   Все 4 EN-блока дублируют уже раскрытое в текущих версиях: overlap direction
+   (P1 §3.1 + Appendix B, v0.4.9), Tecator pooled [−0.660,−0.106] vs row-clustered
+   [−0.765,+0.232] (P2 §P2-A, v0.4.4+), стоимость получения оценок 24 vs 2.09/2.12,
+   oracle 3.3278, prior 3.2222 (P3 Lessons 2 + Reason for Failure), границы
+   P3-INCONCLUSIVE без парного CI (P3 Limitations). Родитель сверил с
+   parent_arch_overlap_check.json, parent_g534_check.json (p2a_pooled_bootstrap,
+   v_router, family_prior), astra_tecator_rowclustered.json,
+   w3_d4_costmatched.json (aggregate cost_prior 3.2222), p3_results.json
+   (oracle mean_cost 3.3277777830759683) — совпадает. Держим как резервный текст.
+4. **redteam-final — NEEDS-WORK, P0 нет; все P1-правки применены родителем:**
+   - P3: «empirically redundant in this pool» убрано из abstract и Lessons 5 →
+     «registered reward channel below threshold; direct selector no Pareto
+     dominance under the adopted cost model»; Lessons 3 уточнено «in the reward
+     comparison» + ссылка на V-as-input +0.011; «what fails is the economics»
+     ограничено номинальной последовательной моделью затрат (abstract + §Reason).
+   - P1: «confident-wrong ranking» → ассоциация в подмножестве failed outputs
+     (abstract + contribution 2); cluster-bootstrap фраза больше не приписывает
+     себе устойчивость к overlap (это X10).
+   - P2: «INCONCLUSIVE (≈ NO-GO)» → «INCONCLUSIVE (fewshot ≥ 20% blocks the
+     NO-GO branch)»; самоссылка v0.4.5 → v0.4.8; скобка TabPFN-3.5 «advertises
+     larger scales» удалена целиком.
+   - Версии: P1 v0.4.10, P2-en v0.4.8, P3-en v0.4.8 (2026-11-30). Verdict-коды
+     не менялись.

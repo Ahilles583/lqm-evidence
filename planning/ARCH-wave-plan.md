@@ -24,12 +24,16 @@ api_mode codex_responses, reasoning_effort low. Briefing `planning/ARCH-A00-brie
   PDF rebuild (P1 26 / P2 14 / P3 8 стр., CJK 0 Cyrillic 0, 0 undefined), MANIFEST 536 all OK,
   supplementary 453 entries identity 0, GPT Image 2.6 тизеры (concepts_gpt26/).
 - Волна 2 ARCH-CLOSE (`deleg_37da838f`, briefing `planning/ARCH-CLOSE-briefing.md`, коммит
-  `f02448f`): 4 ребёнка — verify-fixes / prereg-ab / appendix-drafts / redteam-final. Запущена.
-- Reset delegation на qwen4-max — ПОСЛЕ завершения волны 2.
+  `f02448f`): 4/4 completed (103s). Отчёты на диске, CJK 0, числа верифицированы родителем.
+  verify-fixes CONFIRMED ×4; prereg-ab READY (не запускался); appendix-drafts — резервный
+  текст (всё уже раскрыто в статьях); redteam-final NEEDS-WORK → все P1-правки применены.
+- Коммит волны 2: P1 v0.4.10 / P2-en v0.4.8 / P3-en v0.4.8; PDF rebuild 26/14/8 стр.,
+  CJK 0 Cyrillic 0; MANIFEST 542 all OK; supplementary 459 entries (456 файлов + MANIFEST
+  + 2 анонимизированные лицензии), identity-gate clean, shasum 0, reproduce PASS.
+- Reset delegation на qwen4-max — выполнен после волны 2.
 
-## Следующие шаги родителя (после прибытия результатов волны 2)
-1. Verify per batch: файл на диске + CJK-аудит + spot-check чисел против JSON.
-2. Арбитраж находок волны 2 → `planning/ARCH-arbitration.md` (дополнить).
-3. Сводный отчёт пользователю: архитектурные аспекты + приоритетные опыты A–E.
-4. Применить arbitrated edits (если есть) → rebuild ledger + MANIFEST → vault sync → commit.
-5. Reset delegation pin обратно на qwen4-max/alibaba после волны.
+## Следующие шаги (открытые, ждут решений пользователя)
+1. Опыты A/B по предрегистрации `review/ARCH-CLOSE-prereg-ab.md` — запуск только по «да».
+2. Релизные шаги (GitHub public «вариант A», Zenodo, HF, сабмиты) — по инструкции
+   `planning/RELEASE-accounts-instruction.md`.
+3. Тизеры GPT Image 2.6 — финальное применение (HF cards/README) после релизных решений.

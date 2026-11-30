@@ -482,9 +482,15 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 75.
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1
+
+]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
 8.
- (t1lmtt.fd
+
+(t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Underfull \hbox (badness 2205) in paragraph at lines 78--80
@@ -492,9 +498,7 @@ Underfull \hbox (badness 2205) in paragraph at lines 78--80
 (pro-to-cols, raw JSON, re-com-pute scripts, \T1/lmtt/m/n/10 make
  []
 
-[1
-
-] [2]
+[2]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 116.
  [3] [4]
@@ -502,7 +506,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 201.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 201.
- [5] [6] [7]
+ [5]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6]
+[7]
 Underfull \hbox (badness 3525) in paragraph at lines 306--307
 []\T1/lmr/bx/n/10 Full sen-si-tiv-ity anal-y-sis: Ap-pendix C.1. \T1/lmr/m/n/10
  The com-plete 16-configuration ta-ble (clipped
@@ -527,22 +535,21 @@ t/m/n/10 audits/parent_sensitivity.{py,json}\T1/lmr/m/n/10 ,
  []
 
 
+Underfull \vbox (badness 2503) has occurred while \output is active []
+
+ [8]
 Underfull \hbox (badness 10000) in paragraph at lines 314--315
 []\T1/lmr/m/n/10 To test trans-porta-bil-ity be-yond our own do-main choices, w
 e pre-registered (\T1/lmtt/m/n/10 protocols/
  []
 
-[8]
-Underfull \vbox (badness 2653) has occurred while \output is active []
-
- [9]
-[10] [11] [12] [13]
+[9] [10] [11] [12] [13]
 Underfull \hbox (badness 4673) in paragraph at lines 456--458
 []\T1/lmr/m/n/10 Raw pre-dic-tions: \T1/lmtt/m/n/10 results/p1/preds_real.json 
 \T1/lmr/m/n/10 (22 MB) + syn-thetic \T1/lmtt/m/n/10 results/gates/
  []
 
-
+[14]
 Underfull \hbox (badness 5388) in paragraph at lines 500--502
 []\T1/lmr/bx/n/10 E06 code-base au-dit \T1/lmr/m/n/10 found and fixed, be-fore 
 this repli-ca-tion: cyclic V1/V2 fea-
@@ -555,7 +562,7 @@ port-standardization leak-age (\T1/lmtt/m/n/10 b0_data.py:110--111\T1/lmr/m/n/1
 0 ,
  []
 
-[14] [15] [16]
+[15] [16]
 File: figures/fig1_D1_forest.pdf Graphic file (type pdf)
 <use figures/fig1_D1_forest.pdf>
 File: figures/fig2_D1_pertools.pdf Graphic file (type pdf)
@@ -570,13 +577,13 @@ File: figures/fig3_D2_arms.pdf Graphic file (type pdf)
 <use figures/fig3_D2_arms.pdf>
 File: figures/fig4_X7_forest.pdf Graphic file (type pdf)
 <use figures/fig4_X7_forest.pdf>
- [17]
+
 Underfull \hbox (badness 10000) in paragraph at lines 618--620
 []\T1/lmr/m/n/10 Audit ar-ti-facts (v0.3): \T1/lmtt/m/n/10 audits/parent_x1_vph
 ys_check.{py,json,log}\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 audits/
  []
 
-[18] [19]
+[17] [18]
 Underfull \hbox (badness 3354) in paragraph at lines 624--626
 []\T1/lmr/m/n/10 External repli-ca-tion (v0.4, X7): pro-to-col \T1/lmtt/m/n/10 
 protocols/x7_monash-protocol.md\T1/lmr/m/n/10 ; raw pre-
@@ -608,7 +615,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 624--626
 ults.md\T1/lmr/m/n/10 . Pipeline:
  []
 
+[19]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [20]
 Underfull \hbox (badness 10000) in paragraph at lines 628--630
 []\T1/lmr/m/n/10 Scale-sweep follow-up (pre-registered, X8, \T1/lmr/bx/n/10 com
 -pleted v0.4.1\T1/lmr/m/n/10 ): \T1/lmtt/m/n/10 protocols/
@@ -632,14 +642,10 @@ Underfull \hbox (badness 1163) in paragraph at lines 630--631
  \T1/lmtt/m/n/10 results/x10/preds_d1_nonoverlap.json\T1/lmr/m/n/10 ;
  []
 
-[20]
-Underfull \vbox (badness 2181) has occurred while \output is active []
-
- [21]
+[21]
 LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 
 637.
-
-(ts1lmtt.fd
+ (ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Underfull \hbox (badness 1502) in paragraph at lines 637--638
@@ -647,16 +653,20 @@ Underfull \hbox (badness 1502) in paragraph at lines 637--638
  V_learn arm (v0.4.4,
  []
 
-[22]
+
+Underfull \vbox (badness 1286) has occurred while \output is active []
+
+ [22]
 File: figures/fig5_metric_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig5_metric_sensitivity.pdf>
- [23]
 File: figures/fig6_X8_scale_sweep.pdf Graphic file (type pdf)
 <use figures/fig6_X8_scale_sweep.pdf>
+
+[23]
 File: figures/fig7_X2_ts_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig7_X2_ts_sensitivity.pdf>
  (main.bbl [24] [25]) [26] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C5577B6D466D50A2298848DDBC71F8D2;7564.
  )
-Output written on main.xdv (26 pages, 156904 bytes).
+Output written on main.xdv (26 pages, 157100 bytes).
