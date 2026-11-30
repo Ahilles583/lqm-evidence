@@ -1,0 +1,18 @@
+S3 train 2000 / 8606 1 s
+S3 train 4000 / 8606 2 s
+S3 train 6000 / 8606 2 s
+S3 train 8000 / 8606 3 s
+S3 train preds done 3 s
+S3 train feats done (51636, 23) 5 s
+S3 train labels done
+S3 dev 2000 / 3118 1 s
+S3 dev preds done 1 s
+S3 dev feats done (18708, 23) 2 s
+S3 eval 2000 / 12441 1 s
+S3 eval 4000 / 12441 2 s
+S3 eval 6000 / 12441 2 s
+S3 eval 8000 / 12441 3 s
+S3 eval 10000 / 12441 4 s
+S3 eval 12000 / 12441 5 s
+S3 eval preds done 5 s
+S3 eval feats done (74646, 23) 7 s

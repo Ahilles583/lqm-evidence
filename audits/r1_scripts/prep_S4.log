@@ -1,0 +1,18 @@
+S4 train 2000 / 13550 1 s
+S4 train 4000 / 13550 2 s
+S4 train 6000 / 13550 3 s
+S4 train 8000 / 13550 4 s
+S4 train 10000 / 13550 4 s
+S4 train 12000 / 13550 5 s
+S4 train preds done 6 s
+S4 train feats done (81300, 23) 7 s
+S4 train labels done
+S4 dev preds done 1 s
+S4 dev feats done (11178, 23) 1 s
+S4 eval 2000 / 10726 1 s
+S4 eval 4000 / 10726 2 s
+S4 eval 6000 / 10726 3 s
+S4 eval 8000 / 10726 4 s
+S4 eval 10000 / 10726 4 s
+S4 eval preds done 5 s
+S4 eval feats done (64356, 23) 6 s
