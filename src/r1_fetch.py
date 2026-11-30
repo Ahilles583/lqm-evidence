@@ -123,6 +123,22 @@ def quote_volumes(zbytes):
     return out
 
 
+def exists_2020_01(sym):
+    """Listing<=2020-01 test via single vision HEAD (monthly archives are
+    contiguous from listing; 2020-01 present iff listed<=2020-01).
+    Equivalent to the S3 first-key rule in the protocol registry clause."""
+    u = (f"{VISION}/data/spot/monthly/klines/{sym}/1h/"
+         f"{sym}-1h-2020-01.zip")
+    req = urllib.request.Request(u, headers=UA, method="HEAD")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
+
+
 def stage_registry():
     reg_path = DATA / "registry.json"
     if reg_path.exists():
@@ -140,14 +156,14 @@ def stage_registry():
             excluded.append({"symbol": s, "reason": "stable/leveraged/wrapped"})
             continue
         try:
-            keys, _ = s3_list(f"data/spot/monthly/klines/{s}/1h/", max_keys=1)
+            ok = exists_2020_01(s)
         except Exception as e:
             log(f"listing retry-fail {s}: {e}; retry once")
             time.sleep(5)
-            keys, _ = s3_list(f"data/spot/monthly/klines/{s}/1h/", max_keys=1)
-        first = month_from_key(keys[0]) if keys else None
-        if not first or first > "2020-01":
-            excluded.append({"symbol": s, "reason": f"listing {first}"})
+            ok = exists_2020_01(s)
+        if not ok:
+            excluded.append({"symbol": s, "reason": "no 2020-01 archive "
+                             "(listing > 2020-01)"})
         else:
             cands.append(s)
         if si % 50 == 0:
