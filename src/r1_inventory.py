@@ -65,7 +65,12 @@ def count_windows(ts_list, period, L, H, stride, cluster_fn,
         key = lambda i: day_key(ts_list[i + L])
     else:
         step = 3600_000 if period == "1h" else 86400_000
-        ok = lambda i: ts_list[i + L + H - 1] - ts_list[i] == (L + H - 1) * step
+        idx = {t: i for i, t in enumerate(ts_list)}
+        def ok(i):
+            for j in range(L + H):
+                if ts_list[i] + j * step not in idx:
+                    return False
+            return True
         key = lambda i: cluster_fn(ts_list[i + L])
     clusters, wins = {}, 0
     for i in range(0, n - L - H + 1, stride):
