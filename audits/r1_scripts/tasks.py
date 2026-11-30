@@ -53,7 +53,7 @@ def hourly_windows(series_id, ts, vals, a_ms, b_ms, dst_days=None):
     idx = {t: i for i, t in enumerate(ts)}
     step = 3600_000
     out = []
-    for i in range(len(ts) - L_H - H_H + 1):
+    for i in range(0, len(ts) - L_H - H_H + 1, STRIDE_H):
         t0 = ts[i]
         if not (a_ms <= t0 and ts[i + L_H + H_H - 1] <= b_ms):
             continue
@@ -84,7 +84,7 @@ def daily_windows(series_id, dates, vals, a, b, business=False):
     days = [datetime.strptime(d, "%Y-%m-%d") for d in dates]
     out = []
     n = len(dates)
-    for i in range(n - L_D - H_D + 1):
+    for i in range(0, n - L_D - H_D + 1, STRIDE_D):
         if not (a <= dates[i] and dates[i + L_D + H_D - 1] <= b):
             continue
         ok = True
