@@ -23,3 +23,5 @@
 2026-11-30T21:32:13Z | R1-Q2 | S2 | open-dev | dev outcomes for power pilot | 162 dev tasks | protocol §8.4 | eval-outcomes:dev-only | OPEN-DEV | rev:68c0728 | parent-assistant
 2026-11-30T21:33:27Z | R1-Q2 | S4 | open-dev | dev outcomes for power pilot | 1863 dev tasks | protocol §8.4 | eval-outcomes:dev-only | OPEN-DEV | rev:68c0728 | parent-assistant
 2026-11-30T21:34:22Z | R1-Q2 | S3 | open-dev | dev outcomes for power pilot | 3118 dev tasks | protocol §8.4 | eval-outcomes:dev-only | OPEN-DEV | rev:68c0728 | parent-assistant
+2026-11-30T22:10:49Z | R1-Q2 | S1 | open-dev | dev outcomes for power pilot | 3160 dev tasks | protocol §8.4 | eval-outcomes:dev-only | OPEN-DEV | rev:68c0728 | parent-assistant
+2026-11-30T22:11:47Z | R1-Q1 | S1 | data-quality-gaps | full-grid eligibility | BTCUSDT 31 missing hours in 15 maintenance gaps (2020-2021 + 2023-03-24); all symbols show ~31 missing hours incl. unpublished 2026-11 tail; windows spanning gaps ineligible, no imputation | recorded from Q1 inventory before eval outcomes | eval-outcomes:no | NOTE | rev:491649a | parent-assistant

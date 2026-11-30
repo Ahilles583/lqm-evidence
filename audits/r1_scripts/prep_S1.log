@@ -1,0 +1,26 @@
+S1 train 2000 / 9200 1 s
+S1 train 4000 / 9200 2 s
+S1 train 6000 / 9200 2 s
+S1 train 8000 / 9200 3 s
+S1 train preds done 4 s
+S1 train feats done (55200, 23) 5 s
+S1 train labels done
+S1 dev 2000 / 3160 1 s
+S1 dev preds done 1 s
+S1 dev feats done (18960, 23) 2 s
+S1 eval 2000 / 28092 1 s
+S1 eval 4000 / 28092 2 s
+S1 eval 6000 / 28092 2 s
+S1 eval 8000 / 28092 3 s
+S1 eval 10000 / 28092 4 s
+S1 eval 12000 / 28092 5 s
+S1 eval 14000 / 28092 5 s
+S1 eval 16000 / 28092 6 s
+S1 eval 18000 / 28092 7 s
+S1 eval 20000 / 28092 8 s
+S1 eval 22000 / 28092 8 s
+S1 eval 24000 / 28092 9 s
+S1 eval 26000 / 28092 10 s
+S1 eval 28000 / 28092 11 s
+S1 eval preds done 11 s
+S1 eval feats done (168552, 23) 15 s
