@@ -76,7 +76,8 @@ def hourly_windows(series_id, ts, vals, a_ms, b_ms, dst_days=None):
         tgt_ts = t0 + L_H * step
         out.append({"series": series_id, "start_ms": t0,
                     "target_ms": tgt_ts, "cluster": iso_week(tgt_ts),
-                    "support": sup})
+                    "support": sup,
+                    "query": [vals[idx[tgt_ts + j * step]] for j in range(H_H)]})
     return out
 
 
@@ -108,7 +109,8 @@ def daily_windows(series_id, dates, vals, a, b, business=False):
         tgt = dates[i + L_D]
         out.append({"series": series_id, "start_date": dates[i],
                     "target_date": tgt, "cluster": tgt[:7],
-                    "support": sup})
+                    "support": sup,
+                    "query": vals[i + L_D:i + L_D + H_D]})
     return out
 
 

@@ -81,14 +81,14 @@ def prepare(s):
         if split == "train":
             lp = cache_path(s, split, "labels")
             if not lp.exists():
-                qmap = T.load_query_map(s)
+                # TRAIN ONLY: task builder already attached train query values
                 P = np.load(cp)["preds"]
                 musd = np.load(cp)
                 C = np.zeros((len(tks), len(TOOLS)))
                 for i, tk in enumerate(tks):
                     sup = np.asarray(tk["support"], dtype=np.float64)
                     z = (sup - sup.mean()) / (sup.std() + 1e-12)
-                    qv = query_values(s, tk, qmap)
+                    qv = np.asarray(tk["query"], dtype=np.float64)
                     qz = (qv - musd["mu"][i]) / (musd["sd"][i] + 1e-12)
                     for j, t in enumerate(TOOLS):
                         C[i, j] = correctness(P[i, j], qz, z)
@@ -100,6 +100,20 @@ def query_values(s, tk, qmap):
     m = qmap[tk["series"]]
     if s in ("S1", "S3"):
         return np.array([m[tk["target_ms"] + j * 3600_000] for j in range(6)])
+    if s == "S2":
+        # business-day grid: targets are the next H present business days
+        # (window eligibility already verified contiguity Mon-Fri)
+        from datetime import datetime, timedelta
+        d0 = datetime.strptime(tk["target_date"], "%Y-%m-%d")
+        out, d = [], d0
+        while len(out) < 5:
+            k = d.strftime("%Y-%m-%d")
+            if k in m:
+                out.append(m[k])
+            d += timedelta(days=1)
+            if (d - d0).days > 12:
+                raise KeyError(f"query gap too large for {tk['series']} {k}")
+        return np.array(out)
     from datetime import datetime, timedelta
     d0 = datetime.strptime(tk["target_date"], "%Y-%m-%d")
     return np.array([m[(d0 + timedelta(days=j)).strftime("%Y-%m-%d")]

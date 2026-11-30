@@ -1,0 +1,25 @@
+01:16:34 === stage registry ===
+01:16:46 listing 0/776 elapsed 0s cands 0
+01:17:16 listing 50/776 elapsed 31s cands 2
+01:17:52 listing 100/776 elapsed 67s cands 6
+01:18:52 listing 200/776 elapsed 126s cands 18
+01:19:21 listing 250/776 elapsed 156s cands 27
+01:19:49 listing 300/776 elapsed 184s cands 34
+01:20:21 listing 350/776 elapsed 216s cands 39
+01:20:55 listing 400/776 elapsed 249s cands 45
+01:21:27 listing 450/776 elapsed 282s cands 51
+01:21:59 listing 500/776 elapsed 314s cands 61
+01:22:30 listing 550/776 elapsed 345s cands 64
+01:23:05 listing 600/776 elapsed 380s cands 67
+01:23:33 listing 650/776 elapsed 407s cands 72
+01:23:57 listing 700/776 elapsed 432s cands 75
+01:24:39 candidates listed<=2020-01: 87
+01:25:14 ADAUSDT med=4778369 n=17514 miss=0
+01:25:48 ALGOUSDT med=562502 n=17514 miss=0
+01:26:21 ANKRUSDT med=164625 n=17514 miss=0
+01:26:57 ARPAUSDT med=84880 n=17514 miss=0
+01:27:32 ATOMUSDT med=877172 n=17514 miss=0
+01:28:07 BANDUSDT med=270396 n=17514 miss=0
+01:28:43 BATUSDT med=235496 n=17514 miss=0
+01:29:19 BCHUSDT med=1923757 n=17514 miss=0
+01:29:54 BEAMUSDT med=37044 n=17514 miss=0
