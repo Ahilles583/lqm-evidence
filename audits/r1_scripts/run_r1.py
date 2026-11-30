@@ -9,6 +9,7 @@ Run: <venv python> run_r1.py <stage> [args]
 """
 from __future__ import annotations
 import gzip, json, sys, time
+from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 from common import (ROOT, OUT, TOOLS, COSTS, SPEND, SEEDS, STRATA,
@@ -151,7 +152,12 @@ def placebo_perm_blocks(tasks, rng):
     within (domain, calendar month of target). Domain fixed per stratum."""
     blocks = {}
     for i, tk in enumerate(tasks):
-        blocks.setdefault(tk["cluster"][:7], []).append(i)
+        if "target_date" in tk:
+            b = tk["target_date"][:7]
+        else:
+            b = datetime.fromtimestamp(tk["target_ms"] / 1000,
+                                       tz=timezone.utc).strftime("%Y-%m")
+        blocks.setdefault(b, []).append(i)
     perm = np.arange(len(tasks))
     log = {}
     for b, idxs in sorted(blocks.items()):
@@ -202,7 +208,13 @@ def prepare_heads(s, seed_int):
     Xtr = np.load(cache_path(s, "train", "feats"))["X"]
     Xev = np.load(cache_path(s, "eval", "feats"))["X"]
     C = np.load(cache_path(s, "train", "labels"))["C"]
-    folds, months = temporal_folds(tr)
+    def month_of(tk):
+        if "target_date" in tk:
+            return tk["target_date"][:7]
+        return datetime.fromtimestamp(tk["target_ms"] / 1000,
+                                      tz=timezone.utc).strftime("%Y-%m")
+    folds = np.array([int(month_of(tk)[5:7]) % 5 for tk in tr], dtype=int)
+    months = sorted({month_of(tk) for tk in tr})
     Vtr, Vev = v_learn_oof(Xtr, C, folds, Xev, seed_int)
     ss = np.random.SeedSequence(7103 + seed_int).spawn(2)
     perm_tr, plog_tr = placebo_perm_blocks(tr, np.random.Generator(np.random.PCG64(ss[0])))
@@ -224,7 +236,13 @@ def stage_dev(s):
     Xtr = np.load(cache_path(s, "train", "feats"))["X"]
     Xdv = np.load(cache_path(s, "dev", "feats"))["X"]
     C = np.load(cache_path(s, "train", "labels"))["C"]
-    folds, months = temporal_folds(tr)
+    def month_of(tk):
+        if "target_date" in tk:
+            return tk["target_date"][:7]
+        return datetime.fromtimestamp(tk["target_ms"] / 1000,
+                                      tz=timezone.utc).strftime("%Y-%m")
+    folds = np.array([int(month_of(tk)[5:7]) % 5 for tk in tr], dtype=int)
+    months = sorted({month_of(tk) for tk in tr})
     Vtr, Vdv = v_learn_oof(Xtr, C, folds, Xdv, 0)
     ss = np.random.SeedSequence(7103).spawn(2)
     perm_tr, _ = placebo_perm_blocks(tr, np.random.Generator(np.random.PCG64(ss[0])))
