@@ -74,6 +74,7 @@ def sha(b):
 
 
 def fetch_file(rel, url, license_, verify_checksum=False, extra=None):
+    url = urllib.parse.quote(url, safe=":/?=&")
     dst = RAW / rel
     if dst.exists():
         p = prov_load()
@@ -129,6 +130,7 @@ def exists_2020_01(sym):
     Equivalent to the S3 first-key rule in the protocol registry clause."""
     u = (f"{VISION}/data/spot/monthly/klines/{sym}/1h/"
          f"{sym}-1h-2020-01.zip")
+    u = urllib.parse.quote(u, safe=":/?=&")
     req = urllib.request.Request(u, headers=UA, method="HEAD")
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -157,6 +159,9 @@ def stage_registry():
             continue
         try:
             ok = exists_2020_01(s)
+        except UnicodeEncodeError:
+            excluded.append({"symbol": s, "reason": "non-ASCII symbol"})
+            continue
         except Exception as e:
             log(f"listing retry-fail {s}: {e}; retry once")
             time.sleep(5)
