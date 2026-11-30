@@ -5,11 +5,13 @@ run_r1.py joins outcomes AFTER choices are frozen (OPEN-EVAL step).
 Cache: data/r1/tasks_{stratum}.json.gz
 """
 from __future__ import annotations
-import csv, gzip, io, json, zipfile
+import csv, gzip, io, json, sys, zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from r1_calendar import holidays_for_range, next_business_day
 DATA = ROOT / "data/r1"
 RAW = DATA / "raw"
 L_H, H_H, STRIDE_H = 48, 6, 54
@@ -83,6 +85,7 @@ def hourly_windows(series_id, ts, vals, a_ms, b_ms, dst_days=None):
 
 def daily_windows(series_id, dates, vals, a, b, business=False):
     days = [datetime.strptime(d, "%Y-%m-%d") for d in dates]
+    hol = holidays_for_range(days[0].date(), days[-1].date()) if business else None
     out = []
     n = len(dates)
     for i in range(0, n - L_D - H_D + 1, STRIDE_D):
@@ -92,10 +95,8 @@ def daily_windows(series_id, dates, vals, a, b, business=False):
         for j in range(L_D + H_D - 1):
             d0, d1 = days[i + j], days[i + j + 1]
             if business:
-                exp = d0 + timedelta(days=1)
-                while exp.weekday() >= 5:
-                    exp += timedelta(days=1)
-                if d1 != exp:
+                exp = next_business_day(d0.date(), hol)
+                if d1.date() != exp:
                     ok = False
                     break
             elif (d1 - d0).days != 1:

@@ -5,12 +5,14 @@ Windows are enumerated (counts only); correctness never computed here.
 Run: <venv python> src/r1_inventory.py
 """
 from __future__ import annotations
-import csv, io, json, time, zipfile
+import csv, io, json, sys, time, zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from r1_calendar import holidays_for_range, next_business_day
 DATA = ROOT / "data/r1"
 RAW = DATA / "raw"
 OUT = ROOT / "results/r1"
@@ -50,13 +52,12 @@ def count_windows(ts_list, period, L, H, stride, cluster_fn,
     if isinstance(ts_list[0], str):
         days = [datetime.strptime(t, "%Y-%m-%d") for t in ts_list]
         if business_days:
+            hol = holidays_for_range(days[0].date(), days[-1].date())
             def ok(i):
                 for j in range(L + H - 1):
                     d0, d1 = days[i + j], days[i + j + 1]
-                    exp = d0 + timedelta(days=1)
-                    while exp.weekday() >= 5:
-                        exp += timedelta(days=1)
-                    if d1 != exp:
+                    exp = next_business_day(d0.date(), hol)
+                    if d1.date() != exp:
                         return False
                 return True
         else:
