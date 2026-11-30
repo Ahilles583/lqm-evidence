@@ -94,7 +94,10 @@ def hourly_series_from_zips(sym):
 
 
 def inventory_s1():
-    reg = json.loads((DATA / "registry.json").read_text())
+    regp = DATA / "registry.json"
+    if not regp.exists():
+        return {"status": "pending registry fetch"}
+    reg = json.loads(regp.read_text())
     per = {}
     for sym in reg["top40"]:
         vals, files = hourly_series_from_zips(sym)
@@ -178,15 +181,63 @@ def inventory_s4():
     return per
 
 
+def inventory_s3():
+    """UCI 321 hourly clients: top-40 by median load 2011-2012 (pre-eval),
+    DST transition days excluded entirely (protocol §2)."""
+    import statistics
+    files = sorted((DATA / "uci321_hourly").glob("MT_*.json"))
+    stats = []
+    for f in files:
+        d = json.loads(f.read_text())
+        ts, kwh = d["ts_ms"], d["kwh"]
+        pre = [v for t, v in zip(ts, kwh)
+               if t < int(datetime(2013, 1, 1, tzinfo=timezone.utc).timestamp()*1000)]
+        nz = sum(1 for v in pre if v > 0)
+        med = statistics.median(pre) if pre else 0.0
+        stats.append((f.stem, med, nz, len(pre)))
+    # nonzero history requirement: >50% nonzero pre-eval hours
+    eligible = [s for s in stats if s[2] > 0.5 * s[3] and s[3] > 0]
+    eligible.sort(key=lambda s: -s[1])
+    top = [s[0] for s in eligible[:40]]
+    dst_days = set()
+    for y in (2011, 2012, 2013, 2014):
+        for m in (3, 10):
+            last = datetime(y, m, 31, tzinfo=timezone.utc)
+            while last.weekday() != 6:
+                last -= timedelta(days=1)
+            dst_days.add(last.strftime("%Y-%m-%d"))
+    per = {}
+    for client in top:
+        d = json.loads((DATA / "uci321_hourly" / f"{client}.json").read_text())
+        pairs = [(t, v) for t, v in zip(d["ts_ms"], d["kwh"])
+                 if datetime.fromtimestamp(t/1000, tz=timezone.utc).strftime("%Y-%m-%d") not in dst_days]
+        ts = [t for t, _ in pairs]
+        res = {"hours": len(ts), "n_incomplete_hours": d["n_incomplete_hours"]}
+        for split, (a, b) in [("dev", DEV["S3"]), ("eval", EVAL["S3"])]:
+            ta = datetime.strptime(a, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            tb = datetime.strptime(b, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            ms_a, ms_b = int(ta.timestamp()*1000), int(tb.timestamp()*1000) + 86400_000 - 3600_000
+            sub = [t for t in ts if ms_a <= t <= ms_b]
+            w = count_windows(sub, "1h", L_H, H_H, STRIDE_H, iso_week)
+            res[split] = {"windows": w["windows"],
+                          "n_clusters": len(w["clusters"]),
+                          "clusters": w["clusters"]}
+        per[client] = res
+    return {"top40": top, "n_eligible_clients": len(eligible),
+            "dst_days_excluded": sorted(dst_days), "clients": per}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     inv = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "protocol_sha256": json.loads((DATA / "provenance.json").read_text())["protocol_sha256"],
            "note": "Q1 eligibility only; no outcomes, no correctness computed",
            "S1": inventory_s1(), "S2": inventory_s2(), "S4": inventory_s4(),
-           "S3": "pending UCI 321 parse (hourly aggregation script)"}
+           "S3": inventory_s3()}
     (OUT / "q1_inventory.json").write_text(json.dumps(inv, indent=2))
     for s in ("S1", "S2", "S4"):
+        if not isinstance(inv[s], dict) or "status" in inv[s]:
+            print(s, inv[s].get("status", "n/a")); continue
         tot_w = sum(v.get("eval", {}).get("windows", 0)
                     for v in inv[s].values() if isinstance(v, dict))
         cl = set()
@@ -194,6 +245,20 @@ def main():
             if isinstance(v, dict) and "eval" in v:
                 cl |= set(v["eval"].get("clusters", {}))
         print(s, "eval windows:", tot_w, "eval clusters:", len(cl))
+    s4 = inv["S4"]
+    w4, cl4 = 0, set()
+    for asset, v in s4.items():
+        for m, cov in v.items():
+            if isinstance(cov, dict) and "eval" in cov and cov.get("eligible"):
+                w4 += cov["eval"]["windows"]
+                cl4 |= set(cov["eval"].get("clusters", {}))
+    print("S4 eval windows:", w4, "eval clusters:", len(cl4))
+    s3 = inv["S3"]["clients"]
+    cl3 = set()
+    for v in s3.values():
+        cl3 |= set(v["eval"].get("clusters", {}))
+    print("S3 eval windows:", sum(v["eval"]["windows"] for v in s3.values()),
+          "eval clusters:", len(cl3))
 
 
 if __name__ == "__main__":
