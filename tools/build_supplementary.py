@@ -16,6 +16,7 @@ Usage:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -47,6 +48,11 @@ EXCLUDE_PREFIXES = (
     "planning/RELEASE-platforms-plan.md",
     "tools/build_supplementary.py",   # contains the identity regex itself
     "tools/portable_paths.py",
+    # Decorative generative teasers (qwen-image / GPT Image 2.6 variants): not
+    # scientific figures, not consumed by make reproduce; keep the review
+    # archive lean. Deterministic matplotlib figures under paper/figures/ ship.
+    "paper/graphics/concepts/",
+    "paper/graphics/concepts_gpt26/",
 )
 # Files whose identity-bearing lines are legitimate in the PUBLIC repo but are
 # stripped/anonymized when packed for review.
@@ -194,15 +200,45 @@ def main(keys):
             for f, t in sorted(anon_files.items()):
                 z.writestr(f, t)
             for f in kept:
+                # MANIFEST is rebuilt below from the FINAL archive content:
+                # the repo-level MANIFEST lists excluded/private paths and
+                # pre-anonymization licence hashes, so shipping it verbatim
+                # made `shasum -c MANIFEST` fail inside the archive (ARCH P0).
+                if f == "MANIFEST":
+                    continue
                 p = REPO / f
                 if p.is_file():
                     z.write(p, f)
                     total += p.stat().st_size
+            # archive-internal manifest: hash every member as actually shipped
+            members = [n for n in z.namelist() if n != "MANIFEST"]
+            lines = []
+            for n in sorted(members):
+                h = hashlib.sha256(z.read(n)).hexdigest()
+                lines.append(f"{h}  {n}")
+            z.writestr("MANIFEST", "\n".join(lines) + "\n")
+        # verify the finished archive against its own manifest, fail closed
+        with zipfile.ZipFile(zp) as z:
+            man = {}
+            for l in z.read("MANIFEST").decode().splitlines():
+                if l:
+                    h, n = l.split("  ", 1)
+                    man[n] = h
+            names = set(z.namelist()) - {"MANIFEST"}
+            if set(man) != names:
+                print("MANIFEST/member set mismatch — refusing to release")
+                raise SystemExit(1)
+            for n, h in man.items():
+                if hashlib.sha256(z.read(n)).hexdigest() != h:
+                    print(f"MANIFEST hash mismatch: {n}")
+                    raise SystemExit(1)
         mb = zp.stat().st_size / 1e6
+        if mb >= 100:
+            print(f"{zp.name}: {mb:.1f} MB — OVER 100MB LIMIT, refusing")
+            raise SystemExit(1)
         print(f"{zp.name}: {mb:.1f} MB compressed "
               f"({total/1e6:.1f} MB raw, "
-              f"{len(kept)+1+len(anon_files)} entries) "
-              f"{'OK' if mb < 100 else 'OVER 100MB LIMIT'}")
+              f"{len(names)+1} entries) OK — internal MANIFEST verified")
 
 
 if __name__ == "__main__":

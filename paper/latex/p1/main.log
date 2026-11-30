@@ -570,13 +570,13 @@ File: figures/fig3_D2_arms.pdf Graphic file (type pdf)
 <use figures/fig3_D2_arms.pdf>
 File: figures/fig4_X7_forest.pdf Graphic file (type pdf)
 <use figures/fig4_X7_forest.pdf>
-
+ [17]
 Underfull \hbox (badness 10000) in paragraph at lines 618--620
 []\T1/lmr/m/n/10 Audit ar-ti-facts (v0.3): \T1/lmtt/m/n/10 audits/parent_x1_vph
 ys_check.{py,json,log}\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 audits/
  []
 
-[17]
+[18] [19]
 Underfull \hbox (badness 3354) in paragraph at lines 624--626
 []\T1/lmr/m/n/10 External repli-ca-tion (v0.4, X7): pro-to-col \T1/lmtt/m/n/10 
 protocols/x7_monash-protocol.md\T1/lmr/m/n/10 ; raw pre-
@@ -598,17 +598,17 @@ n/10 ; data man-i-fest \T1/lmtt/m/n/10 data/monash/MANIFEST.json\T1/lmr/m/n/10
 
 Underfull \hbox (badness 10000) in paragraph at lines 624--626
 \T1/lmr/m/n/10 in-de-pen-dent par-ent re-com-pute \T1/lmtt/m/n/10 audits/parent
-_x7_check.{py,json,log} \T1/lmr/m/n/10 (max |$\OT1/lmr/m/n/10 ^^A$\T1/lmr/m/n/1
-0 |
+_x7_check.{py,json,log} \T1/lmr/m/n/10 (max
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 624--626
-\OMS/lmsy/m/n/10 ^^Y$ \T1/lmr/m/n/10 1e-16 vs ex-ecu-tor); re-port \T1/lmtt/m/n
-/10 review/X7-monash-results.md \T1/lmr/m/n/10 (vault). Pipeline:
+\T1/lmr/m/n/10 |$\OT1/lmr/m/n/10 ^^A$\T1/lmr/m/n/10 | $\OMS/lmsy/m/n/10 ^^Y$ \T
+1/lmr/m/n/10 1e-16 vs ex-ecu-tor); re-port \T1/lmtt/m/n/10 review/X7-monash-res
+ults.md\T1/lmr/m/n/10 . Pipeline:
  []
 
-[18] [19]
+
 Underfull \hbox (badness 10000) in paragraph at lines 628--630
 []\T1/lmr/m/n/10 Scale-sweep follow-up (pre-registered, X8, \T1/lmr/bx/n/10 com
 -pleted v0.4.1\T1/lmr/m/n/10 ): \T1/lmtt/m/n/10 protocols/
@@ -633,7 +633,7 @@ Underfull \hbox (badness 1163) in paragraph at lines 630--631
  []
 
 [20]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 2181) has occurred while \output is active []
 
  [21]
 LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 
@@ -647,16 +647,16 @@ Underfull \hbox (badness 1502) in paragraph at lines 637--638
  V_learn arm (v0.4.4,
  []
 
+[22]
 File: figures/fig5_metric_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig5_metric_sensitivity.pdf>
-[22]
+ [23]
 File: figures/fig6_X8_scale_sweep.pdf Graphic file (type pdf)
 <use figures/fig6_X8_scale_sweep.pdf>
- [23]
 File: figures/fig7_X2_ts_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig7_X2_ts_sensitivity.pdf>
  (main.bbl [24] [25]) [26] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C5577B6D466D50A2298848DDBC71F8D2;7564.
  )
-Output written on main.xdv (26 pages, 155032 bytes).
+Output written on main.xdv (26 pages, 156904 bytes).

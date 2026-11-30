@@ -52,7 +52,11 @@ p3_cov:
 	$(PY) $(SRC)/p3_parent_cov_decomposition.py
 
 verify:
-	$(PY) -c "import json; l=json.load(open('$(RES)/p1/claim_ledger.json')); \
+	$(PY) -c "import json,sys; l=json.load(open('$(RES)/p1/claim_ledger.json')); \
 	assert l['all_artifacts_present'], 'missing artifacts'; \
-	assert all(c['independent_recheck'] is None or c['independent_recheck'].get('match', True) for c in l['claims']), 'recheck mismatch'; \
-	print('claim ledger: all artifacts present, independent rechecks match')"
+	failed=[]; weakened=[]; unchecked=[]; \
+	[failed.append(c['id']) if (c['independent_recheck'] is not None and c['independent_recheck'].get('match') is False) else (weakened.append(c['id']) if (c['independent_recheck'] is not None and c['independent_recheck'].get('status')=='weakened') else (unchecked.append(c['id']) if (c['independent_recheck'] is not None and 'match' not in c['independent_recheck'] and c['independent_recheck'].get('status') not in ('weakened',)) else None)) for c in l['claims']]; \
+	print('recheck FAILED:',failed) if failed else None; \
+	print('recheck WEAKENED (disclosed limitations, not passes):',weakened) if weakened else None; \
+	print('recheck UNCHECKED (no match field):',unchecked) if unchecked else None; \
+	sys.exit(1 if failed or unchecked else 0)"

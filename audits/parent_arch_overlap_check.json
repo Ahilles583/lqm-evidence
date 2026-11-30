@@ -1,0 +1,9 @@
+{
+ "total_eval_D1": 265,
+ "forward_direction_matches": 54,
+ "forward_share_pct": 20.377,
+ "both_directions_matches": 97,
+ "both_share_pct": 36.604,
+ "criterion": "affine value match, >=8 aligned points, resid < 1e-6*max(1,|u|)",
+ "verdict_impact": "none (X10 non-overlapping by construction)"
+}
