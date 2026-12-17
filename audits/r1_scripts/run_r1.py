@@ -320,19 +320,22 @@ def stage_choices(s, seed_int):
 def stage_open(s, seed_int):
     p = ROOT / f"results/r1/r1_choices_{s}_seed{seed_int}.json"
     rec = json.loads(p.read_text())
-    assert "rewards_joined" not in rec, "eval already opened for this seed"
+    if rec.get("rewards_joined"):
+        print(s, seed_int, "already opened; skip (idempotent)", flush=True)
+        return
     d = load_tasks(s)
     ev = d["tasks"]["eval"]
     qmap = T.load_query_map(s)
-    P = np.load(cache_path(s, "eval", "preds"))
+    Pf = np.load(cache_path(s, "eval", "preds"))
+    preds, mus, sds = Pf["preds"], Pf["mu"], Pf["sd"]
     d_by_cluster = {c: {} for c in CONTROLS}
     per_task = []
     for i, tk in enumerate(ev):
         sup = np.asarray(tk["support"], dtype=np.float64)
         z = (sup - sup.mean()) / (sup.std() + 1e-12)
         qv = query_values(s, tk, qmap)
-        qz = (qv - P["mu"][i]) / (P["sd"][i] + 1e-12)
-        corr = [correctness(P["preds"][i, j], qz, z) for j in range(len(TOOLS))]
+        qz = (qv - mus[i]) / (sds[i] + 1e-12)
+        corr = [correctness(preds[i, j], qz, z) for j in range(len(TOOLS))]
         rv = corr[rec["choices"]["XV"][i]]
         row = {"i": i, "cluster": tk["cluster"], "corr_XV": rv}
         for c in CONTROLS:

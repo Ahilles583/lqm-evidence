@@ -31,7 +31,8 @@ def main():
         d = load_tasks(s)
         ev = d["tasks"]["eval"]
         qmap = T.load_query_map(s)
-        P = np.load(cache_path(s, "eval", "preds"))
+        Pf = np.load(cache_path(s, "eval", "preds"))
+        preds, mus, sds = Pf["preds"], Pf["mu"], Pf["sd"]
         per_seed_delta = {}
         pooled = {c: {} for c in CONTROLS}
         for seed in SEEDS:
@@ -47,8 +48,8 @@ def main():
                 sup = np.asarray(tk["support"], dtype=np.float64)
                 z = (sup - sup.mean()) / (sup.std() + 1e-12)
                 qv = query_values(s, tk, qmap)
-                qz = (qv - P["mu"][i]) / (P["sd"][i] + 1e-12)
-                corr = [correctness(P["preds"][i, j], qz, z)
+                qz = (qv - mus[i]) / (sds[i] + 1e-12)
+                corr = [correctness(preds[i, j], qz, z)
                         for j in range(len(TOOLS))]
                 rv = corr[rec["choices"]["XV"][i]]
                 for c in CONTROLS:

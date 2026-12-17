@@ -1,0 +1,110 @@
+{
+  "protocol_sha256": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+  "strata": {
+    "S1": {
+      "per_seed": {
+        "0": {
+          "X": 0.0038974341628640217,
+          "placebo": 0.004135801171165502
+        },
+        "1": {
+          "X": 0.004501877850926024,
+          "placebo": 0.004589505071529007
+        },
+        "2": {
+          "X": 0.004710902777047701,
+          "placebo": 0.005156434404463247
+        }
+      },
+      "delta": {
+        "X": 0.004370071596945915,
+        "placebo": 0.0046272468823859185
+      },
+      "L": {
+        "X": 0.0019909332643155667,
+        "placebo": 0.0022807052805428976
+      },
+      "U": {
+        "X": 0.006687274416096434,
+        "placebo": 0.006926156446872885
+      },
+      "m_bonferroni": 2,
+      "n_clusters": 252,
+      "verdict": "INCONCLUSIVE",
+      "role": "primary"
+    },
+    "S3": {
+      "per_seed": {
+        "0": {
+          "X": 0.008666854320220671,
+          "placebo": 0.008498720594022232
+        },
+        "1": {
+          "X": 0.007854556034244353,
+          "placebo": 0.008014998487445446
+        },
+        "2": {
+          "X": 0.00866438517744719,
+          "placebo": 0.008385605248015949
+        }
+      },
+      "delta": {
+        "X": 0.008395265177304071,
+        "placebo": 0.008299774776494542
+      },
+      "L": {
+        "X": 0.00555636948465673,
+        "placebo": 0.005475574226301011
+      },
+      "U": {
+        "X": 0.011829286482836238,
+        "placebo": 0.011649147381689222
+      },
+      "m_bonferroni": 8,
+      "n_clusters": 105,
+      "verdict": "INCONCLUSIVE",
+      "role": "replication-descriptor"
+    },
+    "S4": {
+      "per_seed": {
+        "0": {
+          "X": 0.0065699171592147505,
+          "placebo": 0.0070437485667448445
+        },
+        "1": {
+          "X": 0.007847168805621854,
+          "placebo": 0.008091925097542836
+        },
+        "2": {
+          "X": 0.006454284032363853,
+          "placebo": 0.0061501656313306214
+        }
+      },
+      "delta": {
+        "X": 0.0069571233324001525,
+        "placebo": 0.0070952797652061
+      },
+      "L": {
+        "X": 0.0034700457147335845,
+        "placebo": 0.0035426263728611553
+      },
+      "U": {
+        "X": 0.010623842561530386,
+        "placebo": 0.010836370912189709
+      },
+      "m_bonferroni": 8,
+      "n_clusters": 57,
+      "verdict": "INCONCLUSIVE",
+      "role": "replication-descriptor"
+    }
+  },
+  "n_boot": 10000,
+  "delta_min": 0.01,
+  "pooled_delta_descriptive": {
+    "X": 0.00341993508791671,
+    "placebo": 0.004062253036759472
+  },
+  "not_shipped": {
+    "S2": "S2 (macro, FRED-derived) is NOT SHIPPED in the public delivery (user decision 2026-12-19, DEEP-VERIFY B03/B02): FRED Terms II prohibits ML-training use and the S2 heads (MLP + ridge) train on FRED series; the right to train / to licence S2 derivatives CC BY is not established. Historical S2 numbers remain cited in the papers as an underpowered descriptor (INCONCLUSIVE, Delta_X=-0.00604); they are NOT recomputable from this archive. Local repository and the separate NC deposit retain the historical artefacts; frozen protocol/verdicts unchanged."
+  }
+}

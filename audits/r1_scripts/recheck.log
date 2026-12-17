@@ -1,0 +1,60 @@
+OK   protocol-sha 
+OK   S1:s0:spend 
+OK   S1:s0:n-choices 
+OK   S1:s0:delta-X 0.003897 vs 0.003897
+OK   S1:s0:delta-placebo 0.004136 vs 0.004136
+OK   S1:s1:spend 
+OK   S1:s1:n-choices 
+OK   S1:s1:delta-X 0.004502 vs 0.004502
+OK   S1:s1:delta-placebo 0.004590 vs 0.004590
+OK   S1:s2:spend 
+OK   S1:s2:n-choices 
+OK   S1:s2:delta-X 0.004711 vs 0.004711
+OK   S1:s2:delta-placebo 0.005156 vs 0.005156
+OK   S1:agg-delta-X 
+OK   S1:agg-delta-placebo 
+OK   S1:L-X 0.001991 vs 0.001991
+OK   S1:U-X 
+OK   S1:L-placebo 0.002281 vs 0.002281
+OK   S1:U-placebo 
+OK   S1:verdict 
+OK   S3:s0:spend 
+OK   S3:s0:n-choices 
+OK   S3:s0:delta-X 0.008667 vs 0.008667
+OK   S3:s0:delta-placebo 0.008499 vs 0.008499
+OK   S3:s1:spend 
+OK   S3:s1:n-choices 
+OK   S3:s1:delta-X 0.007855 vs 0.007855
+OK   S3:s1:delta-placebo 0.008015 vs 0.008015
+OK   S3:s2:spend 
+OK   S3:s2:n-choices 
+OK   S3:s2:delta-X 0.008664 vs 0.008664
+OK   S3:s2:delta-placebo 0.008386 vs 0.008386
+OK   S3:agg-delta-X 
+OK   S3:agg-delta-placebo 
+OK   S3:L-X 0.005556 vs 0.005556
+OK   S3:U-X 
+OK   S3:L-placebo 0.005476 vs 0.005476
+OK   S3:U-placebo 
+OK   S3:verdict 
+OK   S4:s0:spend 
+OK   S4:s0:n-choices 
+OK   S4:s0:delta-X 0.006570 vs 0.006570
+OK   S4:s0:delta-placebo 0.007044 vs 0.007044
+OK   S4:s1:spend 
+OK   S4:s1:n-choices 
+OK   S4:s1:delta-X 0.007847 vs 0.007847
+OK   S4:s1:delta-placebo 0.008092 vs 0.008092
+OK   S4:s2:spend 
+OK   S4:s2:n-choices 
+OK   S4:s2:delta-X 0.006454 vs 0.006454
+OK   S4:s2:delta-placebo 0.006150 vs 0.006150
+OK   S4:agg-delta-X 
+OK   S4:agg-delta-placebo 
+OK   S4:L-X 0.003470 vs 0.003470
+OK   S4:U-X 
+OK   S4:L-placebo 0.003543 vs 0.003543
+OK   S4:U-placebo 
+OK   S4:verdict 
+ALL OK
+RECHECK_EXIT=0

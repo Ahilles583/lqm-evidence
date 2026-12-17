@@ -1,0 +1,26 @@
+S1:0 choices-exists
+S1:0 choices-exists
+S1:0 open rc=0
+S1:1 choices rc=0
+S1:1 open rc=0
+S1:2 choices rc=0
+S1:2 open rc=0
+S2:0 choices rc=0
+S2:0 open rc=0
+S2:1 choices rc=0
+S2:1 open rc=0
+S2:2 choices rc=0
+S2:2 open rc=0
+S3:0 choices rc=0
+S3:0 open rc=0
+S3:1 choices rc=0
+S3:1 open rc=0
+S3:2 choices rc=0
+S3:2 open rc=0
+S4:0 choices rc=0
+S4:0 open rc=0
+S4:1 choices rc=0
+S4:1 open rc=0
+S4:2 choices rc=0
+S4:2 open rc=0
+ALL-DONE

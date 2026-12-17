@@ -211,18 +211,30 @@ def boot_ci_clusters(strata, m, n_boot=N_BOOT):
     strata = sorted(strata, key=lambda t: (t[0], t[1]))
     by_s = {}
     for s, c, d in strata:
-        by_s.setdefault(s, []).append((c, d))
+        by_s.setdefault(s, []).append((c, np.atleast_1d(d)))
     skeys = sorted(by_s)
-    reps = np.empty((n_boot, m))
-    means = {s: np.stack([d for _, d in by_s[s]]) for s in skeys}
-    ns = {s: len(by_s[s]) for s in skeys}
+    n_ctrl = by_s[skeys[0]][0][1].shape[-1] if by_s[skeys[0]][0][1].ndim > 1 \
+        else 1
+    reps = np.empty((n_boot, n_ctrl))
+    # clusters have unequal task counts (padded seeds); keep per-cluster
+    # means with a validity mask so resampling preserves equal-cluster weight
+    means, masks, ns = {}, {}, {}
+    for s in skeys:
+        arrs = [d for _, d in by_s[s]]
+        nmax = max(len(a) for a in arrs)
+        M = np.zeros((len(arrs), nmax, n_ctrl))
+        K = np.zeros((len(arrs), nmax))
+        for i, a in enumerate(arrs):
+            M[i, :len(a)] = a.reshape(len(a), n_ctrl)
+            K[i, :len(a)] = 1.0
+        means[s], masks[s], ns[s] = M, K, len(arrs)
     for b in range(n_boot):
         sm = []
         for s in skeys:
             idx = rng.integers(0, ns[s], size=ns[s])
-            sm.append(means[s][idx].mean(axis=0).mean(axis=0)
-                      if means[s][idx].ndim == 3
-                      else means[s][idx].mean(0))
+            Mb, Kb = means[s][idx], masks[s][idx]
+            cl_mean = (Mb * Kb[:, :, None]).sum(axis=1) / Kb.sum(axis=1)[:, None]
+            sm.append(cl_mean.mean(axis=0))
         reps[b] = np.mean(sm, axis=0)
     L = np.percentile(reps, 100 * ALPHA / m, axis=0, method="linear")
     U = np.percentile(reps, 100 * (1 - ALPHA / m), axis=0, method="linear")
