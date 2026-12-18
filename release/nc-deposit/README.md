@@ -60,16 +60,20 @@ feats/preds/tasks caches are excluded and must NOT be added to this deposit**
 ## What does NOT ship here
 
 - Frozen choices, result/power/inventory JSON, per-task paired differences
-  (`data/r1/cache_S{1..4}_seed{0,1,2}_d.npz`, 12 files), all scripts/logs → **main CC BY 4.0 component**
+  (`data/r1/cache_S{1..4}_seed{0,1,2}_d.npz`, 12 files; the S2 ones are
+  FRED-derived statistics, the S1/S3/S4 ones Binance/UCI/CoinMetrics-derived),
+  all scripts/logs → **main CC BY 4.0 component**
   (`release/p1-supplementary.zip`, Zenodo code deposit, HF evidence repo).
   Note: five Binance-derived groups in the main component carry a per-file
-  CC BY-NC-SA 4.0 carve-out (Vision Terms §2.4/§4.5) — see `DATA-SOURCES.md` §6.
+  CC BY-NC-SA 4.0 carve-out (Vision Terms §2.4/§4.5; S1-scoped patterns —
+  the S2 files are NOT Binance-derived) — see `DATA-SOURCES.md` §6.
 - **FRED raw series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS): NOT redistributed
   anywhere** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms
   conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
   pre-approval) (`LICENSE-FRED`, `planning/LICENSE-audit.md` §7.4). S2 remains an
-  underpowered descriptor; only aggregate S2 result JSON ships in the main
-  component, no raw series.
+  underpowered descriptor; the aggregate S2 result JSON plus per-task
+  derived statistics (paired differences / choices — not the raw series)
+  ship in the main component; no raw series anywhere.
 - **Blockchain.com charts: never redistributed anywhere** (terms prohibit);
   local cross-check only, provenance = url + sha256 without the data file.
 

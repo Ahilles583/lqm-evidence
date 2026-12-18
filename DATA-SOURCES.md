@@ -94,7 +94,7 @@ Zenodo deposit), never merged into the CC-BY-4.0 component above:
 | Binance Vision monthly klines (`data.binance.vision`) | raw zips, windows, predictions, labels | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0, updated 2026-08-26; §2.4 extends terms to derivative data) | Binance Vision / binance-public-data |
 | Coin Metrics Community (API + frozen GitHub CSV archive) | raw series, windows, predictions, labels | **CC BY-NC 4.0** | Coin Metrics |
 | UCI 321 ElectricityLoadDiagrams20112014 | raw + derived | CC BY 4.0 (may ship in the main component) | UCI ML Repository, dataset 321, DOI 10.24432/C58C86 |
-| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | **raw NOT redistributed** (FRED Terms §II prohibits ML-training use — a disclosed upstream-terms conflict for the S2 stratum; VIXCLS © CBOE "Citation required", attribution not pre-approval); only aggregate S2 result JSON ships in main component, no raw series; provenance url+sha256 local only; S2 feats/preds/tasks caches are NOT git-tracked and NOT shipped (untracked 2026-12-18, licenses-critic N4; kept locally, regenerable via `tasks.py S2` + `run_r1.py prepare S2`) | no redistribution (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4, `release/nc-deposit/LICENSE-FRED`) | St. Louis Fed / series owner (cite "Source: … via FRED" if referencing) |
+| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | **raw NOT redistributed** (FRED Terms §II prohibits ML-training use — a disclosed upstream-terms conflict for the S2 stratum; VIXCLS © CBOE "Citation required", attribution not pre-approval); the aggregate S2 result JSON plus per-task paired differences and frozen choices (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json` — derived statistics, NOT the raw series) ship in the main component; no raw series anywhere; provenance url+sha256 local only; S2 feats/preds/tasks caches are NOT git-tracked and NOT shipped (untracked 2026-12-18, licenses-critic N4; kept locally, regenerable via `tasks.py S2` + `run_r1.py prepare S2`) | no redistribution (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4, `release/nc-deposit/LICENSE-FRED`) | St. Louis Fed / series owner (cite "Source: … via FRED" if referencing) |
 | Blockchain.com charts | **never redistributed** (terms prohibit); local cross-check only, provenance = url + sha256 without the data file | — | — |
 
 Rules: fetch scripts + checksums always ship; NC data and derivatives must not
@@ -112,11 +112,20 @@ Shipping split (option (a), approved):
   statistics over tool outputs, not redistributions of the raw series.
   **Per-file licence carve-out (Binance Vision Dataset Terms v1.0 §2.4/§4.5,
   data-licences critic F1/F4, option A):** the following five artefact groups
-  contain statistics *calculated from* Binance Vision data and are therefore
+  contain statistics *calculated from* Binance Vision data (S1 stratum; the
+  S2 files formerly matched by the wildcard patterns are FRED-derived and
+  are NOT part of this carve-out) and are therefore
   licensed **CC BY-NC-SA 4.0**, not CC-BY-4.0 —
-  `data/r1/cache_*_seed*_d.npz`, `data/r1/registry.json`
-  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_*.json`,
-  `results/r1/q1_inventory.json`, `results/r1/r1_result.json`.
+  `data/r1/cache_S1_seed*_d.npz`, `data/r1/registry.json`
+  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_S1_seed*.json`,
+  the S1 block of `results/r1/q1_inventory.json`, the S1 block of
+  `results/r1/r1_result.json`. The S2 per-task statistics
+  (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json`) are **FRED-derived,
+  not Binance-derived**: they ship as derived statistics (per-task paired
+  differences / tool indices / verifier scores — no raw series) under the
+  main CC BY 4.0 component with FRED attribution; the conservative
+  no-redistribution decision covers the raw series and the regenerable
+  feats/preds/tasks caches (§7.4), not these aggregate statistics.
   Attribution: **Binance Vision / binance-public-data**. They are not
   reconstructible into the raw series (28 092 scalars vs ~2.4 M hourly bars;
   ~60 % zero), but §2.4 contractually covers any data "calculated with" the

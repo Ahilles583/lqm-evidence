@@ -83,14 +83,15 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
   conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
   pre-approval) (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4,
   `release/nc-deposit/LICENSE-FRED`); S2 remains an underpowered descriptor and
-  only aggregate S2 result JSON ships in the main component.
+  the aggregate S2 result JSON plus per-task derived statistics (paired
+  differences / choices — not the raw series) ship in the main component.
   Attribution: Binance Vision / binance-public-data; Coin Metrics; UCI ML
   Repository dataset 321 (DOI 10.24432/C58C86).
   **Non-commercial use only; no commercial trading activity.**
 - **Per-file carve-out in THIS main component** (Binance Vision Terms v1.0
-  §2.4/§4.5): `data/r1/cache_*_seed*_d.npz`, `data/r1/registry.json`
-  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_*.json`,
-  `results/r1/q1_inventory.json` and `results/r1/r1_result.json` contain
+  §2.4/§4.5): `data/r1/cache_S1_seed*_d.npz`, `data/r1/registry.json`
+  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_S1_seed*.json`,
+  the S1 blocks of `results/r1/q1_inventory.json` and `results/r1/r1_result.json` contain
   statistics calculated from Binance Vision data and are licensed
   **CC BY-NC-SA 4.0**, NOT CC-BY-4.0. Attribution: Binance Vision /
   binance-public-data. They are aggregate statistics, not redistributions of the

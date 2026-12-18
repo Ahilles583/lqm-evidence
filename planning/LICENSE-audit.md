@@ -146,6 +146,15 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
   Атрибуция при любом цитировании: «Source: [series owner] via FRED, Federal Reserve Bank
   of St. Louis». FRED terms of use — governing text; per-series public-domain статус не
   отменяет §II prohibition на ML-training use.
+- **УТОЧНЕНИЕ (verification-critic M3, 2026-12-18, batch H):** no-redistribution решение
+  покрывает raw series и regenerable feats/preds/tasks caches. Per-task derived statistics
+  S2 (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json` — парные разности/индексы инструментов/
+  verifier scores, не сырые ряды) ship в main component как derived statistics с FRED-атрибуцией;
+  они нужны для публичной верификации post-hoc контраста (`parent_r1_placebo_minus_x.py`,
+  `make r1_posthoc_check`). Ранее лицензионные тексты утверждали «only aggregate S2 result
+  JSON ships» и относили S2-файлы к Binance carve-out — документальное рассогласование,
+  исправлено во всех текстах (DATA-SOURCES, LICENSE-DATA, nc-README, hf-card, .zenodo.json,
+  SUPPLEMENTARY-README template).
 
 ### 7.5 Blockchain.com (cross-check)
 - Terms: https://blockchain.com/legal/api-terms — «shall not … provide the Blockchain Content
