@@ -1,0 +1,12 @@
+**Real-domain replication (R1, pre-registered; eval opened once).** The A-channel contrast was replicated on four real-data strata under a frozen protocol (`protocols/R1-protocol.md`, sha256 `5718ffd3…de5c`): S1 crypto hourly (primary, 252 weekly eval clusters, truncated to 2026-10-31 — the 2026-11 archive was unpublished), S2 macro daily (57 monthly clusters, flagged underpowered at the dev-only power gate), S3 energy hourly (105 weekly clusters), S4 onchain daily (57 monthly clusters). Same estimand and gate as the synthetic A/B: cluster-balanced paired differences, cluster bootstrap n = 10000, one-sided Bonferroni, Δ ≥ 0.010 against BOTH X (no verifier) and placebo (V permuted within calendar month of target). Choices frozen before OPEN-EVAL; independent recheck from frozen choices: 77 checks ALL OK.
+
+**Table 6. R1 main (source: `results/r1/r1_result.json`; CIs = means of per-seed 95% cluster-bootstrap endpoint pairs).**
+
+| Stratum | Clusters | Δ vs X [CI] | Δ vs placebo [CI] | Verdict |
+|---|---|---|---|---|
+| S1 | 252 | +0.0044 [+0.0020, +0.0067] | +0.0046 [+0.0023, +0.0069] | INCONCLUSIVE |
+| S2 | 57 | -0.0060 [-0.0229, +0.0071] | -0.0038 [-0.0127, +0.0045] | INCONCLUSIVE |
+| S3 | 105 | +0.0084 [+0.0056, +0.0118] | +0.0083 [+0.0055, +0.0116] | INCONCLUSIVE |
+| S4 | 57 | +0.0070 [+0.0035, +0.0106] | +0.0071 [+0.0035, +0.0108] | INCONCLUSIVE |
+
+No stratum passed the gate. On S1/S3/S4 the effect is statistically positive but 1.2–2.3× below Δ_min; the placebo reproduces almost the entire gain (S1: XV is 0.0003 *worse* than placebo), so the small shift is not specific to learned quality signal. S2 is negative and underpowered (descriptor, not evidence against). The synthetic A-channel passed the same gate (Δ_X = +0.0149 [+0.0100, +0.0202], A PASS; `ab_run/a_result.json`); the real replication did not confirm it. Thresholds were not revised; the divergence is reported as-is and sharpens the central claim: on real domains the learned verifier's marginal gain is indistinguishable from a permuted-verifier placebo. Caveats: same clip(1−MASE) metric but different task structure (descriptive contrast, not causal); strata bootstrapped separately, never pooled across frequencies; all deviations logged pre-outcome (`audits/r1_scripts/deviations.log`); raw data ships separately under NC terms (Binance CC BY-NC-SA 4.0, CoinMetrics CC BY-NC 4.0). Full report: `review/R1-main-results.md`; reproducibility: `run_r1.py` stages + `recheck.py` (77 OK, exit 0), API spend $0.

@@ -49,6 +49,8 @@
 
 \end{abstract}
 
+\textbf{v0.4.9 (2026-12-18): R1 real-domain replication added (Table 6 + paragraph before Lessons): pre-registered external replication of the A-channel on S1 crypto / S2 macro / S3 energy / S4 onchain --- INCONCLUSIVE all strata; placebo reproduces almost the entire gain; synthetic A PASS contrast reported as-is; thresholds unchanged, eval opened once, recheck 77 OK. Numbers from shipped \texttt{results/r1/r1\_result.json} and \texttt{ab\_run/a\_result.json}.}
+
 \subsection{Abstract}\label{abstract}
 
 Learned verifiers that predict the correctness of numerical solvers are widely seen as a natural signal for cost-aware routing. We test this assumption on 6 families of numerical tasks (900 eval tasks = 300 $\times$ 3 seeds) where a learned verifier reaches pooled Pearson r = +0.908 $\pm$ 0.008 and show that it does not convert into routing utility in the two channels we test: (1) verifier signal in the reward of a trained softmax policy and (2) a direct argmax(V $-$ $\lambda$$\cdot$cost) V-router. Channel 1 yields $\Delta$corr = +0.0004, roughly 50$\times$ below the pre-registered $\delta$ = +0.02, while the oracle policy yields $\Delta$ = +0.065, so headroom exists. The best direct-channel point ($\lambda$ = 0.05, chosen post hoc on eval) reaches $\Delta$ = +0.0145 over the signed wv = 0 baseline at chosen-tool cost 2.09, but scoring all candidates costs 24 vs 2.12 for the cost-only policy --- higher quality at higher total cost, no Pareto dominance; the $\lambda$-scan is descriptive, not a registered test. Post-hoc diagnostics point to partial redundancy: a constant family$\times$tool profile reproduces within-task correlation +0.802 of the verifier's +0.928 (a ratio of correlations, not explained variance); greedy argmax V exceeds the trained cost-only policy by $\approx$ +0.023 mean correctness (point estimate; seed-level t-CI {[}$-$0.004, +0.049{]} includes zero), of which the prior reproduces only $\approx$ +0.002 --- the remaining $\approx$ +0.021 is a selector-mean difference, not demonstrated instance-information value at equal cost. A post-hoc cost-matched probe (V-as-input policy, same reward and splits) gains +0.011 at lower chosen cost: the informational channel is not dead --- under the adopted nominal sequential cost model, what fails is the economics of obtaining instance scores. We propose a diagnostic checklist: oracle\_gap, residual\_predictiveness, policy\_sensitivity. Verdict: P3-INCONCLUSIVE --- the registered reward channel did not reach the pre-registered threshold in this pool, and the direct selector showed no Pareto dominance under the adopted cost model; redundancy is not proven universally (a post-hoc free-score probe improves correctness over the family prior). The design cannot separate the learned verifier from a trivial family-prior null in the reward comparison ($\Delta$ = +0.0019 vs +0.0004, no paired CI).
@@ -268,6 +270,42 @@ trained policy, wv = 0 & --- & 0.4452 & --- & 0.510 \\
 The apparent escalation gain does not license a purchase claim: before \texttt{select} runs, the feature builder reads every candidate's stored prediction (\texttt{src/g8\_verifiers.py::v\_ref\_score} reads \texttt{rec{[}"preds"{]}{[}tool{]}}), so predictions of \emph{unpaid} candidates already enter the head's input. This is not correctness leakage but access to outputs before paying for them; paying for all of them would cost 24 in solver time against a 3.12 action cap. The +0.0014 contrast therefore measures an offline ablation with privileged features, not the effect of legally buying a verifier, and the sign of the bias relative to a legal feature set is not identified by these data. We report it as an archived replay (M4-REDUNDANT) and defer the budgeted interpretation to a rerun with physically hidden unpaid outputs. Two further caveats: the VF arm still builds reference predictions and residuals, so ``without V slots'' is more accurate than ``without verifier-like information''; and the action cap differs from the observed mean cost of the main experiment, so the two correctness scales are not directly comparable. The identity V $-$ probe = (V $-$ VF) + (VF $-$ probe) is arithmetic on the same tasks, not causal identification.
 
 \textbf{Small oracle-gap; resolution blind zone.} The oracle gains only +0.031\ldots+0.073 (per-seed bootstrap endpoint pairs) at cost 3.33 --- not available at the working budget; for 3/6 families not separated from $\delta$. MDE\_80\% = 0.0010 ($\delta$ is 20$\times$ MDE) makes ``$\Delta$ $\approx$ 0 $\ll$ $\delta$'' solid for the trained-policy mean effect, but does not cover learned-vs-null: family-prior null $\Delta$ = +0.0019 vs learned +0.0004, no paired difference bootstrap (shipped CI95 half-width 0.00056 is the learned arm's own) --- the design cannot separate them.
+
+\textbf{Real-domain replication (R1, pre-registered; eval opened once).} The A-channel contrast was replicated on four real-data strata under a frozen protocol (\texttt{protocols/R1-protocol.md}, sha256 \texttt{5718ffd3\ldots{}de5c}): S1 crypto hourly (primary, 252 weekly eval clusters, truncated to 2026-10-31 --- the 2026-11 archive was unpublished), S2 macro daily (57 monthly clusters, flagged underpowered at the dev-only power gate), S3 energy hourly (105 weekly clusters), S4 onchain daily (57 monthly clusters). Same estimand and gate as the synthetic A/B: cluster-balanced paired differences, cluster bootstrap n = 10000, one-sided Bonferroni, $\Delta$ $\geq$ 0.010 against BOTH X (no verifier) and placebo (V permuted within calendar month of target). Choices frozen before OPEN-EVAL; independent recheck from frozen choices: 77 checks ALL OK.
+
+\textbf{Table 6. R1 main (source: \texttt{results/r1/r1\_result.json}; CIs = means of per-seed 95\% cluster-bootstrap endpoint pairs).}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stratum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clusters
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+$\Delta$ vs X {[}CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+$\Delta$ vs placebo {[}CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1 & 252 & +0.0044 {[}+0.0020, +0.0067{]} & +0.0046 {[}+0.0023, +0.0069{]} & INCONCLUSIVE \\
+S2 & 57 & -0.0060 {[}-0.0229, +0.0071{]} & -0.0038 {[}-0.0127, +0.0045{]} & INCONCLUSIVE \\
+S3 & 105 & +0.0084 {[}+0.0056, +0.0118{]} & +0.0083 {[}+0.0055, +0.0116{]} & INCONCLUSIVE \\
+S4 & 57 & +0.0070 {[}+0.0035, +0.0106{]} & +0.0071 {[}+0.0035, +0.0108{]} & INCONCLUSIVE \\
+\end{longtable}
+}
+
+No stratum passed the gate. On S1/S3/S4 the effect is statistically positive but 1.2--2.3$\times$ below $\Delta$\_min; the placebo reproduces almost the entire gain (S1: XV is 0.0003 \emph{worse} than placebo), so the small shift is not specific to learned quality signal. S2 is negative and underpowered (descriptor, not evidence against). The synthetic A-channel passed the same gate ($\Delta$\_X = +0.0149 {[}+0.0100, +0.0202{]}, A PASS; \texttt{ab\_run/a\_result.json}); the real replication did not confirm it. Thresholds were not revised; the divergence is reported as-is and sharpens the central claim: on real domains the learned verifier's marginal gain is indistinguishable from a permuted-verifier placebo. Caveats: same clip(1$-$MASE) metric but different task structure (descriptive contrast, not causal); strata bootstrapped separately, never pooled across frequencies; all deviations logged pre-outcome (\texttt{audits/r1\_scripts/deviations.log}); raw data ships separately under NC terms (Binance CC BY-NC-SA 4.0, CoinMetrics CC BY-NC 4.0). Full report: \texttt{review/R1-main-results.md}; reproducibility: \texttt{run\_r1.py} stages + \texttt{recheck.py} (77 OK, exit 0), API spend \$0.
 
 \subsection{Lessons + Reproducibility}\label{lessons-reproducibility}
 

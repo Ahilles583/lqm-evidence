@@ -33,6 +33,28 @@ OUT = REPO / "release"
 # NOTE: results/x7/preds.json IS a ledger artifact (claim C9) and must ship.
 EXCLUDE_PREFIXES = (
     "results/x8/preds.json",
+    # R1 raw third-party data: NC-licensed (Binance CC BY-NC-SA 4.0, CoinMetrics
+    # CC BY-NC 4.0, UCI research-only), ships as a SEPARATE NC deposit, never
+    # inside the CC BY 4.0 review archive; also far over the 100 MB cap.
+    "data/r1/raw/",
+    "data/r1/uci321_hourly/",
+    # R1 regenerable caches: prepare() rebuilds feats/preds/tasks from raw data
+    # (NC deposit). The frozen choices + per-task d.npz + result JSON DO ship —
+    # they are what recheck.py's verdict path and the paper numbers need.
+    "data/r1/cache_S1_train_", "data/r1/cache_S1_dev_", "data/r1/cache_S1_eval_",
+    "data/r1/cache_S2_train_", "data/r1/cache_S2_dev_", "data/r1/cache_S2_eval_",
+    "data/r1/cache_S3_train_", "data/r1/cache_S3_dev_", "data/r1/cache_S3_eval_",
+    "data/r1/cache_S4_train_", "data/r1/cache_S4_dev_", "data/r1/cache_S4_eval_",
+    "data/r1/tasks_",
+    # Expansion-study raw inputs (Beijing PM2.5 / UCI bike): consumed only by
+    # src/expansion_q1_inventory.py / expansion_q2_dev_pilot.py (optional
+    # re-generation), never by `make reproduce`; results/expansion JSON ships.
+    "data/expansion/",
+    # Monash raw series: x7 preds.json is a ledger artifact and ships; raw
+    # series are re-downloadable via src/x7_download_hf.py, not reproduce inputs.
+    # MANIFEST.json (provenance hashes, cited in P1 §Reproducibility) ships.
+    "data/monash/cif_2016/", "data/monash/fred_md/", "data/monash/hospital/",
+    "data/monash/m3_monthly/", "data/monash/nn5_daily/", "data/monash/tourism_monthly/",
     "paper/latex/",          # build outputs; sources ship as markdown
     "release/",
     # Public-release metadata: these name the author and the GitHub repo, so
@@ -177,12 +199,25 @@ def main(keys):
         "predictions and re-verifies the claim ledger and the sha256 MANIFEST. "
         "No network access and no GPU are required.\n\n"
         "## Omitted from this archive\n\n"
-        "Two large raw prediction dumps are excluded to respect the "
-        "supplementary size limit; they are inputs to optional re-generation "
-        "scripts, not to `make reproduce`:\n\n"
+        "Large raw prediction dumps and the R1 raw third-party data are "
+        "excluded to respect the supplementary size limit and licence terms; "
+        "they are inputs to optional re-generation scripts, not to "
+        "`make reproduce`:\n\n"
         + "".join(f"- `{f}`\n" for f in skipped
-                  if f.startswith("results/"))
-        + "\nLaTeX build outputs are excluded; paper sources ship as markdown "
+                  if f.startswith("results/") or f.startswith("data/r1/")
+                  or f.startswith("data/expansion/") or f.startswith("data/monash/"))
+        + "\nThe R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) "
+        "carries NC/research-only upstream terms and ships as a separate "
+        "NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the "
+        "frozen choices, per-task paired differences (`cache_*_d.npz`) and "
+        "result JSON under `results/r1/` + `data/r1/` ship here. R1 "
+        "feats/preds/tasks caches are regenerable from the raw deposit via "
+        "`run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI "
+        "bike) and Monash raw series are optional re-generation inputs "
+        "(`src/expansion_q*.py`, `src/x7_download_hf.py`); their result JSON "
+        "and the Monash provenance MANIFEST ship. blockchain.com cross-check "
+        "data is never redistributed.\n\n"
+        "LaTeX build outputs are excluded; paper sources ship as markdown "
         "under `paper/`.\n\n"
         "## Licences\n\n"
         "Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 "
