@@ -297,7 +297,7 @@
     "audits/r1_scripts/recheck.py": "19d45606248e9222",
     "audits/r1_scripts/recheck.log": "56e9d72513488b22",
     "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-    "audits/r1_scripts/deviations.log": "ad458af38f80c7aa",
+    "audits/r1_scripts/deviations.log": "1585e192345bbec6",
     "protocols/R1-protocol.md": "5718ffd3b431bccf",
     "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
     "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",

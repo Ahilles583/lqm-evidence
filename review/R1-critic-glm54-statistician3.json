@@ -1,0 +1,46 @@
+{
+  "batch": "deleg_46c16b50",
+  "model": "glm-5.4",
+  "role": "statistician-adversarial (R1 channel A)",
+  "received": "2026-12-18",
+  "verdict": "CORRECT_WITH_MINOR_ISSUES",
+  "summary": "Numbers MATCH shipped JSON; bootstrap/placebo-null/multiplicity/within-stratum contrasts verified correct. MAJOR 'placebo reproduces almost the entire gain' without printed contrast — already fixed by I1 (deleg_53bd7977 batch). MINORs addressed below.",
+  "findings": [
+    {
+      "id": "MAJOR-1",
+      "severity": "MAJOR",
+      "description": "Placebo reproduces almost the entire gain — claim without printed XV−placebo contrast",
+      "status": "ALREADY_FIXED",
+      "fix": "I1 correction (deleg_53bd7977): d_placebo contrast printed in P1 §4.1, AppD, P3; withdrawn sentence replaced in review:21"
+    },
+    {
+      "id": "MINOR-1",
+      "severity": "MINOR",
+      "description": "Seed-mean CI ignores between-seed variance of the endpoint itself (treats seed noise as fixed); with n=3 seeds a seed-level CI is uninformative anyway",
+      "status": "FIXED",
+      "fix": "P1 AppD CI caption extended: 'between-seed variance of the endpoint itself is not resampled, so the CI understates total uncertainty — with n=3 seeds a seed-level CI is uninformative anyway'"
+    },
+    {
+      "id": "MINOR-2",
+      "severity": "MINOR",
+      "description": "Eval windows differ across strata (S1 ends 2026-10-31, others end 2026-11-xx) — heterogeneity not explicitly noted as design constraint",
+      "status": "FIXED",
+      "fix": "P1 AppD Design: added 'Eval windows differ across strata... this is a design constraint (data availability), not a confound — each stratum is self-contained with its own paired differences, and no cross-stratum comparison of absolute levels is made.'"
+    },
+    {
+      "id": "MINOR-3",
+      "severity": "MINOR",
+      "description": "Within-month exchangeability assumption of placebo null not explicitly stated",
+      "status": "ALREADY_FIXED",
+      "fix": "P1 §4.1 placebo description: 'the null assumes within-month exchangeability of V — any within-month serial information V carries about outcomes is exactly the task-specific signal being tested, so it cannot leak into the null' (added in earlier I1 batch)"
+    }
+  ],
+  "numerical_verification": {
+    "r1_result.json": "MATCH (all 4 strata spend/delta/CI/verdict)",
+    "parent_r1_placebo_minus_x.json": "MATCH (d_placebo, CI, m=8)",
+    "parent_r1_absolute_levels.json": "MATCH",
+    "ab_run/a_result.json": "MATCH",
+    "ab_run/b_result.json": "MATCH"
+  },
+  "conclusion": "INCONCLUSIVE ×4 verdicts and the 'placebo reproduces the gain' reading are statistically defensible with the caveats above. No blockers."
+}
