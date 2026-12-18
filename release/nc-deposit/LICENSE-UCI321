@@ -1,0 +1,26 @@
+# R1 NC data component — UCI 321 ElectricityLoadDiagrams20112014 (S3 energy)
+
+Upstream data: UCI Machine Learning Repository, dataset 321,
+ElectricityLoadDiagrams20112014 (hourly electricity load, 370 clients, 2011–2014).
+Author / donor: Artur Trindade.
+DOI: 10.24432/C58C86
+Page: https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014
+
+Licence: **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Verified from the UCI dataset page 2026-12-18 (HTTP 200; "licensed under a
+Creative Commons Attribution 4.0 International (CC BY 4.0) license").
+Page sha256: 16accccfd6ee47f98018b49eec49451f13a405b67c1cd53b50bac512334ae620
+(archived: planning/license-sources/uci321-page.html; see planning/LICENSE-audit.md §7.3).
+
+Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:      https://creativecommons.org/licenses/by/4.0/
+
+Attribution (required):
+
+    Artur Trindade. ElectricityLoadDiagrams20112014. UCI Machine Learning
+    Repository, dataset 321. DOI 10.24432/C58C86. Licensed under CC BY 4.0.
+
+Note: CC BY 4.0 permits redistribution in either the main CC BY 4.0 component
+or this NC deposit. The hourly derivatives shipped here (windows, features,
+predictions, labels) inherit CC BY 4.0 with the attribution above. This file
+resolves data-licences critic F3(b) (missing UCI 321 attribution file).

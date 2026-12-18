@@ -249,19 +249,20 @@ def main():
         all_inc = all(v == "INCONCLUSIVE" for v in verdicts.values()) and len(verdicts) == 4
         recheck_ok = "ALL OK" in r1log
         d_x = {s: round(v["delta"]["X"], 5) for s, v in r1res["strata"].items()}
-        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010; no detected specificity over permuted-verifier placebo at achieved resolution (post-hoc paired XV-placebo CIs contain zero); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
+        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
             f"Delta_X: S1 {d_x['S1']:+.5f}, S2 {d_x['S2']:+.5f}, S3 {d_x['S3']:+.5f}, S4 {d_x['S4']:+.5f}; verdicts {verdicts}; recheck 77 OK ALL OK",
             ["results/r1/r1_result.json", "audits/r1_scripts/recheck.py", "audits/r1_scripts/recheck.log",
              "audits/r1_scripts/run_r1.py", "audits/r1_scripts/deviations.log",
-             "protocols/R1-protocol.md", "audits/parent_r1_xv_placebo_contrast.json",
-             "audits/parent_r1_absolute_levels.json", "review/R1-main-results.md"],
-            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.12 Appendix D; P3 v0.4.10 Table 6; P2 v0.4.10 limitations #10",
+             "protocols/R1-protocol.md", "audits/parent_r1_placebo_minus_x.json",
+             "audits/parent_r1_absolute_levels.json", "audits/parent_r1_blindness_hygiene.json",
+             "review/R1-main-results.md", "review/R1-critic-qwen4max-statistician2.json"],
+            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.13 Appendix D; P3 v0.4.11 Table 6; P2 v0.4.10 limitations #10",
             {"child_verdict": "INCONCLUSIVE x4", "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
              "verdicts_match": all_inc, "recheck_all_ok": recheck_ok,
              "match": all_inc and recheck_ok})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-12-18", "draft_version": "P1 v0.4.12 / P2 v0.4.10 / P3 v0.4.10",
-              "publication_formats": "EN: paper/P1-draft.md v0.4.12 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures), paper/P2-draft-en.md v0.4.10 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.10 (ICBINB; Table 6 R1); adversarial critics glm-5.4 (statistician + engineer) parent-verified 2026-12-18; verdict codes unchanged",
+              "date": "2026-12-18", "draft_version": "P1 v0.4.13 / P2 v0.4.10 / P3 v0.4.11",
+              "publication_formats": "EN: paper/P1-draft.md v0.4.13 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE), paper/P2-draft-en.md v0.4.10 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.11 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (statistician + engineer) + qwen4-max statistician batch 2 (7 findings, parent-verified 2026-12-18); verdict codes unchanged",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,

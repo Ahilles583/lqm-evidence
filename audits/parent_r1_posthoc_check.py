@@ -1,6 +1,6 @@
 """Parent recheck of the two post-hoc R1 descriptive audits (C14 support).
 
-Deterministic: re-runs parent_r1_xv_placebo_contrast.py (frozen choices +
+Deterministic: re-runs parent_r1_placebo_minus_x.py (frozen choices +
 shipped per-task d.npz only; no raw caches needed) and compares every
 seed_mean delta/CI against the shipped JSON. The absolute-levels audit
 needs eval preds caches (regenerable, excluded from supplementary); its
@@ -24,10 +24,10 @@ def check(name, cond, detail=""):
 
 
 def main():
-    shipped_p = ROOT / "audits" / "parent_r1_xv_placebo_contrast.json"
+    shipped_p = ROOT / "audits" / "parent_r1_placebo_minus_x.json"
     shipped = json.loads(shipped_p.read_text())
     before = shipped_p.read_bytes()
-    r = subprocess.run([PY, str(ROOT / "audits" / "parent_r1_xv_placebo_contrast.py")],
+    r = subprocess.run([PY, str(ROOT / "audits" / "parent_r1_placebo_minus_x.py")],
                        capture_output=True, text=True, cwd=str(ROOT))
     check("contrast-script-exit0", r.returncode == 0, r.stderr[-200:] if r.returncode else "")
     after = json.loads(shipped_p.read_text())
@@ -57,6 +57,22 @@ def main():
         d = res["strata"][s]["delta"]["X"]
         check(f"abs:{s}:xv-x-sign", (arms["XV"] - arms["X"] > 0) == (d > 0),
               f"{arms['XV'] - arms['X']:+.4f} vs delta {d:+.5f}")
+    # blindness-hygiene JSON: structure + conclusion consistency (raw caches
+    # regenerable, excluded from supplementary; checked structurally here)
+    bh_p = ROOT / "audits" / "parent_r1_blindness_hygiene.json"
+    if bh_p.exists():
+        bh = json.loads(bh_p.read_text())
+        check("blindness:finding-confirmed", bh.get("finding_confirmed") is True)
+        check("blindness:no-influence-demonstrated",
+              bh.get("no_influence_on_choices_demonstrated") is True)
+        for s in ("S1", "S2", "S3", "S4"):
+            v = bh["strata"][s]
+            check(f"blindness:{s}:eval-query-all",
+                  v["eval_with_query"] == v["eval_n"])
+            check(f"blindness:{s}:feats-query-free",
+                  v["eval_feats_rebuild_without_query_max_abs_diff"] == 0.0)
+            check(f"blindness:{s}:labels-train-only",
+                  not v["dev_labels_cache_exists"] and not v["eval_labels_cache_exists"])
     print("ALL OK" if not fails else f"FAILURES: {fails}")
     sys.exit(1 if fails else 0)
 

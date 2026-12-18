@@ -73,3 +73,88 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
 - Открыто: лицензия нашего кода и синтетики — решение пользователя.
 - HF dataset card «license» для смешанного repo: `other` + per-source список в карточке
   (как у chronos_datasets) либо отдельные repo по лицензиям — решить при упаковке.
+
+## 7. R1 real-domain replication — аудит лицензий (2026-12-18, data-licences critic F3)
+
+Статус: ЗАВЕРШЁН для R1. Метод: первоисточники fetched 2026-12-18, sha256
+зафиксированы ниже; файлы-источники в `planning/license-sources/`.
+Этот раздел закрывает dead-reference из `LICENSE-NC-BINANCE` /
+`LICENSE-NC-COINMETRICS` («see planning/LICENSE-audit.md», fetched 2026-12-01).
+
+### 7.1 Binance Vision (S1 crypto)
+- Terms URL (primary): https://raw.githubusercontent.com/binance/binance-public-data/master/TERMS_AND_CONDITIONS.md
+  (GitHub-копия документа, на который ссылается data-портал; binance.com/en/legal/data-terms
+  отдаёт 202 curl / 403 extractor — GitHub-копия treated as primary).
+- Version: **1.0, Last Updated August 26, 2026** [verified: fetched 2026-12-18, HTTP 200, 9807 B].
+- sha256: `99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0`
+- §3.1: CC BY-NC-SA 4.0. §2.4: terms extend to ANY data derived/calculated/extracted
+  (incl. models, derivative indicators). §4.5: redistributed derivatives must carry
+  Binance Vision attribution AND remain CC BY-NC-SA 4.0.
+- РЕШЕНИЕ: raw klines + все derivatives = CC BY-NC-SA 4.0, NC-only, no commercial trading.
+  Per-file carve-out для 5 групп артефактов в main component (см. DATA-SOURCES §6,
+  SUPPLEMENTARY-README, .zenodo.json, hf-evidence-card) — option A критика F1/F4.
+
+### 7.2 Coin Metrics Community (S4 onchain)
+- LICENSE URL (primary): https://raw.githubusercontent.com/coinmetrics/data/master/LICENSE
+- Text: «This work by Coin Metrics, Inc is licensed under the Creative Commons
+  Attribution-NonCommercial 4.0 International License» [verified: HTTP 200, 289 B].
+- sha256: `197c6cdd1642545c2300d4353b1ec4be6a3b888073ad969079c224998cbc0732`
+- coinmetrics.io/community-data/ отдаёт 403 non-browser [unverified directly], но
+  repo LICENSE — собственная публикация Coin Metrics.
+- РЕШЕНИЕ: CC BY-NC 4.0, NC-only, attribution Coin Metrics.
+
+### 7.3 UCI 321 ElectricityLoadDiagrams20112014 (S3 energy)
+- Page URL: https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014
+- Licence: **CC BY 4.0** [verified: HTTP 200, 75024 B; «Creative Commons Attribution 4.0
+  International» на странице]. DOI 10.24432/C58C86. Author: Artur Trindade.
+- sha256 (page): `16accccfd6ee47f98018b49eec49451f13a405b67c1cd53b50bac512334ae620`
+- РЕШЕНИЕ: CC BY 4.0, may ship in main component; attribution file `LICENSE-UCI321`.
+- ПРИМЕЧАНИЕ: UCI 360 Air Quality в R1 НЕ используется (0 references); фактический
+  air-quality датасет репо — UCI 501 Beijing (DATA-SOURCES §2, CC BY 4.0). Предположение
+  brief «360 research-only» ошибочно и не пропагандируется.
+
+### 7.4 FRED ×4 (S2 macro) — КРИТИЧЕСКОЕ ОГРАНИЧЕНИЕ
+- Terms URL: https://fred.stlouisfed.org/legal/terms-of-use
+  [verified: HTTP 200, 132203 B, fetched 2026-12-18 — ранее критиком помечен [unverified],
+  теперь доступен]. sha256: `05eeab4d6db144c0113bfee9ecc567e12a403b6aad4bbe92e18e933f1e328e7f`
+- **§II Prohibited Use (применяется КО ВСЕМУ использованию, включая non-commercial/
+  educational/personal):** запрещено использовать FRED Content «in connection with the
+  development or training of any software program or system or machine learning, including
+  … large language models, deep learning, generative artificial intelligence, or any other
+  program or process commonly known as artificial intelligence». Также запрещено
+  коммерческое перераспределение third-party proprietary content без письменного разрешения.
+- **§III Copyright status (per-series):**
+  - VIXCLS: © CBOE (Chicago Board Options Exchange), «Copyrighted: Pre-approval required» —
+    без express written permission CBOE только non-commercial educational/personal use.
+    sha256 (page): `8cf47c7bac255559a1ce7c48874c52736f4d809bbb9718836da83c12097cb138`
+  - DGS10: Public Domain (Board of Governors of the Federal Reserve System, H.15).
+    sha256: `f0b8ad300b732f1409fefbb28ec2bc4457f03f5f7b44d61f65cd166503276a67`
+  - DCOILWTICO: Public Domain (U.S. Energy Information Administration).
+    sha256: `8a0c0c8e6b131cd2cc2159918955b8434961753e9912bf9490f9e9a434634c6d`
+  - DTWEXBGS: Public Domain (Board of Governors, H.10).
+    sha256: `ceb4dc2a95186a301998574241eff13e407b73ff2e3be03a02e27cdc8eebdc0d`
+- **РЕШЕНИЕ (консервативное, data-licences critic F3):** raw FRED series **НЕ публикуются**
+  ни в main component, ни в NC deposit. §II ML-training prohibition покрывает использование
+  FRED для обучения ridge-голов верификатора; VIXCLS дополнительно требует pre-approval CBOE.
+  S2 остаётся **underpowered descriptor** (вердикт INCONCLUSIVE не меняется); в статьях
+  раскрывается, что S2 macro-данные не редистрибутируются из-за FRED terms §II/§III.
+  Provenance (url + sha256 + fetched_at) сохраняется локально; regenerable caches не ship.
+  Атрибуция при любом цитировании: «Source: [series owner] via FRED, Federal Reserve Bank
+  of St. Louis». FRED terms of use — governing text; per-series public-domain статус не
+  отменяет §II prohibition на ML-training use.
+
+### 7.5 Blockchain.com (cross-check)
+- Terms: https://blockchain.com/legal/api-terms — «shall not … provide the Blockchain Content
+  … to any third parties», «shall not commercialize … copy, store or cache».
+- РЕШЕНИЕ: **never redistributed anywhere**; local cross-check only; provenance = url +
+  sha256 without the data file (1 запись `blockchain_com`). Подтверждено критиком.
+
+### 7.6 Итог R1 licence architecture
+- Main CC BY 4.0 component: scripts/logs/protocol + 5 Binance-derived групп под
+  per-file CC BY-NC-SA 4.0 carve-out (§2.4/§4.5). UCI 321 derivatives — CC BY 4.0.
+- Separate NC deposit: Binance raw (CC BY-NC-SA 4.0), CoinMetrics raw (CC BY-NC 4.0),
+  UCI 321 raw (CC BY 4.0). **FRED raw НЕ ship** (§II ML prohibition + VIX © CBOE).
+- Never ship: blockchain.com.
+- Licence files в `release/nc-deposit/`: LICENSE-NC-BINANCE, LICENSE-NC-COINMETRICS,
+  LICENSE-UCI321, LICENSE-FRED (decision: no-redistribution), README (license: other +
+  per-part table, F5).

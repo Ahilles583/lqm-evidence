@@ -1,12 +1,22 @@
-"""Parent audit: XV-minus-placebo paired contrast per stratum (critic F1).
+"""Parent audit: placebo-arm minus X paired contrast per stratum.
 
 Post-hoc DESCRIPTIVE audit on already-opened eval (no new eval opening, no
 threshold changes, no re-choices). Reads the shipped per-task cache
 (cache_{S}_seed{n}_d.npz: d_X, d_placebo, clusters) and frozen choices.
-Contrast per task = d_X - d_placebo = corr(XV) - corr(placebo) (X cancels).
+
+CORRECTION (glm-5.4 integration critic I1, parent-verified 2026-12-18):
+contrast per task = d_X - d_placebo = (corr_XV - corr_X) - (corr_XV - corr_pl)
+= corr(placebo-arm) - corr(X). XV CANCELS, not X. This measures whether the
+permuted-verifier arm adds anything over the no-verifier arm; it is NOT the
+XV-vs-placebo contrast. The true XV-minus-placebo contrast is the
+pre-registered d_placebo = corr(XV) - corr(placebo) in r1_result.json, whose
+Bonferroni lower bound is > 0 on S1/S3/S4 (a small placebo-specific gain,
+still below delta_min = 0.010). Earlier versions of this file mislabelled the
+contrast as "XV-minus-placebo"; the numbers were always placebo-minus-X.
+
 Cluster-balanced mean; cluster bootstrap, frozen RNG seed 7103, n_boot=10000,
 two-sided 95% percentile CI (descriptive; NOT part of the m=8 family).
-Also reports choice-overlap shares (critic F2 context).
+Also reports choice-overlap shares.
 """
 import json
 from pathlib import Path
@@ -15,6 +25,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 N_BOOT = 10000
 out = {"kind": "descriptive-post-hoc", "rng_seed": 7103, "n_boot": N_BOOT,
+       "contrast_definition": "placebo-arm minus X = d_X - d_placebo = corr(placebo) - corr(X); XV cancels. NOT XV-minus-placebo (that is the pre-registered d_placebo in r1_result.json).",
        "ci": "two-sided 95% percentile, cluster bootstrap (equal cluster weight)",
        "source": "data/r1/cache_{S}_seed{n}_d.npz + results/r1/r1_choices_{S}_seed{n}.json",
        "strata": {}}
@@ -59,6 +70,6 @@ for s in ["S1", "S2", "S3", "S4"]:
            for k in ["delta", "ci_lo", "ci_hi", "share_XV_eq_placebo", "share_X_eq_placebo"]}
     out["strata"][s] = {"per_seed": per_seed, "seed_mean": agg, "n_clusters": ncl}
 
-p = ROOT / "audits" / "parent_r1_xv_placebo_contrast.json"
+p = ROOT / "audits" / "parent_r1_placebo_minus_x.json"
 json.dump(out, open(p, "w"), indent=1)
 print("saved", p)

@@ -1,0 +1,95 @@
+{
+ "verdict_challenge": "Опровергнуть INCONCLUSIVE не удалось. Вердикт робастен ко всем проверенным возмущениям: task-weighted вместо cluster-weighted (S1 0.00433/0.00459, S3 0.00828, S4 0.00692 — всё < 0.010), удаление краевых кластеров (макс. сдвиг −0.00059 на S4), усреднение per-seed CI endpoints вместо seed-pooled bootstrap (S1 L_X 0.00185 vs 0.00199), любые разумные m. S1 primary: U_X=0.00669 < 0.010 — даже верхняя граница CI ниже порога. BLOCKER не найден.",
+ "findings": [
+  {
+   "id": "F1-placebo",
+   "severity": "MINOR",
+   "topic": "Placebo-контроль: дизайн корректен,.monthly-структура сохраняется, но эмпирически не даёт ложного прироста",
+   "files": [
+    "audits/r1_scripts/run_r1.py:150-168",
+    "audits/r1_scripts/run_r1.py:219-227"
+   ],
+   "evidence": "Код: перестановка целых task×6-tool V-векторов внутри календарного месяца таргета (rp = perm*nt + arange — межtool-структура сохраняется). Программно на S1 seed0: блоки = target-месяцы (58), перестановка строго внутри блока, fixed points 0.22%, регенерация из PCG64(SeedSequence(7103).spawn(2)[1]) бит-в-бит совпадает с placebo_perm в JSON. Да, месячная автокорреляция сохраняется: corr месячных средних sr orig vs perm = 1.0, task-level corr = 1.4e-5. Но опасение не материализуется: парная разность placebo-arm − X-arm (d_X − d_placebo из frozen npz, bootstrap 10000) = −0.00026, CI95 [−0.00065, +0.00013] на S1; S3 +0.00010 [−0.00025, +0.00046]; S4 −0.00014 [−0.00071, +0.00043]. Placebo-арма статистически неотличима от X — сохранённая месячная структура не конвертируется в прирост. Формулировка отчёта 'placebo воспроизводит почти весь прирост' численно корректна (Δ_placebo≈Δ_X ⟺ placebo≈X), но точнее говорить 'перемешанный V не добавляет ничего к X'. Замечание: блоками placebo являются месяцы, а кластерами estimand — ISO-недели (S1/S3); ~23% перестановок остаются внутри той же недели — это делает placebo слегка консервативным (легче воспроизвести сигнал), что работает ПРОТИВ PASS, не в пользу искажения вердикта."
+  },
+  {
+   "id": "F2-leakage",
+   "severity": "MAJOR",
+   "topic": "Eval-таргеты материализованы в tasks-кеше ДО freeze choices; docstring tasks.py ложен; фактического влияния на choices нет",
+   "files": [
+    "audits/r1_scripts/tasks.py:1-4",
+    "audits/r1_scripts/tasks.py:82",
+    "audits/r1_scripts/tasks.py:114",
+    "audits/r1_scripts/run_r1.py:39-97"
+   ],
+   "evidence": "tasks.py:1-4 заявляет 'query values never attached here', но hourly_windows (строка 82) и daily_windows (строка 114) attaches 'query' для ВСЕХ сплитов включая eval; проверено: все 28092/543/12441/10726 eval-задач в tasks_{S}.json.gz (mtime 1 декабря, до choices 17 декабря) содержат query, и он бит-в-бит равен сырым исходам (сверка с raw FRED: 0 расхождений). load_tasks() в prepare/choices загружает их в память. Blindness процедурная, не структурная: один баг отделял от leakage. ОДНАКО фактического использования до open нет: (a) prepare() читает query только из train (run_r1.py:92), labels-кеш существует только для train и его форма = n_train (9200/1302/8606/13550), dev/eval labels-кешей нет; (b) feats-кеш содержит только X; пересборка feats для 30 eval-задач S2 БЕЗ query даёт max_abs_diff = 0.0; (c) preds-кеш пересобирается из support только (diff 0.0); (d) stage_choices не вызывает load_query_map; (e) независимый пересчёт delta S2 seed0 собственной формулой correctness + сырой FRED-lookup = shipped до 1e-16; spot-check 20 случайных S1-задач против raw Binance zips: max diff 0.0. Вердикт не искажён, но claim 'NO outcomes here' в артефакте аудита недостоверен и должен быть исправлен в описании (не в коде post-hoc)."
+  },
+  {
+   "id": "F3-bootstrap",
+   "severity": "MINOR",
+   "topic": "Masked padding корректен: нули не смещают знаменатель; равновесность кластеров и стратумов подтверждена игрушечными тестами",
+   "files": [
+    "audits/r1_scripts/common.py:206-241",
+    "audits/r1_scripts/deviations.log:43"
+   ],
+   "evidence": "Игрушечный тест 1: кластеры A=[1,1,1], B=[-1] (истинный estimand 0). boot_ci_clusters даёт boot_mean −0.003 (MC-шум), L/U совпадают с ручной референсной реализацией на том же RNG-потоке; немаскированный zero-padding дал бы центр +0.25 — баг отсутствует: cl_mean = (M*K).sum/K.sum (строка 236). Тест 2: два стратума с 2 и 1 кластерами, центры 0 и 5 → boot_mean 2.51 ≈ 2.5 (равный вес стратумов, не кластеров) ✓. Фикс задокументирован pre-verdict (deviations 19:16:17Z, verdict 19:17:09Z). Пересчёт всех delta из frozen d.npz совпадает с r1_result.json < 1e-12; recheck L/U воспроизводится. MINOR-замечание: при m=8 нижний квантиль 0.625% = ~62-й порядковый статистик из 10000 — MC-ошибка хвоста заметна, но на вердикт не влияет (все L далеко от решающих границ)."
+  },
+  {
+   "id": "F4-family",
+   "severity": "MINOR",
+   "topic": "Реализован Bonferroni, не Holm; m=8 консервативно; гейт мощности Q2 считался при m=2, а secondary тестируются при m=8",
+   "files": [
+    "audits/r1_scripts/run_r1.py:383-384",
+    "audits/r1_scripts/common.py:239-240",
+    "protocols/R1-protocol.md:81-82",
+    "audits/r1_scripts/run_r1.py:27"
+   ],
+   "evidence": "В коде и протоколе — percentile Bonferroni α/m, никакой Holm-процедуры нет (термин 'Holm' в постановке задачи — misnomer; Bonferroni строго консервативнее Holm, анти-консервативного риска нет). m=8 включает S1×2, хотя S1 фактически тестируется только при m=2 → реальное secondary-семейство 6 тестов, поправка на 8 — консервативно ✓. Включение underpowered S2 в семейство также консервативно для S3/S4 ✓ (и S2 помечен descriptor, не evidence против). Дефект смежный: Z_CONST=2.8016 (run_r1.py:27) и весь Q2-гейт используют m=2, но secondary-вердикты — m=8; реальный MDE_80 для secondary выше в (z_{0.99375}+z_{0.8})/2.8016 ≈ 1.19 раза: S3 0.00275→~0.0033, S4 0.0041→~0.0049 — выводы гейта (PASS/FLAG) не меняются, но заявленная 'мощность ≥0.8' для secondary формально завышена."
+  },
+  {
+   "id": "F5-ci-seeds",
+   "severity": "MINOR",
+   "topic": "CI: сделано bootstrap seed-pooled кластерных разностей (= bootstrap seed-mean), в отчёте механика не описана; альтернатива не меняет вердикт",
+   "files": [
+    "audits/r1_scripts/run_r1.py:362-384",
+    "review/R1-main-results.md:5"
+   ],
+   "evidence": "Код (строки 371-382): per-task разности всех 3 seeds пулятся внутри кластера, затем mean кластерных средних → поскольку число задач на кластер одинаково у каждого seed, pooled cluster mean = точное среднее per-seed cluster means, т.е. shipped CI — это bootstrap распределения seed-averaged estimand (не усреднение endpoints per-seed CI). Отчёт (строка 5) говорит только 'bootstrap кластеров' и 'Δ — равное среднее по seeds' (протокол §6) — механика CI по seeds не задокументирована явно, лишь комментарий в коде. Sensitivity: усреднение per-seed CI endpoints даёт S1 X [0.00185, 0.00681] vs shipped [0.00199, 0.00669]; S2 X [−0.02337, 0.00818] vs [−0.02288, 0.00710] — все вердикты идентичны. CI обусловлен на 3 обученных головах (seed-вариативность усреднена, не учтена как случайность) — приемлемо, per-seed разброс мал (S1 Δ_X 0.0039–0.0047)."
+  },
+  {
+   "id": "F6-determinism",
+   "severity": "MINOR",
+   "topic": "Детерминизм подтверждён: X-choices идентичны между seeds, XV/placebo seed-зависимы по дизайну; sha-расхождения объяснены задокументированными фиксами",
+   "files": [
+    "audits/r1_scripts/run_r1.py:295-317",
+    "audits/r1_scripts/deviations.log:30-31,43"
+   ],
+   "evidence": "Программно по всем 12 JSON: choices['X'] побитово идентичны между seeds 0/1/2 во всех стратумах (X-арма не зависит от seed — ridge детерминирован) ✓; XV различается (S1: 8730/7967 из 28092 против seed0 — MLP init), placebo различается (streams 7103+seed) — соответствует протоколу §6 'seeds = init MLP и placebo-streams'. argmax(tool_scores) == choices для всех arm/seed ✓ (ties → меньший индекс, np.argmax). placebo_perm регенерируется из заявленного потока ✓. Расхождения sha: S1 seed0 script_sha ≠ текущий run_r1.py — фиксы idempotency+perf (deviations 18:28/18:58) после первых choices, до первого open; common_sha ≠ во всех 12 — bootstrap ragged-fix (19:16) после choices, до verdict. Оба задокументированы, численный recheck текущим кодом воспроизводит shipped L/U до 1e-9. Замечание: 'независимый' recheck.py импортирует correctness и boot_ci_clusters из общего common.py — независимость частичная; мой пересчёт с собственной формулой и сырыми данными (S2 полностью, S1 spot 20 задач) закрыл этот пробел: расхождений 0."
+  },
+  {
+   "id": "F7-truncation",
+   "severity": "MINOR",
+   "topic": "S1 усечён до 2026-10 (252 кластера), S2/S4 содержат частичный ноябрьский кластер с полным голосом 1/57; сдвиги малы, вердикты не меняются; S2-негатив хрупкий к взвешиванию",
+   "files": [
+    "audits/r1_scripts/deviations.log:19-20",
+    "audits/r1_scripts/tasks.py:19-31"
+   ],
+   "evidence": "Подтверждено по кешам: S1 eval 2022-01→2026-10 (252 недели, последний кластер 2026-W44, 62 задачи vs медиана 116); S2/S4 eval включает 2026-11 (5 и 155 задач при медианах 9 и 189). Equal-cluster estimand даёт частичному ноябрю полный вес 1/57. Sensitivity (seed0): drop последнего кластера S4 Δ 0.00657→0.00597 (сдвиг −0.00059, кластерное среднее ноября +0.0399 — выброс), S2 −0.00922→−0.00917. Ни один сдвиг не приближает к порогу 0.010. Сопоставимость стратумов затронута косметически (разные eval-горизонты на ~1 месяц), задокументировано pre-eval (TRUNCATE-EVAL-END + CLARIFY). Дополнительно: S3 содержит кластер 2015-W01 (39 задач, ISO-неделя декабрьских таргетов) — отсюда 105 вместо ~104. Отдельное наблюдение по S2: cluster-weighted Δ_X = −0.00604, но task-weighted = −0.00071 — негатив почти целиком создаётся микро-кластерами (min 3 задачи, max 45); estimand заморожен и соблюдён, однако формулировка 'Δ отрицательный' как descriptor заслуживает оговорки о хрупкости к взвешиванию (underpowered FLAG это частично покрывает)."
+  }
+ ],
+ "verification_performed": [
+  "Игрушечные тесты boot_ci_clusters (masked padding, equal-cluster и equal-stratum weight) против ручной референсной реализации на идентичном RNG-потоке — совпадение",
+  "Пересчёт всех per-seed и агрегированных delta из frozen cache_*_d.npz — совпадение с r1_result.json < 1e-12",
+  "Независимый пересчёт S2 seed0 (собственная correctness-формула + сырой FRED) — 1e-16; spot-check 20 случайных S1 eval-задач против raw Binance zips — diff 0.0",
+  "Пересборка eval feats/preds без query-значений — бит-в-бит (leakage в scoring не проник)",
+  "Регенерация placebo-перестановок из протокольного seed-потока — совпадение; структурная проверка блоков",
+  "Парный bootstrap placebo−X и task-weighted/drop-edge sensitivity — вердикты инвариантны",
+  "Сверка sha протокола (совпадает), объяснение расхождений sha скриптов по deviations.log и git-истории"
+ ],
+ "bottom_line": "INCONCLUSIVE устоял. Единственный MAJOR — гигиена слепоты: eval-исходы лежали в tasks-кеше с Q1 вопреки docstring 'NO outcomes here' (tasks.py:82,114); фактическое влияние на choices исключено пересборкой признаков без исходов и независимым пересчётом из сырья. Статистическое ядро (estimand, masked bootstrap, Bonferroni m=8, seed-pooling, placebo) корректно и консервативно; ключевой факт репликации подтверждён парным тестом: placebo-арма ≈ X-арма (S1: −0.00026 [−0.00065, +0.00013]), т.е. прирост XV над обоими контролями (~0.0044) реален, но в 2.3 раза ниже порога и неспецифичен для выученного V.",
+ "files_created": [
+  "~/.hermes-cache-scratch/r1_adversarial.py",
+  "~/.hermes-cache-scratch/r1_adversarial2.py"
+ ],
+ "files_modified_in_repo": [],
+ "constraints_respected": "Код и результаты не менялись; choices/open/main не запускались; все проверки read-only на frozen артефактах и сыром кеше"
+}

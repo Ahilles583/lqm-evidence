@@ -11,3 +11,9 @@ release/*.zip
 
 # Preprint LaTeX builds (de-anonymized copies) are generated, not sources.
 paper/latex/*-preprint/
+
+# R1 raw upstream data (766 MB) is redistributable only via the separate NC
+# deposit (Binance CC BY-NC-SA 4.0 / CoinMetrics CC BY-NC 4.0 / UCI 321 CC BY 4.0);
+# FRED raw is never redistributed. Too large for git; provenance = url + sha256.
+data/r1/raw/
+data/r1/uci321_hourly/

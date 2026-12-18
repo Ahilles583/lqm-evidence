@@ -62,12 +62,45 @@ GPU required. Verified exit code 0 from a clean extraction of the archive.
 
 ## Licences and attribution
 
-- Generated artifacts in this deposit: **CC-BY-4.0** (`LICENSE-DATA`).
+- Generated artifacts in this deposit: **CC-BY-4.0** (`LICENSE-DATA`), **except the Binance-derived carve-out below**.
 - Code: **Apache-2.0** (`LICENSE`).
 - Third-party datasets retain upstream licences and attribution requirements —
   see `DATA-SOURCES.md` and `planning/LICENSE-audit.md`.
 - **OpenML 505 (Tecator)** may be redistributed only together with the verbatim
   permission note in `planning/tecator-permission-note.txt`, which is included.
+
+### R1 real-domain replication — NC split and Binance §2.4 carve-out
+
+The R1 real-domain utility replication (S1 crypto / S2 macro / S3 energy /
+S4 onchain; verdict INCONCLUSIVE ×4) uses third-party data with non-commercial
+licences. Per the approved shipping split (option (a), 2026-12-01):
+
+- **Separate NC deposit** (HF dataset repo + separate Zenodo record, not yet
+  created): raw Binance Vision klines (**CC BY-NC-SA 4.0**, Vision Dataset Terms
+  v1.0 §2.4 extends terms to derivatives), CoinMetrics Community raw series
+  (**CC BY-NC 4.0**), UCI 321 (CC BY 4.0). **FRED raw series are NOT redistributed
+  anywhere** — FRED Terms §II prohibits ML-training use and VIXCLS © CBOE requires
+  pre-approval (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4,
+  `release/nc-deposit/LICENSE-FRED`); S2 remains an underpowered descriptor and
+  only aggregate S2 result JSON ships in the main component.
+  Attribution: Binance Vision / binance-public-data; Coin Metrics; UCI ML
+  Repository dataset 321 (DOI 10.24432/C58C86).
+  **Non-commercial use only; no commercial trading activity.**
+- **Per-file carve-out in THIS main component** (Binance Vision Terms v1.0
+  §2.4/§4.5): `data/r1/cache_*_seed*_d.npz`, `data/r1/registry.json`
+  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_*.json`,
+  `results/r1/q1_inventory.json` and `results/r1/r1_result.json` contain
+  statistics calculated from Binance Vision data and are licensed
+  **CC BY-NC-SA 4.0**, NOT CC-BY-4.0. Attribution: Binance Vision /
+  binance-public-data. They are aggregate statistics, not redistributions of the
+  raw series and not reconstructible into it, but §2.4 contractually covers data
+  "calculated with" the Datasets, so the conservative NC-SA reading is applied.
+  Everything else in this deposit is CC-BY-4.0 / Apache-2.0 as stated.
+- **Blockchain.com** cross-check data is **never redistributed** (terms prohibit);
+  provenance keeps url + sha256 only.
+
+See `DATA-SOURCES.md` §6, `release/SUPPLEMENTARY-README.md` (Licences) and
+`.zenodo.json` notes for the identical carve-out.
 
 ## Ethics note
 

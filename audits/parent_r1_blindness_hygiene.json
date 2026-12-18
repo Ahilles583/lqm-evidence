@@ -1,0 +1,73 @@
+{
+ "audit": "parent_r1_blindness_hygiene",
+ "ts_utc": "2026-12-18T06:40:42Z",
+ "status": "post-hoc DESCRIPTIVE; no refit, no re-choices, no new eval opening",
+ "strata": {
+  "S1": {
+   "tasks_cache_mtime_utc": "2026-11-30T22:09:16Z",
+   "train_n": 9200,
+   "train_with_query": 9200,
+   "dev_n": 3160,
+   "dev_with_query": 3160,
+   "eval_n": 28092,
+   "eval_with_query": 28092,
+   "train_labels_shape": [
+    9200,
+    6
+   ],
+   "dev_labels_cache_exists": false,
+   "eval_labels_cache_exists": false,
+   "eval_feats_rebuild_without_query_max_abs_diff": 0.0,
+   "eval_feats_shape": [
+    168552,
+    23
+   ]
+  },
+  "S3": {
+   "tasks_cache_mtime_utc": "2026-11-30T20:30:27Z",
+   "train_n": 8606,
+   "train_with_query": 8606,
+   "dev_n": 3118,
+   "dev_with_query": 3118,
+   "eval_n": 12441,
+   "eval_with_query": 12441,
+   "train_labels_shape": [
+    8606,
+    6
+   ],
+   "dev_labels_cache_exists": false,
+   "eval_labels_cache_exists": false,
+   "eval_feats_rebuild_without_query_max_abs_diff": 0.0,
+   "eval_feats_shape": [
+    74646,
+    23
+   ]
+  },
+  "S4": {
+   "tasks_cache_mtime_utc": "2026-11-30T20:30:29Z",
+   "train_n": 13550,
+   "train_with_query": 13550,
+   "dev_n": 1863,
+   "dev_with_query": 1863,
+   "eval_n": 10726,
+   "eval_with_query": 10726,
+   "train_labels_shape": [
+    13550,
+    6
+   ],
+   "dev_labels_cache_exists": false,
+   "eval_labels_cache_exists": false,
+   "eval_feats_rebuild_without_query_max_abs_diff": 0.0,
+   "eval_feats_shape": [
+    64356,
+    23
+   ]
+  }
+ },
+ "finding_confirmed": true,
+ "no_influence_on_choices_demonstrated": true,
+ "conclusion": "docstring defect CONFIRMED (eval outcomes materialized in tasks cache at Q1); scoring features provably query-free (bit-identical rebuild); labels train-only; blindness was procedural, not structural",
+ "not_shipped": {
+  "S2": "S2 (macro, FRED-derived) is NOT SHIPPED in the public delivery (user decision 2026-12-19, DEEP-VERIFY B03/B02): FRED Terms II prohibits ML-training use and the S2 heads (MLP + ridge) train on FRED series; the right to train / to licence S2 derivatives CC BY is not established. Historical S2 numbers remain cited in the papers as an underpowered descriptor (INCONCLUSIVE, Delta_X=-0.00604); they are NOT recomputable from this archive. Local repository and the separate NC deposit retain the historical artefacts; frozen protocol/verdicts unchanged."
+ }
+}

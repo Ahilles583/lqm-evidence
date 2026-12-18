@@ -94,7 +94,7 @@ Zenodo deposit), never merged into the CC-BY-4.0 component above:
 | Binance Vision monthly klines (`data.binance.vision`) | raw zips, windows, predictions, labels | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0, updated 2026-08-26; §2.4 extends terms to derivative data) | Binance Vision / binance-public-data |
 | Coin Metrics Community (API + frozen GitHub CSV archive) | raw series, windows, predictions, labels | **CC BY-NC 4.0** | Coin Metrics |
 | UCI 321 ElectricityLoadDiagrams20112014 | raw + derived | CC BY 4.0 (may ship in the main component) | UCI ML Repository, dataset 321, DOI 10.24432/C58C86 |
-| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | per-series licence audit before release | per-series (US gov data public domain; VIX © CBOE) | St. Louis Fed / series owner |
+| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | **raw NOT redistributed** (FRED Terms §II prohibits ML-training use; VIXCLS © CBOE pre-approval required); only aggregate S2 result JSON ships in main component, no raw series; provenance url+sha256 local only | no redistribution (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4, `release/nc-deposit/LICENSE-FRED`) | St. Louis Fed / series owner (cite "Source: … via FRED" if referencing) |
 | Blockchain.com charts | **never redistributed** (terms prohibit); local cross-check only, provenance = url + sha256 without the data file | — | — |
 
 Rules: fetch scripts + checksums always ship; NC data and derivatives must not
@@ -109,17 +109,34 @@ Shipping split (option (a), approved):
   deposit, HF evidence repo): frozen choices (`results/r1/r1_choices_*.json`),
   result/power/inventory JSON, per-task paired differences
   (`data/r1/cache_*_seed*_d.npz`), all scripts and logs. These are aggregate
-  statistics over tool outputs, not redistributions of the raw series; the
-  conservative NC-SA reading of Binance §2.4 is disclosed in
-  `release/SUPPLEMENTARY-README.md` and flagged for the data-licences critic.
+  statistics over tool outputs, not redistributions of the raw series.
+  **Per-file licence carve-out (Binance Vision Dataset Terms v1.0 §2.4/§4.5,
+  data-licences critic F1/F4, option A):** the following five artefact groups
+  contain statistics *calculated from* Binance Vision data and are therefore
+  licensed **CC BY-NC-SA 4.0**, not CC-BY-4.0 —
+  `data/r1/cache_*_seed*_d.npz`, `data/r1/registry.json`
+  (`median_quote_volume_2020_2021`), `results/r1/r1_choices_*.json`,
+  `results/r1/q1_inventory.json`, `results/r1/r1_result.json`.
+  Attribution: **Binance Vision / binance-public-data**. They are not
+  reconstructible into the raw series (28 092 scalars vs ~2.4 M hourly bars;
+  ~60 % zero), but §2.4 contractually covers any data "calculated with" the
+  Datasets, so the conservative NC-SA reading is applied. **Everything else in
+  the archive is CC-BY-4.0 / Apache-2.0 as stated.** The same carve-out is
+  mirrored in `release/SUPPLEMENTARY-README.md`, `.zenodo.json` notes and
+  `release/hf-evidence-card.md`.
 - **Separate NC deposit** (HF dataset repo + separate Zenodo record, NOT yet
   created — accounts are the user's step): `data/r1/raw/` (Binance zips,
   CC BY-NC-SA 4.0), `data/r1/uci321_hourly/` (CC BY 4.0, may alternatively ship
-  in the main component), CoinMetrics raw series (CC BY-NC 4.0), FRED series
-  per the per-series audit, plus regenerable feats/preds/tasks caches.
+  in the main component), CoinMetrics raw series (CC BY-NC 4.0), plus
+  regenerable feats/preds/tasks caches. **FRED raw series are NOT shipped here
+  or anywhere** (FRED Terms §II ML-training prohibition + VIXCLS © CBOE
+  pre-approval; decision 2026-12-18, `planning/LICENSE-audit.md` §7.4).
   Required licence files for that deposit: `LICENSE-NC-BINANCE` (CC BY-NC-SA 4.0
   text + attribution + §2.4 notice), `LICENSE-NC-COINMETRICS` (CC BY-NC 4.0 text
-  + attribution), dataset card stating the split and the never-redistributed
+  + attribution), `LICENSE-UCI321` (CC BY 4.0 attribution + DOI), `LICENSE-FRED`
+  (no-redistribution decision + per-series sha256), dataset card with
+  `license: other` + per-part table stating the split and the never-redistributed
   blockchain.com cross-check.
 - **Never shipped anywhere**: blockchain.com data (1 cross-check record;
-  provenance = url + sha256 only).
+  provenance = url + sha256 only); FRED raw series (provenance = url + sha256
+  + fetched_at local only).
