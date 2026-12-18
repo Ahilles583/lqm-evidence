@@ -97,6 +97,21 @@
 
 Полный verbatim-отчёт второго статистика: `review/R1-critic-qwen4max-statistician2.json` (7 находок: F1-placebo MINOR, F2-leakage MAJOR, F3-bootstrap/F4-family/F5-ci-seeds/F6-determinism/F7-truncation MINOR; файлы repo не менялись, choices/open/main не запускались). Скрипты критика — вне repo (`~/.hermes/cache/scratch/r1_adversarial{,2}.py`).
 
+### Третий батч критиков (glm-5.4, deleg_9911e725) — integration + data-licences; верифицировано родителем 2026-12-18
+
+Полные отчёты: `review/R1-critic-glm54-integration.md` (BLOCKER I1 + MAJOR I2), `review/R1-critic-glm54-data-licenses.md` (4 MAJOR F1/F2/F3/F4 + F5). Сводная таблица «находка → вердикт родителя → правка»:
+
+| Находка | Severity | Вердикт родителя | Правка (файлы) |
+|---|---|---|---|
+| **I1** пост-хок «XV−placebo» = placebo−X (XV сокращается) | BLOCKER | ПОДТВЕРЖДЕНА алгебраически + по shipped JSON | Аудит переименован `parent_r1_placebo_minus_x.{py,json}` + `contrast_definition`; формулировка отозвана в P1 (header/§5/AppD), P2 (header/#10), P3 (161/history), review (27/75), replication (14/16), ledger C14. Вердикт INCONCLUSIVE ×4 не изменён |
+| **I2** R1 CI caption «means of per-seed endpoints» неверна | MAJOR | ПОДТВЕРЖДЕНА (R1 = single seed-pooled cluster bootstrap) | Caption унифицирована: P1:379, P3:152, replication:5, appD:7. P3 λ/oracle caption (85) НЕ тронута — другой эксперимент, корректна |
+| **F1/F4** Binance-derived файлы помечены CC BY 4.0, но Vision Terms §2.4/§4.5 тянут NC-SA на производные | MAJOR | ПОДТВЕРЖДЕНА | Per-file carve-out (5 групп: cache_*_d.npz, registry.json, r1_choices_*.json, q1_inventory.json, r1_result.json) → CC BY-NC-SA 4.0 в DATA-SOURCES §6, SUPP-README, zenodo notes, HF card, P1 AppD, P3, replication |
+| **F2** HF card без R1/NC paragraph | MAJOR | ПОДТВЕРЖДЕНА | R1/NC paragraph добавлен в `release/hf-evidence-card.md` (Licences and attribution) |
+| **F3** отсутствуют licence files + R1 audit section | MAJOR | ПОДТВЕРЖДЕНА | Созданы `LICENSE-UCI321`, `LICENSE-FRED`; `planning/LICENSE-audit.md` §7 (verified sources + sha256). **Новое verified finding:** FRED Terms §II запрещает ML-training use, §III VIXCLS © CBOE pre-approval ⇒ FRED raw НЕ перераспределяется нигде; S2 = aggregate JSON only |
+| **F5** NC card front-matter `cc-by-nc-sa-4.0` неточен для mixed deposit | MAJOR | ПОДТВЕРЖДЕНА | Front-matter → `license: other` (`lqm-r1-nc-mixed`) + per-part licence table в `release/nc-deposit/README.md` |
+
+Версии после правок: P1 v0.4.14, P2 v0.4.11, P3 v0.4.12. Верификация: `make reproduce` rc=0, posthoc ALL OK, MANIFEST 5194 all OK, supplementary 57.1 MB (identity-scan clean), PDF P1=29 стр. / P3=9 стр. (body 8 + refs), CJK=0, кириллица=0. Коммит `dc62831`. Повторный проход критиков glm-5.4 по исправленным текстам — `deleg_53bd7977` (integration/statistician, data-licences, consistency).
+
 ## Артефакты
 
 - `results/r1/r1_result.json` — вердикты, per-seed, CI.
@@ -107,6 +122,6 @@
 
 ## Что дальше (решение за пользователем)
 
-1. Внести R1 (и A/B) в статьи как replication-раздел: «малый положительный, неспецифичный для V эффект ниже порога полезности на реальных доменах» — усиливает основной тезис predictiveness ≠ utility.
+1. Внести R1 (и A/B) в статьи как replication-раздел: «малый, статистически обнаружимый placebo-специфичный прирост на S1/S3/S4, но в 1.2–2.3× ниже порога полезности; перемешанный верификатор не добавляет ничего над отсутствием верификатора» — усиливает основной тезис predictiveness ≠ utility. (Внесено: P1 AppD, P3 R1 para, replication-section.)
 2. Релизный NC-компонент (a): отдельный Zenodo-депозит + HF repo, CC BY-NC-SA (Binance) / CC BY-NC (CoinMetrics), blockchain.com не публиковать.
 3. Никаких post-hoc пересмотров порогов/выбора арм — eval вскрыт один раз, семейство закрыто.
