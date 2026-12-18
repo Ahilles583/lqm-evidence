@@ -1,0 +1,39 @@
+{
+  "batch": "deleg_46c16b50",
+  "model": "glm-5.4",
+  "role": "statistician-adversarial",
+  "received": "2026-12-18",
+  "verdict": "CORRECT_WITH_MINOR_ISSUES",
+  "summary": "Numbers verified against r1_result.json; bootstrap estimator, placebo null, multiplicity family, within-stratum contrasts implemented and interpreted correctly. No blockers; INCONCLUSIVE defensible.",
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "issue": "'placebo reproduces almost the entire gain' без напечатанного XV−placebo контраста; difference CI containing zero ≠ equivalence",
+      "parent_verdict": "ПОДТВЕРЖДЕНА — та же находка, что породила I1 BLOCKER (integration). Исправлено в dc62831: контраст переименован placebo−X, напечатаны CI по всем стратумам, wording WITHDRAWN, истинный XV−placebo = предрегистрационный Δ_placebo (L>0 на S1/S3/S4, субпороговый). Критик проверял HEAD 7c8e430 (до правок)"
+    },
+    {
+      "severity": "MINOR",
+      "issue": "seed-mean CI ignores between-seed endpoint variance; not in limitations",
+      "parent_verdict": "УЖЕ РАСКРЫТО: 'seeds not resampled; conditional on the three seeds' в P1:379/392, replication:5, review п.16 (F5-ci-seeds); shipped CI = seed-pooled bootstrap, не mean-of-endpoints (уточнение I2)"
+    },
+    {
+      "severity": "MINOR",
+      "issue": "strata use different eval end dates; not mentioned",
+      "parent_verdict": "УЖЕ РАСКРЫТО: review:63 (S1 truncate 2026-10-31, 404), P1:392, P3:150"
+    },
+    {
+      "severity": "MINOR",
+      "issue": "placebo null assumes within-month exchangeability of V; not spelled out",
+      "parent_verdict": "НОВАЯ формулировка. Добавлено явное предложение в P1 App D + review (без bump: methods-clarification, числа не меняются)"
+    }
+  ],
+  "checked_ok": [
+    "report↔JSON все значения MATCH",
+    "masked padding bit-identical (toy)",
+    "placebo null VALID (exchangeability caveat = тестируемый эффект, не leakage)",
+    "m=8 conservative (S2 inclusion correct, не garden-of-forking-paths)",
+    "within-stratum contrasts valid despite differing windows",
+    "synthetic→real Δ comparison legitimate (descriptive)"
+  ],
+  "note": "Критик называет поправку 'Holm' — реализован Bonferroni (percentile α/m); в R1-текстах Holm отсутствует (проверено grep). Терминологическая неточность отчёта, не дефект артефактов."
+}

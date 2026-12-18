@@ -130,6 +130,10 @@
 
 Новые MINOR (F3 неидемпотентный stage_choices, F4 OPEN-EVAL не в deviations.log, F7 молчаливый continue по отсутствующим seed-файлам, F8 дублирующая S2-сетка в query_values) — подтверждены родителем чтением кода; в этом прогоне ни один не сработал; frozen code после вскрытия не меняется ⇒ retrospective NOTE в deviations.log (2026-12-18T10:40Z) + рекомендации guard'ов для будущих прогонов. F2/F5/F6 совпадают с уже раскрытыми находками. «Holm» в R1-текстах отсутствует (везде Bonferroni; Holm-упоминания в P1/P2 относятся к X7/P2-A — другим экспериментам, корректны).
 
+### Статистик-критик v2 (glm-5.4, deleg_46c16b50, отчёт получен 2026-12-18 с задержкой)
+
+Вердикт: **CORRECT_WITH_MINOR_ISSUES** — числа MATCH, bootstrap/placebo-null/multiplicity/within-stratum контрасты корректны, BLOCKER нет. MAJOR («placebo reproduces almost the entire gain» без напечатанного контраста) — та же находка, что породила I1; критик проверял HEAD 7c8e430 (до правок), исправлено в `dc62831`. MINOR seed-variance и eval-windows — уже раскрыты (п.16; review:63; P1:392). MINOR exchangeability — добавлено явное предложение в P1 App D Design (null предполагает within-month exchangeability V; тестируемый сигнал не может «утечь» в null). Отчёт: `review/R1-critic-glm54-statistician2.json`. Примечание: критик называет поправку «Holm» — реализован Bonferroni (в R1-текстах Holm нет).
+
 ## Артефакты
 
 - `results/r1/r1_result.json` — вердикты, per-seed, CI.
