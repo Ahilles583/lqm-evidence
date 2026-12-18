@@ -124,6 +124,12 @@
 | **F4** make reproduce не покрывал полный R1 recheck; MANIFEST_EXIT=126 | MINOR | ЧАСТИЧНО УСТАРЕЛО: `r1_posthoc_check` уже в reproduce (rc=0); exit 126 — старый direct-exec без +x | Добавлен таргет `make r1_recheck` (77 проверок, требует локальные eval-кеши; **прогнан: rc=0, ALL OK**); `chmod +x src/p1_build_manifest.py` |
 | **F5** user GO после Q2 не зафиксирован в репо | MINOR | ПОДТВЕРЖДЕНА (GO был в чате 17.12 22:52, messages 61203/61311) | `provenance.json user_decisions.main_go_and_s2_descriptor` + deviations NOTE (10:01Z) с ссылкой на сессию |
 
+### Инженер-критик v2 (glm-5.4, deleg_967e7e4e, отчёт получен 2026-12-18 с задержкой)
+
+Вердикт: **BLOCKER нет**; INCONCLUSIVE арифметически корректен и устойчив. 1 MAJOR (F1 month-number OOF-фолды — уже раскрыта как C7 WEAKENED; инженер уточнил **направление смещения: против XV**, т.е. истинный эффект канала A скорее не выше измеренного; placebo это подтверждает) + 7 MINOR. Инженер вручную проверил correctness и masked-bootstrap — дефектов нет (третья независимая проверка после методолога). Полный отчёт: `review/R1-critic-glm54-engineer2.json`.
+
+Новые MINOR (F3 неидемпотентный stage_choices, F4 OPEN-EVAL не в deviations.log, F7 молчаливый continue по отсутствующим seed-файлам, F8 дублирующая S2-сетка в query_values) — подтверждены родителем чтением кода; в этом прогоне ни один не сработал; frozen code после вскрытия не меняется ⇒ retrospective NOTE в deviations.log (2026-12-18T10:40Z) + рекомендации guard'ов для будущих прогонов. F2/F5/F6 совпадают с уже раскрытыми находками. «Holm» в R1-текстах отсутствует (везде Bonferroni; Holm-упоминания в P1/P2 относятся к X7/P2-A — другим экспериментам, корректны).
+
 ## Артефакты
 
 - `results/r1/r1_result.json` — вердикты, per-seed, CI.

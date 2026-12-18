@@ -1,0 +1,89 @@
+{
+  "batch": "deleg_967e7e4e",
+  "model": "glm-5.4",
+  "role": "engineer-adversarial",
+  "received": "2026-12-18",
+  "summary": "BLOCKER-дефектов нет. Вердикт INCONCLUSIVE арифметически корректен и устойчив ко всем найденным дефектам, кроме одного MAJOR (OOF-фолды), который с вероятной направленностью смещает Δ_XV вниз и не может быть количественно оценён без повторного прогона (запрещён).",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "MAJOR",
+      "title": "OOF-фолды: month-number mod 5 вместо month-index mod 5 (не временные блоки)",
+      "where": "run_r1.py:216/:244; протокол §5; deviations.log:22",
+      "impact": "Оптимистичный V_oof → смещение ПРОТИВ XV; истинный эффект канала A скорее не выше измеренного; placebo подтверждает",
+      "parent_verdict": "ПОДТВЕРЖДЕНА, УЖЕ РАСКРЫТА: statistician2 F2 + deviations folds-placebo-month (pre-eval); C7 WEAKENED в claim_ledger; P1/P3 limitations. Frozen code после вскрытия не исправляется"
+    },
+    {
+      "id": "F2",
+      "severity": "MINOR",
+      "title": "eval-query физически в tasks_*.json.gz до choices (docstring противоречит)",
+      "where": "tasks.py:82/:114 vs :3-4",
+      "impact": "Фактического leakage нет: единственное чтение tk['query'] — run_r1.py:92 под if split=='train'. Процедурная гарантия",
+      "parent_verdict": "Совпадает с statistician2 F2 (blindness-hygiene аудит: max_abs_diff=0.0). Раскрыто"
+    },
+    {
+      "id": "F3",
+      "severity": "MINOR",
+      "title": "stage_choices не идемпотентен: повторный запуск уничтожил бы заморозку",
+      "where": "run_r1.py:295-317 vs :323-325",
+      "impact": "В прогоне не сработало (12 файлов, одиночные записи). Процессный риск",
+      "parent_verdict": "НОВАЯ, подтверждена чтением кода. Frozen code не менять; NOTE-раскрытие + рекомендация guard для будущих прогонов"
+    },
+    {
+      "id": "F4",
+      "severity": "MINOR",
+      "title": "Фактический OPEN-EVAL не логируется в deviations.log (только choices-recorded с маркером)",
+      "where": "run_r1.py:320-355",
+      "impact": "Аудиторский след неполный; числа не влияет. Open-once подтверждён main_open.log 12/0 (методолог)",
+      "parent_verdict": "НОВАЯ, подтверждена. NOTE-раскрытие; для будущих прогонов — log_dev в stage_open"
+    },
+    {
+      "id": "F5",
+      "severity": "MINOR",
+      "title": "recheck переиспользует correctness/boot_ci_clusters из common",
+      "where": "recheck.py:9-12",
+      "impact": "Инженер вручную проверил обе реализации — дефектов нет; методолог пересчитал с нуля (≤3.5e-18)",
+      "parent_verdict": "Уже раскрыто (review п.8, P1 AppD); риск снят двумя независимыми проверками"
+    },
+    {
+      "id": "F6",
+      "severity": "MINOR",
+      "title": "choices порождены двумя версиями скрипта (S1 seed0 b490df68 vs 068021ff)",
+      "where": "r1_choices_S1_seed0.json script_sha256",
+      "impact": "Правки вне пути choices (idempotency+npz perf); common.py sha идентичен у всех 12",
+      "parent_verdict": "Уже раскрыто (методолог notes; deviations 18:28/18:58)"
+    },
+    {
+      "id": "F7",
+      "severity": "MINOR",
+      "title": "Молчаливый continue при отсутствии seed-файлов в агрегаторах",
+      "where": "run_r1.py:366-367; recheck.py:40-41",
+      "impact": "Все 12 на месте; робастность",
+      "parent_verdict": "НОВАЯ, подтверждена. NOTE-раскрытие"
+    },
+    {
+      "id": "F8",
+      "severity": "MINOR",
+      "title": "query_values заново выводит S2-таргет вместо верифицированной сетки builder'а",
+      "where": "run_r1.py:104-117 vs tasks.py:97-100",
+      "impact": "На этих данных эквивалентно; хрупкость",
+      "parent_verdict": "НОВАЯ, подтверждена. NOTE-раскрытие"
+    }
+  ],
+  "checked_ok": [
+    "leakage отсутствует (feats/heads/choices)",
+    "masked-padding bootstrap корректен (симуляция)",
+    "correctness=clip(1-MASE) зеркало train_b2",
+    "placebo_perm_blocks валидный null (58 блоков S1, ≥99.99% перемещено)",
+    "Bonferroni m=2/8 соответствует протоколу",
+    "seeds-mean + pooled cluster bootstrap соответствует коду и captions",
+    "окна стратумов несинхронны по дизайну — вердикты по-отдельности",
+    "детерминизм: X идентичен между seeds, XV/placebo различия = near-tie sensitivity",
+    "арифметика вердикта сходится к INCONCLUSIVE"
+  ],
+  "recommendations": [
+    "F1 как ограничение с направлением смещения (уже сделано)",
+    "Holm→Bonferroni в формулировках (проверить)",
+    "для повторного использования: index-based folds + guard stage_choices"
+  ]
+}
