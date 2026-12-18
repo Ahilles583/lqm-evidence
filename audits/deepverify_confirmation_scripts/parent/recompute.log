@@ -1,0 +1,41 @@
+== ratios (0.010/delta) ==
+S1 X 2.288292 placebo 2.161112
+S3 X 1.191148 placebo 1.204852
+S4 X 1.437376 placebo 1.409388
+== CI upper vs 0.010 ==
+S1 X +0.006687 below
+S1 placebo +0.006926 below
+S2 X +0.007096 below
+S2 placebo +0.004549 below
+S3 X +0.011829 above
+S3 placebo +0.011649 above
+S4 X +0.010624 above
+S4 placebo +0.010836 above
+== XV-placebo (pre-registered delta_placebo) ==
+S1 +0.004627 [+0.002281, +0.006926] L>0=True
+S3 +0.008300 [+0.005476, +0.011649] L>0=True
+S4 +0.007095 [+0.003543, +0.010836] L>0=True
+== posthoc placebo-X ==
+S1 -0.000257175 [-0.000782256, +0.000269541] half=0.000526 zero-in
+S2 -0.002269430 [-0.012024896, +0.005639236] half=0.008832 zero-in
+S3 +0.000095490 [-0.000377830, +0.000574437] half=0.000476 zero-in
+S4 -0.000138156 [-0.000993636, +0.000705581] half=0.000850 zero-in
+max|pair err| 2.6834003769016235e-18
+max|seed_mean delta err| 0.0
+max|seed_mean endpoint err| 0.0
+max|agg(R)-H err| 1.3010426069826053e-18
+== bootstrap from d.npz ==
+S1 X d=+0.004370072 [+0.001990933, +0.006687274] maxerr=3.469e-18
+S1 placebo d=+0.004627247 [+0.002280705, +0.006926156] maxerr=1.735e-18
+S2 X d=-0.006042720 [-0.022878029, +0.007095772] maxerr=8.674e-19
+S2 placebo d=-0.003773289 [-0.012661290, +0.004549314] maxerr=3.469e-18
+S3 X d=+0.008395265 [+0.005556369, +0.011829286] maxerr=3.469e-18
+S3 placebo d=+0.008299775 [+0.005475574, +0.011649147] maxerr=3.469e-18
+S4 X d=+0.006957123 [+0.003470046, +0.010623843] maxerr=1.735e-18
+S4 placebo d=+0.007095280 [+0.003542626, +0.010836371] maxerr=1.735e-18
+bootstrap max err 3.469e-18
+verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}
+protocol sha 5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c match True
+recheck OK 77 unique 77 {'S1': 19, 'S2': 19, 'S3': 19, 'S4': 19} proto 1 ['ALL OK', 'RECHECK_EXIT=0']
+manifest spot 12 / 12
+pooled {'X': 0.00341993508791671, 'placebo': 0.004062253036759472} {'X': 0.00341993508791671, 'placebo': 0.004062253036759472}

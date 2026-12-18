@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2410.05584v5",
+  "sha256": "86aef3624a5bae2c72efda068e2b7b944cad1adc09011ccf6eff7769055fb8e7",
+  "title": "Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?",
+  "version": "arXiv:2410.05584v5 [cs.LG] 14 Feb 2025",
+  "references": true,
+  "quote": "RMs with similar accuracy can result in varying policy outcomes",
+  "quote_index": 518,
+  "screen": []
+}

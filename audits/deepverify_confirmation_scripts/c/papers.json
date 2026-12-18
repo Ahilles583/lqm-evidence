@@ -1,0 +1,364 @@
+{
+  "papers": {
+    "p1": {
+      "version": "v0.4.18",
+      "header_context": "ng submission). Draft v0.4.18, 2026-12-18 (R1 real-domain replication added as Appendix D: f",
+      "ledger_version": true,
+      "publication": true,
+      "protocol_ref": true,
+      "pages": 29,
+      "min_chars": 587,
+      "first_page": "Under review as submission to TMLR\nWhen a boundedness-and-agreement score correlates nega-\ntively with clipped forecast accuracy\nAnonym",
+      "pdf_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "md_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "tex_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "banner_pdf": {
+        "6": [
+          "v0.4.7"
+        ],
+        "7": [
+          "v0.4.2",
+          "v0.4.2",
+          "v0.4.5",
+          "v0.4.3"
+        ],
+        "8": [
+          "v0.4.1"
+        ],
+        "9": [
+          "v0.4.3",
+          "v0.4.3"
+        ],
+        "12": [
+          "v0.4.3",
+          "v0.4.2"
+        ],
+        "13": [
+          "v0.4.6",
+          "v0.4.5",
+          "v0.4.5"
+        ],
+        "14": [
+          "v0.4.4",
+          "v0.4.2"
+        ],
+        "15": [
+          "v0.4.2",
+          "v0.4.3",
+          "v0.4.2",
+          "v0.4.3",
+          "v0.4.3"
+        ],
+        "16": [
+          "v0.4.3",
+          "v0.4.1",
+          "v0.4.3"
+        ],
+        "17": [
+          "v0.4.2",
+          "v0.4.3",
+          "v0.4.3",
+          "v0.4.3",
+          "v0.4.2",
+          "v0.4.2"
+        ],
+        "19": [
+          "v0.4.2"
+        ],
+        "21": [
+          "v0.4.1",
+          "v0.4.1",
+          "v0.4.1"
+        ],
+        "22": [
+          "v0.4.2",
+          "v0.4.4"
+        ],
+        "23": [
+          "v0.4.1"
+        ],
+        "24": [
+          "v0.4.1"
+        ]
+      },
+      "banner_tex": [
+        "v0.4.7",
+        "v0.4.2",
+        "v0.4.2",
+        "v0.4.5",
+        "v0.4.3",
+        "v0.4.1",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.2",
+        "v0.4.6",
+        "v0.4.5",
+        "v0.4.5",
+        "v0.4.4",
+        "v0.4.2",
+        "v0.4.2",
+        "v0.4.3",
+        "v0.4.2",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.1",
+        "v0.4.3",
+        "v0.4.2",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.3",
+        "v0.4.2",
+        "v0.4.2",
+        "v0.4.2",
+        "v0.4.1",
+        "v0.4.1",
+        "v0.4.1",
+        "v0.4.2",
+        "v0.4.4",
+        "v0.4.1",
+        "v0.4.1",
+        "2026-12-18"
+      ],
+      "R1_pages": [
+        12,
+        15,
+        25,
+        26,
+        28
+      ],
+      "archive_pixels_vs_repo": {
+        "paper/figures/fig1_D1_forest.pdf": true,
+        "paper/figures/fig1_D2_forest.pdf": true,
+        "paper/figures/fig2_D1_pertools.pdf": true,
+        "paper/figures/fig2_D2_pertools.pdf": true,
+        "paper/figures/fig3_D1_arms.pdf": true,
+        "paper/figures/fig3_D2_arms.pdf": true,
+        "paper/figures/fig4_X7_forest.pdf": true,
+        "paper/figures/fig5_metric_sensitivity.pdf": true,
+        "paper/figures/fig6_X8_scale_sweep.pdf": true,
+        "paper/figures/fig7_X2_ts_sensitivity.pdf": true,
+        "paper/figures/p2_f1_g0v3_arms.pdf": true,
+        "paper/figures/p2_f2_ratio_to_ridge.pdf": true,
+        "paper/figures/p2_f3_lodo.pdf": true,
+        "paper/figures/p3_f1_headroom_conversion.pdf": true,
+        "paper/figures/p3_f2_quality_cost.pdf": true
+      }
+    },
+    "p2": {
+      "version": "v0.4.14",
+      "header_context": " for TMLR submission. v0.4.14 (2026-12-18): residual recheck-critic sweep (deleg_53bd7977 la",
+      "ledger_version": true,
+      "publication": true,
+      "protocol_ref": true,
+      "pages": 14,
+      "min_chars": 2109,
+      "first_page": "Under review as submission to TMLR\nA change of decision criterion reclassifies held-out-family\nperformance in a toy numerical model\nAno",
+      "pdf_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "md_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "tex_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "banner_pdf": {
+        "4": [
+          "v0.4.2"
+        ],
+        "14": [
+          "v0.4.14"
+        ]
+      },
+      "banner_tex": [
+        "v0.4.2",
+        "v0.4.14"
+      ],
+      "R1_pages": [
+        12
+      ],
+      "archive_pixels_vs_repo": {
+        "paper/figures/fig1_D1_forest.pdf": true,
+        "paper/figures/fig1_D2_forest.pdf": true,
+        "paper/figures/fig2_D1_pertools.pdf": true,
+        "paper/figures/fig2_D2_pertools.pdf": true,
+        "paper/figures/fig3_D1_arms.pdf": true,
+        "paper/figures/fig3_D2_arms.pdf": true,
+        "paper/figures/fig4_X7_forest.pdf": true,
+        "paper/figures/fig5_metric_sensitivity.pdf": true,
+        "paper/figures/fig6_X8_scale_sweep.pdf": true,
+        "paper/figures/fig7_X2_ts_sensitivity.pdf": true,
+        "paper/figures/p2_f1_g0v3_arms.pdf": true,
+        "paper/figures/p2_f2_ratio_to_ridge.pdf": true,
+        "paper/figures/p2_f3_lodo.pdf": true,
+        "paper/figures/p3_f1_headroom_conversion.pdf": true,
+        "paper/figures/p3_f2_quality_cost.pdf": true
+      }
+    },
+    "p3": {
+      "version": "v0.4.16",
+      "header_context": "framed as checklist). v0.4.16 (2026-12-18): verification-critic batch H (deleg_e49a6ef3) — M",
+      "ledger_version": true,
+      "publication": true,
+      "protocol_ref": true,
+      "pages": 9,
+      "min_chars": 1404,
+      "first_page": "000\n001\n002\n003\n004\n005\n006\n007\n008\n009\n010\n011\n012\n013\n014\n015\n016\n017\n018\n019\n020\n021\n022\n023\n024\n025\n026\n027\n028\n029\n030\n031\n032\n033",
+      "pdf_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "md_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "tex_scripts": {
+        "Cyr": 0,
+        "CJK": 0
+      },
+      "banner_pdf": {},
+      "banner_tex": [],
+      "R1_pages": [
+        7,
+        8,
+        9
+      ],
+      "archive_pixels_vs_repo": {
+        "paper/figures/fig1_D1_forest.pdf": true,
+        "paper/figures/fig1_D2_forest.pdf": true,
+        "paper/figures/fig2_D1_pertools.pdf": true,
+        "paper/figures/fig2_D2_pertools.pdf": true,
+        "paper/figures/fig3_D1_arms.pdf": true,
+        "paper/figures/fig3_D2_arms.pdf": true,
+        "paper/figures/fig4_X7_forest.pdf": true,
+        "paper/figures/fig5_metric_sensitivity.pdf": true,
+        "paper/figures/fig6_X8_scale_sweep.pdf": true,
+        "paper/figures/fig7_X2_ts_sensitivity.pdf": true,
+        "paper/figures/p2_f1_g0v3_arms.pdf": true,
+        "paper/figures/p2_f2_ratio_to_ridge.pdf": true,
+        "paper/figures/p2_f3_lodo.pdf": true,
+        "paper/figures/p3_f1_headroom_conversion.pdf": true,
+        "paper/figures/p3_f2_quality_cost.pdf": true
+      }
+    }
+  },
+  "appD": {
+    "equal": true,
+    "bytes": 13520,
+    "section_bytes": 13520,
+    "sha256": "2696aaf096ad6486ea23f78a3d5895037da185f1432eb760352ca005c1be2826",
+    "p1sha": "2696aaf096ad6486ea23f78a3d5895037da185f1432eb760352ca005c1be2826",
+    "lines": 24,
+    "scripts": {
+      "Cyr": 0,
+      "CJK": 0
+    }
+  },
+  "historical": {
+    "ok": 77,
+    "unique": 77,
+    "counts": {
+      "protocol-sha": 1,
+      "S1": 19,
+      "S2": 19,
+      "S3": 19,
+      "S4": 19
+    },
+    "exact": true,
+    "rest": [
+      "ALL OK",
+      "RECHECK_EXIT=0"
+    ]
+  },
+  "protocol": {
+    "computed": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+    "result": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+    "provenance": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+    "manifest": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c"
+  },
+  "C14": {
+    "artifacts": {
+      "results/r1/r1_result.json": true,
+      "audits/r1_scripts/recheck.py": true,
+      "audits/r1_scripts/recheck.log": true,
+      "audits/r1_scripts/run_r1.py": true,
+      "audits/r1_scripts/deviations.log": true,
+      "protocols/R1-protocol.md": true,
+      "audits/parent_r1_placebo_minus_x.json": true,
+      "audits/parent_r1_absolute_levels.json": true,
+      "audits/parent_r1_blindness_hygiene.json": true,
+      "review/R1-main-results.md": true,
+      "review/R1-critic-qwen4max-statistician2.json": true
+    },
+    "same_as_rebuilt": true,
+    "version_exact": true,
+    "strata": {
+      "S1": {
+        "delta": {
+          "X": 0.004370071596945915,
+          "placebo": 0.0046272468823859185
+        },
+        "max_err": 0.0,
+        "value_match": true,
+        "ratio": 2.2882920286680517,
+        "Lpl": 0.0022807052805428976,
+        "posthoc_contains_zero": true,
+        "verdict": "INCONCLUSIVE",
+        "match": true
+      },
+      "S2": {
+        "delta": {
+          "X": -0.006042719754983299,
+          "placebo": -0.0037732892770486696
+        },
+        "max_err": 0.0,
+        "value_match": true,
+        "ratio": null,
+        "Lpl": -0.012661289673364063,
+        "posthoc_contains_zero": true,
+        "verdict": "INCONCLUSIVE",
+        "match": true
+      },
+      "S3": {
+        "delta": {
+          "X": 0.008395265177304071,
+          "placebo": 0.008299774776494542
+        },
+        "max_err": 0.0,
+        "value_match": true,
+        "ratio": 1.1911476038939426,
+        "Lpl": 0.005475574226301011,
+        "posthoc_contains_zero": true,
+        "verdict": "INCONCLUSIVE",
+        "match": true
+      },
+      "S4": {
+        "delta": {
+          "X": 0.0069571233324001525,
+          "placebo": 0.007095279765206101
+        },
+        "max_err": 8.673617379884035e-19,
+        "value_match": true,
+        "ratio": 1.4373756971403409,
+        "Lpl": 0.0035426263728611553,
+        "posthoc_contains_zero": true,
+        "verdict": "INCONCLUSIVE",
+        "match": true
+      }
+    }
+  }
+}

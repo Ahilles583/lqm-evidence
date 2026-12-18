@@ -1,0 +1,54 @@
+/Users/sergeiklishin/lqm-prototype/.venv/bin/python audits/parent_r1_posthoc_check.py
+OK   contrast-script-exit0
+OK   contrast-json-deterministic
+OK   contrast:S1:delta -0.000257 vs -0.000257
+OK   contrast:S1:ci_lo -0.000782 vs -0.000782
+OK   contrast:S1:ci_hi 0.000270 vs 0.000270
+OK   contrast:S1:ci-spans-zero
+OK   contrast:S2:delta -0.002269 vs -0.002269
+OK   contrast:S2:ci_lo -0.012025 vs -0.012025
+OK   contrast:S2:ci_hi 0.005639 vs 0.005639
+OK   contrast:S2:ci-spans-zero
+OK   contrast:S3:delta 0.000095 vs 0.000095
+OK   contrast:S3:ci_lo -0.000378 vs -0.000378
+OK   contrast:S3:ci_hi 0.000574 vs 0.000574
+OK   contrast:S3:ci-spans-zero
+OK   contrast:S4:delta -0.000138 vs -0.000138
+OK   contrast:S4:ci_lo -0.000994 vs -0.000994
+OK   contrast:S4:ci_hi 0.000706 vs 0.000706
+OK   contrast:S4:ci-spans-zero
+OK   abs:S1:arms-present
+OK   abs:S1:best-fixed-named
+OK   abs:S1:best-fixed-is-max
+OK   abs:S1:gap-consistent
+OK   abs:S1:xv-x-sign +0.0044 vs delta +0.00437
+OK   abs:S2:arms-present
+OK   abs:S2:best-fixed-named
+OK   abs:S2:best-fixed-is-max
+OK   abs:S2:gap-consistent
+OK   abs:S2:xv-x-sign -0.0060 vs delta -0.00604
+OK   abs:S3:arms-present
+OK   abs:S3:best-fixed-named
+OK   abs:S3:best-fixed-is-max
+OK   abs:S3:gap-consistent
+OK   abs:S3:xv-x-sign +0.0084 vs delta +0.00840
+OK   abs:S4:arms-present
+OK   abs:S4:best-fixed-named
+OK   abs:S4:best-fixed-is-max
+OK   abs:S4:gap-consistent
+OK   abs:S4:xv-x-sign +0.0070 vs delta +0.00696
+OK   blindness:finding-confirmed
+OK   blindness:no-influence-demonstrated
+OK   blindness:S1:eval-query-all
+OK   blindness:S1:feats-query-free
+OK   blindness:S1:labels-train-only
+OK   blindness:S2:eval-query-all
+OK   blindness:S2:feats-query-free
+OK   blindness:S2:labels-train-only
+OK   blindness:S3:eval-query-all
+OK   blindness:S3:feats-query-free
+OK   blindness:S3:labels-train-only
+OK   blindness:S4:eval-query-all
+OK   blindness:S4:feats-query-free
+OK   blindness:S4:labels-train-only
+ALL OK

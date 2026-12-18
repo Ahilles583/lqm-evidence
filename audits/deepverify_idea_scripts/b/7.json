@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2606.23448v1",
+  "sha256": "46ce75759a6e81391ca5433fd21835427f49c69d332ded2ed567a9e09ede4539",
+  "title": "Selective Time Series Forecasting via Metalearning",
+  "version": "arXiv:2606.23448v1 [cs.LG] 22 Jun 2026",
+  "references": true,
+  "quote": "assessing whether predicted risk scores rank forecast origins by actual error",
+  "quote_index": 186,
+  "screen": []
+}

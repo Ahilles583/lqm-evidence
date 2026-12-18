@@ -1,0 +1,297 @@
+{
+  "commit": "db49c87d2fcf5333ffd9538fee6ee180df0a647d",
+  "version": "3.11.16 (main, Sep  1 2026, 14:08:22) [Clang 22.1.3 ]",
+  "started": "2026-12-18T18:21:24.017875+05:00",
+  "tracked": 689,
+  "runs": {
+    "verify_before": {
+      "argv": [
+        "make",
+        "verify_manifest",
+        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+      ],
+      "exit": 2,
+      "seconds": 2.031,
+      "lines": 13566,
+      "ok_lines": 0,
+      "failed_lines": 4516,
+      "sha256": "ae111aa67dfe75886dc92776125b2116398bcc3478221d8f16154100cffcd00d"
+    },
+    "reproduce": {
+      "argv": [
+        "make",
+        "reproduce",
+        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+      ],
+      "exit": 0,
+      "seconds": 60.854,
+      "lines": 319,
+      "ok_lines": 52,
+      "failed_lines": 0,
+      "sha256": "aab60da63ae3908f21e0870b47740642eeff699edd69f8079ce0feb92ff0ae4c"
+    },
+    "r1_recheck": {
+      "argv": [
+        "make",
+        "r1_recheck",
+        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+      ],
+      "exit": 2,
+      "seconds": 1.291,
+      "lines": 19,
+      "ok_lines": 1,
+      "failed_lines": 0,
+      "sha256": "84dcf874ae483de7050790a86d3b8bf9788aa391d4b9d47e40d7ccc735c1c883"
+    },
+    "r1_posthoc_check": {
+      "argv": [
+        "make",
+        "r1_posthoc_check",
+        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+      ],
+      "exit": 0,
+      "seconds": 4.206,
+      "lines": 54,
+      "ok_lines": 52,
+      "failed_lines": 0,
+      "sha256": "a54f40aeb981e699404b4f24621904865d4c6b2c01a38822f43b370602442c7b"
+    },
+    "verify_manifest": {
+      "argv": [
+        "make",
+        "verify_manifest",
+        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+      ],
+      "exit": 2,
+      "seconds": 2.578,
+      "lines": 13599,
+      "ok_lines": 0,
+      "failed_lines": 4547,
+      "sha256": "94c6ca13a1dc45fe0c0c162880e51be18ea0fd906b17638e2f6bc939e88ab0de"
+    }
+  },
+  "temp": "tracked-981yc61j",
+  "env": {
+    "PATH": "/Users/sergeiklishin/lqm-prototype/.venv/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "HOME": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "TMPDIR": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "XDG_CACHE_HOME": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "MPLCONFIGDIR": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home/mpl",
+    "MPLBACKEND": "Agg",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "LANG": "en_US.UTF-8",
+    "GIT_CEILING_DIRECTORIES": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j"
+  },
+  "single_link_equal_bytes": 689,
+  "raw_dir": false,
+  "r1_recheck_mode000": [
+    "data/r1/cache_S1_eval_feats.npz",
+    "data/r1/cache_S1_eval_preds.npz",
+    "data/r1/cache_S3_eval_feats.npz",
+    "data/r1/cache_S3_eval_preds.npz",
+    "data/r1/cache_S4_eval_feats.npz",
+    "data/r1/cache_S4_eval_preds.npz",
+    "data/r1/tasks_S1.json.gz",
+    "data/r1/tasks_S3.json.gz",
+    "data/r1/tasks_S4.json.gz"
+  ],
+  "changed": {
+    "paper/figures/fig1_D1_forest.pdf": {
+      "before": "2c1ba47716719b1decbe6d1b53689fef7794571f7e947e4801537d71dcf12106",
+      "after": "31d1391ff170c39431b1e3426efa875e8462789c0d34f3b848219dd7dc771a84",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig1_D2_forest.pdf": {
+      "before": "31e13e4e14397c410aa052010d417f1d5bb7a627918c7d4fdd922bed95d81bcc",
+      "after": "9775c095bd74ec930d781f8833044c28417c6cbbb4433d09bca62e7634adb0ff",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig2_D1_pertools.pdf": {
+      "before": "6cab48e891f574680dbcb754f420dde6a8d12c1ad6d8bef23757e2d24389b73e",
+      "after": "6121aa10449f97768cf1a828adc4153ee519fed7b6d7e9aec9e5d7650172eb8c",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig2_D2_pertools.pdf": {
+      "before": "ceb0f9d2a81600fb9a689a3f5ef209d2cb11659febc847db6a54de8faf7d8c13",
+      "after": "c5817820fc260792f01c3af85e32a2d28909c37512b7fb1ac599890eafc0046e",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig3_D1_arms.pdf": {
+      "before": "e0004afe4b4cf104e246f382b63e3194278832d44ace74e8ae1c888a0a72dd40",
+      "after": "db197e05372187282a1e09f34206cc3c48836ef2ae318073bfc1b7e03a4a9c50",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig3_D2_arms.pdf": {
+      "before": "2e4ad171b54833cd68eea24548319708cfce961fa86b8098bc427d6514ba9643",
+      "after": "1483d37f0b24f896d5358f9ab3fc4e54c674fd8a7ac5b8e704a246a8b1f2e6bb",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig4_X7_forest.pdf": {
+      "before": "0cdf71b89aa09728c1f135109d15ba4dd096beff2f9fc4199f2fac34b85159af",
+      "after": "3ecd6a83b69b73c04c5427bc78bd6d50924dcb333af058c195faced5da1718ea",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig5_metric_sensitivity.pdf": {
+      "before": "8e28140ae7fd20829410d3df15bed66befdee1bc3b96f5be1515bc2be274962b",
+      "after": "65d6480df0fd52b6bd3fa063f5d1211d13ecc960b58c554b5c3bb699c810b1d0",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig6_X8_scale_sweep.pdf": {
+      "before": "87591f7076bb70c580f1b7d573e1a45755b02b6db46c7f1f2a969b560d9e85ea",
+      "after": "5f8499386a6bdf51848e231f1328a3bc4fc08b532dc0b18c62982c5560f92a7e",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/fig7_X2_ts_sensitivity.pdf": {
+      "before": "97c22037183b2d826b367ceef620252f5b7c66d05b832771277585bc73173de6",
+      "after": "4633ab9b246e963a2fe5a112b8ecb88613a7b4c08004967c9332e9c67227b259",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/p2_f1_g0v3_arms.pdf": {
+      "before": "369bed0f6843b0cf3a22539c3c356cb1961f18bd9279fde66567cb058029ef05",
+      "after": "c74414e3b1f1204ab8cf04eaa7f6a4fffcf37dec436362ecad9533df493812fd",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/p2_f2_ratio_to_ridge.pdf": {
+      "before": "d7b9dabc746e32abf639713784de2f29c1739b6df0459092d822106e86beb57d",
+      "after": "e9afc02868e1b33ccd7c7558a474259c8f9e1fc8ca33e6bf6bc7b93c2e742e75",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/p2_f3_lodo.pdf": {
+      "before": "1834934687c9f7ccbac96a0535f0719a14cb9f49798d6ee63e7af5ef9eb8a98e",
+      "after": "fc68c3988109f5981548fcff4ba0e6a199bb893fe9b4c83a5cab3be732a39f67",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/p3_f1_headroom_conversion.pdf": {
+      "before": "9d99826cf8005a45d51dd6bfe2b223b9f3476f916d02e3343c16bd5f51cc7a12",
+      "after": "eca0bf40556d0289e8a382461b601f72363070afe5feae9fd6c6f37911340db4",
+      "pixels_equal_144dpi": true
+    },
+    "paper/figures/p3_f2_quality_cost.pdf": {
+      "before": "cbce9442123a1c226397e48b18a73e7c6a02e447845f714672575721d43da91b",
+      "after": "c1dbdbd018e2cebd64369d9aba5ebb3cc49788c2c13f68fa71211bba6b83111e",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig1_D1_forest.pdf": {
+      "before": "2c1ba47716719b1decbe6d1b53689fef7794571f7e947e4801537d71dcf12106",
+      "after": "31d1391ff170c39431b1e3426efa875e8462789c0d34f3b848219dd7dc771a84",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig1_D2_forest.pdf": {
+      "before": "31e13e4e14397c410aa052010d417f1d5bb7a627918c7d4fdd922bed95d81bcc",
+      "after": "9775c095bd74ec930d781f8833044c28417c6cbbb4433d09bca62e7634adb0ff",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig2_D1_pertools.pdf": {
+      "before": "6cab48e891f574680dbcb754f420dde6a8d12c1ad6d8bef23757e2d24389b73e",
+      "after": "6121aa10449f97768cf1a828adc4153ee519fed7b6d7e9aec9e5d7650172eb8c",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig2_D2_pertools.pdf": {
+      "before": "ceb0f9d2a81600fb9a689a3f5ef209d2cb11659febc847db6a54de8faf7d8c13",
+      "after": "c5817820fc260792f01c3af85e32a2d28909c37512b7fb1ac599890eafc0046e",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig3_D1_arms.pdf": {
+      "before": "e0004afe4b4cf104e246f382b63e3194278832d44ace74e8ae1c888a0a72dd40",
+      "after": "db197e05372187282a1e09f34206cc3c48836ef2ae318073bfc1b7e03a4a9c50",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig3_D2_arms.pdf": {
+      "before": "2e4ad171b54833cd68eea24548319708cfce961fa86b8098bc427d6514ba9643",
+      "after": "1483d37f0b24f896d5358f9ab3fc4e54c674fd8a7ac5b8e704a246a8b1f2e6bb",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig4_X7_forest.pdf": {
+      "before": "0cdf71b89aa09728c1f135109d15ba4dd096beff2f9fc4199f2fac34b85159af",
+      "after": "3ecd6a83b69b73c04c5427bc78bd6d50924dcb333af058c195faced5da1718ea",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig5_metric_sensitivity.pdf": {
+      "before": "8e28140ae7fd20829410d3df15bed66befdee1bc3b96f5be1515bc2be274962b",
+      "after": "65d6480df0fd52b6bd3fa063f5d1211d13ecc960b58c554b5c3bb699c810b1d0",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig6_X8_scale_sweep.pdf": {
+      "before": "87591f7076bb70c580f1b7d573e1a45755b02b6db46c7f1f2a969b560d9e85ea",
+      "after": "5f8499386a6bdf51848e231f1328a3bc4fc08b532dc0b18c62982c5560f92a7e",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p1/figures/fig7_X2_ts_sensitivity.pdf": {
+      "before": "97c22037183b2d826b367ceef620252f5b7c66d05b832771277585bc73173de6",
+      "after": "4633ab9b246e963a2fe5a112b8ecb88613a7b4c08004967c9332e9c67227b259",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p2/figures/p2_f1_g0v3_arms.pdf": {
+      "before": "369bed0f6843b0cf3a22539c3c356cb1961f18bd9279fde66567cb058029ef05",
+      "after": "c74414e3b1f1204ab8cf04eaa7f6a4fffcf37dec436362ecad9533df493812fd",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p2/figures/p2_f2_ratio_to_ridge.pdf": {
+      "before": "d7b9dabc746e32abf639713784de2f29c1739b6df0459092d822106e86beb57d",
+      "after": "e9afc02868e1b33ccd7c7558a474259c8f9e1fc8ca33e6bf6bc7b93c2e742e75",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p2/figures/p2_f3_lodo.pdf": {
+      "before": "1834934687c9f7ccbac96a0535f0719a14cb9f49798d6ee63e7af5ef9eb8a98e",
+      "after": "fc68c3988109f5981548fcff4ba0e6a199bb893fe9b4c83a5cab3be732a39f67",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p3/figures/p3_f1_headroom_conversion.pdf": {
+      "before": "9d99826cf8005a45d51dd6bfe2b223b9f3476f916d02e3343c16bd5f51cc7a12",
+      "after": "eca0bf40556d0289e8a382461b601f72363070afe5feae9fd6c6f37911340db4",
+      "pixels_equal_144dpi": true
+    },
+    "paper/latex/p3/figures/p3_f2_quality_cost.pdf": {
+      "before": "cbce9442123a1c226397e48b18a73e7c6a02e447845f714672575721d43da91b",
+      "after": "c1dbdbd018e2cebd64369d9aba5ebb3cc49788c2c13f68fa71211bba6b83111e",
+      "pixels_equal_144dpi": true
+    },
+    "results/p1/claim_ledger.json": {
+      "before": "f66be628c148998738a32bee96e2f6abebb032a5255d1d910840db2835e3c7c9",
+      "after": "59b47b3507e38e32250d4030066fe956b7946f8665017ed3a39ef2f6701cdb70",
+      "json_equal": false
+    }
+  },
+  "changed_types": {
+    ".pdf": 30,
+    ".json": 1
+  },
+  "ledger": {
+    "sha256": "59b47b3507e38e32250d4030066fe956b7946f8665017ed3a39ef2f6701cdb70",
+    "unchanged": false,
+    "claims": 14,
+    "all_artifacts_present": true,
+    "C14": [
+      {
+        "id": "C14",
+        "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
+        "value": "Delta_X: S1 +0.00437, S2 -0.00604, S3 +0.00840, S4 +0.00696; verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}; recheck 77 OK ALL OK",
+        "artifacts": {
+          "results/r1/r1_result.json": "843017598df50f74",
+          "audits/r1_scripts/recheck.py": "19d45606248e9222",
+          "audits/r1_scripts/recheck.log": "56e9d72513488b22",
+          "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
+          "audits/r1_scripts/deviations.log": "dc1bf2be7aa03af5",
+          "protocols/R1-protocol.md": "5718ffd3b431bccf",
+          "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
+          "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
+          "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
+          "review/R1-main-results.md": "84318b64633e23e3",
+          "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
+        },
+        "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.18 Appendix D; P3 v0.4.16 Table 6; P2 v0.4.14 limitations #10",
+        "artifacts_present": true,
+        "independent_recheck": {
+          "child_verdict": "INCONCLUSIVE x4",
+          "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
+          "verdicts_match": true,
+          "recheck_all_ok": true,
+          "match": true
+        }
+      }
+    ]
+  },
+  "temp_deleted": true,
+  "tracked_diff": ""
+}

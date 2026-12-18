@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2502.00271v1",
+  "sha256": "ad76dd6e39bd6bcc26badeba60db69fa652ddac17231e94a72ff50d7772a8e73",
+  "title": "Scaling Flaws of Verifier-Guided Search in Mathematical Reasoning",
+  "version": "arXiv:2502.00271v1 [cs.CL] 01 Feb 2025",
+  "references": true,
+  "quote": "this advantage erodes as the sample size scales",
+  "quote_index": 160,
+  "screen": []
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2505.12601v2",
+  "sha256": "eaa85deff3161eb9d8f908c41dc988d4d84bde6e9f5a7769ea3e87aedf597468",
+  "title": "Rethinking Predictive LLM Routing:When Simple KNN Beats Complex Learned Routers",
+  "version": "arXiv:2505.12601v2 [cs.LG] 14 May 2026",
+  "references": true,
+  "quote": "we report performance relative to oracle and random baselines",
+  "quote_index": 215,
+  "screen": []
+}

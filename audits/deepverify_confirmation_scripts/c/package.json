@@ -1,0 +1,633 @@
+{
+  "root": {
+    "entries": 5201,
+    "matched": 680,
+    "mismatch": [],
+    "missing": 4521,
+    "unlisted": [
+      "MANIFEST",
+      "release/SUPPLEMENTARY-README.md",
+      "release/hf-evidence-card.md",
+      "release/hf-pools-card.md",
+      "release/nc-deposit/LICENSE-FRED",
+      "release/nc-deposit/LICENSE-NC-BINANCE",
+      "release/nc-deposit/LICENSE-NC-COINMETRICS",
+      "release/nc-deposit/LICENSE-UCI321",
+      "release/nc-deposit/README.md"
+    ],
+    "missing_groups": {
+      "data/r1/raw/binance": 4105,
+      "uci321_hourly": 370,
+      "data/r1/raw/coinmetrics": 32,
+      "data/r1/cache_S2_train_preds.npz": 1,
+      "data/r1/raw/fred": 4,
+      "data/r1/raw/uci321": 1,
+      "data/r1/cache_S2_train_feats.npz": 1,
+      "data/r1/cache_S2_train_labels.npz": 1,
+      "data/r1/cache_S2_eval_feats.npz": 1,
+      "data/r1/raw/blockchain_com": 1,
+      "data/r1/cache_S2_eval_preds.npz": 1,
+      "data/r1/cache_S2_dev_feats.npz": 1,
+      "data/r1/cache_S2_dev_preds.npz": 1,
+      "data/r1/tasks_S2.json.gz": 1
+    },
+    "missing_ignored": 4521,
+    "twin": []
+  },
+  "archives": {
+    "p1": {
+      "path": "release/p1-supplementary.zip",
+      "bytes": 56793224,
+      "sha256": "fa8550aaf7b1342f6a4f7b4e5d70986a5dace8baa8cd0d40e5d47eb4acf9dab3",
+      "tracked": false,
+      "root_manifest": false,
+      "files": 544,
+      "duplicates": [],
+      "internal": {
+        "entries": 543,
+        "matched": 543,
+        "mismatch": [],
+        "missing": 0,
+        "unlisted": []
+      },
+      "nested_scanned": 45,
+      "raw_hits": [],
+      "twin": [],
+      "fred_in_names": [
+        "audits/r1_scripts/fetch_fred.log",
+        "planning/license-sources/fred-DCOILWTICO.html",
+        "planning/license-sources/fred-DGS10.html",
+        "planning/license-sources/fred-DTWEXBGS.html",
+        "planning/license-sources/fred-VIXCLS.html",
+        "planning/license-sources/fred-terms.html"
+      ],
+      "raw_block_hashes": 12,
+      "vs_root": [
+        "SUPPLEMENTARY-README.md",
+        "LICENSE",
+        "LICENSE-DATA",
+        "paper/figures/fig1_D1_forest.pdf",
+        "paper/figures/fig1_D2_forest.pdf",
+        "paper/figures/fig2_D1_pertools.pdf",
+        "paper/figures/fig2_D2_pertools.pdf",
+        "paper/figures/fig3_D1_arms.pdf",
+        "paper/figures/fig3_D2_arms.pdf",
+        "paper/figures/fig4_X7_forest.pdf",
+        "paper/figures/fig5_metric_sensitivity.pdf",
+        "paper/figures/fig6_X8_scale_sweep.pdf",
+        "paper/figures/fig7_X2_ts_sensitivity.pdf",
+        "paper/figures/p2_f1_g0v3_arms.pdf",
+        "paper/figures/p2_f2_ratio_to_ridge.pdf",
+        "paper/figures/p2_f3_lodo.pdf",
+        "paper/figures/p3_f1_headroom_conversion.pdf",
+        "paper/figures/p3_f2_quality_cost.pdf"
+      ],
+      "R1_data": [
+        "data/r1/cache_S1_seed0_d.npz",
+        "data/r1/cache_S1_seed1_d.npz",
+        "data/r1/cache_S1_seed2_d.npz",
+        "data/r1/cache_S2_seed0_d.npz",
+        "data/r1/cache_S2_seed1_d.npz",
+        "data/r1/cache_S2_seed2_d.npz",
+        "data/r1/cache_S3_seed0_d.npz",
+        "data/r1/cache_S3_seed1_d.npz",
+        "data/r1/cache_S3_seed2_d.npz",
+        "data/r1/cache_S4_seed0_d.npz",
+        "data/r1/cache_S4_seed1_d.npz",
+        "data/r1/cache_S4_seed2_d.npz",
+        "data/r1/provenance.json",
+        "data/r1/registry.json"
+      ],
+      "s2": {
+        "0": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 0,
+          "stratum": "S2"
+        },
+        "1": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 1,
+          "stratum": "S2"
+        },
+        "2": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 2,
+          "stratum": "S2"
+        }
+      },
+      "domains": {
+        "seed0": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed1": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed2": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed3": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed4": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        }
+      },
+      "D1_eval": 0,
+      "preds_same": true,
+      "ledger_same": true,
+      "version": "P1 v0.4.18 / P2 v0.4.14 / P3 v0.4.16",
+      "C14_wrong_or_missing": [],
+      "license_data": true,
+      "data_sources": true,
+      "readme_statement": {
+        "13": "`make reproduce` recomputes every reported number from the shipped predictions and re-verifies the claim ledger and the sha256 MANIFEST. No network access and no GPU are required."
+      }
+    },
+    "p2": {
+      "path": "release/p2-supplementary.zip",
+      "bytes": 56793224,
+      "sha256": "15bf69581ef6e9b5c3a4e46f66b97d7ed186fc89f87ba56b1955aa1ecfc63a3f",
+      "tracked": false,
+      "root_manifest": false,
+      "files": 544,
+      "duplicates": [],
+      "internal": {
+        "entries": 543,
+        "matched": 543,
+        "mismatch": [],
+        "missing": 0,
+        "unlisted": []
+      },
+      "nested_scanned": 45,
+      "raw_hits": [],
+      "twin": [],
+      "fred_in_names": [
+        "audits/r1_scripts/fetch_fred.log",
+        "planning/license-sources/fred-DCOILWTICO.html",
+        "planning/license-sources/fred-DGS10.html",
+        "planning/license-sources/fred-DTWEXBGS.html",
+        "planning/license-sources/fred-VIXCLS.html",
+        "planning/license-sources/fred-terms.html"
+      ],
+      "raw_block_hashes": 12,
+      "vs_root": [
+        "SUPPLEMENTARY-README.md",
+        "LICENSE",
+        "LICENSE-DATA",
+        "paper/figures/fig1_D1_forest.pdf",
+        "paper/figures/fig1_D2_forest.pdf",
+        "paper/figures/fig2_D1_pertools.pdf",
+        "paper/figures/fig2_D2_pertools.pdf",
+        "paper/figures/fig3_D1_arms.pdf",
+        "paper/figures/fig3_D2_arms.pdf",
+        "paper/figures/fig4_X7_forest.pdf",
+        "paper/figures/fig5_metric_sensitivity.pdf",
+        "paper/figures/fig6_X8_scale_sweep.pdf",
+        "paper/figures/fig7_X2_ts_sensitivity.pdf",
+        "paper/figures/p2_f1_g0v3_arms.pdf",
+        "paper/figures/p2_f2_ratio_to_ridge.pdf",
+        "paper/figures/p2_f3_lodo.pdf",
+        "paper/figures/p3_f1_headroom_conversion.pdf",
+        "paper/figures/p3_f2_quality_cost.pdf"
+      ],
+      "R1_data": [
+        "data/r1/cache_S1_seed0_d.npz",
+        "data/r1/cache_S1_seed1_d.npz",
+        "data/r1/cache_S1_seed2_d.npz",
+        "data/r1/cache_S2_seed0_d.npz",
+        "data/r1/cache_S2_seed1_d.npz",
+        "data/r1/cache_S2_seed2_d.npz",
+        "data/r1/cache_S3_seed0_d.npz",
+        "data/r1/cache_S3_seed1_d.npz",
+        "data/r1/cache_S3_seed2_d.npz",
+        "data/r1/cache_S4_seed0_d.npz",
+        "data/r1/cache_S4_seed1_d.npz",
+        "data/r1/cache_S4_seed2_d.npz",
+        "data/r1/provenance.json",
+        "data/r1/registry.json"
+      ],
+      "s2": {
+        "0": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 0,
+          "stratum": "S2"
+        },
+        "1": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 1,
+          "stratum": "S2"
+        },
+        "2": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 2,
+          "stratum": "S2"
+        }
+      },
+      "domains": {
+        "seed0": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed1": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed2": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed3": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed4": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        }
+      },
+      "D1_eval": 0,
+      "preds_same": true,
+      "ledger_same": true,
+      "version": "P1 v0.4.18 / P2 v0.4.14 / P3 v0.4.16",
+      "C14_wrong_or_missing": [],
+      "license_data": true,
+      "data_sources": true,
+      "readme_statement": {
+        "13": "`make reproduce` recomputes every reported number from the shipped predictions and re-verifies the claim ledger and the sha256 MANIFEST. No network access and no GPU are required."
+      }
+    },
+    "p3": {
+      "path": "release/p3-supplementary.zip",
+      "bytes": 56793224,
+      "sha256": "fa78f90c5a6d18f3d53b47db9fa5200603bbd29b807ef7e4ddc31cc5f1db1b4d",
+      "tracked": false,
+      "root_manifest": false,
+      "files": 544,
+      "duplicates": [],
+      "internal": {
+        "entries": 543,
+        "matched": 543,
+        "mismatch": [],
+        "missing": 0,
+        "unlisted": []
+      },
+      "nested_scanned": 45,
+      "raw_hits": [],
+      "twin": [],
+      "fred_in_names": [
+        "audits/r1_scripts/fetch_fred.log",
+        "planning/license-sources/fred-DCOILWTICO.html",
+        "planning/license-sources/fred-DGS10.html",
+        "planning/license-sources/fred-DTWEXBGS.html",
+        "planning/license-sources/fred-VIXCLS.html",
+        "planning/license-sources/fred-terms.html"
+      ],
+      "raw_block_hashes": 12,
+      "vs_root": [
+        "SUPPLEMENTARY-README.md",
+        "LICENSE",
+        "LICENSE-DATA",
+        "paper/figures/fig1_D1_forest.pdf",
+        "paper/figures/fig1_D2_forest.pdf",
+        "paper/figures/fig2_D1_pertools.pdf",
+        "paper/figures/fig2_D2_pertools.pdf",
+        "paper/figures/fig3_D1_arms.pdf",
+        "paper/figures/fig3_D2_arms.pdf",
+        "paper/figures/fig4_X7_forest.pdf",
+        "paper/figures/fig5_metric_sensitivity.pdf",
+        "paper/figures/fig6_X8_scale_sweep.pdf",
+        "paper/figures/fig7_X2_ts_sensitivity.pdf",
+        "paper/figures/p2_f1_g0v3_arms.pdf",
+        "paper/figures/p2_f2_ratio_to_ridge.pdf",
+        "paper/figures/p2_f3_lodo.pdf",
+        "paper/figures/p3_f1_headroom_conversion.pdf",
+        "paper/figures/p3_f2_quality_cost.pdf"
+      ],
+      "R1_data": [
+        "data/r1/cache_S1_seed0_d.npz",
+        "data/r1/cache_S1_seed1_d.npz",
+        "data/r1/cache_S1_seed2_d.npz",
+        "data/r1/cache_S2_seed0_d.npz",
+        "data/r1/cache_S2_seed1_d.npz",
+        "data/r1/cache_S2_seed2_d.npz",
+        "data/r1/cache_S3_seed0_d.npz",
+        "data/r1/cache_S3_seed1_d.npz",
+        "data/r1/cache_S3_seed2_d.npz",
+        "data/r1/cache_S4_seed0_d.npz",
+        "data/r1/cache_S4_seed1_d.npz",
+        "data/r1/cache_S4_seed2_d.npz",
+        "data/r1/provenance.json",
+        "data/r1/registry.json"
+      ],
+      "s2": {
+        "0": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 0,
+          "stratum": "S2"
+        },
+        "1": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 1,
+          "stratum": "S2"
+        },
+        "2": {
+          "choices": {
+            "XV": 543,
+            "X": 543,
+            "placebo": 543
+          },
+          "task_ids": 543,
+          "shapes": {
+            "d_X": [
+              543
+            ],
+            "d_placebo": [
+              543
+            ],
+            "clusters": [
+              543
+            ]
+          },
+          "cluster_count": 57,
+          "finite": true,
+          "aligned": true,
+          "same_as_tracked": true,
+          "seed": 2,
+          "stratum": "S2"
+        }
+      },
+      "domains": {
+        "seed0": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed1": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed2": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed3": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        },
+        "seed4": {
+          "train": {
+            "D1": 106,
+            "D2": 300
+          },
+          "eval": {
+            "D2": 150
+          }
+        }
+      },
+      "D1_eval": 0,
+      "preds_same": true,
+      "ledger_same": true,
+      "version": "P1 v0.4.18 / P2 v0.4.14 / P3 v0.4.16",
+      "C14_wrong_or_missing": [],
+      "license_data": true,
+      "data_sources": true,
+      "readme_statement": {
+        "13": "`make reproduce` recomputes every reported number from the shipped predictions and re-verifies the claim ledger and the sha256 MANIFEST. No network access and no GPU are required."
+      }
+    }
+  }
+}

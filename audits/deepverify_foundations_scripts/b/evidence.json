@@ -1,0 +1,598 @@
+{
+  "commit": "db49c87d2fcf5333ffd9538fee6ee180df0a647d",
+  "local": {
+    "data/r1/cache_S2_dev_feats.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:25:data/r1/cache_S2_dev_*\tdata/r1/cache_S2_dev_feats.npz"
+    },
+    "data/r1/cache_S2_dev_preds.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:25:data/r1/cache_S2_dev_*\tdata/r1/cache_S2_dev_preds.npz"
+    },
+    "data/r1/cache_S2_eval_feats.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:26:data/r1/cache_S2_eval_*\tdata/r1/cache_S2_eval_feats.npz"
+    },
+    "data/r1/cache_S2_eval_preds.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:26:data/r1/cache_S2_eval_*\tdata/r1/cache_S2_eval_preds.npz"
+    },
+    "data/r1/cache_S2_train_feats.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:24:data/r1/cache_S2_train_*\tdata/r1/cache_S2_train_feats.npz"
+    },
+    "data/r1/cache_S2_train_labels.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:24:data/r1/cache_S2_train_*\tdata/r1/cache_S2_train_labels.npz"
+    },
+    "data/r1/cache_S2_train_preds.npz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:24:data/r1/cache_S2_train_*\tdata/r1/cache_S2_train_preds.npz"
+    },
+    "data/r1/raw/fred/DCOILWTICO.csv": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:18:data/r1/raw/\tdata/r1/raw/fred/DCOILWTICO.csv"
+    },
+    "data/r1/raw/fred/DGS10.csv": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:18:data/r1/raw/\tdata/r1/raw/fred/DGS10.csv"
+    },
+    "data/r1/raw/fred/DTWEXBGS.csv": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:18:data/r1/raw/\tdata/r1/raw/fred/DTWEXBGS.csv"
+    },
+    "data/r1/raw/fred/VIXCLS.csv": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:18:data/r1/raw/\tdata/r1/raw/fred/VIXCLS.csv"
+    },
+    "data/r1/tasks_S2.json.gz": {
+      "present": true,
+      "indexed": false,
+      "ignore": ".gitignore:27:data/r1/tasks_S2.json.gz\tdata/r1/tasks_S2.json.gz"
+    }
+  },
+  "other_indexed": {
+    "S1": [
+      "data/r1/cache_S1_dev_feats.npz",
+      "data/r1/cache_S1_dev_preds.npz",
+      "data/r1/cache_S1_eval_feats.npz",
+      "data/r1/cache_S1_eval_preds.npz",
+      "data/r1/cache_S1_train_feats.npz",
+      "data/r1/cache_S1_train_labels.npz",
+      "data/r1/cache_S1_train_preds.npz",
+      "data/r1/tasks_S1.json.gz"
+    ],
+    "S3": [
+      "data/r1/cache_S3_dev_feats.npz",
+      "data/r1/cache_S3_dev_preds.npz",
+      "data/r1/cache_S3_eval_feats.npz",
+      "data/r1/cache_S3_eval_preds.npz",
+      "data/r1/cache_S3_train_feats.npz",
+      "data/r1/cache_S3_train_labels.npz",
+      "data/r1/cache_S3_train_preds.npz",
+      "data/r1/tasks_S3.json.gz"
+    ],
+    "S4": [
+      "data/r1/cache_S4_dev_feats.npz",
+      "data/r1/cache_S4_dev_preds.npz",
+      "data/r1/cache_S4_eval_feats.npz",
+      "data/r1/cache_S4_eval_preds.npz",
+      "data/r1/cache_S4_train_feats.npz",
+      "data/r1/cache_S4_train_labels.npz",
+      "data/r1/cache_S4_train_preds.npz",
+      "data/r1/tasks_S4.json.gz"
+    ]
+  },
+  "history_names": {
+    "data/r1/cache_S2_dev_feats.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_dev_preds.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_eval_feats.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_eval_preds.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_train_feats.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_train_labels.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/cache_S2_train_preds.npz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "a91a03a",
+        "A"
+      ]
+    ],
+    "data/r1/tasks_S2.json.gz": [
+      [
+        "08f5088",
+        "D"
+      ],
+      [
+        "a9acda3",
+        "M"
+      ],
+      [
+        "318b3c8",
+        "A"
+      ]
+    ],
+    "results/p1/preds_real.json": [
+      [
+        "1e358de",
+        "M"
+      ],
+      [
+        "fda4674",
+        "A"
+      ]
+    ]
+  },
+  "old_new_metadata": [
+    "100644 blob 2cd85a4c35397ff828a75962279a1079abdfdc09 21974529\tresults/p1/preds_real.json",
+    "100644 blob 65463af3e10863346f0dd2ba3871b978cbe4cb94 20826865\tresults/p1/preds_real.json"
+  ],
+  "zip_tracked": [],
+  "fred_metadata": {
+    "0": {
+      "path": "data/r1/raw/fred/VIXCLS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "sha256": "03e32b73113691008d16d17bae111985586d6a01831ae07e0b46207296f31d28",
+      "fetched_at": "2026-11-30T19:50:01Z",
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
+    },
+    "1": {
+      "path": "data/r1/raw/fred/DGS10.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "sha256": "81f894afc4496b080130206fb53b3071f53cebae54169d39a9d6c432593621ac",
+      "fetched_at": "2026-11-30T19:50:02Z",
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
+    },
+    "2": {
+      "path": "data/r1/raw/fred/DCOILWTICO.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+      "sha256": "ac63b46195f29dece8ff7e87a756740e4acc3915c4fade329d38ef591b4e0fe0",
+      "fetched_at": "2026-11-30T19:50:02Z",
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
+    },
+    "3": {
+      "path": "data/r1/raw/fred/DTWEXBGS.csv",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "sha256": "816a2678ffdbac9276fce6b5c8e380912488cdb3de09cae27eb7a3c28aab6b0b",
+      "fetched_at": "2026-11-30T19:50:03Z",
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
+    }
+  },
+  "frozen_at": "2026-12-01",
+  "html": {
+    "planning/license-sources/fred-DCOILWTICO.html": {
+      "bytes": 79483,
+      "sha256": "8a0c0c8e6b131cd2cc2159918955b8434961753e9912bf9490f9e9a434634c6d",
+      "in_audit": true,
+      "in_license_fred": true,
+      "observation_value_lines": [
+        540,
+        567
+      ]
+    },
+    "planning/license-sources/fred-DGS10.html": {
+      "bytes": 87114,
+      "sha256": "f0b8ad300b732f1409fefbb28ec2bc4457f03f5f7b44d61f65cd166503276a67",
+      "in_audit": true,
+      "in_license_fred": true,
+      "observation_value_lines": [
+        542,
+        569
+      ]
+    },
+    "planning/license-sources/fred-DTWEXBGS.html": {
+      "bytes": 79414,
+      "sha256": "ceb4dc2a95186a301998574241eff13e407b73ff2e3be03a02e27cdc8eebdc0d",
+      "in_audit": true,
+      "in_license_fred": true,
+      "observation_value_lines": [
+        540,
+        567
+      ]
+    },
+    "planning/license-sources/fred-VIXCLS.html": {
+      "bytes": 76717,
+      "sha256": "8cf47c7bac255559a1ce7c48874c52736f4d809bbb9718836da83c12097cb138",
+      "in_audit": true,
+      "in_license_fred": true,
+      "observation_value_lines": [
+        540,
+        567
+      ]
+    },
+    "planning/license-sources/fred-terms.html": {
+      "bytes": 132203,
+      "sha256": "05eeab4d6db144c0113bfee9ecc567e12a403b6aad4bbe92e18e933f1e328e7f",
+      "in_audit": true,
+      "in_license_fred": true,
+      "observation_value_lines": []
+    }
+  },
+  "raw_sha_in_license": 0,
+  "public_header_counts": {
+    "D1:train": 530,
+    "D2:train": 1500,
+    "D2:eval": 750
+  },
+  "D1_train_per_seed": {
+    "0": 106,
+    "1": 106,
+    "2": 106,
+    "3": 106,
+    "4": 106
+  },
+  "D1_train_field_coverage": {
+    "sx": 530,
+    "ym": 530,
+    "ys": 530,
+    "qy": 530,
+    "sy": 530
+  },
+  "D1_sha256": "d1d3db47bc4ce1a719743942cea0be1d6af350c82504fe68dfcd83e0a61e51aa",
+  "C2": {
+    "recomputed": {
+      "mean_r": null,
+      "std_r": null,
+      "mean_r_fail": null,
+      "mean_r_pass": null,
+      "n_seeds": 0,
+      "status": "NOT_SHIPPED_NC (D1 eval stripped; frozen replication.json authoritative)"
+    },
+    "match": true,
+    "note": "D1 eval NOT shipped (NC); frozen replication.json authoritative"
+  },
+  "C2_pred_hash16_matches": true,
+  "D1_slots_if_producer_shapes": {
+    "query": 8480,
+    "support": 16960
+  },
+  "S2": {
+    "0": {
+      "fields": [
+        "choices",
+        "common_sha256",
+        "d_by_cluster",
+        "delta",
+        "device",
+        "eval_task_ids",
+        "fold_months",
+        "placebo_perm",
+        "protocol_sha256",
+        "rewards_joined",
+        "script_sha256",
+        "seconds",
+        "seed",
+        "spend",
+        "stratum",
+        "tool_scores"
+      ],
+      "tasks": 543,
+      "by_series": {
+        "DCOILWTICO": 130,
+        "DGS10": 180,
+        "DTWEXBGS": 232,
+        "VIXCLS": 1
+      },
+      "clusters": 57,
+      "scores_shape_each": [
+        543,
+        6
+      ],
+      "checks": {
+        "X": {
+          "matched_rows": 543,
+          "zeroes": 349,
+          "delta": -0.009224484748055378
+        },
+        "placebo": {
+          "matched_rows": 543,
+          "zeroes": 336,
+          "delta": -0.006822360577124818
+        }
+      }
+    },
+    "1": {
+      "fields": [
+        "choices",
+        "common_sha256",
+        "d_by_cluster",
+        "delta",
+        "device",
+        "eval_task_ids",
+        "fold_months",
+        "placebo_perm",
+        "protocol_sha256",
+        "rewards_joined",
+        "script_sha256",
+        "seconds",
+        "seed",
+        "spend",
+        "stratum",
+        "tool_scores"
+      ],
+      "tasks": 543,
+      "by_series": {
+        "DCOILWTICO": 130,
+        "DGS10": 180,
+        "DTWEXBGS": 232,
+        "VIXCLS": 1
+      },
+      "clusters": 57,
+      "scores_shape_each": [
+        543,
+        6
+      ],
+      "checks": {
+        "X": {
+          "matched_rows": 543,
+          "zeroes": 355,
+          "delta": -0.0024632153593245605
+        },
+        "placebo": {
+          "matched_rows": 543,
+          "zeroes": 341,
+          "delta": -0.002876981735751541
+        }
+      }
+    },
+    "2": {
+      "fields": [
+        "choices",
+        "common_sha256",
+        "d_by_cluster",
+        "delta",
+        "device",
+        "eval_task_ids",
+        "fold_months",
+        "placebo_perm",
+        "protocol_sha256",
+        "rewards_joined",
+        "script_sha256",
+        "seconds",
+        "seed",
+        "spend",
+        "stratum",
+        "tool_scores"
+      ],
+      "tasks": 543,
+      "by_series": {
+        "DCOILWTICO": 130,
+        "DGS10": 180,
+        "DTWEXBGS": 232,
+        "VIXCLS": 1
+      },
+      "clusters": 57,
+      "scores_shape_each": [
+        543,
+        6
+      ],
+      "checks": {
+        "X": {
+          "matched_rows": 543,
+          "zeroes": 332,
+          "delta": -0.0064404591575699605
+        },
+        "placebo": {
+          "matched_rows": 543,
+          "zeroes": 323,
+          "delta": -0.0016205255182696477
+        }
+      }
+    }
+  },
+  "common_hash": {
+    "in_choices": "a87ac8ecccddaf7e3a8ce8bdd25ff911af1507acf21acbe5ae96316216be0679",
+    "current": "8570d57489d239aa523607b0dede230c53067f169344e0cef6973102ed543401",
+    "973c70e": "a87ac8ecccddaf7e3a8ce8bdd25ff911af1507acf21acbe5ae96316216be0679"
+  },
+  "S2_totals": {
+    "task_seed": 1629,
+    "diffs": 3258,
+    "mean_delta": {
+      "X": -0.0060427197549833,
+      "placebo": -0.003773289277048669
+    }
+  },
+  "other_blocks": {
+    "results/r1/q2_power.json": {
+      "S1": [
+        "stratum",
+        "n_dev_tasks",
+        "n_eval_clusters",
+        "X",
+        "placebo"
+      ],
+      "S2": [
+        "stratum",
+        "n_dev_tasks",
+        "n_eval_clusters",
+        "X",
+        "placebo"
+      ],
+      "S4": [
+        "stratum",
+        "n_dev_tasks",
+        "n_eval_clusters",
+        "X",
+        "placebo"
+      ]
+    },
+    "audits/parent_r1_absolute_levels.json": {
+      "S1": [
+        "cluster_balanced_arms",
+        "task_mean_arms",
+        "cluster_balanced_fixed",
+        "best_fixed",
+        "best_fixed_cb",
+        "XV_minus_best_fixed_cb"
+      ],
+      "S2": [
+        "cluster_balanced_arms",
+        "task_mean_arms",
+        "cluster_balanced_fixed",
+        "best_fixed",
+        "best_fixed_cb",
+        "XV_minus_best_fixed_cb"
+      ],
+      "S4": [
+        "cluster_balanced_arms",
+        "task_mean_arms",
+        "cluster_balanced_fixed",
+        "best_fixed",
+        "best_fixed_cb",
+        "XV_minus_best_fixed_cb"
+      ]
+    },
+    "audits/parent_r1_placebo_minus_x.json": {
+      "S1": [
+        "per_seed",
+        "seed_mean",
+        "n_clusters"
+      ],
+      "S2": [
+        "per_seed",
+        "seed_mean",
+        "n_clusters"
+      ],
+      "S4": [
+        "per_seed",
+        "seed_mean",
+        "n_clusters"
+      ]
+    }
+  },
+  "n_nc_files": 5,
+  "zip": {
+    "release/p1-supplementary.zip": {
+      "sha256": "fa8550aaf7b1342f6a4f7b4e5d70986a5dace8baa8cd0d40e5d47eb4acf9dab3",
+      "count": 544,
+      "tested": 45,
+      "missing": [],
+      "drift": [],
+      "r1data_extra": [],
+      "forbidden_basename_hits": [],
+      "release_subtree": [],
+      "anon_data_license_matches": true,
+      "readme_matches": true
+    },
+    "release/p2-supplementary.zip": {
+      "sha256": "15bf69581ef6e9b5c3a4e46f66b97d7ed186fc89f87ba56b1955aa1ecfc63a3f",
+      "count": 544,
+      "tested": 45,
+      "missing": [],
+      "drift": [],
+      "r1data_extra": [],
+      "forbidden_basename_hits": [],
+      "release_subtree": [],
+      "anon_data_license_matches": true,
+      "readme_matches": true
+    },
+    "release/p3-supplementary.zip": {
+      "sha256": "fa78f90c5a6d18f3d53b47db9fa5200603bbd29b807ef7e4ddc31cc5f1db1b4d",
+      "count": 544,
+      "tested": 45,
+      "missing": [],
+      "drift": [],
+      "r1data_extra": [],
+      "forbidden_basename_hits": [],
+      "release_subtree": [],
+      "anon_data_license_matches": true,
+      "readme_matches": true
+    }
+  }
+}

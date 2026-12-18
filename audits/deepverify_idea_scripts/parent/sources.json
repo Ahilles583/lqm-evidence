@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/html/2410.05584v5",
+      "title": "Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Our study highlights that although there is a weak positive correlation between accuracy and policy performance, RMs with similar accuracy can result in varying policy outcomes.",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/html/2606.23448v1",
+      "title": "Selective Time Series Forecasting via Metalearning",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Results show that the metamodel can identify instances associated with large forecasting errors by predicting empirical error percentiles, and that using these to selectively forecast improves downstream performance on t",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/html/2609.37145v1",
+      "title": "From Judgment Quality to Downstream Utility: Rethinking LLM-as-a-Judge for Open-Ended Tasks",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Protocol choices affect both, but their effects do not always align.",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://sites.google.com/view/icbinb-2026/submit",
+      "title": "ICLR Workshop 2026 - Submit",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "no more than 4 pages long (excluding references), and authors should consider the following:",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://jmlr.org/tmlr/acceptance-criteria.html",
+      "title": "Transactions on Machine Learning Research",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "accurate and convincing evidence?",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://jmlr.org/tmlr/editorial-policies.html",
+      "title": "Transactions on Machine Learning Research",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "There should not be any reuse of written text, figures or results between the submitted paper and any paper which has been published, accepted for publication, or submitted in parallel at another archival, peer-reviewed",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://jmlr.org/tmlr/author-guide.html",
+      "title": "Transactions on Machine Learning Research",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Submissions may be any length , but a paper’s length should be justified by its content and papers that are unusually long (not counting any Appendices) are likely to result in reviewing delays",
+          "added": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

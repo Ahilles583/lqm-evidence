@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/html/2410.05584v5",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "RMs with similar accuracy can result in varying policy outcomes",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/html/2501.07301v2",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "limited process verification capability but inflated results on the BoN",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://arxiv.org/html/2502.00271v1",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "this advantage erodes as the sample size scales",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/html/2609.37145v1",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Protocol choices affect both, but their effects do not always align.",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/html/2606.13221v2",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "intervals are substantially narrower at the same nominal coverage",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/html/2505.12601v2",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "we report performance relative to oracle and random baselines",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://arxiv.org/html/2606.23448v1",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "assessing whether predicted risk scores rank forecast origins by actual error",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://openreview.net/forum?id=Cnwz9jONi5",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "ICLR 2025 Spotlight",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://aclanthology.org/2025.findings-acl.547",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Findings of the Association for Computational Linguistics: ACL 2025",
+          "added": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

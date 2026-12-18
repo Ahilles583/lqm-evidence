@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://icbinb.cc/workshops.html",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "## Past workshops",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://iclr.cc/Conferences/2027/CallForWorkshops",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "- **Suggested Submission Deadline for Workshop Contributions:** 1 Feb 2027",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://sites.google.com/view/icbinb-2026/submit",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "- Submissions should be no more than 4 pages long (excluding references), and authors should consider the following:",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://jmlr.org/tmlr/acceptance-criteria.html",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Are the claims made in the submission supported by accurate and convincing evidence?",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://jmlr.org/tmlr/author-guide.html",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Submissions may be any length , but a paper’s length should be justified by its content and papers that are unusually long (not counting any Appendices) are likely to result in reviewing delays. Submissions must be PDF files generated using the [TMLR LaTeX stylefile and template](https://github.com/JmlrOrg/tmlr-style-file/archive/refs/heads/main.zip) . The submission PDF may include an Appendix, after the references (for proofs, derivations or complimentary results).",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://jmlr.org/tmlr/editorial-policies.html",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "Unlike many other journals, TMLR only accepts original contributions that don’t reuse the authors’ own prior work. In particular, we do not accept submissions that are expanded versions of conference papers. There should not be any reuse of written text, figures or results between the submitted paper and any paper which has been published, accepted for publication, or submitted in parallel at another archival, peer-reviewed venue. It is acceptable for a submission to overlap with the author's previous work if it was shared at venues or tracks that are publicly declared, in writing, to be non-archival, such as workshops, or on preprint servers such as arXiv and bioRxiv.",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://openreview.net/venue?id=ICLR.cc",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "#### 2027 (10 venues)",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://iclr.cc/Conferences/2027/WorkshopGuidelines",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "4. Because ICLR tiny and short papers are a participatory initiative, **AI-generated** papers are not allowed for these formats. AI **assistance** is permitted, but submissions must be primarily human-authored, reflecting original thought and analysis. See guidance from [NYU](https://guides.nyu.edu/data/ai-governance#s-lg-box-30635021) and [MIT](https://library.mit.edu.au/c.php?g=968719&p=7043705) on the distinction between AI-generated and AI-assisted work.",
+          "added": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://jmlr.org/tmlr/ethics.html",
+      "title": "",
+      "accessed": "2026-12-18",
+      "quotes": [
+        {
+          "text": "In summary, we expect TMLR submissions to include discussion about potential harms, malicious use, and other potential ethical concerns arising from the use of the proposed approach or application. We also expect authors to include a discussion about methods to mitigate such risks. Moreover, authors should adhere to best practices in their handling of data. Whenever there are risks associated with the proposed methods, methodology, application or data collection and data usage, authors are expected to elaborate on the rationale of their decision and potential mitigations. Submissions will be evaluated also in terms of the depth of such ethical reflections.",
+          "added": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

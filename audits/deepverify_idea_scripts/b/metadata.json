@@ -1,0 +1,104 @@
+[
+  {
+    "id": "2410.05584v5",
+    "url": "https://arxiv.org/abs/2410.05584",
+    "title": "[2410.05584] Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?",
+    "comments": [
+      "| Comments: | Accepted at ICLR2025 Spotlight |"
+    ],
+    "withdrawal": false,
+    "history": [
+      "\\[Submitted on 8 Oct 2024 ( [v1](https://arxiv.org/abs/2410.05584v1)), last revised 14 Feb 2025 (this version, v5)\\]",
+      "Tue, 8 Oct 2024 00:52:03 UTC (327 KB)",
+      "Tue, 15 Oct 2024 04:50:47 UTC (327 KB)",
+      "Mon, 9 Dec 2024 05:06:20 UTC (475 KB)",
+      "Thu, 6 Feb 2025 07:11:04 UTC (435 KB)",
+      "Fri, 14 Feb 2025 01:21:57 UTC (435 KB)"
+    ]
+  },
+  {
+    "id": "2501.07301v2",
+    "url": "https://arxiv.org/abs/2501.07301",
+    "title": "[2501.07301] The Lessons of Developing Process Reward Models in Mathematical Reasoning",
+    "comments": [],
+    "withdrawal": false,
+    "history": [
+      "\\[Submitted on 13 Jan 2025 ( [v1](https://arxiv.org/abs/2501.07301v1)), last revised 5 Jun 2025 (this version, v2)\\]",
+      "Mon, 13 Jan 2025 13:10:16 UTC (824 KB)",
+      "Thu, 5 Jun 2025 16:34:24 UTC (836 KB)"
+    ]
+  },
+  {
+    "id": "2502.00271v1",
+    "url": "https://arxiv.org/abs/2502.00271",
+    "title": "[2502.00271] Scaling Flaws of Verifier-Guided Search in Mathematical Reasoning",
+    "comments": [],
+    "withdrawal": false,
+    "history": [
+      "\\[Submitted on 1 Feb 2025\\]",
+      "Sat, 1 Feb 2025 02:08:49 UTC (132 KB)"
+    ]
+  },
+  {
+    "id": "2609.37145v1",
+    "url": "https://arxiv.org/abs/2609.37145",
+    "title": "[2609.37145] From Judgment Quality to Downstream Utility: Rethinking LLM-as-a-Judge for Open-Ended Tasks",
+    "comments": [],
+    "withdrawal": false,
+    "history": [
+      "\\[Submitted on 29 Sep 2026\\]",
+      "Tue, 29 Sep 2026 09:41:46 UTC (530 KB)"
+    ]
+  },
+  {
+    "id": "2606.29054v3",
+    "url": "https://arxiv.org/abs/2606.29054",
+    "title": "When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets",
+    "comments": [
+      "- **Comments:** v3: revised and substantially rewritten; supersedes the results in v1 and v2. 33 pages, 7 figures"
+    ],
+    "withdrawal": false,
+    "history": [
+      "- [v1](https://arxiv.org/pdf/2606.29054v1): 2026-06-27 19:25:07 UTC, 49kb",
+      "- [v2](https://arxiv.org/pdf/2606.29054v2): 2026-09-07 00:15:33 UTC, 88kb",
+      "- [v3](https://arxiv.org/pdf/2606.29054v3): 2026-12-08 15:34:01 UTC, 516kb"
+    ]
+  },
+  {
+    "id": "2606.13221v2",
+    "url": "https://arxiv.org/abs/2606.13221",
+    "title": "[2606.13221] From Uncertain Judgments to Calibrated Rankings: Conformal Elo Estimation for LLM Evaluation",
+    "comments": [],
+    "withdrawal": false,
+    "history": [
+      "[Submitted on 11 Jun 2026 ( [v1](https://arxiv.org/abs/2606.13221v1) ), last revised 12 Jun 2026 (this version, v2)]",
+      "**[[v1]](https://arxiv.org/abs/2606.13221v1)** Thu, 11 Jun 2026 11:38:05 UTC (295 KB)",
+      "**[v2]** Fri, 12 Jun 2026 09:52:29 UTC (295 KB)"
+    ]
+  },
+  {
+    "id": "2505.12601v2",
+    "url": "https://arxiv.org/abs/2505.12601",
+    "title": "[2505.12601] Rethinking Predictive Modeling for LLM Routing: When Simple kNN Beats Complex Learned Routers",
+    "comments": [],
+    "withdrawal": false,
+    "history": [
+      "[Submitted on 19 May 2025 ( [v1](https://arxiv.org/abs/2505.12601v1) ), last revised 14 May 2026 (this version, v2)]",
+      "**[[v1]](https://arxiv.org/abs/2505.12601v1)** Mon, 19 May 2025 01:33:41 UTC (354 KB)",
+      "**[v2]** Thu, 14 May 2026 18:08:42 UTC (628 KB)"
+    ]
+  },
+  {
+    "id": "2606.23448v1",
+    "url": "https://arxiv.org/abs/2606.23448",
+    "title": "[2606.23448] Selective Time Series Forecasting via Metalearning",
+    "comments": [
+      "| Comments: | 16 pages, 5 figures |"
+    ],
+    "withdrawal": false,
+    "history": [
+      "[Submitted on 22 Jun 2026]",
+      "**[v1]** Mon, 22 Jun 2026 15:02:10 UTC (1,125 KB)"
+    ]
+  }
+]

@@ -1,0 +1,501 @@
+{
+  "commit": "db49c87d2fcf5333ffd9538fee6ee180df0a647d",
+  "files": {
+    "p1": "paper/P1-draft.md",
+    "p2": "paper/P2-draft-en.md",
+    "p3": "paper/P3-icbinb-en.md",
+    "app": "review/R1-p1-appD-en.md",
+    "rep": "review/R1-replication-section-en.md",
+    "ins": "review/R1-p3-insert-en.md",
+    "ru": "review/R1-main-results.md"
+  },
+  "strata": {
+    "S1": {
+      "delta": {
+        "X": 0.004370071596945915,
+        "placebo": 0.0046272468823859185
+      },
+      "L": {
+        "X": 0.0019909332643155667,
+        "placebo": 0.0022807052805428976
+      },
+      "U": {
+        "X": 0.006687274416096434,
+        "placebo": 0.006926156446872885
+      },
+      "ratio": {
+        "X": 2.2882920286680517,
+        "placebo": 2.161112267008274
+      },
+      "U_above": [],
+      "verdict": "INCONCLUSIVE",
+      "posthoc": {
+        "delta": -0.00025717528544000334,
+        "ci_lo": -0.000782255922594616,
+        "ci_hi": 0.00026954137176010793,
+        "half_width": 0.000525898647177362,
+        "contains_zero": true
+      },
+      "overlap": {
+        "X": 0.9337415159713323,
+        "XV": 0.5216669039821539
+      }
+    },
+    "S2": {
+      "delta": {
+        "X": -0.006042719754983299,
+        "placebo": -0.0037732892770486696
+      },
+      "L": {
+        "X": -0.022878029368827307,
+        "placebo": -0.012661289673364063
+      },
+      "U": {
+        "X": 0.007095771813190339,
+        "placebo": 0.004549314177133565
+      },
+      "ratio": {},
+      "U_above": [],
+      "verdict": "INCONCLUSIVE",
+      "posthoc": {
+        "delta": -0.0022694304779346296,
+        "ci_lo": -0.012024895864800775,
+        "ci_hi": 0.00563923642940934,
+        "half_width": 0.008832066147105057,
+        "contains_zero": true
+      },
+      "overlap": {
+        "X": 0.8084714548802947,
+        "XV": 0.529158993247391
+      }
+    },
+    "S3": {
+      "delta": {
+        "X": 0.008395265177304071,
+        "placebo": 0.008299774776494543
+      },
+      "L": {
+        "X": 0.00555636948465673,
+        "placebo": 0.005475574226301011
+      },
+      "U": {
+        "X": 0.011829286482836238,
+        "placebo": 0.011649147381689222
+      },
+      "ratio": {
+        "X": 1.1911476038939426,
+        "placebo": 1.204851971202953
+      },
+      "U_above": [
+        "X",
+        "placebo"
+      ],
+      "verdict": "INCONCLUSIVE",
+      "posthoc": {
+        "delta": 9.549040080952924e-05,
+        "ci_lo": -0.00037782995350321436,
+        "ci_hi": 0.0005744371873426265,
+        "half_width": 0.0004761335704229204,
+        "contains_zero": true
+      },
+      "overlap": {
+        "X": 0.9849958470648126,
+        "XV": 0.7502076467593709
+      }
+    },
+    "S4": {
+      "delta": {
+        "X": 0.0069571233324001525,
+        "placebo": 0.0070952797652061
+      },
+      "L": {
+        "X": 0.0034700457147335845,
+        "placebo": 0.0035426263728611553
+      },
+      "U": {
+        "X": 0.010623842561530386,
+        "placebo": 0.010836370912189709
+      },
+      "ratio": {
+        "X": 1.4373756971403409,
+        "placebo": 1.4093876958929927
+      },
+      "U_above": [
+        "X",
+        "placebo"
+      ],
+      "verdict": "INCONCLUSIVE",
+      "posthoc": {
+        "delta": -0.0001381564328059483,
+        "ci_lo": -0.00099363588556947,
+        "ci_hi": 0.0007055808613726998,
+        "half_width": 0.000849608373471085,
+        "contains_zero": true
+      },
+      "overlap": {
+        "X": 0.9510845919572378,
+        "XV": 0.544315992292871
+      }
+    }
+  },
+  "pairs": 12,
+  "max_pair_error": 2.6834003769016235e-18,
+  "tables": {
+    "p1": {
+      "cells": 24,
+      "bad": []
+    },
+    "app": {
+      "cells": 24,
+      "bad": []
+    },
+    "p3": {
+      "cells": 24,
+      "bad": []
+    },
+    "rep": {
+      "cells": 24,
+      "bad": []
+    },
+    "ru": {
+      "cells": 24,
+      "bad": []
+    }
+  },
+  "sync": {
+    "app": true,
+    "ins": true
+  },
+  "locations": {
+    "p1": {
+      "pl": [
+        214,
+        378,
+        397
+      ],
+      "X": [
+        214,
+        378,
+        397
+      ],
+      "adds": [
+        3,
+        397
+      ],
+      "U": [
+        395
+      ],
+      "band": [
+        395
+      ],
+      "sign": [
+        399
+      ],
+      "wrong_S3": [
+        384
+      ],
+      "canonical": [
+        397
+      ]
+    },
+    "p2": {
+      "pl": [
+        3
+      ],
+      "X": [
+        3,
+        259
+      ],
+      "adds": [
+        3,
+        259
+      ],
+      "U": [
+        259
+      ],
+      "band": [],
+      "sign": [],
+      "wrong_S3": [],
+      "canonical": []
+    },
+    "p3": {
+      "pl": [
+        3,
+        159
+      ],
+      "X": [
+        3,
+        159
+      ],
+      "adds": [
+        159
+      ],
+      "U": [
+        159
+      ],
+      "band": [
+        159
+      ],
+      "sign": [],
+      "wrong_S3": [],
+      "canonical": [
+        159
+      ]
+    },
+    "app": {
+      "pl": [
+        18
+      ],
+      "X": [
+        18
+      ],
+      "adds": [
+        18
+      ],
+      "U": [
+        16
+      ],
+      "band": [
+        16
+      ],
+      "sign": [
+        20
+      ],
+      "wrong_S3": [
+        5
+      ],
+      "canonical": [
+        18
+      ]
+    },
+    "rep": {
+      "pl": [
+        16
+      ],
+      "X": [
+        16
+      ],
+      "adds": [
+        16
+      ],
+      "U": [
+        14
+      ],
+      "band": [
+        14
+      ],
+      "sign": [],
+      "wrong_S3": [],
+      "canonical": [
+        16
+      ]
+    },
+    "ins": {
+      "pl": [
+        1
+      ],
+      "X": [
+        1
+      ],
+      "adds": [
+        1
+      ],
+      "U": [
+        1
+      ],
+      "band": [
+        1
+      ],
+      "sign": [],
+      "wrong_S3": [],
+      "canonical": [
+        1
+      ]
+    },
+    "ru": {
+      "pl": [],
+      "X": [],
+      "adds": [],
+      "U": [],
+      "band": [
+        27
+      ],
+      "sign": [
+        74,
+        129
+      ],
+      "wrong_S3": [],
+      "canonical": []
+    }
+  },
+  "posthoc_verified": true,
+  "S3_Q1": [
+    105,
+    "2013-W01",
+    "2015-W01"
+  ],
+  "git_scan": {
+    "n": 350,
+    "hits": [
+      "audits/r1_scripts/deviations.log:56 aggregate JSON only",
+      "planning/LICENSE-audit.md:154 only aggregate S2 result\n  JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:16 only aggregate S2\nresult JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:57 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 aggregate result JSON only",
+      "review/R1-critic-glm54-recheck-licenses.md:136 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:136 aggregate result JSON only",
+      "review/R1-critic-glm54-verification-batchG.md:55 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-verification-batchG.md:102 only aggregate",
+      "review/R1-critic-glm54-verification-batchG.md:102 no FRED derivative",
+      "review/R1-main-results.md:110 aggregate JSON only"
+    ],
+    "exact": {
+      "only aggregate s2 result json ships": 3,
+      "no fred derivative beyond aggregate": 0
+    }
+  },
+  "p1_pdf": {
+    "pl": [
+      12,
+      27
+    ],
+    "X": [
+      12,
+      27
+    ],
+    "adds": [
+      27
+    ],
+    "U": [
+      26
+    ],
+    "band": [
+      27
+    ],
+    "sign": [
+      27
+    ],
+    "wrong_S3": [
+      26
+    ],
+    "stale": []
+  },
+  "release/p1-supplementary.zip": {
+    "n": 315,
+    "hits": [
+      "audits/r1_scripts/deviations.log:56 aggregate JSON only",
+      "planning/LICENSE-audit.md:154 only aggregate S2 result\n  JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:16 only aggregate S2\nresult JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:57 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 aggregate result JSON only",
+      "review/R1-critic-glm54-recheck-licenses.md:136 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:136 aggregate result JSON only",
+      "review/R1-main-results.md:110 aggregate JSON only"
+    ],
+    "missing": [],
+    "compared_text_diffs": [
+      "LICENSE-DATA"
+    ],
+    "readme_same": true,
+    "exact": {
+      "only aggregate s2 result json ships": 2,
+      "no fred derivative beyond aggregate": 0
+    },
+    "license_diff_lines": [
+      3,
+      19
+    ]
+  },
+  "p2_pdf": {
+    "pl": [],
+    "X": [
+      13
+    ],
+    "adds": [
+      13
+    ],
+    "U": [
+      13
+    ],
+    "band": [],
+    "sign": [],
+    "wrong_S3": [],
+    "stale": []
+  },
+  "release/p2-supplementary.zip": {
+    "n": 315,
+    "hits": [
+      "audits/r1_scripts/deviations.log:56 aggregate JSON only",
+      "planning/LICENSE-audit.md:154 only aggregate S2 result\n  JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:16 only aggregate S2\nresult JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:57 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 aggregate result JSON only",
+      "review/R1-critic-glm54-recheck-licenses.md:136 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:136 aggregate result JSON only",
+      "review/R1-main-results.md:110 aggregate JSON only"
+    ],
+    "missing": [],
+    "compared_text_diffs": [
+      "LICENSE-DATA"
+    ],
+    "readme_same": true,
+    "exact": {
+      "only aggregate s2 result json ships": 2,
+      "no fred derivative beyond aggregate": 0
+    },
+    "license_diff_lines": [
+      3,
+      19
+    ]
+  },
+  "p3_pdf": {
+    "pl": [
+      8
+    ],
+    "X": [
+      8
+    ],
+    "adds": [
+      8
+    ],
+    "U": [
+      7
+    ],
+    "band": [
+      7
+    ],
+    "sign": [],
+    "wrong_S3": [],
+    "stale": []
+  },
+  "release/p3-supplementary.zip": {
+    "n": 315,
+    "hits": [
+      "audits/r1_scripts/deviations.log:56 aggregate JSON only",
+      "planning/LICENSE-audit.md:154 only aggregate S2 result\n  JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:16 only aggregate S2\nresult JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:57 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:59 aggregate result JSON only",
+      "review/R1-critic-glm54-recheck-licenses.md:136 only aggregate S2 result JSON",
+      "review/R1-critic-glm54-recheck-licenses.md:136 aggregate result JSON only",
+      "review/R1-main-results.md:110 aggregate JSON only"
+    ],
+    "missing": [],
+    "compared_text_diffs": [
+      "LICENSE-DATA"
+    ],
+    "readme_same": true,
+    "exact": {
+      "only aggregate s2 result json ships": 2,
+      "no fred derivative beyond aggregate": 0
+    },
+    "license_diff_lines": [
+      3,
+      19
+    ]
+  }
+}

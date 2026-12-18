@@ -1,0 +1,150 @@
+{
+  "manifest": {
+    "count": 5201,
+    "tracked": 680,
+    "without_git": 4521,
+    "local_absent": 0,
+    "local_exit": 0,
+    "output": "MANIFEST: all OK\n",
+    "extra": [
+      "MANIFEST",
+      "release/SUPPLEMENTARY-README.md",
+      "release/hf-evidence-card.md",
+      "release/hf-pools-card.md",
+      "release/nc-deposit/LICENSE-FRED",
+      "release/nc-deposit/LICENSE-NC-BINANCE",
+      "release/nc-deposit/LICENSE-NC-COINMETRICS",
+      "release/nc-deposit/LICENSE-UCI321",
+      "release/nc-deposit/README.md"
+    ]
+  },
+  "spot": {
+    "audits/parent_r1_absolute_levels.json": "849a433a96dc3080c74d91cdb4dc59803213576eb601053d050d05fa45175b71",
+    "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba809a8de0eb39c4cd9a6389198a90efaa280835d2dfe84a3f",
+    "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514b16049cf67b4e89b848f4f83396d82c0344b772ffe3b8b6e",
+    "audits/r1_scripts/deviations.log": "dc1bf2be7aa03af525c31c1554068ef0afa3c34d9db632b8d1f13e793e21d4d8",
+    "audits/r1_scripts/recheck.log": "56e9d72513488b2251f7b28cec6e9ad8894db93a85acb64354c28ec5ac8e6bef",
+    "audits/r1_scripts/recheck.py": "19d45606248e9222e9fdae9507936aea4775760112f470235c4fff0b4b41a1d7",
+    "audits/r1_scripts/run_r1.py": "068021ff55a7acb5e850a8474f880a05bedff63e02e9e4b4412d36d626d92270",
+    "paper/latex/p1/main.pdf": "66bda8bf71189f9df14736f008a321902363e21a61c2fa70e2c5bfdcf431da8f",
+    "paper/latex/p2/main.pdf": "cebf491189b91d05d4ac6fdb72804ff30fbcce13bd7337443edd194f80fd6b69",
+    "paper/latex/p3/main.pdf": "ec4338a944aeb77ca1aedd6200c7a46fc5c5f2a8883d1980411d410215de51ad",
+    "protocols/R1-protocol.md": "5718ffd3b431bccff8cac2776aad01bd50d50c03e74103bbbb56e7ce176bde5c",
+    "results/p1/claim_ledger.json": "f66be628c148998738a32bee96e2f6abebb032a5255d1d910840db2835e3c7c9",
+    "results/r1/r1_result.json": "843017598df50f7469f9e2b6bcf2cfba77dabbf173635463c7e4c4148be57bc5",
+    "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62bd2fd7e8cf31c4de8e42d2cdb5802aa8ce33d83c185a6215",
+    "review/R1-main-results.md": "84318b64633e23e3930fc4b98dabc099e4e1357d3809fd45ab74402b3a7036a9",
+    "review/R1-p1-appD-en.md": "2696aaf096ad6486ea23f78a3d5895037da185f1432eb760352ca005c1be2826"
+  },
+  "appD": true,
+  "logs": {
+    "verify_before": {
+      "exit": 2,
+      "ok": 0,
+      "last": [
+        "shasum: data/r1/uci321_hourly/MT_370.json: No such file or directory",
+        "shasum: WARNING: 4521 listed files could not be read",
+        "make: *** [verify_manifest] Error 1"
+      ]
+    },
+    "reproduce": {
+      "exit": 0,
+      "ok": 52,
+      "last": [
+        "\tsys.exit(1 if failed or unchecked else 0)\"",
+        "recheck WEAKENED (disclosed limitations, not passes): ['C7']",
+        "=== reproduce complete ==="
+      ]
+    },
+    "r1_recheck": {
+      "exit": 2,
+      "ok": 1,
+      "last": [
+        "                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "PermissionError: [Errno 13] Permission denied: '/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/data/r1/tasks_S1.json.gz'",
+        "make: *** [r1_recheck] Error 1"
+      ]
+    },
+    "r1_posthoc_check": {
+      "exit": 0,
+      "ok": 52,
+      "last": [
+        "OK   blindness:S4:feats-query-free",
+        "OK   blindness:S4:labels-train-only",
+        "ALL OK"
+      ]
+    },
+    "verify_manifest": {
+      "exit": 2,
+      "ok": 0,
+      "last": [
+        "shasum: WARNING: 4521 listed files could not be read",
+        "shasum: WARNING: 31 computed checksums did NOT match",
+        "make: *** [verify_manifest] Error 1"
+      ]
+    }
+  },
+  "p1": {
+    "sha": "fa8550aaf7b1342f6a4f7b4e5d70986a5dace8baa8cd0d40e5d47eb4acf9dab3",
+    "internal": 543,
+    "listed": false,
+    "domains": {
+      "D2": 750
+    },
+    "s2": [
+      "data/r1/cache_S2_seed0_d.npz",
+      "data/r1/cache_S2_seed1_d.npz",
+      "data/r1/cache_S2_seed2_d.npz",
+      "results/r1/r1_choices_S2_seed0.json",
+      "results/r1/r1_choices_S2_seed1.json",
+      "results/r1/r1_choices_S2_seed2.json"
+    ],
+    "raw_twin": [],
+    "pages": 29,
+    "markers": 37,
+    "banner": false,
+    "cjk_cyr": 0
+  },
+  "p2": {
+    "sha": "15bf69581ef6e9b5c3a4e46f66b97d7ed186fc89f87ba56b1955aa1ecfc63a3f",
+    "internal": 543,
+    "listed": false,
+    "domains": {
+      "D2": 750
+    },
+    "s2": [
+      "data/r1/cache_S2_seed0_d.npz",
+      "data/r1/cache_S2_seed1_d.npz",
+      "data/r1/cache_S2_seed2_d.npz",
+      "results/r1/r1_choices_S2_seed0.json",
+      "results/r1/r1_choices_S2_seed1.json",
+      "results/r1/r1_choices_S2_seed2.json"
+    ],
+    "raw_twin": [],
+    "pages": 14,
+    "markers": 2,
+    "banner": false,
+    "cjk_cyr": 0
+  },
+  "p3": {
+    "sha": "fa78f90c5a6d18f3d53b47db9fa5200603bbd29b807ef7e4ddc31cc5f1db1b4d",
+    "internal": 543,
+    "listed": false,
+    "domains": {
+      "D2": 750
+    },
+    "s2": [
+      "data/r1/cache_S2_seed0_d.npz",
+      "data/r1/cache_S2_seed1_d.npz",
+      "data/r1/cache_S2_seed2_d.npz",
+      "results/r1/r1_choices_S2_seed0.json",
+      "results/r1/r1_choices_S2_seed1.json",
+      "results/r1/r1_choices_S2_seed2.json"
+    ],
+    "raw_twin": [],
+    "pages": 9,
+    "markers": 0,
+    "banner": false,
+    "cjk_cyr": 0
+  }
+}

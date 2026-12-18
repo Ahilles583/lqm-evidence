@@ -1,0 +1,10 @@
+{
+  "url": "https://arxiv.org/html/2609.37145v1",
+  "sha256": "0844b4a06b96f7e08fe1c432f9d0226b66086daac08dbc7c377150842b0a5d28",
+  "title": "From Judgment Quality to Downstream Utility: Rethinking LLM-as-a-Judge for Open-Ended Tasks",
+  "version": "arXiv:2609.37145v1 [cs.AI] 29 Sep 2026",
+  "references": true,
+  "quote": "Protocol choices affect both, but their effects do not always align.",
+  "quote_index": 636,
+  "screen": []
+}
