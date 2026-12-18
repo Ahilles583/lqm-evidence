@@ -1,8 +1,8 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
  "date": "2026-12-18",
- "draft_version": "P1 v0.4.15 / P2 v0.4.12 / P3 v0.4.13",
- "publication_formats": "EN: paper/P1-draft.md v0.4.15 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition), paper/P2-draft-en.md v0.4.12 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.13 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
+ "draft_version": "P1 v0.4.17 / P2 v0.4.14 / P3 v0.4.15",
+ "publication_formats": "EN: paper/P1-draft.md v0.4.17 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition), paper/P2-draft-en.md v0.4.14 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.15 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
@@ -297,7 +297,7 @@
     "audits/r1_scripts/recheck.py": "19d45606248e9222",
     "audits/r1_scripts/recheck.log": "56e9d72513488b22",
     "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-    "audits/r1_scripts/deviations.log": "1585e192345bbec6",
+    "audits/r1_scripts/deviations.log": "7bdef7532918029a",
     "protocols/R1-protocol.md": "5718ffd3b431bccf",
     "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
     "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
@@ -305,7 +305,7 @@
     "review/R1-main-results.md": "84318b64633e23e3",
     "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
    },
-   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.15 Appendix D; P3 v0.4.13 Table 6; P2 v0.4.12 limitations #10",
+   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.17 Appendix D; P3 v0.4.15 Table 6; P2 v0.4.14 limitations #10",
    "artifacts_present": true,
    "independent_recheck": {
     "child_verdict": "INCONCLUSIVE x4",

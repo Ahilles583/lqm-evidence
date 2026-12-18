@@ -51,14 +51,16 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode ,
 https://creativecommons.org/licenses/by-nc/4.0/legalcode ,
 https://creativecommons.org/licenses/by/4.0/legalcode .
 
-Regenerable caches (`feats/preds/tasks`) may be included for convenience; the
-canonical regeneration path is `audits/r1_scripts/run_r1.py prepare` from the
-raw files above.
+Regenerable caches (`feats/preds/tasks`) may be included for convenience for
+Binance/CoinMetrics/UCI 321; the canonical regeneration path is
+`audits/r1_scripts/run_r1.py prepare` from the raw files above. **S2 (FRED-derived)
+feats/preds/tasks caches are excluded and must NOT be added to this deposit**
+(`LICENSE-FRED`).
 
 ## What does NOT ship here
 
 - Frozen choices, result/power/inventory JSON, per-task paired differences
-  (`cache_*_d.npz`), all scripts/logs → **main CC BY 4.0 component**
+  (`data/r1/cache_S{1..4}_seed{0,1,2}_d.npz`, 12 files), all scripts/logs → **main CC BY 4.0 component**
   (`release/p1-supplementary.zip`, Zenodo code deposit, HF evidence repo).
   Note: five Binance-derived groups in the main component carry a per-file
   CC BY-NC-SA 4.0 carve-out (Vision Terms §2.4/§4.5) — see `DATA-SOURCES.md` §6.

@@ -77,3 +77,4 @@
   m3: CoinMetrics LICENSE source clarified (community-api repo).
   Versions: P1 v0.4.16, P2 v0.4.13, P3 v0.4.14.
   reproduce rc=0 (C7 WEAKENED), r1_recheck ALL OK (77), MANIFEST all OK, supp 56.8 MB.
+2026-12-18T14:30:00Z | R1-main | - | NOTE-recheck-residual-sweep | Late-delivery sweep of deleg_53bd7977 (GLM-5.4 x3 recheck critics): residual MINORs closed — N4 ratio split, N5 CI-upper clause in P3/p3-insert/replication, N6 band in replication, N7 stale twin out of p2/p3 zips, N8 ledger versions, licenses N2/N3 NC README, licenses N4 S2 caches untracked from git (local only, FRED §II; no data deleted, no eval opened, frozen code NOT edited). Versions P1 v0.4.17 / P2 v0.4.14 / P3 v0.4.15.

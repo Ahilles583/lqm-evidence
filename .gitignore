@@ -17,3 +17,11 @@ paper/latex/*-preprint/
 # FRED raw is never redistributed. Too large for git; provenance = url + sha256.
 data/r1/raw/
 data/r1/uci321_hourly/
+# R1 S2 (FRED-derived) caches/tasks: NOT tracked and NOT redistributed —
+# FRED Terms §II ML-training prohibition (planning/LICENSE-audit.md §7.4,
+# release/nc-deposit/LICENSE-FRED). Kept locally; regenerable via
+# audits/r1_scripts/tasks.py S2 + run_r1.py prepare S2 from local raw FRED.
+data/r1/cache_S2_train_*
+data/r1/cache_S2_dev_*
+data/r1/cache_S2_eval_*
+data/r1/tasks_S2.json.gz
