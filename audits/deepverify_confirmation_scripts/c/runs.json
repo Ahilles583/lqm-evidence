@@ -8,7 +8,7 @@
       "argv": [
         "make",
         "verify_manifest",
-        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+        "PY=<home>/lqm-prototype/.venv/bin/python"
       ],
       "exit": 2,
       "seconds": 2.031,
@@ -21,7 +21,7 @@
       "argv": [
         "make",
         "reproduce",
-        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+        "PY=<home>/lqm-prototype/.venv/bin/python"
       ],
       "exit": 0,
       "seconds": 60.854,
@@ -34,7 +34,7 @@
       "argv": [
         "make",
         "r1_recheck",
-        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+        "PY=<home>/lqm-prototype/.venv/bin/python"
       ],
       "exit": 2,
       "seconds": 1.291,
@@ -47,7 +47,7 @@
       "argv": [
         "make",
         "r1_posthoc_check",
-        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+        "PY=<home>/lqm-prototype/.venv/bin/python"
       ],
       "exit": 0,
       "seconds": 4.206,
@@ -60,7 +60,7 @@
       "argv": [
         "make",
         "verify_manifest",
-        "PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python"
+        "PY=<home>/lqm-prototype/.venv/bin/python"
       ],
       "exit": 2,
       "seconds": 2.578,
@@ -72,16 +72,16 @@
   },
   "temp": "tracked-981yc61j",
   "env": {
-    "PATH": "/Users/sergeiklishin/lqm-prototype/.venv/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
-    "HOME": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
-    "TMPDIR": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
-    "XDG_CACHE_HOME": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
-    "MPLCONFIGDIR": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home/mpl",
+    "PATH": "<home>/lqm-prototype/.venv/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "HOME": "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "TMPDIR": "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "XDG_CACHE_HOME": "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home",
+    "MPLCONFIGDIR": "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/home/mpl",
     "MPLBACKEND": "Agg",
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONNOUSERSITE": "1",
     "LANG": "en_US.UTF-8",
-    "GIT_CEILING_DIRECTORIES": "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j"
+    "GIT_CEILING_DIRECTORIES": "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j"
   },
   "single_link_equal_bytes": 689,
   "raw_dir": false,

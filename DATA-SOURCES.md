@@ -119,13 +119,19 @@ Shipping split (option (a), approved):
   `data/r1/cache_S1_seed*_d.npz`, `data/r1/registry.json`
   (`median_quote_volume_2020_2021`), `results/r1/r1_choices_S1_seed*.json`,
   the S1 block of `results/r1/q1_inventory.json`, the S1 block of
-  `results/r1/r1_result.json`. The S2 per-task statistics
+  `results/r1/r1_result.json`, and the S1 blocks of
+  `results/r1/q2_power.json`, `audits/parent_r1_placebo_minus_x.json`,
+  `audits/parent_r1_absolute_levels.json` and the pooled S1 statistics
+  (DEEP-VERIFY M06 — the carve-out list was incomplete). The S2 per-task statistics
   (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json`) are **FRED-derived,
   not Binance-derived**: they ship as derived statistics (per-task paired
   differences / tool indices / verifier scores — no raw series) under the
   main CC BY 4.0 component with FRED attribution; the conservative
   no-redistribution decision covers the raw series and the regenerable
   feats/preds/tasks caches (§7.4), not these aggregate statistics.
+  Disclosure (DEEP-VERIFY B03): S2 heads are MLP + ridge (not ridge only);
+  FRED Terms §II ML-training prohibition applies to both, and the right to
+  train / to licence S2 derivatives CC BY is not established.
   Attribution: **Binance Vision / binance-public-data**. They are not
   reconstructible into the raw series (28 092 scalars vs ~2.4 M hourly bars;
   ~60 % zero), but §2.4 contractually covers any data "calculated with" the
@@ -149,4 +155,10 @@ Shipping split (option (a), approved):
   blockchain.com cross-check.
 - **Never shipped anywhere**: blockchain.com data (1 cross-check record;
   provenance = url + sha256 only); FRED raw series (provenance = url + sha256
-  + fetched_at local only).
+  + fetched_at local only). Note (DEEP-VERIFY m04): the review ZIPs carry
+  FRED provenance records (url/sha256/fetched_at) for auditability; this is
+  metadata, not series redistribution — the local-only wording above refers
+  to the public-release policy, corrected here for consistency. Archived FRED
+  series-page HTMLs (`planning/license-sources/fred-*.html`, embedding
+  observation tables) are excluded from the review ZIPs (DEEP-VERIFY M07);
+  only the FRED terms page (no observations) ships.

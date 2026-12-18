@@ -1,4 +1,4 @@
-/Users/sergeiklishin/lqm-prototype/.venv/bin/python audits/parent_r1_posthoc_check.py
+<home>/lqm-prototype/.venv/bin/python audits/parent_r1_posthoc_check.py
 OK   contrast-script-exit0
 OK   contrast-json-deterministic
 OK   contrast:S1:delta -0.000257 vs -0.000257

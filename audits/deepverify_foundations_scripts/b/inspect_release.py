@@ -128,6 +128,6 @@ for i in range(1,4):
         manifest = {k:h for h,k in (line.split('  ',1) for line in z.read('MANIFEST').decode().splitlines())}
         missing = sorted(selected-names)
         drift = sorted(k for k in selected & names if digest(z.read(k)) != hashes[k] or manifest.get(k)!=hashes[k])
-        lic_anon = (root/'LICENSE-DATA').read_text().replace('Copyright 2026 Sergei Klishin','Copyright 2026 The Authors (identity withheld for review)').replace('Klishin, S. (2026).','The Authors (2026).')
+        lic_anon = (root/'LICENSE-DATA').read_text().replace('Copyright 2026 The Authors (identity withheld for review)','Copyright 2026 The Authors (identity withheld for review)').replace('The Authors (2026).','The Authors (2026).')
         report['zip'][p] = {'sha256':digest((root/p).read_bytes()),'count':len(names),'tested':len(selected),'missing':missing,'drift':drift,'r1data_extra':sorted(k for k in names-r1data if k.startswith('data/r1/')),'forbidden_basename_hits':sorted(k for k in names if Path(k).name in {Path(q).name for q in forbidden}),'release_subtree':sorted(k for k in names if k.startswith('release/')),'anon_data_license_matches':z.read('LICENSE-DATA')==lic_anon.encode(),'readme_matches':z.read('SUPPLEMENTARY-README.md')==(root/'release/SUPPLEMENTARY-README.md').read_bytes()}
 print(json.dumps(report,indent=2,ensure_ascii=False))

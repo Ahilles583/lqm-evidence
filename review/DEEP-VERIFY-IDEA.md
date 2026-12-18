@@ -11,7 +11,7 @@ Commit: db49c87 | 2026-12-18 | Модель: gpt-6.3-astra (оркестраци
 
 ## 2. Таблица проверок
 
-Независимый пересчёт из корня: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/parent/decision.py` (exit 0). R = `results/r1/r1_result.json`, H = `audits/parent_r1_placebo_minus_x.json`, E = `results/expansion/`. Средние взяты из `R:strata.*.per_seed`, границы из `R:strata.*.{L,U}`. Это единый кластерный bootstrap с объединением сидов внутри кластера, условный на 0/1/2, **не** средние границ (P1:386). PASS требует одновременно **обе** Δ̂ ≥ 0.010 и **обе** L > 0, а не L ≥ 0.010. У S1 m=2, у S2–S4 m=8, вопреки сокращению в briefing:9 (`protocols/R1-protocol.md:74,78–82`; R:31,63,95,127,134).
+Независимый пересчёт из корня: `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/parent/decision.py` (exit 0). R = `results/r1/r1_result.json`, H = `audits/parent_r1_placebo_minus_x.json`, E = `results/expansion/`. Средние взяты из `R:strata.*.per_seed`, границы из `R:strata.*.{L,U}`. Это единый кластерный bootstrap с объединением сидов внутри кластера, условный на 0/1/2, **не** средние границ (P1:386). PASS требует одновременно **обе** Δ̂ ≥ 0.010 и **обе** L > 0, а не L ≥ 0.010. У S1 m=2, у S2–S4 m=8, вопреки сокращению в briefing:9 (`protocols/R1-protocol.md:74,78–82`; R:31,63,95,127,134).
 
 | Claim | Метод | Пересчитанное значение / сверенные границы | Источник | Итог |
 |---|---|---|---|---|

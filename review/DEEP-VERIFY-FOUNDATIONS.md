@@ -11,7 +11,7 @@ Commit: db49c87 | 2026-12-18 | Модель: gpt-6.3-astra | Субагенто�
 
 ## 2. Таблица проверок
 
-Обозначения: P = `protocols/R1-protocol.md`, J = `results/r1/r1_result.json`, R = `audits/r1_scripts/run_r1.py`, D = `audits/r1_scripts/deviations.log`, P1 = `paper/P1-draft.md`, T = `planning/license-sources/fred-terms.html`. Для повторения основных проверок из корня: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/parent/check.py` (выполнено, exit 0). Ниже OK относится только к сформулированному утверждению.
+Обозначения: P = `protocols/R1-protocol.md`, J = `results/r1/r1_result.json`, R = `audits/r1_scripts/run_r1.py`, D = `audits/r1_scripts/deviations.log`, P1 = `paper/P1-draft.md`, T = `planning/license-sources/fred-terms.html`. Для повторения основных проверок из корня: `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/parent/check.py` (выполнено, exit 0). Ниже OK относится только к сформулированному утверждению.
 
 | Утверждение | Метод | Получено | Источник | Статус |
 |---|---|---|---|---|

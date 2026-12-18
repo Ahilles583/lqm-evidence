@@ -84,3 +84,6 @@
 '2026-12-18T14:30:00Z' ≈ 09:30Z. Entries dated 2026-11-30 are true UTC. Existing
 entries are NOT edited (append-only log); all subsequent entries use real UTC
 (date -u). No protocol/code change; frozen files untouched.
+D:45 2026-12-18T00:00:00Z DEEP-VERIFY-M02 disclosure: the bootstrap-join fix (D:43, 19:16:21Z) was applied AFTER the eval join and BEFORE the verdict (D:44, 19:17:09Z). The earlier blanket statement 'all fixes pre-outcome' is corrected: this fix is post-join/pre-verdict. No threshold, seed, n_boot or alpha changed; recheck 77/77 OK recomputes from frozen choices.
+D:46 2026-12-18T00:00:00Z DEEP-VERIFY-M05 correction: D:18 described an intermediate ranking in which TFUELUSDT was #40. The frozen registry (data/r1/registry.json, sha256 8168d2b...) has top40[39]=RENUSDT and ranked[40]=TFUELUSDT; top40==ranked[:40] verified True. The registry itself was never altered; this entry corrects the journal description only.
+2026-12-18T17:02:33Z NOTE-D45-D46-timestamp (batch I stage 2): entries D:45/D:46 were written with a placeholder 00:00:00Z time; their actual authoring time is this entry's timestamp (append-only log, earlier entries not edited). Content of D:45/D:46 unchanged.

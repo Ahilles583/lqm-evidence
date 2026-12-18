@@ -10,7 +10,7 @@ Commit: db49c87d2fcf5333ffd9538fee6ee180df0a647d | 2026-12-18 | gpt-6.3-astra | 
 
 ## 2. Таблица проверок
 
-Независимая проверка: из корня `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/b/inspect_release.py` → rc=0. Ниже `E` = `audits/deepverify_foundations_scripts/b/evidence.json` (stdout; пути JSON от корня). `T` = `planning/license-sources/fred-terms.html`, `V` = `planning/license-sources/fred-VIXCLS.html`, `R` = `audits/r1_scripts/run_r1.py`, `B` = `tools/build_supplementary.py`.
+Независимая проверка: из корня `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/b/inspect_release.py` → rc=0. Ниже `E` = `audits/deepverify_foundations_scripts/b/evidence.json` (stdout; пути JSON от корня). `T` = `planning/license-sources/fred-terms.html`, `V` = `planning/license-sources/fred-VIXCLS.html`, `R` = `audits/r1_scripts/run_r1.py`, `B` = `tools/build_supplementary.py`.
 
 | Проверяемое утверждение | Метод → результат | Источник | Статус |
 |---|---|---|---|

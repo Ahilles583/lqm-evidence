@@ -61,7 +61,7 @@
       "ok": 1,
       "last": [
         "                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-        "PermissionError: [Errno 13] Permission denied: '/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/data/r1/tasks_S1.json.gz'",
+        "PermissionError: [Errno 13] Permission denied: '<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/data/r1/tasks_S1.json.gz'",
         "make: *** [r1_recheck] Error 1"
       ]
     },

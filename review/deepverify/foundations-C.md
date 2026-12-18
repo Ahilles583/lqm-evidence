@@ -9,7 +9,7 @@ Commit: `db49c87d2fcf5333ffd9538fee6ee180df0a647d` | 2026-12-18 | gpt-6.3-astra 
 
 ## 2. История и проверки процесса
 
-Пути без каталога в этом разделе — `audits/r1_scripts/`. Проверки SHA и множеств — `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B` с `hashlib`, `subprocess`, `collections`, `json`, без импорта проверяемого кода.
+Пути без каталога в этом разделе — `audits/r1_scripts/`. Проверки SHA и множеств — `<home>/lqm-prototype/.venv/bin/python -B` с `hashlib`, `subprocess`, `collections`, `json`, без импорта проверяемого кода.
 
 | Заявление | Независимая проверка и источник | Итог |
 |---|---|---|

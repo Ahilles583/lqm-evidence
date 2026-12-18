@@ -74,6 +74,10 @@ The R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) carries NC/rese
 
 LaTeX build outputs are excluded; paper sources ship as markdown under `paper/`.
 
+## Manifest note (DEEP-VERIFY m03)
+
+The archive-internal `MANIFEST` is rebuilt from the FINAL archive content and verifies with `shasum -a 256 -c MANIFEST` inside the extracted archive. The repo-root `MANIFEST` (not shipped) lists git-ignored/local-only paths and is NOT portable to the archive. `MANIFEST.json` at the archive root is the Monash provenance manifest (dataset hashes), a different artefact.
+
 ## Licences
 
-Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 (`LICENSE-DATA`), **except** the R1 S1 per-task paired-difference caches and frozen choices, which carry a per-file CC BY-NC-SA 4.0 carve-out (Binance Vision Terms §2.4/§4.5; DATA-SOURCES.md §6). R1 S1/S4 raw inputs and regenerable caches ship in the separate NC deposit; S2 (FRED-derived) per-task statistics ship here as derived statistics — no raw FRED series anywhere. Third-party datasets keep their upstream licences and attribution (`DATA-SOURCES.md`); the Tecator permission note (`planning/tecator-permission-note.txt`) must accompany any redistribution of OpenML 505.
+Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 (`LICENSE-DATA`), **except** the R1 S1 per-task paired-difference caches and frozen choices, which carry a per-file CC BY-NC-SA 4.0 carve-out (Binance Vision Terms §2.4/§4.5; DATA-SOURCES.md §6). R1 S1/S4 raw inputs and regenerable caches ship in the separate NC deposit; S2 (FRED-derived) per-task statistics ship here as derived statistics — no raw FRED series anywhere; archived FRED series-page HTMLs (which embed observation tables) are likewise excluded (DEEP-VERIFY M07) — only the FRED terms page ships. Third-party datasets keep their upstream licences and attribution (`DATA-SOURCES.md`); the Tecator permission note (`planning/tecator-permission-note.txt`) must accompany any redistribution of OpenML 505.

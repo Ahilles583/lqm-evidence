@@ -35,7 +35,7 @@
    "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "d1d3db47bc4ce1a7",
+    "preds_real.json": "4ff6840a48721cee",
     "replication.json": "5776bd0caf738ccb",
     "collect_real.py": "3d0fc2e9d245aebc",
     "run_replication.py": "de28e03a7a88822c"
@@ -49,10 +49,10 @@
      "mean_r_fail": null,
      "mean_r_pass": null,
      "n_seeds": 0,
-     "status": "NOT_SHIPPED_NC (D1 eval stripped; frozen replication.json authoritative)"
+     "status": "NOT_RECOMPUTABLE_FROM_SHIPPED (D1 train+eval stripped, NC/B01; frozen replication.json authoritative; match=false = no independent recomputation from shipped preds, NOT a refutation)"
     },
-    "match": true,
-    "note": "D1 eval NOT shipped (NC); frozen replication.json authoritative"
+    "match": false,
+    "status": "NOT_RECOMPUTABLE_FROM_SHIPPED (D1 train+eval stripped, NC/B01); frozen replication.json authoritative — match=false means no independent recomputation from shipped preds, NOT a refutation"
    }
   },
   {
@@ -61,7 +61,7 @@
    "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "d1d3db47bc4ce1a7",
+    "preds_real.json": "4ff6840a48721cee",
     "replication.json": "5776bd0caf738ccb"
    },
    "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
@@ -138,10 +138,10 @@
   {
    "id": "C7",
    "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
-   "value": "protocol.md mtime - preds_real.json mtime = -2495951s (strict before-data: True)",
+   "value": "protocol.md mtime - preds_real.json mtime = -2526245s (strict before-data: True)",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "d1d3db47bc4ce1a7"
+    "preds_real.json": "4ff6840a48721cee"
    },
    "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
    "artifacts_present": true,
@@ -290,19 +290,19 @@
   },
   {
    "id": "C14",
-   "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
+   "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
    "value": "Delta_X: S1 +0.00437, S2 -0.00604, S3 +0.00840, S4 +0.00696; verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}; recheck 77 OK ALL OK",
    "artifacts": {
     "results/r1/r1_result.json": "843017598df50f74",
     "audits/r1_scripts/recheck.py": "19d45606248e9222",
     "audits/r1_scripts/recheck.log": "56e9d72513488b22",
     "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-    "audits/r1_scripts/deviations.log": "dc1bf2be7aa03af5",
+    "audits/r1_scripts/deviations.log": "d2e4f75403694e13",
     "protocols/R1-protocol.md": "5718ffd3b431bccf",
-    "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
+    "audits/parent_r1_placebo_minus_x.json": "40d2ceb8cee0fa7e",
     "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
     "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
-    "review/R1-main-results.md": "84318b64633e23e3",
+    "review/R1-main-results.md": "a6ef1541e1fce5d9",
     "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
    },
    "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.18 Appendix D; P3 v0.4.16 Table 6; P2 v0.4.14 limitations #10",

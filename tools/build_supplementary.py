@@ -69,6 +69,13 @@ EXCLUDE_PREFIXES = (
     "planning/SECRET-scan-verdict.md",
     "planning/RELEASE-platforms-plan.md",
     "tools/build_supplementary.py",   # contains the identity regex itself
+    # M07 (DEEP-VERIFY): archived FRED series pages embed observation tables
+    # (raw series values). Terms page (no observations) ships; series pages
+    # are provenance-only locally (url + sha256 in planning/LICENSE-audit.md).
+    "planning/license-sources/fred-DCOILWTICO.html",
+    "planning/license-sources/fred-DGS10.html",
+    "planning/license-sources/fred-DTWEXBGS.html",
+    "planning/license-sources/fred-VIXCLS.html",
     "tools/portable_paths.py",
     # Decorative generative teasers (qwen-image / GPT Image 2.6 variants): not
     # scientific figures, not consumed by make reproduce; keep the review
@@ -147,20 +154,23 @@ def main(keys):
     }
     # M6 (recheck licenses-critic): D1 eval records embed raw closes
     # (qy*ys+ym inverts standardization exactly; verified 3/3 windows).
-    # Binance Vision NC terms forbid redistributing those closes in the
-    # CC-BY-4.0 anonymous archive. Strip D1 eval at packaging time; the
-    # ledger/v2 handle D1-absent via frozen shipped replication.json.
+    # B01 (DEEP-VERIFY): D1 TRAIN records are equally reversible (same
+    # qy_raw = qy*ys + ym inversion) — 5 seeds x 106 train records leaked
+    # Binance closes into all three review ZIPs. Strip D1 train AND eval
+    # at packaging time; the ledger/v2 handle D1-absent via frozen shipped
+    # replication.json (v2 skips domains with no eval rows).
     _pr = REPO / "results/p1/preds_real.json"
     if _pr.exists():
         _d = json.loads(_pr.read_text())
         _n = 0
         for _sk, _sd in _d.get("seeds", {}).items():
-            _before = len(_sd.get("eval", []))
-            _sd["eval"] = [r for r in _sd.get("eval", []) if r.get("domain") != "D1"]
-            _n += _before - len(_sd["eval"])
+            for _split in ("eval", "train"):
+                _before = len(_sd.get(_split, []))
+                _sd[_split] = [r for r in _sd.get(_split, []) if r.get("domain") != "D1"]
+                _n += _before - len(_sd[_split])
         if _n:
             _pr.write_text(json.dumps(_d))
-            print(f"[M6] stripped {_n} D1 eval records from shipped preds_real.json")
+            print(f"[M6/B01] stripped {_n} D1 train+eval records from shipped preds_real.json")
     ledger = json.loads((REPO / "results/p1/claim_ledger.json").read_text())
     needed = {a for c in ledger["claims"] for a in c["artifacts"]}
     kept_base = {os.path.basename(f) for f in kept}
@@ -235,6 +245,13 @@ def main(keys):
         "data is never redistributed.\n\n"
         "LaTeX build outputs are excluded; paper sources ship as markdown "
         "under `paper/`.\n\n"
+        "## Manifest note (DEEP-VERIFY m03)\n\n"
+        "The archive-internal `MANIFEST` is rebuilt from the FINAL archive "
+        "content and verifies with `shasum -a 256 -c MANIFEST` inside the "
+        "extracted archive. The repo-root `MANIFEST` (not shipped) lists "
+        "git-ignored/local-only paths and is NOT portable to the archive. "
+        "`MANIFEST.json` at the archive root is the Monash provenance "
+        "manifest (dataset hashes), a different artefact.\n\n"
         "## Licences\n\n"
         "Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 "
         "(`LICENSE-DATA`), **except** the R1 S1 per-task paired-difference "
@@ -242,7 +259,9 @@ def main(keys):
         "carve-out (Binance Vision Terms §2.4/§4.5; DATA-SOURCES.md §6). "
         "R1 S1/S4 raw inputs and regenerable caches ship in the separate "
         "NC deposit; S2 (FRED-derived) per-task statistics ship here as "
-        "derived statistics — no raw FRED series anywhere. "
+        "derived statistics — no raw FRED series anywhere; archived FRED "
+        "series-page HTMLs (which embed observation tables) are likewise "
+        "excluded (DEEP-VERIFY M07) — only the FRED terms page ships. "
         "Third-party datasets keep their upstream licences "
         "and attribution (`DATA-SOURCES.md`); the Tecator permission note "
         "(`planning/tecator-permission-note.txt`) must accompany any "

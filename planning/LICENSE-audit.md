@@ -138,7 +138,7 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
     sha256: `ceb4dc2a95186a301998574241eff13e407b73ff2e3be03a02e27cdc8eebdc0d`
 - **РЕШЕНИЕ (консервативное, data-licences critic F3):** raw FRED series **НЕ публикуются**
   ни в main component, ни в NC deposit. §II ML-training prohibition покрывает использование
-  FRED для обучения ridge-голов верификатора. VIXCLS — «Citation required» (атрибуция CBOE,
+  FRED для обучения MLP- и ridge-голов верификатора (DEEP-VERIFY B03: раньше упоминался только ridge). VIXCLS — «Citation required» (атрибуция CBOE,
   не pre-approval); §II prohibition applies regardless of per-series copyright status.
   S2 остаётся **underpowered descriptor** (вердикт INCONCLUSIVE не меняется); в статьях
   раскрывается, что S2 macro-данные не редистрибутируются из-за FRED terms §II/§III.
@@ -155,6 +155,14 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
   JSON ships» и относили S2-файлы к Binance carve-out — документальное рассогласование,
   исправлено во всех текстах (DATA-SOURCES, LICENSE-DATA, nc-README, hf-card, .zenodo.json,
   SUPPLEMENTARY-README template).
+- **УТОЧНЕНИЕ (DEEP-VERIFY batch I, 2026-12-18):** (B03) S2-pipeline обучает MLP **и** ridge
+  головы — §II prohibition покрывает обе; право на обучение и на CC BY-лицензирование
+  S2-деривативов НЕ установлено (релиз-блокер, решение пользователя). (M07) четыре
+  архивные series-страницы FRED (`planning/license-sources/fred-{VIXCLS,DGS10,DCOILWTICO,DTWEXBGS}.html`)
+  содержат таблицы observations и исключены из review-ZIP (builder EXCLUDE); terms-страница
+  без observations ship. (m04) provenance url/sha256/fetched_at присутствует в review-ZIP
+  для аудируемости — это метаданные, не редистрибуция рядов; формулировка «local only»
+  относится к политике публичного релиза (DATA-SOURCES.md §6 синхронизирован).
 
 ### 7.5 Blockchain.com (cross-check)
 - Terms: https://blockchain.com/legal/api-terms — «shall not … provide the Blockchain Content

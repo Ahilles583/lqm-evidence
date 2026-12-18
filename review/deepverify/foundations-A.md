@@ -7,7 +7,7 @@ Commit: db49c87d2fcf5333ffd9538fee6ee180df0a647d | 2026-12-18 | gpt-6.3-astra | 
 
 ## 2. Таблица проверок
 
-Обозначения: P = `protocols/R1-protocol.md`, A = `audits/r1_scripts/`, D = `audits/r1_scripts/deviations.log`, J = `results/r1/r1_result.json`, Q1/Q2 = `results/r1/{q1_inventory,q2_power}.json`, P1/P2/P3 = `paper/{P1-draft,P2-draft-en,P3-icbinb-en}.md`. Собственная проверка: из корня `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/a/check.py` (exit 0). Ниже X/pl всегда означает XV−X / XV−placebo, не placebo−X.
+Обозначения: P = `protocols/R1-protocol.md`, A = `audits/r1_scripts/`, D = `audits/r1_scripts/deviations.log`, J = `results/r1/r1_result.json`, Q1/Q2 = `results/r1/{q1_inventory,q2_power}.json`, P1/P2/P3 = `paper/{P1-draft,P2-draft-en,P3-icbinb-en}.md`. Собственная проверка: из корня `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_foundations_scripts/a/check.py` (exit 0). Ниже X/pl всегда означает XV−X / XV−placebo, не placebo−X.
 
 | Claim → метод | Результат | Источник | Статус |
 |---|---|---|---|

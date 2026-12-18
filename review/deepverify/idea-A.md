@@ -10,7 +10,7 @@ Commit: db49c87 | 2026-12-18 | gpt-6.3-astra | leaf, 0 субагентов
 
 ## 2. Таблица проверок
 
-`audits/deepverify_idea_scripts/a/check.py` (запуск из корня: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/a/check.py`). Для каждого c: среднее трёх `strata.S*.per_seed.*[c]`, сравнение с `delta`, проверка **без округления** `Δ̂_c ≥ 0.010 ∧ L_c > 0` для **обоих** c. `U` не входит в gate. `L/U` — готовые границы из JSON, не восстановленные из трёх средних; уровень каждой односторонней границы 0.05/m (хвост 2.5% для primary S1, 0.625% для S2–S4, а не m=8 везде). Интервалы условны на seeds 0/1/2, не гарантируют общий уровень 95% по объединению всех хвостов и первичной/вторичной семей (`protocols/R1-protocol.md:74–83`; `review/R1-main-results.md:5,94`; `paper/P1-draft.md:386`; `paper/P3-icbinb-en.md:150`).
+`audits/deepverify_idea_scripts/a/check.py` (запуск из корня: `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/a/check.py`). Для каждого c: среднее трёх `strata.S*.per_seed.*[c]`, сравнение с `delta`, проверка **без округления** `Δ̂_c ≥ 0.010 ∧ L_c > 0` для **обоих** c. `U` не входит в gate. `L/U` — готовые границы из JSON, не восстановленные из трёх средних; уровень каждой односторонней границы 0.05/m (хвост 2.5% для primary S1, 0.625% для S2–S4, а не m=8 везде). Интервалы условны на seeds 0/1/2, не гарантируют общий уровень 95% по объединению всех хвостов и первичной/вторичной семей (`protocols/R1-protocol.md:74–83`; `review/R1-main-results.md:5,94`; `paper/P1-draft.md:386`; `paper/P3-icbinb-en.md:150`).
 
 | JSON `results/r1/r1_result.json` | c (XV минус c) | Δ̂ [L, U] | L>0 | U−0.010 | 0.010/Δ̂, если Δ̂>0 | gate c |
 |---|---|---:|:---:|---:|---:|:---:|

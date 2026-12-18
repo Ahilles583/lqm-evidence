@@ -32,7 +32,7 @@ utility replication, verdict INCONCLUSIVE in all four strata
 | Binance Vision monthly spot 1h klines, 40 USDT symbols, 2019-08..2026-10 (4 105 ZIPs, `.CHECKSUM` verified) + windows/features/predictions/labels | Binance Vision / binance-public-data | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0 §2.4 extends to derivatives) — `LICENSE-NC-BINANCE` |
 | Coin Metrics Community daily series, 12 networks (through 2026-11-29) + derivatives | Coin Metrics | **CC BY-NC 4.0** — `LICENSE-NC-COINMETRICS` |
 | UCI 321 ElectricityLoadDiagrams20112014 hourly | UCI ML Repository (DOI 10.24432/C58C86), Artur Trindade | **CC BY 4.0** (may alternatively ship in the main component) — `LICENSE-UCI321` |
-| FRED series VIXCLS, DGS10, DCOILWTICO, DTWEXBGS | St. Louis Fed / series owner | **NOT REDISTRIBUTED** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not pre-approval). Decision + per-series sha256 in `LICENSE-FRED` and `planning/LICENSE-audit.md` §7.4. Provenance (url+sha256) kept locally only. |
+| FRED series VIXCLS, DGS10, DCOILWTICO, DTWEXBGS | St. Louis Fed / series owner | **NOT REDISTRIBUTED** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not pre-approval). Decision + per-series sha256 in `LICENSE-FRED` and `planning/LICENSE-audit.md` §7.4. Provenance (url+sha256) kept locally for the public release; the review ZIPs carry the provenance records (url/sha256/fetched_at) for auditability — metadata, not series redistribution (DEEP-VERIFY m04). |
 
 ### Per-part licence table (front-matter `license: other`)
 
@@ -64,9 +64,11 @@ feats/preds/tasks caches are excluded and must NOT be added to this deposit**
   FRED-derived statistics, the S1/S3/S4 ones Binance/UCI/CoinMetrics-derived),
   all scripts/logs → **main CC BY 4.0 component**
   (`release/p1-supplementary.zip`, Zenodo code deposit, HF evidence repo).
-  Note: five Binance-derived groups in the main component carry a per-file
-  CC BY-NC-SA 4.0 carve-out (Vision Terms §2.4/§4.5; S1-scoped patterns —
-  the S2 files are NOT Binance-derived) — see `DATA-SOURCES.md` §6.
+  Note: the Binance-derived artefacts in the main component (five groups
+  plus the S1 blocks of q2_power/placebo_minus_x/absolute_levels/pooled
+  audits — DEEP-VERIFY M06) carry a per-file CC BY-NC-SA 4.0 carve-out
+  (Vision Terms §2.4/§4.5; S1-scoped patterns — the S2 files are NOT
+  Binance-derived) — see `DATA-SOURCES.md` §6.
 - **FRED raw series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS): NOT redistributed
   anywhere** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms
   conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
@@ -86,6 +88,6 @@ models of the parent repository remain Apache-2.0.
 
 ## Citation
 
-Klishin, S. (2026). LQM R1 NC component: real-domain replication data and
+The Authors (2026). LQM R1 NC component: real-domain replication data and
 derived artifacts for learned-verifier utility studies. [DOI to be assigned
 at deposit creation.]

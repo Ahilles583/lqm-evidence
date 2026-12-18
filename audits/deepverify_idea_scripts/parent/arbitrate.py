@@ -3,7 +3,7 @@
 Independent re-checks of the load-bearing leaf findings A1-A4, M4 (MASE),
 M5 (P2 codes). Reads only tracked files; never touches eval splits.
 Run from repo root:
-  /Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/parent/arbitrate.py
+  <home>/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/parent/arbitrate.py
 """
 from __future__ import annotations
 import json

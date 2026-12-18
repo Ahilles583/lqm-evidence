@@ -1,19 +1,19 @@
-/Users/sergeiklishin/lqm-prototype/.venv/bin/python audits/r1_scripts/recheck.py
+<home>/lqm-prototype/.venv/bin/python audits/r1_scripts/recheck.py
 OK   protocol-sha 
 Traceback (most recent call last):
-  File "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/recheck.py", line 89, in <module>
+  File "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/recheck.py", line 89, in <module>
     main()
-  File "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/recheck.py", line 31, in main
+  File "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/recheck.py", line 31, in main
     d = load_tasks(s)
         ^^^^^^^^^^^^^
-  File "/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/run_r1.py", line 31, in load_tasks
+  File "<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/audits/r1_scripts/run_r1.py", line 31, in load_tasks
     with gzip.open(DATA / f"tasks_{s}.json.gz", "rt") as f:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sergeiklishin/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/gzip.py", line 58, in open
+  File "<home>/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/gzip.py", line 58, in open
     binary_file = GzipFile(filename, gz_mode, compresslevel)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sergeiklishin/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/gzip.py", line 174, in __init__
+  File "<home>/.local/share/uv/python/cpython-3.11.16-macos-aarch64-none/lib/python3.11/gzip.py", line 174, in __init__
     fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-PermissionError: [Errno 13] Permission denied: '/Users/sergeiklishin/lqm-evidence/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/data/r1/tasks_S1.json.gz'
+PermissionError: [Errno 13] Permission denied: '<repo-root>/audits/deepverify_confirmation_scripts/c/tracked-981yc61j/tree/data/r1/tasks_S1.json.gz'
 make: *** [r1_recheck] Error 1

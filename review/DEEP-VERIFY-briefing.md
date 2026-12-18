@@ -1,8 +1,8 @@
 # DEEP-VERIFY briefing — всестороннее независимое подтверждение НИР LQM/R1
 
 **Дата:** 2026-12-18. **Заказчик:** пользователь. **Исполнитель волны:** Astra 6.3 (gpt-6.3-astra), оркестраторы с правом порождать leaf-субагентов (depth 2).
-**Репозиторий:** `/Users/sergeiklishin/lqm-evidence` @ `db49c87` (worktree clean). **Vault (копии):** `/Users/sergeiklishin/Documents/Obsidian Vault/LQM-Research/`.
-**Python для расчётов:** `/Users/sergeiklishin/lqm-prototype/.venv/bin/python` (numpy/scipy есть). Системный `python3` = 3.9 без пакетов — не использовать для расчётов.
+**Репозиторий:** `<repo-root>` @ `db49c87` (worktree clean). **Vault (копии):** `<home>/Obsidian Vault/LQM-Research/`.
+**Python для расчётов:** `<home>/lqm-prototype/.venv/bin/python` (numpy/scipy есть). Системный `python3` = 3.9 без пакетов — не использовать для расчётов.
 
 ## 1. Что за НИР и что проверяем
 
@@ -31,13 +31,13 @@
 
 ## 3. Раскрытые дефекты (уже задокументированы; проверить честность раскрытия, не «исправлять»)
 
-- **F1:** OOF-фолды не временные: `folds = int(month_of(tk)[5:7]) % 5` в frozen `audits/r1_scripts/run_r1.py`; правильный `common.temporal_folds` импортирован, но не используется. Смещение оптимистично для V_oof ⇒ сдвиг ПРОТИВ XV ⇒ INCONCLUSIVE устойчив. Раскрыто в deviations.log + P1.
+- **F1:** OOF-фолды не временные: `folds = int(month_of(tk)[5:7]) % 5` в frozen `audits/r1_scripts/run_r1.py`; правильный `common.temporal_folds` импортирован, но не используется. Смещение оптимистично для V_oof; направление смещения на eval НЕ установлено (валидируемый фолд исключается целиком, `tr = folds_rows != f` — DEEP-VERIFY A4/M01; прежний тезис «против XV» отозван). Раскрыто в deviations.log + P1.
 - **F2:** query только в train (`run_r1.py:92`), tasks.py docstring расходится.
 - **F3:** `stage_choices` не идемпотентен vs `stage_open`.
-- **M6:** D1 eval вырезан из shipped `preds_real.json` (raw восстановим: qy_raw = qy*ys+ym); ledger = NOT_SHIPPED_NC.
+- **M6/B01:** D1 eval вырезан из shipped `preds_real.json`; DEEP-VERIFY B01: D1 **train**-записи (5×106) обратимы той же формулой (qy_raw = qy*ys+ym) и также вырезаны (batch I stage 2); ledger C2 = NOT_RECOMPUTABLE_FROM_SHIPPED (M08: match=false при n_seeds=0, не рефутация).
 - **N7:** superseded twin `parent_r1_xv_placebo_contrast` удалён из git и zip.
 - **M3/H3:** S2 d.npz/choices (FRED-derived per-task статистики, НЕ raw ряды) остаются в поставке; лицензионные тексты говорят «aggregate JSON + per-task derived statistics»; raw FRED-кэши (8 файлов) вне git (.gitignore), regenerable. FRED Terms §II ML-training prohibition, §III Copyright; VIXCLS «Copyrighted: Citation Required».
-- Frozen code: `audits/r1_scripts/*` не менялся после заморозки (`git diff cc7f585..HEAD -- audits/r1_scripts/` пуст). Процессные дефекты раскрыты как deviations, не исправлены в frozen.
+- Frozen code: `audits/r1_scripts/*.py` не менялись после заморозки (`git diff --exit-code cc7f585 HEAD -- 'audits/r1_scripts/*.py'` → 0); менялись только `deviations.log` (append-only, +42 строки) и `run_main_all.sh` (+8/−5, коммит 4274398) — уточнение DEEP-VERIFY (NIT). Процессные дефекты раскрыты как deviations, не исправлены в frozen.
 
 ## 4. Карта репозитория (ключевое)
 

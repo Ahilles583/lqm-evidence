@@ -8,7 +8,7 @@ Commit: db49c87 | 2026-12-18 | gpt-6.3-astra | Субагентов: 0
 
 ## 2. Таблица проверок
 
-Воспроизведение из корня: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/c/check.py`. Вывод: `audits/deepverify_idea_scripts/c/check.json`. Ниже `E` = `results/expansion/`. Коды не переопределяю. В R1 пересчитаны точки и применение правила к опубликованным границам, не сами границы.
+Воспроизведение из корня: `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_idea_scripts/c/check.py`. Вывод: `audits/deepverify_idea_scripts/c/check.json`. Ниже `E` = `results/expansion/`. Коды не переопределяю. В R1 пересчитаны точки и применение правила к опубликованным границам, не сами границы.
 
 |Проверка|Метод и результат|Первичный источник|Статус|
 |---|---|---|---|

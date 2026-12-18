@@ -8,7 +8,7 @@ Commit: `db49c87` | 2026-12-18 | Модель: gpt-6.3-astra | Субагент�
 
 ## 2. Таблица проверок
 
-Воспроизведение из корня: `/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/d/check.py` → `D/checks.json`. Обозначения: R = `results/r1/r1_result.json`, H = `audits/parent_r1_placebo_minus_x.json`; исходные пути рукописей и вставок — `D/checks.json:files` (app = AppD, rep = replication, ins = p3-insert, ru = main-results). Расчёт: Δ — среднее R:`strata.S*.per_seed.{0,1,2}.{X,placebo}`; делю R:`delta_min` на положительные Δ до округления. L/U беру из R:`strata.S*.{L,U}`. Post-hoc: разность двух Δ каждого seed, затем среднее; границы — **средние** H:`strata.S*.per_seed.*.{ci_lo,ci_hi}`, h = (hi−lo)/2. Все результаты по стратам — `D/checks.json:strata`.
+Воспроизведение из корня: `<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/d/check.py` → `D/checks.json`. Обозначения: R = `results/r1/r1_result.json`, H = `audits/parent_r1_placebo_minus_x.json`; исходные пути рукописей и вставок — `D/checks.json:files` (app = AppD, rep = replication, ins = p3-insert, ru = main-results). Расчёт: Δ — среднее R:`strata.S*.per_seed.{0,1,2}.{X,placebo}`; делю R:`delta_min` на положительные Δ до округления. L/U беру из R:`strata.S*.{L,U}`. Post-hoc: разность двух Δ каждого seed, затем среднее; границы — **средние** H:`strata.S*.per_seed.*.{ci_lo,ci_hi}`, h = (hi−lo)/2. Все результаты по стратам — `D/checks.json:strata`.
 
 | Страта | Δ_X / Δ_placebo | 0.010/Δ_X ; 0.010/Δ_placebo | U_X / U_placebo | placebo−X [lo, hi] | h |
 |---|---|---|---|---|---|

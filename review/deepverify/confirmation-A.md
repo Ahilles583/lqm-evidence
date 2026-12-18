@@ -11,8 +11,8 @@ Commit: `db49c87` | 2026-12-18 | Модель: gpt-6.3-astra | Субагент�
 Воспроизведение из корня репозитория (`N` = `audits/deepverify_confirmation_scripts/a/numbers.json`, полный вывод без округления). Первый скрипт создаёт N, второй сверяет P1 и печатает таблицы.
 
 ```sh
-/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/a/headline.py
-/Users/sergeiklishin/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/a/tables.py
+<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/a/headline.py
+<home>/lqm-prototype/.venv/bin/python -B audits/deepverify_confirmation_scripts/a/tables.py
 ```
 
 Равные веса кластеров, внутри — средние по задачам. Проверено равенство массивов меток кластеров между seeds, поэтому для main можно усреднить три кластерных средних до bootstrap. Мой алгоритм: `bincount` по меткам, матрица кратностей выборки кластеров с возвращением (10 000 строк, PCG64(7103), общий draw для контролей), линейная интерполяция по отсортированным репликам. Квантили S1 — 2.5/97.5% (m=2), S2–S4 — 0.625/99.375% (m=8). Seeds 0/1/2 не ресэмплируются. Для pl−X — сначала контраст на каждой задаче, затем 2.5/97.5% отдельно по каждому seed и только затем среднее соответствующих границ. Источники: `protocols/R1-protocol.md:78–82`, `audits/r1_scripts/run_r1.py:376–386`, `P.ci`, `P.rng_seed`, `P.n_boot`; реализация `audits/deepverify_confirmation_scripts/a/headline.py:29–62`.

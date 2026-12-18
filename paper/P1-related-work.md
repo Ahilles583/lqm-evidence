@@ -85,7 +85,7 @@
 
 ### Gap Statement (секция 2)
 
-**Ни одна работа не использует verifier score (PRM/ORM/learned) для routing числовых solver'ов.** Все tool routers (RouteLLM, Switchcraft) оптимизируют выбор между LLM по cost/quality tradeoff, а не по correctness предсказаний числовых моделей. Ключевой вопрос — измеряет ли кто-то routing utility отдельно от verifier accuracy — получает отрицательный ответ. **Наш результат «verifier predictiveness ≠ routing utility» (Δ+0.0004 от хорошего верификатора) не имеет аналогов в литературе.**
+**Среди рассмотренных tool routers (RouteLLM, Switchcraft) ни один не использует verifier score (PRM/ORM/learned) для routing числовых solver'ов** — они оптимизируют выбор между LLM по cost/quality tradeoff, а не по correctness предсказаний числовых моделей. Однако тезис об отсутствии аналогов смягчён (DEEP-VERIFY, IDEA): три живые работы затрагивают близкую постановку — arXiv:2410.05584 (Wen et al., ICLR 2025 Spotlight), arXiv:2609.37145, arXiv:2606.23448. Наш вклад инкрементален: pre-registered utility-гейт с обоими контролями (no-verifier и permuted-verifier placebo) на четырёх реальных стратах и явное разделение predictiveness ≠ utility с negative/inconclusive исходами.
 
 ---
 
@@ -151,7 +151,7 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 2. Switchcraft (2026), arXiv:2605.07112 — router для tool calls, но correctness оценивается бинарно, не через verifier score.
 3. Вся литература по PRM/ORM/GenRM — исключительно math/code reasoning, числовые домены не рассматриваются.
 
-**Дополнительный вклад — разделение «verifier predictiveness» и «routing utility» — полностью отсутствует в литературе.**
+**Дополнительный вклад — разделение «verifier predictiveness» и «routing utility».** Прежняя формулировка «полностью отсутствует в литературе» ОПРОВЕРГНУТА (DEEP-VERIFY IDEA, 2026-12-18): разделение предиктивности верификатора и его полезности для выбора/маршрутизации уже присутствует как минимум в трёх живых работах — Inácio et al. (2026), arXiv:2606.23448v1 — «Selective Time Series Forecasting via Metalearning»; Zhang et al. (2026), arXiv:2609.37145v1 — «From Judgment Quality to Downstream Utility: Rethinking LLM-as-a-Judge for Open-Ended Tasks»; Wen et al. (2024), arXiv:2410.05584v5 — «Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?» (Wen et al., ICLR 2025 Spotlight). Вклад P1 инкрементальный: frozen pre-registered протокол, числовой домен (не math/code reasoning), paired-contrast с placebo-перестановкой внутри календарного месяца и честный отрицательный/неопределённый результат на реальных данных (R1 INCONCLUSIVE ×4). Формулировка «полностью отсутствует» снята.
 
 ---
 
@@ -163,6 +163,8 @@ TMLR (Transactions on Machine Learning Research) — журнал с double-blin
 3. Остальные [verified]-источники ребёнка приняты без повторной проверки (риск низкий: стандартные PRM/ORM работы); [snippet]/[unverified] — не цитировать в статье без доверификации.
 4. Gap statement секции 3 (ревизия 2026-11-18): прежняя формулировка «V_phys положителен там, где old-class инвертирован» СНЯТА — C5 опровергнут (H не инвариант; V_phys(I) −0.007±0.037). Конвергенция с Musah ограничена самой инверсией old-class верификаторов; «structural gate» в нашем домене не продемонстрирован (честный отрицательный результат, P1 v0.3 §3.3).
 5. **Checking the Checkers (2610.17824) — verified родителем 2026-11-18** (HTTP 200, title подтверждён): Gupta & Joshi, ICLR-accepted, survey 58 работ по verifier-ошибкам в RLVR, предлагает reporting protocol. Добавлен в §1 Surveys + P1-draft §4.1 с позиционированием audit-protocol (X5 P0-9 закрыт): наш протокол не первый, дельта — числовой домен + измерение знака инверсии + декомпозиция + sensitivity + frozen репликация. Gap statement секции 1 смягчён («не discovery, а orchestration-replication»).
+
+6. **DEEP-VERIFY IDEA (2026-12-18, батч I):** тезис «разделение predictiveness/utility полностью отсутствует в литературе» опровергнут тремя живыми работами (arXiv:2410.05584 — ICLR 2025 Spotlight; arXiv:2609.37145; arXiv:2606.23448; метаданные сверены через официальный arXiv API). Gap Summary смягчён: вклад инкрементальный (frozen-протокол + числовой домен + placebo-контраст + negative/inconclusive results), не discovery. Премиса «универсальный предобученный верификатор» не показана: R1 обучает V внутри страты.
 
 **СТАТУС: ЗАВЕРШЁН**
 

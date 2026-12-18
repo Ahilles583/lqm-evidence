@@ -68,7 +68,7 @@ verify:
 	$(PY) -c "import json,sys; l=json.load(open('$(RES)/p1/claim_ledger.json')); \
 	assert l['all_artifacts_present'], 'missing artifacts'; \
 	failed=[]; weakened=[]; unchecked=[]; \
-	[failed.append(c['id']) if (c['independent_recheck'] is not None and c['independent_recheck'].get('match') is False) else (weakened.append(c['id']) if (c['independent_recheck'] is not None and c['independent_recheck'].get('status')=='weakened') else (unchecked.append(c['id']) if (c['independent_recheck'] is not None and 'match' not in c['independent_recheck'] and c['independent_recheck'].get('status') not in ('weakened',)) else None)) for c in l['claims']]; \
+	[failed.append(c['id']) if (c['independent_recheck'] is not None and c['independent_recheck'].get('match') is False and not str(c['independent_recheck'].get('status','')).startswith('NOT_RECOMPUTABLE')) else (weakened.append(c['id']) if (c['independent_recheck'] is not None and (c['independent_recheck'].get('status')=='weakened' or str(c['independent_recheck'].get('status','')).startswith('NOT_RECOMPUTABLE'))) else (unchecked.append(c['id']) if (c['independent_recheck'] is not None and 'match' not in c['independent_recheck'] and c['independent_recheck'].get('status') not in ('weakened',)) else None)) for c in l['claims']]; \
 	print('recheck FAILED:',failed) if failed else None; \
 	print('recheck WEAKENED (disclosed limitations, not passes):',weakened) if weakened else None; \
 	print('recheck UNCHECKED (no match field):',unchecked) if unchecked else None; \

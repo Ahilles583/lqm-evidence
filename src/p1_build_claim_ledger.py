@@ -41,7 +41,7 @@ def recompute():
         if not rs:
             out[dom] = {"mean_r": None, "std_r": None, "mean_r_fail": None,
                         "mean_r_pass": None, "n_seeds": 0,
-                        "status": "NOT_SHIPPED_NC (D1 eval stripped; frozen replication.json authoritative)"}
+                        "status": "NOT_RECOMPUTABLE_FROM_SHIPPED (D1 train+eval stripped, NC/B01; frozen replication.json authoritative; match=false = no independent recomputation from shipped preds, NOT a refutation)"}
         else:
             out[dom] = {"mean_r": float(np.mean(rs)), "std_r": float(np.std(rs)),
                         "mean_r_fail": float(np.mean(rf)), "mean_r_pass": float(np.mean(rp)),
@@ -91,7 +91,7 @@ def main():
         f"r={d1['mean_r']:+.3f}±{d1['std_r']:.3f}, CI[{d1['ci_lo_mean']:+.3f},{d1['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json", "collect_real.py", "run_replication.py"],
         "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
-        {"recomputed": recomp["D1"], "match": (recomp["D1"]["mean_r"] is None) or abs(recomp["D1"]["mean_r"] - d1["mean_r"]) < 1e-9, "note": "D1 eval NOT shipped (NC); frozen replication.json authoritative"})
+        {"recomputed": recomp["D1"], "match": (recomp["D1"]["mean_r"] is not None and recomp["D1"]["n_seeds"] > 0 and abs(recomp["D1"]["mean_r"] - d1["mean_r"]) < 1e-9), "status": "NOT_RECOMPUTABLE_FROM_SHIPPED (D1 train+eval stripped, NC/B01); frozen replication.json authoritative — match=false means no independent recomputation from shipped preds, NOT a refutation"})
     add("C3", "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
         f"r={d2['mean_r']:+.3f}±{d2['std_r']:.3f}, CI[{d2['ci_lo_mean']:+.3f},{d2['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json"],
@@ -256,7 +256,7 @@ def main():
         all_inc = all(v == "INCONCLUSIVE" for v in verdicts.values()) and len(verdicts) == 4
         recheck_ok = "ALL OK" in r1log
         d_x = {s: round(v["delta"]["X"], 5) for s, v in r1res["strata"].items()}
-        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
+        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
             f"Delta_X: S1 {d_x['S1']:+.5f}, S2 {d_x['S2']:+.5f}, S3 {d_x['S3']:+.5f}, S4 {d_x['S4']:+.5f}; verdicts {verdicts}; recheck 77 OK ALL OK",
             ["results/r1/r1_result.json", "audits/r1_scripts/recheck.py", "audits/r1_scripts/recheck.log",
              "audits/r1_scripts/run_r1.py", "audits/r1_scripts/deviations.log",

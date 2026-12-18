@@ -91,7 +91,7 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
 - **Per-file carve-out in THIS main component** (Binance Vision Terms v1.0
   §2.4/§4.5): `data/r1/cache_S1_seed*_d.npz`, `data/r1/registry.json`
   (`median_quote_volume_2020_2021`), `results/r1/r1_choices_S1_seed*.json`,
-  the S1 blocks of `results/r1/q1_inventory.json` and `results/r1/r1_result.json` contain
+  the S1 blocks of `results/r1/q1_inventory.json`, `results/r1/r1_result.json`, `results/r1/q2_power.json`, `audits/parent_r1_placebo_minus_x.json`, `audits/parent_r1_absolute_levels.json` and the pooled S1 statistics (DEEP-VERIFY M06) contain
   statistics calculated from Binance Vision data and are licensed
   **CC BY-NC-SA 4.0**, NOT CC-BY-4.0. Attribution: Binance Vision /
   binance-public-data. They are aggregate statistics, not redistributions of the
@@ -102,7 +102,12 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
   provenance keeps url + sha256 only.
 
 See `DATA-SOURCES.md` §6, `release/SUPPLEMENTARY-README.md` (Licences) and
-`.zenodo.json` notes for the identical carve-out.
+`.zenodo.json` notes for the identical carve-out. Archived FRED series-page
+HTMLs (embedding observation tables) are excluded from the review ZIPs
+(DEEP-VERIFY M07); only the FRED terms page ships. B03: the S2 pipeline
+trains MLP **and** ridge heads on FRED series; FRED Terms §II prohibit
+ML-training use and the right to train / licence S2 derivatives CC BY is
+NOT established — release decision pending.
 
 ## Ethics note
 

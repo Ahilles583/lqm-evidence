@@ -10,7 +10,7 @@ Commit: `db49c87d2fcf5333ffd9538fee6ee180df0a647d` | 2026-12-18 | gpt-6.3-astra 
 
 ### 2.1. Изолированный прогон
 
-`C/run_make.py:8–45` — `git ls-tree` для указанного commit, 689 обычных копий, SHA-256 исходника и копии равны, `st_nlink=1`, нет `data/r1/raw/`; свой HOME/TMPDIR, `PY=/Users/sergeiklishin/lqm-prototype/.venv/bin/python`, timeout 3 600 с на цель. `C/runs.json → tracked,single_link_equal_bytes,raw_dir,runs.*.{argv,exit,seconds,sha256},temp_deleted,tracked_diff` фиксирует команды, длительность, exit и хеши объединённых stdout/stderr, удаление копии и пустой tracked diff. Exit обёртки не подменяет exit целей.
+`C/run_make.py:8–45` — `git ls-tree` для указанного commit, 689 обычных копий, SHA-256 исходника и копии равны, `st_nlink=1`, нет `data/r1/raw/`; свой HOME/TMPDIR, `PY=<home>/lqm-prototype/.venv/bin/python`, timeout 3 600 с на цель. `C/runs.json → tracked,single_link_equal_bytes,raw_dir,runs.*.{argv,exit,seconds,sha256},temp_deleted,tracked_diff` фиксирует команды, длительность, exit и хеши объединённых stdout/stderr, удаление копии и пустой tracked diff. Exit обёртки не подменяет exit целей.
 
 | Цель в порядке запуска | Exit make | Результат и первичный вывод |
 |---|---:|---|
