@@ -1,0 +1,34 @@
+# R1 NC data component — Binance Vision derivatives and raw klines
+
+Copyright 2026 Sergei Klishin (compilation, selection, arrangement, and all
+derived artifacts: windows, features, predictions, labels, paired-difference
+caches).
+
+Upstream data: Binance Vision public market data (https://data.binance.vision),
+monthly spot 1h klines, 40 USDT symbols, 2019-08 .. 2026-10 (4 105 monthly ZIPs,
+each verified against its published `.CHECKSUM`; provenance and sha256 in
+`data/r1/provenance.json` / `data/r1/registry.json` of the evidence repository).
+
+Licence: **Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0)**, per Binance Vision Dataset Terms v1.0
+(updated 2026-08-26). §2.4 of those terms extends the same conditions to
+derivative data; this deposit therefore applies CC BY-NC-SA 4.0 to the raw
+series AND to all derived artifacts listed above.
+
+Licence text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Summary:      https://creativecommons.org/licenses/by-nc-sa/4.0/
+Upstream terms: https://www.binance.com/en/legal/data-terms (Vision Dataset
+Terms v1.0; fetched and archived 2026-12-01, see planning/LICENSE-audit.md)
+
+Attribution (required):
+
+    Binance Vision / binance-public-data (https://data.binance.vision).
+    Klishin, S. (2026). LQM R1 NC component: real-domain replication data and
+    derived artifacts for learned-verifier utility studies.
+
+Restrictions:
+- NonCommercial use only. In particular, these data and derivatives must NOT
+  be used for commercial trading activity (user decision 2026-12-01).
+- ShareAlike: redistributed adaptations must carry the same licence.
+- The code of the parent repository remains Apache-2.0; this licence covers
+  data and data derivatives only.

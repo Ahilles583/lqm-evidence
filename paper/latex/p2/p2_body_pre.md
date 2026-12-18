@@ -252,6 +252,7 @@ The toy-tabular NO-GO could have been an artifact of the synthetic `gen_tabular`
 7. **Capacity and conditioning caveats.** joint_big (4S) did not rescue failing configurations; the cf/eq ablation in the GO cells (0.948-1.043) is descriptive, not an equivalence test, so the observed association rests on multi-family pretraining, not on conditioning.
 8. **Reproducibility boundaries.** Absolute MSE values were recovered as rel-MSE x regenerated naive_mse (seed logic verified against `train_g0v3.py`, and X2 confirmed regeneration: naive_mse_regen_maxdiff = 0.0); the models' weights were not stored. All runs are on a single consumer laptop (16 GB RAM), $0; results are deterministic under fixed seeds, but hardware reproducibility is not guaranteed.
 9. **No cross-modality test.** G0v3 evaluates each modality separately (leave-one-family-out within a modality); it never trains on one modality and tests on another. The synthetic-vs-real outcome difference (Sec. 4.5) is confounded with data, task and protocol; "modality matters" is not an isolated causal finding of this design.
+10. **Synthetic→real divergence in the companion utility experiments (context, not a P2 result).** The same program's verifier-utility tests show the same pattern on a different axis: on the synthetic G8 panel the V-as-input A-channel passed its pre-registered utility gate (Δ_X = +0.01495 [+0.00998, +0.02021], A PASS; `audits/arch_close_scripts/ab_run/a_result.json`), while the pre-registered real-domain replication R1 (crypto/macro/energy/onchain, frozen protocol, eval opened once) returned INCONCLUSIVE in all four strata — gains 1.2–2.3× below the Δ_min = 0.010 threshold, with no detected specificity of the learned verifier over a permuted-verifier placebo at the achieved resolution (post-hoc paired XV−placebo CIs contain zero; `results/r1/r1_result.json`, `audits/parent_r1_xv_placebo_contrast.json`; P1 Appendix D, P3 §Real-domain replication). Like the P2-A tabular failure, this is a scoped negative on the tested design, not a refutation of pretrained transfer or verification in general; the synthetic and real experiments differ in data, task structure and protocol, and the divergence is reported as-is without threshold revision.
 
 ## 7. Reproducibility
 
@@ -280,7 +281,7 @@ make verify_manifest      # every MANIFEST sha256 checked against the working tr
 
 Computational budget (single consumer laptop, 16 GB RAM): G0v3 ~8141 s; tabular artifact check ~1 s; P2-A ~508 s; X2 ts-sensitivity ~6868 s; total P2 budget $0. Seeds are fixed (`config.seeds = 3`; `split_idx` and `seed * 100 + gidx` for data generation); determinism within one machine was confirmed (repeated runs give identical results).
 
-**Version note.** This is a condensed English version (v0.4.8). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
+**Version note.** This is a condensed English version (v0.4.9). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
 
 ## 8. Ethics statement
 

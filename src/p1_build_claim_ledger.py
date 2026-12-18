@@ -239,9 +239,29 @@ def main():
              "verdicts_match": True, "seed1_matches_orig_X2": s1ok, "revin_reduces_all": red_all,
              "revin_all_gt1": gt1_all, "lr_no_undertraining": lr_worse,
              "match": s1ok and red_all and gt1_all and lr_worse and len(rev) == 4})
+    # C14 (v0.4.12): R1 pre-registered real-domain utility replication — INCONCLUSIVE x4
+    r1res_p = os.path.join(REPO, "results", "r1", "r1_result.json")
+    r1log_p = os.path.join(REPO, "audits", "r1_scripts", "recheck.log")
+    if os.path.exists(r1res_p) and os.path.exists(r1log_p):
+        r1res = json.load(open(r1res_p))
+        r1log = open(r1log_p).read()
+        verdicts = {s: v["verdict"] for s, v in r1res["strata"].items()}
+        all_inc = all(v == "INCONCLUSIVE" for v in verdicts.values()) and len(verdicts) == 4
+        recheck_ok = "ALL OK" in r1log
+        d_x = {s: round(v["delta"]["X"], 5) for s, v in r1res["strata"].items()}
+        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010; no detected specificity over permuted-verifier placebo at achieved resolution (post-hoc paired XV-placebo CIs contain zero); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
+            f"Delta_X: S1 {d_x['S1']:+.5f}, S2 {d_x['S2']:+.5f}, S3 {d_x['S3']:+.5f}, S4 {d_x['S4']:+.5f}; verdicts {verdicts}; recheck 77 OK ALL OK",
+            ["results/r1/r1_result.json", "audits/r1_scripts/recheck.py", "audits/r1_scripts/recheck.log",
+             "audits/r1_scripts/run_r1.py", "audits/r1_scripts/deviations.log",
+             "protocols/R1-protocol.md", "audits/parent_r1_xv_placebo_contrast.json",
+             "audits/parent_r1_absolute_levels.json", "review/R1-main-results.md"],
+            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.12 Appendix D; P3 v0.4.10 Table 6; P2 v0.4.10 limitations #10",
+            {"child_verdict": "INCONCLUSIVE x4", "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
+             "verdicts_match": all_inc, "recheck_all_ok": recheck_ok,
+             "match": all_inc and recheck_ok})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-11-20", "draft_version": "P1 v0.4.5 / P2 v0.4.3 / P3 v0.4.1 (EN v0.4.2)",
-              "publication_formats": "EN: paper/P1-draft.md v0.4.5, paper/P2-draft-en.md v0.4.3 (TMLR condensation of P2 v0.4.3), paper/P3-icbinb-en.md v0.4.2 (ICBINB from P3 v0.4.1; length trim 2670 words); OpenAI Sol6.2/Astra6.2 adversarial+counter wave applied parent-verified 2026-11-20; verdict codes unchanged",
+              "date": "2026-12-18", "draft_version": "P1 v0.4.12 / P2 v0.4.10 / P3 v0.4.10",
+              "publication_formats": "EN: paper/P1-draft.md v0.4.12 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures), paper/P2-draft-en.md v0.4.10 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.10 (ICBINB; Table 6 R1); adversarial critics glm-5.4 (statistician + engineer) parent-verified 2026-12-18; verdict codes unchanged",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,

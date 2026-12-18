@@ -185,7 +185,10 @@ def build(key, mode="submission"):
     rest = t[m.end():]
     rest = re.sub(r"^(?:\s*\n)*((?:^>.*\n?)+)", "", rest, flags=re.M)
     rest = re.sub(r"^\*\*Target:\*\*.*\n", "", rest, flags=re.M)
-    rest = re.sub(r"\n\*\*Status:\*\*.*$", "\n", rest, flags=re.S)
+    # Status footer: strip only the footer LINE (it is a single long line);
+    # appendices after it must survive (R1 Appendix D was previously eaten by
+    # the greedy .*$ match).
+    rest = re.sub(r"^\*\*Status:\*\*.*$", "", rest, flags=re.M)
     t = rest
     if cfg["figures"]:
         # matplotlib PNG->PDF pipeline (W2): copy pre-rendered PDFs, no SVG conversion
@@ -246,7 +249,7 @@ def build(key, mode="submission"):
         return
     tmpl = (LATEX / "tmlr-style-file-main" / "main.tex").read_text()
     # appendix sections after \appendix so they don't count as body subsections
-    b = re.sub(r"\\subsection\{Appendix ([AB])\.", r"\\APPENDIXMARK\\section{Appendix \1.", b)
+    b = re.sub(r"\\subsection\{Appendix ([ABCD])\.", r"\\APPENDIXMARK\\section{Appendix \1.", b)
     if "\\APPENDIXMARK" in b:
         b = b.replace("\\APPENDIXMARK", "\\appendix\n", 1)
         b = b.replace("\\APPENDIXMARK", "")

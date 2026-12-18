@@ -1,0 +1,29 @@
+# R1 NC data component — Coin Metrics Community series and derivatives
+
+Copyright 2026 Sergei Klishin (compilation, selection, arrangement, and all
+derived artifacts: daily windows, features, predictions, labels,
+paired-difference caches).
+
+Upstream data: Coin Metrics Community network data (12 networks, daily series
+through 2026-11-29; API + frozen GitHub CSV archive; provenance and sha256 in
+`data/r1/provenance.json` / `data/r1/registry.json` of the evidence repository).
+
+Licence: **Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0)**, per Coin Metrics Community data terms.
+
+Licence text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+Summary:      https://creativecommons.org/licenses/by-nc/4.0/
+Upstream terms: https://coinmetrics.io/community-data/ (fetched and archived
+2026-12-01, see planning/LICENSE-audit.md)
+
+Attribution (required):
+
+    Coin Metrics (https://coinmetrics.io), Community network data.
+    Klishin, S. (2026). LQM R1 NC component: real-domain replication data and
+    derived artifacts for learned-verifier utility studies.
+
+Restrictions:
+- NonCommercial use only; no commercial trading activity (user decision
+  2026-12-01).
+- The code of the parent repository remains Apache-2.0; this licence covers
+  data and data derivatives only.

@@ -1,0 +1,64 @@
+"""Parent audit: XV-minus-placebo paired contrast per stratum (critic F1).
+
+Post-hoc DESCRIPTIVE audit on already-opened eval (no new eval opening, no
+threshold changes, no re-choices). Reads the shipped per-task cache
+(cache_{S}_seed{n}_d.npz: d_X, d_placebo, clusters) and frozen choices.
+Contrast per task = d_X - d_placebo = corr(XV) - corr(placebo) (X cancels).
+Cluster-balanced mean; cluster bootstrap, frozen RNG seed 7103, n_boot=10000,
+two-sided 95% percentile CI (descriptive; NOT part of the m=8 family).
+Also reports choice-overlap shares (critic F2 context).
+"""
+import json
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+N_BOOT = 10000
+out = {"kind": "descriptive-post-hoc", "rng_seed": 7103, "n_boot": N_BOOT,
+       "ci": "two-sided 95% percentile, cluster bootstrap (equal cluster weight)",
+       "source": "data/r1/cache_{S}_seed{n}_d.npz + results/r1/r1_choices_{S}_seed{n}.json",
+       "strata": {}}
+
+for s in ["S1", "S2", "S3", "S4"]:
+    per_seed = {}
+    ncl = None
+    for seed in [0, 1, 2]:
+        z = np.load(ROOT / "data" / "r1" / f"cache_{s}_seed{seed}_d.npz")
+        contrast = z["d_X"] - z["d_placebo"]
+        clusters = z["clusters"]
+        rec = json.load(open(ROOT / "results" / "r1" / f"r1_choices_{s}_seed{seed}.json"))
+        ch = rec["choices"]
+        n = len(contrast)
+        by = {}
+        for i in range(n):
+            by.setdefault(str(clusters[i]), []).append(contrast[i])
+        keys = sorted(by)
+        arrs = [np.array(by[k]) for k in keys]
+        nmax = max(len(a) for a in arrs)
+        M = np.zeros((len(arrs), nmax)); K = np.zeros((len(arrs), nmax))
+        for i, a in enumerate(arrs):
+            M[i, :len(a)] = a; K[i, :len(a)] = 1.0
+        point = float(np.mean([a.mean() for a in arrs]))
+        rng = np.random.Generator(np.random.PCG64(7103))
+        reps = np.empty(N_BOOT)
+        for b in range(N_BOOT):
+            idx = rng.integers(0, len(arrs), size=len(arrs))
+            Mb, Kb = M[idx], K[idx]
+            cm = (Mb * Kb).sum(axis=1) / Kb.sum(axis=1)
+            reps[b] = cm.mean()
+        lo, hi = np.percentile(reps, [2.5, 97.5])
+        same_xv_pl = float(np.mean([ch["XV"][i] == ch["placebo"][i] for i in range(n)]))
+        same_x_pl = float(np.mean([ch["X"][i] == ch["placebo"][i] for i in range(n)]))
+        per_seed[str(seed)] = {"delta": point, "ci_lo": float(lo), "ci_hi": float(hi),
+                               "share_XV_eq_placebo": same_xv_pl,
+                               "share_X_eq_placebo": same_x_pl}
+        ncl = len(keys)
+        print(s, seed, f"contrast={point:+.5f} CI=[{lo:+.5f},{hi:+.5f}] "
+              f"XV==pl {same_xv_pl:.1%} X==pl {same_x_pl:.1%}", flush=True)
+    agg = {k: float(np.mean([per_seed[str(sd)][k] for sd in [0, 1, 2]]))
+           for k in ["delta", "ci_lo", "ci_hi", "share_XV_eq_placebo", "share_X_eq_placebo"]}
+    out["strata"][s] = {"per_seed": per_seed, "seed_mean": agg, "n_clusters": ncl}
+
+p = ROOT / "audits" / "parent_r1_xv_placebo_contrast.json"
+json.dump(out, open(p, "w"), indent=1)
+print("saved", p)

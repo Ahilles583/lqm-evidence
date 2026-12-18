@@ -23,5 +23,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Code in this deposit is Apache-2.0 (LICENSE); generated data artifacts are CC-BY-4.0 (LICENSE-DATA). Third-party datasets retain upstream licences and attribution requirements — see DATA-SOURCES.md and planning/LICENSE-audit.md. The Tecator permission note (planning/tecator-permission-note.txt) must accompany any redistribution of OpenML 505."
+  "notes": "Code in this deposit is Apache-2.0 (LICENSE); generated data artifacts are CC-BY-4.0 (LICENSE-DATA). Third-party datasets retain upstream licences and attribution requirements — see DATA-SOURCES.md and planning/LICENSE-audit.md. The Tecator permission note (planning/tecator-permission-note.txt) must accompany any redistribution of OpenML 505. R1 real-domain replication: the frozen choices, per-task paired differences and result JSON ship in this deposit; the raw third-party series (Binance Vision CC BY-NC-SA 4.0 incl. derivatives per Vision Terms v1.0 §2.4, CoinMetrics Community CC BY-NC 4.0, UCI 321 CC BY 4.0, FRED per-series audit) ship as a SEPARATE NC-licensed deposit with attribution (DATA-SOURCES.md §6, option (a) approved 2026-12-01); blockchain.com cross-check data is never redistributed."
 }

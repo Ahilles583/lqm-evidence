@@ -99,5 +99,27 @@ Zenodo deposit), never merged into the CC-BY-4.0 component above:
 
 Rules: fetch scripts + checksums always ship; NC data and derivatives must not
 be used for commercial trading activity; code and our models stay Apache-2.0.
-Until the R1 fetch is executed, `data/r1/` does not exist and nothing from this
-section is shipped.
+
+**Status (2026-12-18): R1 fetch executed** (4 105 Binance monthly 1h zips, all
+`.CHECKSUM` verified; FRED ×4; UCI 321; CoinMetrics Community ×12 networks;
+provenance `data/r1/provenance.json`, registry `data/r1/registry.json`).
+Shipping split (option (a), approved):
+
+- **Main CC BY 4.0 component** (`release/p1-supplementary.zip`, Zenodo code
+  deposit, HF evidence repo): frozen choices (`results/r1/r1_choices_*.json`),
+  result/power/inventory JSON, per-task paired differences
+  (`data/r1/cache_*_seed*_d.npz`), all scripts and logs. These are aggregate
+  statistics over tool outputs, not redistributions of the raw series; the
+  conservative NC-SA reading of Binance §2.4 is disclosed in
+  `release/SUPPLEMENTARY-README.md` and flagged for the data-licences critic.
+- **Separate NC deposit** (HF dataset repo + separate Zenodo record, NOT yet
+  created — accounts are the user's step): `data/r1/raw/` (Binance zips,
+  CC BY-NC-SA 4.0), `data/r1/uci321_hourly/` (CC BY 4.0, may alternatively ship
+  in the main component), CoinMetrics raw series (CC BY-NC 4.0), FRED series
+  per the per-series audit, plus regenerable feats/preds/tasks caches.
+  Required licence files for that deposit: `LICENSE-NC-BINANCE` (CC BY-NC-SA 4.0
+  text + attribution + §2.4 notice), `LICENSE-NC-COINMETRICS` (CC BY-NC 4.0 text
+  + attribution), dataset card stating the split and the never-redistributed
+  blockchain.com cross-check.
+- **Never shipped anywhere**: blockchain.com data (1 cross-check record;
+  provenance = url + sha256 only).
