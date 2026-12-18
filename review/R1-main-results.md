@@ -112,6 +112,18 @@
 
 Версии после правок: P1 v0.4.14, P2 v0.4.11, P3 v0.4.12. Верификация: `make reproduce` rc=0, posthoc ALL OK, MANIFEST 5194 all OK, supplementary 57.1 MB (identity-scan clean), PDF P1=29 стр. / P3=9 стр. (body 8 + refs), CJK=0, кириллица=0. Коммит `dc62831`. Повторный проход критиков glm-5.4 по исправленным текстам — `deleg_53bd7977` (integration/statistician, data-licences, consistency).
 
+### Методолог-критик протокола (qwen4-max, deleg_680007f4, отчёт получен 2026-12-18 с задержкой)
+
+Вердикт: **COMPLIANT** — нарушений замороженного протокола нет, BLOCKER/MAJOR нет, 5 MINOR. Все числа вердикта независимо пересчитаны с нуля (собственная реализация estimand + bootstrap без common.py): per-seed Δ maxerr=0, L/U совпали до 3.5e-18; protocol sha, spend=17 frozen, open-once (12/0), recheck 77 OK, provenance 4143 хэша — всё подтверждено. Полный отчёт: `review/R1-critic-qwen4max-methodologist.json`.
+
+| Находка | Severity | Вердикт родителя | Правка |
+|---|---|---|---|
+| **F1** xmr:AdrActCnt выпал без log-записи | MINOR | ПОДТВЕРЖДЕНА (inventory фиксирует, явной log-строки не было) | Retrospective NOTE в deviations.log (2026-12-18T10:00Z); на вердикт не влияет |
+| **F2** нет sha256-commitment choices при freeze | MINOR | ПОДТВЕРЖДЕНА как ограничение | Раскрыто в deviations NOTE (10:02Z); frozen code после вскрытия НЕ менялся; для будущих прогонов — логировать freeze-sha |
+| **F3** recheck.py переиспользует common.py | MINOR | Уже раскрыто (п.8 выше, P1 AppD) | Риск снят независимым пересчётом методолога (≤3.5e-18) |
+| **F4** make reproduce не покрывал полный R1 recheck; MANIFEST_EXIT=126 | MINOR | ЧАСТИЧНО УСТАРЕЛО: `r1_posthoc_check` уже в reproduce (rc=0); exit 126 — старый direct-exec без +x | Добавлен таргет `make r1_recheck` (77 проверок, требует локальные eval-кеши; **прогнан: rc=0, ALL OK**); `chmod +x src/p1_build_manifest.py` |
+| **F5** user GO после Q2 не зафиксирован в репо | MINOR | ПОДТВЕРЖДЕНА (GO был в чате 17.12 22:52, messages 61203/61311) | `provenance.json user_decisions.main_go_and_s2_descriptor` + deviations NOTE (10:01Z) с ссылкой на сессию |
+
 ## Артефакты
 
 - `results/r1/r1_result.json` — вердикты, per-seed, CI.

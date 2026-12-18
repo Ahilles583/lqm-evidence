@@ -5,7 +5,8 @@
   "base_rev": "2e27285",
   "user_decisions": {
     "domains": "D-A primary + D-B + D-C + D-F; D-D exploratory (2026-12-01)",
-    "nc_license": "option (a): separate NC component (2026-12-01)"
+    "nc_license": "option (a): separate NC component (2026-12-01)",
+    "main_go_and_s2_descriptor": "GO: main R1 run on all 4 strata; S2 kept as underpowered replication-descriptor (option i); no threshold changes after Q2 FLAG (2026-12-17). Source: chat session 20261114_161308_f843f6, user 'Продолжи работы.' (messages 61203/61311, 2026-12-17 22:52 local); recorded retrospectively per methodologist critic F5 (deleg_680007f4), deviations.log 2026-12-18T10:01:00Z"
   },
   "sources": [
     {

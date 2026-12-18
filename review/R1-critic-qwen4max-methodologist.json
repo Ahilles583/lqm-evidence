@@ -1,0 +1,51 @@
+{
+  "verdict": "COMPLIANT — нарушений замороженного протокола не обнаружено; BLOCKER/MAJOR нет; 5 MINOR documentation/reproducibility gaps. Все числа вердикта независимо пересчитаны и совпадают.",
+  "batch": "deleg_680007f4",
+  "model": "qwen4-max",
+  "role": "methodologist-protocol-compliance",
+  "received": "2026-12-18",
+  "checks_passed_summary": "protocol sha256 5718ffd3… совпал; d=23/snaive/6 tools/seeds 0-2/n_boot 10000/Bonferroni m=2,8/delta_min 0.010; Q2 dev-only S1 PASS (MDE 0.00308/0.00305), S2 FLAG пороги не менялись; spend=17 frozen до open; eval открыт ровно 1 раз (12 OPEN-EVAL done, 0 повторов); 44 deviations append-only, все фиксы pre-verdict; report↔JSON сверка 0 расхождений (tol 5e-6); recheck 77 OK после вердикта; НЕЗАВИСИМЫЙ пересчёт с нуля (без common.py): per-seed Δ maxerr=0, bootstrap L/U совпали до 3.5e-18; choices sha совпали с MANIFEST; provenance 4143 raw-хэша 0 mismatch; вердикты INCONCLUSIVE ×4 согласуются с числами",
+  "findings": [
+    {
+      "severity": "MINOR",
+      "id": "F1",
+      "title": "S4 xmr:AdrActCnt молча выпал (31 серия вместо 32), без log-записи исключения",
+      "where": "results/r1/q1_inventory.json; src/r1_fetch.py:263",
+      "fix": "append NOTE в deviations.log (eligibility-факт, не код-фикс)"
+    },
+    {
+      "severity": "MINOR",
+      "id": "F2",
+      "title": "Нет криптографического commitment choices в момент freeze (файлы перезаписываются при rewards join)",
+      "where": "audits/r1_scripts/run_r1.py stage_choices/stage_open",
+      "fix": "раскрытие ограничения; для будущих прогонов — логировать sha256 choices-секции при freeze. Frozen code после вскрытия НЕ менять"
+    },
+    {
+      "severity": "MINOR",
+      "id": "F3",
+      "title": "recheck.py переиспользует correctness/boot_ci_clusters из common.py",
+      "where": "audits/r1_scripts/recheck.py:10-13",
+      "fix": "уже раскрыто (review п.8, P1 AppD); риск снят независимым пересчётом методолога (maxerr ≤3.5e-18)"
+    },
+    {
+      "severity": "MINOR",
+      "id": "F4",
+      "title": "make reproduce не покрывал R1 recheck; MANIFEST_EXIT=126 (permission denied) в старом reproduce.log",
+      "where": "Makefile; src/p1_build_manifest.py (no +x)",
+      "fix": "ЧАСТИЧНО УСТАРЕЛО: r1_posthoc_check уже в reproduce (rc=0 сегодня). Добавлен таргет r1_recheck + chmod +x manifest-скрипта"
+    },
+    {
+      "severity": "MINOR",
+      "id": "F5",
+      "title": "Пост-Q2 user GO (main + S2 as descriptor) не зафиксирован в артефактах репо",
+      "where": "data/r1/provenance.json user_decisions",
+      "fix": "append NOTE user-decision в deviations.log + provenance (задним числом, с ссылкой на сессию)"
+    }
+  ],
+  "notes": [
+    "script_sha seed0≠seeds1/2 — задокументированные code-only фиксы, estimand не затронут",
+    "bootstrap-ragged-fix после open но ДО вердикта, RNG/пороги не менялись — подгонки нет",
+    "Binance checksums enforced в коде (raise при mismatch), 4143 provenance-хэша verified",
+    "raw 766MB untracked — согласовано с NC-компонентом, в MANIFEST/provenance покрыты"
+  ]
+}

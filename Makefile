@@ -2,7 +2,7 @@ PY ?= python3
 SRC := src
 RES := results
 
-.PHONY: reproduce p1_collect p1_metrics p1_ledger p1_figures p1_manifest verify_manifest p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov r1_posthoc_check verify
+.PHONY: reproduce p1_collect p1_metrics p1_ledger p1_figures p1_manifest verify_manifest p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov r1_posthoc_check r1_recheck verify
 
 reproduce: p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_routing p3_diag p3_cov r1_posthoc_check verify
 	@echo "=== reproduce complete ==="
@@ -12,6 +12,13 @@ reproduce: p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_rout
 # caches (NC deposit): audits/r1_scripts/recheck.py, 77 OK.
 r1_posthoc_check:
 	$(PY) audits/parent_r1_posthoc_check.py
+
+# Full R1 verdict recheck (77 checks) from frozen choices + eval preds caches.
+# Requires local eval caches (data/r1/, regenerable from the NC raw deposit);
+# not part of `reproduce` because the caches are not in the anonymous archive.
+# Methodologist critic F4 (deleg_680007f4): explicit target for release audit.
+r1_recheck:
+	$(PY) audits/r1_scripts/recheck.py
 
 # Full re-collection from raw candles (needs SCREENER_DATA); optional, preds shipped.
 p1_collect:
