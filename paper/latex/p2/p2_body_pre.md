@@ -281,7 +281,7 @@ make verify_manifest      # every MANIFEST sha256 checked against the working tr
 
 Computational budget (single consumer laptop, 16 GB RAM): G0v3 ~8141 s; tabular artifact check ~1 s; P2-A ~508 s; X2 ts-sensitivity ~6868 s; total P2 budget $0. Seeds are fixed (`config.seeds = 3`; `split_idx` and `seed * 100 + gidx` for data generation); determinism within one machine was confirmed (repeated runs give identical results).
 
-**Version note.** This is a condensed English version (v0.4.9). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
+**Version note.** This is a condensed English version (v0.4.10). Formal verdict codes are preserved verbatim: **GO (scoped)** and **TRANSFER-NOT-REPLICATED**.
 
 ## 8. Ethics statement
 

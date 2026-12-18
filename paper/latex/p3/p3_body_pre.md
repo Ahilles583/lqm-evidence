@@ -1,5 +1,5 @@
 
-**v0.4.10 (2026-12-18): critic-review fixes (glm-5.4) integrated: fold-deviation disclosure, absolute-level context, seed-pooled CI wording; v0.4.9: R1 real-domain replication added (Table 6 + paragraph before Lessons): pre-registered external replication of the A-channel on S1 crypto / S2 macro / S3 energy / S4 onchain — INCONCLUSIVE all strata; placebo reproduces almost the entire gain; synthetic A PASS contrast reported as-is; thresholds unchanged, eval opened once, recheck 77 OK. Numbers from shipped `results/r1/r1_result.json` and `ab_run/a_result.json`.**
+**v0.4.10 (2026-12-18): critic-review fixes (glm-5.4) integrated: fold-deviation disclosure, absolute-level context, seed-pooled CI wording; v0.4.9: R1 real-domain replication added (Table 6 + paragraph before Lessons): pre-registered external replication of the A-channel on S1 crypto / S2 macro / S3 energy / S4 onchain — INCONCLUSIVE all strata; gain shows no detected specificity over a permuted-verifier placebo at the achieved resolution (v0.4.10 wording); synthetic A PASS contrast reported as-is; thresholds unchanged, eval opened once, recheck 77 OK. Numbers from shipped `results/r1/r1_result.json` and `ab_run/a_result.json`.**
 
 ## Abstract
 
