@@ -79,8 +79,9 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
   created): raw Binance Vision klines (**CC BY-NC-SA 4.0**, Vision Dataset Terms
   v1.0 §2.4 extends terms to derivatives), CoinMetrics Community raw series
   (**CC BY-NC 4.0**), UCI 321 (CC BY 4.0). **FRED raw series are NOT redistributed
-  anywhere** — FRED Terms §II prohibits ML-training use and VIXCLS © CBOE requires
-  pre-approval (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4,
+  anywhere** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms
+  conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
+  pre-approval) (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4,
   `release/nc-deposit/LICENSE-FRED`); S2 remains an underpowered descriptor and
   only aggregate S2 result JSON ships in the main component.
   Attribution: Binance Vision / binance-public-data; Coin Metrics; UCI ML

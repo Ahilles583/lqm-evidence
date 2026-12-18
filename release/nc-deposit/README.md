@@ -2,6 +2,7 @@
 license: other
 license_name: lqm-r1-nc-mixed
 license_link: LICENSE-NC-BINANCE
+license_note: Mixed NC component — Binance Vision CC BY-NC-SA 4.0 (S1) + CoinMetrics Community CC BY-NC 4.0 (S4); see per-file licences below.
 task_categories:
 - time-series-forecasting
 tags:
@@ -31,7 +32,7 @@ utility replication, verdict INCONCLUSIVE in all four strata
 | Binance Vision monthly spot 1h klines, 40 USDT symbols, 2019-08..2026-10 (4 105 ZIPs, `.CHECKSUM` verified) + windows/features/predictions/labels | Binance Vision / binance-public-data | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0 §2.4 extends to derivatives) — `LICENSE-NC-BINANCE` |
 | Coin Metrics Community daily series, 12 networks (through 2026-11-29) + derivatives | Coin Metrics | **CC BY-NC 4.0** — `LICENSE-NC-COINMETRICS` |
 | UCI 321 ElectricityLoadDiagrams20112014 hourly | UCI ML Repository (DOI 10.24432/C58C86), Artur Trindade | **CC BY 4.0** (may alternatively ship in the main component) — `LICENSE-UCI321` |
-| FRED series VIXCLS, DGS10, DCOILWTICO, DTWEXBGS | St. Louis Fed / series owner | **NOT REDISTRIBUTED** — FRED Terms §II prohibits ML-training use; VIXCLS © CBOE pre-approval required. Decision + per-series sha256 in `LICENSE-FRED` and `planning/LICENSE-audit.md` §7.4. Provenance (url+sha256) kept locally only. |
+| FRED series VIXCLS, DGS10, DCOILWTICO, DTWEXBGS | St. Louis Fed / series owner | **NOT REDISTRIBUTED** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not pre-approval). Decision + per-series sha256 in `LICENSE-FRED` and `planning/LICENSE-audit.md` §7.4. Provenance (url+sha256) kept locally only. |
 
 ### Per-part licence table (front-matter `license: other`)
 
@@ -62,8 +63,9 @@ raw files above.
   Note: five Binance-derived groups in the main component carry a per-file
   CC BY-NC-SA 4.0 carve-out (Vision Terms §2.4/§4.5) — see `DATA-SOURCES.md` §6.
 - **FRED raw series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS): NOT redistributed
-  anywhere** — FRED Terms §II prohibits ML-training use; VIXCLS © CBOE requires
-  pre-approval (`LICENSE-FRED`, `planning/LICENSE-audit.md` §7.4). S2 remains an
+  anywhere** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms
+  conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
+  pre-approval) (`LICENSE-FRED`, `planning/LICENSE-audit.md` §7.4). S2 remains an
   underpowered descriptor; only aggregate S2 result JSON ships in the main
   component, no raw series.
 - **Blockchain.com charts: never redistributed anywhere** (terms prohibit);

@@ -36,6 +36,10 @@ attribution requirements. In particular:
 | UCI 275 (Bike Sharing) | CC BY 4.0 | Fanaee-T & Gama |
 | Monash forecasting series (6 configs) | CC BY 4.0 | Monash Time Series Forecasting Repository, Godahewa et al. (2021) |
 
+## R1 NC carve-out
+
+R1 S1 (Binance Vision) and S4 (CoinMetrics Community) derived artifacts — features, predictions, paired-difference caches, and result JSON — carry per-file NC licences (CC BY-NC-SA 4.0 and CC BY-NC 4.0 respectively) and ship in the separate NC deposit, NOT under this CC BY 4.0 licence. R1 S3 (UCI 321, CC BY 4.0) and S2 (FRED, no-redistribution; aggregate JSON only) are not NC-restricted. See `DATA-SOURCES.md` §6 and `planning/LICENSE-audit.md` §7 for the per-file licence map.
+
 Full verification trail (primary sources, fetch dates): `planning/LICENSE-audit.md`.
 Per-file provenance and checksums: `DATA-SOURCES.md`, `data/*/provenance.json`.
 

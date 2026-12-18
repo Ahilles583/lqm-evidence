@@ -79,6 +79,13 @@ def main():
             per_seed[skey] = rep
             line = " ".join(f"{k}:r={v['r']:+.3f}" for k, v in rep.items())
             print(f"[{time.time()-t0:.0f}s] {domain} {skey} {line}", flush=True)
+        if not per_seed:
+            # M6: D1 eval stripped from shipped archive (NC licence).
+            # Use frozen shipped results for this domain.
+            results[domain] = shipped["results"][domain]
+            results[domain]["_note"] = "NOT_SHIPPED_NC: D1 eval stripped; frozen shipped values authoritative"
+            print(f"{domain}: eval not shipped (NC); using frozen shipped results", flush=True)
+            continue
         agg = {}
         for name in per_seed[next(iter(per_seed))]:
             rs = [per_seed[s][name]["r"] for s in per_seed]

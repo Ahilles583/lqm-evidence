@@ -5,7 +5,7 @@ derived artifacts: daily windows, features, predictions, labels,
 paired-difference caches).
 
 Upstream data: Coin Metrics Community network data (12 networks, daily series
-through 2026-11-29; API + frozen GitHub CSV archive; provenance and sha256 in
+through 2026-11-29; API + frozen GitHub CSV archive (community-api repo, CC BY-NC 4.0 licence file); provenance and sha256 in
 `data/r1/provenance.json` / `data/r1/registry.json` of the evidence repository).
 
 Licence: **Creative Commons Attribution-NonCommercial 4.0 International

@@ -78,10 +78,10 @@ Large raw prediction dumps and the R1 raw third-party data are excluded to respe
 - `data/r1/tasks_S4.json.gz`
 - `results/x8/preds.json`
 
-The R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) carries NC/research-only upstream terms and ships as a separate NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the frozen choices, per-task paired differences (`cache_*_d.npz`) and result JSON under `results/r1/` + `data/r1/` ship here. R1 feats/preds/tasks caches are regenerable from the raw deposit via `run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI bike) and Monash raw series are optional re-generation inputs (`src/expansion_q*.py`, `src/x7_download_hf.py`); their result JSON and the Monash provenance MANIFEST ship. blockchain.com cross-check data is never redistributed.
+The R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) carries NC/research-only upstream terms and ships as a separate NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the frozen choices, per-task paired differences (`cache_*_d.npz`) and result JSON under `results/r1/` + `data/r1/` ship here. R1 feats/preds/tasks caches are regenerable from local NC raw data (not shipped; DATA-SOURCES.md §6) via `run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI bike) and Monash raw series are optional re-generation inputs (`src/expansion_q*.py`, `src/x7_download_hf.py`); their result JSON and the Monash provenance MANIFEST ship. blockchain.com cross-check data is never redistributed.
 
 LaTeX build outputs are excluded; paper sources ship as markdown under `paper/`.
 
 ## Licences
 
-Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 (`LICENSE-DATA`). Third-party datasets keep their upstream licences and attribution (`DATA-SOURCES.md`); the Tecator permission note (`planning/tecator-permission-note.txt`) must accompany any redistribution of OpenML 505.
+Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 (`LICENSE-DATA`), **except** R1 S1/S4 derived artifacts which carry per-file NC licences (Binance Vision CC BY-NC-SA 4.0; CoinMetrics Community CC BY-NC 4.0) and ship in the separate NC deposit (`DATA-SOURCES.md` §6). Third-party datasets keep their upstream licences and attribution (`DATA-SOURCES.md`); the Tecator permission note (`planning/tecator-permission-note.txt`) must accompany any redistribution of OpenML 505.

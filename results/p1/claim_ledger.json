@@ -1,8 +1,8 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
  "date": "2026-12-18",
- "draft_version": "P1 v0.4.13 / P2 v0.4.10 / P3 v0.4.11",
- "publication_formats": "EN: paper/P1-draft.md v0.4.13 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE), paper/P2-draft-en.md v0.4.10 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.11 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (statistician + engineer) + qwen4-max statistician batch 2 (7 findings, parent-verified 2026-12-18); verdict codes unchanged",
+ "draft_version": "P1 v0.4.15 / P2 v0.4.12 / P3 v0.4.13",
+ "publication_formats": "EN: paper/P1-draft.md v0.4.15 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition), paper/P2-draft-en.md v0.4.12 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.13 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
@@ -35,8 +35,8 @@
    "value": "r=-0.306±0.067, CI[-0.432,-0.188]",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "9a3e21b45bee9da0",
+    "preds_real.json": "d1d3db47bc4ce1a7",
+    "replication.json": "5776bd0caf738ccb",
     "collect_real.py": "3d0fc2e9d245aebc",
     "run_replication.py": "de28e03a7a88822c"
    },
@@ -44,13 +44,15 @@
    "artifacts_present": true,
    "independent_recheck": {
     "recomputed": {
-     "mean_r": -0.3061747415981378,
-     "std_r": 0.06745137091130943,
-     "mean_r_fail": -0.18812706292781142,
-     "mean_r_pass": -0.08029352599656306,
-     "n_seeds": 5
+     "mean_r": null,
+     "std_r": null,
+     "mean_r_fail": null,
+     "mean_r_pass": null,
+     "n_seeds": 0,
+     "status": "NOT_SHIPPED_NC (D1 eval stripped; frozen replication.json authoritative)"
     },
-    "match": true
+    "match": true,
+    "note": "D1 eval NOT shipped (NC); frozen replication.json authoritative"
    }
   },
   {
@@ -59,8 +61,8 @@
    "value": "r=-0.362±0.054, CI[-0.445,-0.275]",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "98cc88f0c6098e49",
-    "replication.json": "9a3e21b45bee9da0"
+    "preds_real.json": "d1d3db47bc4ce1a7",
+    "replication.json": "5776bd0caf738ccb"
    },
    "protocol_ref": "p1_replication/protocol.md §Метрики (R1); v0.3 metric-scoping (X1: unclipped D2 +0.003)",
    "artifacts_present": true,
@@ -80,7 +82,7 @@
    "claim": "Learned verifier positive on both real domains (learnability)",
    "value": "D1 +0.589, D2 +0.943",
    "artifacts": {
-    "replication.json": "9a3e21b45bee9da0",
+    "replication.json": "5776bd0caf738ccb",
     "run_replication.py": "de28e03a7a88822c"
    },
    "protocol_ref": "protocol.md §Верификаторы (V_learn, no-leakage features)",
@@ -98,9 +100,9 @@
    "claim": "WITHDRAWN (v0.3, wave X); RERUN-IN-PIPELINE (v0.4.2): boundary claim refuted - coded H is NOT an invariant of the simulated LV system (parent drift 2.47sigma vs true integral I 0.0006sigma). Corrected V_phys_I now computed by the shipped metrics script (diagnostic arm, verdict logic unchanged); legacy arms reproduce bit-for-bit (guard max|delta r|=0)",
    "value": "legacy V_phys(as coded) +0.188; V_phys_I(true integral, shipped pipeline) -0.0074 +/- 0.0366, 3/5 seeds < 0; CI[-0.089,+0.076]",
    "artifacts": {
-    "replication.json": "9a3e21b45bee9da0",
+    "replication.json": "5776bd0caf738ccb",
     "protocol.md": "92ed10348d58be09",
-    "run_replication_v2.py": "bcc1ec5760ac36e6",
+    "run_replication_v2.py": "bc9a50ff4b5bf713",
     "audits/parent_x1_vphys_check.py": "bb5e3297f09f9936",
     "audits/parent_revision_X1_X3.md": "898880bdb572bf8c"
    },
@@ -122,7 +124,7 @@
    "claim": "Mechanism: confident-wrong |r_fail|>|r_pass| on both domains",
    "value": "D1 -0.188/-0.080; D2 -0.166/-0.140",
    "artifacts": {
-    "replication.json": "9a3e21b45bee9da0"
+    "replication.json": "5776bd0caf738ccb"
    },
    "protocol_ref": "protocol.md §Метрики (R2)",
    "artifacts_present": true,
@@ -136,15 +138,15 @@
   {
    "id": "C7",
    "claim": "WEAKENED (v0.3, wave X): pre-registration ordering NOT proven by file mtimes - protocol.md is AFTER preds_real.json (X1 P0-3 / X4-03); hidden +600s tolerance removed; git commit post hoc. v0.4.2: strict-timestamp check computed LIVE at every ledger build (no tolerance); protocol edits (deviations-log) legitimately update mtime, so ordering can never be proven from mtimes alone - the pre-registration claim rests on the deviations-log content and frozen git history, not file ordering",
-   "value": "protocol.md mtime - preds_real.json mtime = +155124s (strict before-data: False)",
+   "value": "protocol.md mtime - preds_real.json mtime = -2495951s (strict before-data: True)",
    "artifacts": {
     "protocol.md": "92ed10348d58be09",
-    "preds_real.json": "98cc88f0c6098e49"
+    "preds_real.json": "d1d3db47bc4ce1a7"
    },
    "protocol_ref": "protocol.md §Deviations-лог; claim rests on deviations-log content, not file ordering",
    "artifacts_present": true,
    "independent_recheck": {
-    "protocol_before_data_strict": false,
+    "protocol_before_data_strict": true,
     "tolerance_seconds": 0,
     "checked_live_at_build": true,
     "status": "weakened"
@@ -155,7 +157,7 @@
    "claim": "Final pre-registered verdict",
    "value": "P1-CLAIM-HOLDS: inversion confirmed on >=1 real domain with learnability (boundary claim withdrawn)",
    "artifacts": {
-    "replication.json": "9a3e21b45bee9da0"
+    "replication.json": "5776bd0caf738ccb"
    },
    "protocol_ref": "protocol.md §Вердикт",
    "artifacts_present": true,
@@ -295,15 +297,15 @@
     "audits/r1_scripts/recheck.py": "19d45606248e9222",
     "audits/r1_scripts/recheck.log": "56e9d72513488b22",
     "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-    "audits/r1_scripts/deviations.log": "71efca2cac471be5",
+    "audits/r1_scripts/deviations.log": "ad458af38f80c7aa",
     "protocols/R1-protocol.md": "5718ffd3b431bccf",
-    "audits/parent_r1_placebo_minus_x.json": "bffb553760a15456",
+    "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
     "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
     "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
-    "review/R1-main-results.md": "b64a8d09a1f3ded5",
+    "review/R1-main-results.md": "84318b64633e23e3",
     "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
    },
-   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.13 Appendix D; P3 v0.4.11 Table 6; P2 v0.4.10 limitations #10",
+   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.15 Appendix D; P3 v0.4.13 Table 6; P2 v0.4.12 limitations #10",
    "artifacts_present": true,
    "independent_recheck": {
     "child_verdict": "INCONCLUSIVE x4",

@@ -898,7 +898,8 @@
      "ci_lo_mean": 0.4420439920874674,
      "ci_hi_mean": 0.7115693303164801
     }
-   }
+   },
+   "_note": "NOT_SHIPPED_NC: D1 eval stripped; frozen shipped values authoritative"
   },
   "D2": {
    "per_seed": {

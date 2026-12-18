@@ -171,7 +171,7 @@ Vision / binance-public-data; противоречий «CC BY 4.0» для эт
 
 ### N4 — MINOR — FRED-derived caches tracked в git под repo-level CC-BY-4.0
 
-- `git ls-files data/r1/cache_S2*` → 10 файлов (`cache_S2_{train,dev,eval}_{feats,preds}.npz`, `cache_S2_train_labels.npz`, `cache_S2_seed*_d.npz`) + `data/r1/tasks_S2.json.gz`. `cache_S2_train_feats.npz` = X 7812×23, вычислен из четырёх FRED-серий. Ни carve-out (только `cache_*_seed*_d.npz`), ни FRED-исключение их не покрывают; публичный GitHub-репозиторий (`.zenodo.json`/`CITATION.cff` → github.com/Ahilles583/lqm-evidence) распространяет их под CC-BY-4.0. Subset of M1 (use vs redistribution) с точки зрения git-компонента; закрывается решением M1.
+- `git ls-files data/r1/cache_S2*` → 10 файлов (`cache_S2_{train,dev,eval}_{feats,preds}.npz`, `cache_S2_train_labels.npz`, `cache_S2_seed*_d.npz`) + `data/r1/tasks_S2.json.gz`. `cache_S2_train_feats.npz` = X 7812×23, вычислен из четырёх FRED-серий. Ни carve-out (только `cache_*_seed*_d.npz`), ни FRED-исключение их не покрывают; публичный GitHub-репозиторий (`.zenodo.json`/`CITATION.cff` → github.com/<gh-user>/lqm-evidence) распространяет их под CC-BY-4.0. Subset of M1 (use vs redistribution) с точки зрения git-компонента; закрывается решением M1.
 
 ## Проверено и чисто (pass 2)
 
@@ -179,7 +179,7 @@ Vision / binance-public-data; противоречий «CC BY 4.0» для эт
 - Binance TERMS: v1.0, Last Updated 2026-08-26; §2.4 «derived from, calculated with, or extracted from»; §3.1 CC BY-NC-SA 4.0; §4.5 attribution + identical licence — цитаты точны.
 - FRED terms §II (line 520 архива): prohibition дословно подтверждена; вводная строка «All use of FRED data—including non-commercial, educational, and personal use—is subject to the following prohibitions». «Public Domain: Citation requested … may be used without permission, provided you do not engage in any prohibited use» — public-domain статус DGS10/DCOILWTICO/DTWEXBGS не отменяет §II. Решение no-redistribution консервативно и корректно; его следует формулировать как terms-of-use ограничение, а не copyright.
 - CoinMetrics LICENSE — CC BY-NC 4.0, как процитировано. UCI 321 — CC BY 4.0, DOI 10.24432/C58C86, Artur Trindade, подтверждено в архиве страницы.
-- Секреты/identity в `planning/license-sources/*`: key/secret/token/password — только boilerplate-текст FRED ToU; csrf/session/api-key/email/author-name — 0 hits. `sergei/klishin` — 0 hits.
-- `release/nc-deposit/LICENSE-NC-*` содержат «Copyright 2026 Sergei Klishin» — корректно для именованного NC-депозита; в `p1-supplementary.zip` этих файлов нет (0 matches) — anon-утечки нет.
+- Секреты/identity в `planning/license-sources/*`: key/secret/token/password — только boilerplate-текст FRED ToU; csrf/session/api-key/email/author-name — 0 hits. Поиск по имени автора — 0 hits.
+- `release/nc-deposit/LICENSE-NC-*` содержат «Copyright 2026 <author>» — корректно для именованного NC-депозита; в `p1-supplementary.zip` этих файлов нет (0 matches) — anon-утечки нет.
 - `p1-supplementary.zip` не содержит `data/r1/raw/`, `uci321_hourly/`, NC licence files, `LICENSE-FRED`.
 - `.zenodo.json` top-level `cc-by-4.0` + carve-out в notes — единственная опция Zenodo для mixed deposit; notes корректны. Но см. M4: метаданные записи и HF front-matter всё ещё обещают CC BY 4.0 для всего депозита.

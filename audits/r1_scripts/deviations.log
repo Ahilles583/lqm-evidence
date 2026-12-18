@@ -58,3 +58,22 @@
 2026-12-18T10:01:00Z | R1-main | - | NOTE-methodologist-F5-user-go | Retrospective NOTE: post-Q2 user GO for main run and S2-as-underpowered-descriptor (option i) was given in chat session 20261114_161308_f843f6 ("Продолжи работы.", messages 61203/61311, 2026-12-17 22:52 local, before main run); repo artifact record was missing — methodologist critic F5 (deleg_680007f4). GO on domains+NC option (a) recorded 2026-12-01 (provenance.json user_decisions; messages 48670/48740).
 2026-12-18T10:02:00Z | R1-main | - | NOTE-methodologist-F2-F3-F4 | F2: choices files are rewritten at rewards-join; no sha256 commitment of the choices section at freeze time was logged — disclosed limitation, frozen code NOT edited post-outcome; future runs should log freeze-time sha256. F3: recheck.py reuses correctness/boot_ci_clusters from common.py — already disclosed (review item 8, P1 AppD); risk retired by methodologist independent recompute (maxerr <= 3.5e-18). F4: added Makefile target r1_recheck (full 77-check recheck; needs local eval caches, kept out of anonymous reproduce) + chmod +x src/p1_build_manifest.py (old MANIFEST_EXIT=126 was direct-exec permission error; make invokes via $(PY) and passes).
 2026-12-18T10:40:00Z | R1-main | - | NOTE-engineer2-F3-F4-F7-F8 | Retrospective NOTEs (engineer critic glm-5.4, deleg_967e7e4e; parent-verified by code reading; frozen code NOT edited post-outcome): F3 stage_choices is not idempotent — an unconditional re-run would overwrite frozen choices incl. rewards_joined (did not happen: 12 files, single records; future runs must add a skip-guard). F4 stage_open does not call log_dev — actual OPEN-EVAL events traced via main_open.log (12 done / 0 repeats) and rewards_joined flags, not deviations.log (future runs: log OPEN-EVAL explicitly). F7 aggregators silently `continue` on missing seed files (all 12 present in this run; future runs: assert completeness). F8 query_values re-derives the S2 business-day target grid instead of reusing the builder-verified grid (equivalent on these data; fragility only). F1 (month-number folds) already disclosed as C7 WEAKENED + P1/P3 limitations; direction of bias is AGAINST XV per engineer analysis, placebo control corroborates. F2/F5/F6 already disclosed (blindness audit max_abs_diff=0.0; recheck reuse; dual script sha).
+2026-12-18T12:00:00Z NOTE recheck-critic-batch (deleg_53bd7977, GLM-5.4 ×3: integration/statistician/consistency + licenses):
+  N1/m1: review:21 withdrawn sentence replaced (I1 residual).
+  N2: P2 PDF rebuilt from v0.4.13 markdown (was stale v0.4.10).
+  N3: review:129 bias direction "не выше"→"не ниже" (F1 bias is AGAINST XV).
+  N5: P1/appD CI-upper caveat added (S3 U=0.01183, S4 U=0.01062 > Δ_min=0.010; point estimate below, CI does not exclude threshold).
+  N6/m4: half-width band already corrected (0.0005–0.001).
+  N7: no stale audit refs in shipped code (confirmed).
+  M1: FRED §II use-prohibition disclosed as upstream-terms conflict (not just redistribution); VIXCLS label corrected to "Citation required" per archived page.
+  M2: builder README §Licences carve-out added.
+  M3: LICENSE-DATA R1 NC carve-out section added.
+  M4: nc-deposit README license_note added (mixed NC component).
+  M5: DATA-SOURCES §6 CoinMetrics attribution explicit.
+  M6: D1 eval stripped from shipped preds_real (NC raw closes reconstructable via qy*ys+ym; verified 3/3 windows match candles exactly). Builder strips at zip time; ledger/v2 handle D1-absent gracefully (shipped replication.json used).
+  Recheck reproducibility: "regenerable from NC raw deposit" corrected to "requires local NC raw data + tasks regeneration" (5 locations). recheck 77 OK still passes locally; posthoc_check ALL OK from shipped artifacts.
+  m1: LICENSE-NC-BINANCE re-verified date added.
+  m2: provenance FRED license field updated (4 entries).
+  m3: CoinMetrics LICENSE source clarified (community-api repo).
+  Versions: P1 v0.4.16, P2 v0.4.13, P3 v0.4.14.
+  reproduce rc=0 (C7 WEAKENED), r1_recheck ALL OK (77), MANIFEST all OK, supp 56.8 MB.

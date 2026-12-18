@@ -145,6 +145,22 @@ def main(keys):
         "run_replication.py": "src/p1_run_replication.py",
         "run_replication_v2.py": "src/p1_run_replication_v2.py",
     }
+    # M6 (recheck licenses-critic): D1 eval records embed raw closes
+    # (qy*ys+ym inverts standardization exactly; verified 3/3 windows).
+    # Binance Vision NC terms forbid redistributing those closes in the
+    # CC-BY-4.0 anonymous archive. Strip D1 eval at packaging time; the
+    # ledger/v2 handle D1-absent via frozen shipped replication.json.
+    _pr = REPO / "results/p1/preds_real.json"
+    if _pr.exists():
+        _d = json.loads(_pr.read_text())
+        _n = 0
+        for _sk, _sd in _d.get("seeds", {}).items():
+            _before = len(_sd.get("eval", []))
+            _sd["eval"] = [r for r in _sd.get("eval", []) if r.get("domain") != "D1"]
+            _n += _before - len(_sd["eval"])
+        if _n:
+            _pr.write_text(json.dumps(_d))
+            print(f"[M6] stripped {_n} D1 eval records from shipped preds_real.json")
     ledger = json.loads((REPO / "results/p1/claim_ledger.json").read_text())
     needed = {a for c in ledger["claims"] for a in c["artifacts"]}
     kept_base = {os.path.basename(f) for f in kept}
@@ -211,7 +227,7 @@ def main(keys):
         "NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the "
         "frozen choices, per-task paired differences (`cache_*_d.npz`) and "
         "result JSON under `results/r1/` + `data/r1/` ship here. R1 "
-        "feats/preds/tasks caches are regenerable from the raw deposit via "
+        "feats/preds/tasks caches are regenerable from local NC raw data (not shipped; DATA-SOURCES.md §6) via "
         "`run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI "
         "bike) and Monash raw series are optional re-generation inputs "
         "(`src/expansion_q*.py`, `src/x7_download_hf.py`); their result JSON "
@@ -221,7 +237,10 @@ def main(keys):
         "under `paper/`.\n\n"
         "## Licences\n\n"
         "Code: Apache-2.0 (`LICENSE`). Generated data artifacts: CC-BY-4.0 "
-        "(`LICENSE-DATA`). Third-party datasets keep their upstream licences "
+        "(`LICENSE-DATA`), **except** R1 S1/S4 derived artifacts which carry "
+        "per-file NC licences (Binance Vision CC BY-NC-SA 4.0; CoinMetrics "
+        "Community CC BY-NC 4.0) and ship in the separate NC deposit "
+        "(`DATA-SOURCES.md` §6). Third-party datasets keep their upstream licences "
         "and attribution (`DATA-SOURCES.md`); the Tecator permission note "
         "(`planning/tecator-permission-note.txt`) must accompany any "
         "redistribution of OpenML 505.\n"

@@ -124,8 +124,11 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
   program or process commonly known as artificial intelligence». Также запрещено
   коммерческое перераспределение third-party proprietary content без письменного разрешения.
 - **§III Copyright status (per-series):**
-  - VIXCLS: © CBOE (Chicago Board Options Exchange), «Copyrighted: Pre-approval required» —
-    без express written permission CBOE только non-commercial educational/personal use.
+  - VIXCLS: © 2016 CBOE (Chicago Board Options Exchange), «Copyrighted: Citation required»
+    (archived series page; Notes: «Copyright, 2016, Chicago Board Options Exchange, Inc.
+    Reprinted with permission»). Требуется атрибуция, НЕ pre-approval. Ранняя версия
+    этого аудита ошибочно маркировала VIXCLS как «Pre-approval required» — исправлено
+    по архивной странице (recheck-licenses critic N1, 2026-12-18).
     sha256 (page): `8cf47c7bac255559a1ce7c48874c52736f4d809bbb9718836da83c12097cb138`
   - DGS10: Public Domain (Board of Governors of the Federal Reserve System, H.15).
     sha256: `f0b8ad300b732f1409fefbb28ec2bc4457f03f5f7b44d61f65cd166503276a67`
@@ -135,7 +138,8 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
     sha256: `ceb4dc2a95186a301998574241eff13e407b73ff2e3be03a02e27cdc8eebdc0d`
 - **РЕШЕНИЕ (консервативное, data-licences critic F3):** raw FRED series **НЕ публикуются**
   ни в main component, ни в NC deposit. §II ML-training prohibition покрывает использование
-  FRED для обучения ridge-голов верификатора; VIXCLS дополнительно требует pre-approval CBOE.
+  FRED для обучения ridge-голов верификатора. VIXCLS — «Citation required» (атрибуция CBOE,
+  не pre-approval); §II prohibition applies regardless of per-series copyright status.
   S2 остаётся **underpowered descriptor** (вердикт INCONCLUSIVE не меняется); в статьях
   раскрывается, что S2 macro-данные не редистрибутируются из-за FRED terms §II/§III.
   Provenance (url + sha256 + fetched_at) сохраняется локально; regenerable caches не ship.

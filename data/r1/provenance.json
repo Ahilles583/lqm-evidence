@@ -14,28 +14,28 @@
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
       "sha256": "03e32b73113691008d16d17bae111985586d6a01831ae07e0b46207296f31d28",
       "fetched_at": "2026-11-30T19:50:01Z",
-      "license": "per-series (audit before release)"
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
     },
     {
       "path": "data/r1/raw/fred/DGS10.csv",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
       "sha256": "81f894afc4496b080130206fb53b3071f53cebae54169d39a9d6c432593621ac",
       "fetched_at": "2026-11-30T19:50:02Z",
-      "license": "per-series (audit before release)"
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
     },
     {
       "path": "data/r1/raw/fred/DCOILWTICO.csv",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
       "sha256": "ac63b46195f29dece8ff7e87a756740e4acc3915c4fade329d38ef591b4e0fe0",
       "fetched_at": "2026-11-30T19:50:02Z",
-      "license": "per-series (audit before release)"
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
     },
     {
       "path": "data/r1/raw/fred/DTWEXBGS.csv",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
       "sha256": "816a2678ffdbac9276fce6b5c8e380912488cdb3de09cae27eb7a3c28aab6b0b",
       "fetched_at": "2026-11-30T19:50:03Z",
-      "license": "per-series (audit before release)"
+      "license": "no-redistribution (FRED Terms §II ML-training prohibition; §III VIXCLS © CBOE)"
     },
     {
       "path": "data/r1/raw/coinmetrics/btc_page0.json",

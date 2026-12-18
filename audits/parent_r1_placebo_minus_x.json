@@ -3,7 +3,7 @@
  "rng_seed": 7103,
  "n_boot": 10000,
  "contrast_definition": "placebo-arm minus X = d_X - d_placebo = corr(placebo) - corr(X); XV cancels. NOT XV-minus-placebo (that is the pre-registered d_placebo in r1_result.json).",
- "ci": "two-sided 95% percentile, cluster bootstrap (equal cluster weight)",
+ "ci": "two-sided 95% percentile, cluster bootstrap (equal cluster weight) per seed, endpoints averaged over seeds 0/1/2 (seed effect not resampled)",
  "source": "data/r1/cache_{S}_seed{n}_d.npz + results/r1/r1_choices_{S}_seed{n}.json",
  "strata": {
   "S1": {

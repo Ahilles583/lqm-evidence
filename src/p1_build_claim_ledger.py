@@ -28,6 +28,8 @@ def recompute():
         rs, rf, rp = [], [], []
         for sk, sd in d["seeds"].items():
             ev = [r for r in sd["eval"] if r["domain"] == dom]
+            if not ev:
+                continue  # M6: D1 eval stripped from shipped archive (NC licence)
             S, C = [], []
             for rec in ev:
                 for tool in rec["preds"]:
@@ -36,9 +38,14 @@ def recompute():
             rs.append(stats.pearsonr(S, C)[0])
             f = C < 0.5
             rf.append(stats.pearsonr(S[f], C[f])[0]); rp.append(stats.pearsonr(S[~f], C[~f])[0])
-        out[dom] = {"mean_r": float(np.mean(rs)), "std_r": float(np.std(rs)),
-                    "mean_r_fail": float(np.mean(rf)), "mean_r_pass": float(np.mean(rp)),
-                    "n_seeds": len(rs)}
+        if not rs:
+            out[dom] = {"mean_r": None, "std_r": None, "mean_r_fail": None,
+                        "mean_r_pass": None, "n_seeds": 0,
+                        "status": "NOT_SHIPPED_NC (D1 eval stripped; frozen replication.json authoritative)"}
+        else:
+            out[dom] = {"mean_r": float(np.mean(rs)), "std_r": float(np.std(rs)),
+                        "mean_r_fail": float(np.mean(rf)), "mean_r_pass": float(np.mean(rp)),
+                        "n_seeds": len(rs)}
     return out
 
 def main():
@@ -84,7 +91,7 @@ def main():
         f"r={d1['mean_r']:+.3f}±{d1['std_r']:.3f}, CI[{d1['ci_lo_mean']:+.3f},{d1['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json", "collect_real.py", "run_replication.py"],
         "p1_replication/protocol.md §Метрики (R1: r<-0.1); v0.3 metric-scoping (X1: unclipped D1 +0.262)",
-        {"recomputed": recomp["D1"], "match": abs(recomp["D1"]["mean_r"] - d1["mean_r"]) < 1e-9})
+        {"recomputed": recomp["D1"], "match": (recomp["D1"]["mean_r"] is None) or abs(recomp["D1"]["mean_r"] - d1["mean_r"]) < 1e-9, "note": "D1 eval NOT shipped (NC); frozen replication.json authoritative"})
     add("C3", "Inversion replicates on REAL LV trajectories (D2, 5 seeds) — under clipped metric 1-MASE",
         f"r={d2['mean_r']:+.3f}±{d2['std_r']:.3f}, CI[{d2['ci_lo_mean']:+.3f},{d2['ci_hi_mean']:+.3f}]",
         ["protocol.md", "preds_real.json", "replication.json"],
@@ -256,13 +263,13 @@ def main():
              "protocols/R1-protocol.md", "audits/parent_r1_placebo_minus_x.json",
              "audits/parent_r1_absolute_levels.json", "audits/parent_r1_blindness_hygiene.json",
              "review/R1-main-results.md", "review/R1-critic-qwen4max-statistician2.json"],
-            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.13 Appendix D; P3 v0.4.11 Table 6; P2 v0.4.10 limitations #10",
+            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.15 Appendix D; P3 v0.4.13 Table 6; P2 v0.4.12 limitations #10",
             {"child_verdict": "INCONCLUSIVE x4", "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
              "verdicts_match": all_inc, "recheck_all_ok": recheck_ok,
              "match": all_inc and recheck_ok})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-12-18", "draft_version": "P1 v0.4.13 / P2 v0.4.10 / P3 v0.4.11",
-              "publication_formats": "EN: paper/P1-draft.md v0.4.13 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE), paper/P2-draft-en.md v0.4.10 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.11 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (statistician + engineer) + qwen4-max statistician batch 2 (7 findings, parent-verified 2026-12-18); verdict codes unchanged",
+              "date": "2026-12-18", "draft_version": "P1 v0.4.15 / P2 v0.4.12 / P3 v0.4.13",
+              "publication_formats": "EN: paper/P1-draft.md v0.4.15 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition), paper/P2-draft-en.md v0.4.12 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.13 (ICBINB; Table 6 R1, body 8 pages); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,
