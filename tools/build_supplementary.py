@@ -76,6 +76,17 @@ EXCLUDE_PREFIXES = (
     "planning/license-sources/fred-DGS10.html",
     "planning/license-sources/fred-DTWEXBGS.html",
     "planning/license-sources/fred-VIXCLS.html",
+    # B03 (user decision 2026-12-19): S2 (FRED-derived) is EXCLUDED from
+    # the public delivery. FRED Terms §II prohibits ML-training use; the
+    # S2 heads (MLP + ridge) train on FRED series and the right to
+    # licence S2 derivatives CC BY is not established. Per-task paired
+    # differences, frozen choices and S2 run logs are not shipped; S2
+    # blocks are stripped from aggregate JSONs at pack time (below).
+    "data/r1/cache_S2_seed",
+    "results/r1/r1_choices_S2_seed",
+    "audits/r1_scripts/dev_S2_v2.log",
+    "audits/r1_scripts/prep_S2.log",
+    "audits/r1_scripts/fetch_fred.log",
     "tools/portable_paths.py",
     # Decorative generative teasers (qwen-image / GPT Image 2.6 variants): not
     # scientific figures, not consumed by make reproduce; keep the review
@@ -171,6 +182,55 @@ def main(keys):
         if _n:
             _pr.write_text(json.dumps(_d))
             print(f"[M6/B01] stripped {_n} D1 train+eval records from shipped preds_real.json")
+    # B03: strip S2 from aggregate JSONs at PACK TIME only (mirrors D1/B01,
+    # but via shipped-byte overrides — unlike B01, local files are untouched).
+    # The archive gets a
+    # top-level `not_shipped` descriptor instead. pooled_delta_descriptive
+    # in r1_result.json is kept as a historical pooled statistic (no
+    # per-stratum attribution); m_bonferroni=8 stays (S2 was part of the
+    # frozen family — removing it would loosen the correction).
+    S2_DESC = ("S2 (macro, FRED-derived) is NOT SHIPPED in the public delivery "
+               "(user decision 2026-12-19, DEEP-VERIFY B03): FRED Terms §II "
+               "prohibits ML-training use and the S2 heads (MLP + ridge) train "
+               "on FRED series; the right to train / to licence S2 derivatives "
+               "CC BY is not established. Historical S2 numbers remain cited "
+               "in the papers as an underpowered descriptor (INCONCLUSIVE, "
+               "Delta_X=-0.00604); they are NOT recomputable from this archive. "
+               "Local repository and the separate NC deposit retain the "
+               "historical artefacts; frozen protocol/verdicts unchanged.")
+    S2_OVERRIDES = {}
+    def _strip_s2(rel, container_key, indent):
+        # Pack-time override of the SHIPPED bytes only: the local repo file
+        # keeps its historical S2 block (user design 2026-12-19).
+        p = REPO / rel
+        if not p.exists():
+            return
+        d = json.loads(p.read_text())
+        bucket = d[container_key] if container_key else d
+        if "S2" not in bucket:
+            return
+        del bucket["S2"]
+        d["not_shipped"] = {"S2": S2_DESC}
+        S2_OVERRIDES[rel] = json.dumps(d, indent=indent).encode("utf-8")
+        print(f"[B03] S2 block stripped from SHIPPED bytes of {rel} (local file untouched)")
+    _strip_s2("results/r1/r1_result.json", "strata", 2)
+    _strip_s2("results/r1/q1_inventory.json", None, 2)
+    _strip_s2("results/r1/q2_power.json", None, 2)
+    _strip_s2("audits/parent_r1_placebo_minus_x.json", "strata", 1)
+    _strip_s2("audits/parent_r1_absolute_levels.json", "strata", 1)
+    _strip_s2("audits/parent_r1_blindness_hygiene.json", "strata", 1)
+    # B03: shipped ledger C14 flag. The LOCAL ledger records s2_not_shipped=false
+    # (local repo retains historical S2); the archive copy must record the
+    # pack-time strip. Shipped-byte override only — local ledger untouched.
+    _led_p = REPO / "results/p1/claim_ledger.json"
+    if _led_p.exists():
+        _led = json.loads(_led_p.read_text())
+        for _c in _led["claims"]:
+            if _c["id"] == "C14" and _c.get("independent_recheck"):
+                _c["independent_recheck"]["s2_not_shipped"] = True
+        S2_OVERRIDES["results/p1/claim_ledger.json"] = (
+            json.dumps(_led, indent=1, ensure_ascii=False).encode("utf-8"))
+        print("[B03] shipped ledger C14 s2_not_shipped=true (local ledger untouched)")
     ledger = json.loads((REPO / "results/p1/claim_ledger.json").read_text())
     needed = {a for c in ledger["claims"] for a in c["artifacts"]}
     kept_base = {os.path.basename(f) for f in kept}
@@ -231,12 +291,19 @@ def main(keys):
         "`make reproduce`:\n\n"
         + "".join(f"- `{f}`\n" for f in skipped
                   if f.startswith("results/") or f.startswith("data/r1/")
-                  or f.startswith("data/expansion/") or f.startswith("data/monash/"))
+                  or f.startswith("data/expansion/") or f.startswith("data/monash/")
+                  or f.startswith("audits/r1_scripts/"))
         + "\nThe R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) "
         "carries NC/research-only upstream terms and ships as a separate "
         "NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the "
         "frozen choices, per-task paired differences (`cache_*_d.npz`) and "
-        "result JSON under `results/r1/` + `data/r1/` ship here. R1 "
+        "result JSON under `results/r1/` + `data/r1/` ship here for "
+        "S1/S3/S4. **S2 (FRED-derived) is excluded entirely (B03, user "
+        "decision 2026-12-19)**: its per-task caches, frozen choices and "
+        "run logs are not shipped, and S2 blocks are stripped from the "
+        "aggregate JSONs at pack time (a top-level `not_shipped` "
+        "descriptor marks the omission; historical S2 numbers stay cited "
+        "in the papers as an underpowered descriptor). R1 "
         "feats/preds/tasks caches are regenerable from local NC raw data (not shipped; DATA-SOURCES.md §6) via "
         "`run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI "
         "bike) and Monash raw series are optional re-generation inputs "
@@ -258,8 +325,10 @@ def main(keys):
         "caches and frozen choices, which carry a per-file CC BY-NC-SA 4.0 "
         "carve-out (Binance Vision Terms §2.4/§4.5; DATA-SOURCES.md §6). "
         "R1 S1/S4 raw inputs and regenerable caches ship in the separate "
-        "NC deposit; S2 (FRED-derived) per-task statistics ship here as "
-        "derived statistics — no raw FRED series anywhere; archived FRED "
+        "NC deposit; **no S2 (FRED-derived) artefacts ship here at all** "
+        "(B03: FRED Terms §II ML-training prohibition — the right to "
+        "train / licence S2 derivatives CC BY is not established); no "
+        "raw FRED series anywhere; archived FRED "
         "series-page HTMLs (which embed observation tables) are likewise "
         "excluded (DEEP-VERIFY M07) — only the FRED terms page ships. "
         "Third-party datasets keep their upstream licences "
@@ -283,7 +352,11 @@ def main(keys):
                 if f == "MANIFEST":
                     continue
                 p = REPO / f
-                if p.is_file():
+                if f in S2_OVERRIDES:
+                    b = S2_OVERRIDES[f]
+                    z.writestr(f, b)
+                    total += len(b)
+                elif p.is_file():
                     z.write(p, f)
                     total += p.stat().st_size
             # archive-internal manifest: hash every member as actually shipped

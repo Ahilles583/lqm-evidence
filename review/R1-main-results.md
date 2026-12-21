@@ -147,3 +147,12 @@
 1. Внести R1 (и A/B) в статьи как replication-раздел: «малый, статистически обнаружимый placebo-специфичный прирост на S1/S3/S4, но в 1.2–2.3× ниже порога полезности; прирост перемешанного верификатора над отсутствием верификатора не продемонстрирован» — усиливает основной тезис predictiveness ≠ utility. (Внесено: P1 AppD, P3 R1 para, replication-section.)
 2. Релизный NC-компонент (a): отдельный Zenodo-депозит + HF repo, CC BY-NC-SA (Binance) / CC BY-NC (CoinMetrics), blockchain.com не публиковать.
 3. Никаких post-hoc пересмотров порогов/выбора арм — eval вскрыт один раз, семейство закрыто.
+
+
+## B03 — исключение S2 из публичной поставки (2026-12-19)
+
+Решение пользователя 2026-12-19: S2 (FRED-derived) полностью исключается из публичной поставки (review-ZIP ×3 + будущий публичный repo). Причина: FRED Terms §II запрещает ML-training use; S2-головы — MLP + ridge — обучаются на FRED-сериях, право на обучение и на CC BY-лицензирование S2-деривативов не установлено (DEEP-VERIFY B03). Disclosure не снимает риск.
+
+Механика (pack-time, по образцу D1/B01, но shipped-only): builder вырезает `cache_S2_seed{0,1,2}_d.npz`, `r1_choices_S2_seed{0,1,2}.json`, логи `dev_S2_v2.log`/`prep_S2.log`/`fetch_fred.log`; S2-блоки удаляются из shipped-байтов 6 агрегатов (`r1_result`, `q1_inventory`, `q2_power`, `placebo_minus_x`, `absolute_levels`, `blindness_hygiene`) с top-level маркером `not_shipped`. Локальные файлы сохраняют исторический S2 (placebo перегенерирован без S2 — byte-compare в `make reproduce`). `pooled_delta_descriptive` и m_bonferroni=8 сохранены (S2 был частью замороженной семьи). Frozen-код не менялся (diff cc7f585 пуст).
+
+Числа верификации: локально recheck **77 OK / ALL OK / rc=0**, posthoc **48 OK**; в поставке recheck **58 OK** (3 страты × 19 + 1), posthoc **40 OK** (3 × 12 + 4). Ledger C14: флаг `s2_not_shipped` (false локально / true в архиве). Вердикты INCONCLUSIVE ×4 не меняются; исторические числа S2 остаются в статьях как NOT_SHIPPED underpowered descriptor. Версии: P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18.

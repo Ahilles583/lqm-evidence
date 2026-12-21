@@ -5,7 +5,10 @@ shipped per-task d.npz only; no raw caches needed) and compares every
 seed_mean delta/CI against the shipped JSON. The absolute-levels audit
 needs eval preds caches (regenerable, excluded from supplementary); its
 shipped JSON is checked for structure/consistency only here.
-Exit 0 iff all match.
+B03 (user decision 2026-12-19): S2 is excluded from the public delivery;
+strata absent from r1_result.json are skipped (local full run: 48 OK —
+the local placebo JSON is regenerated without S2; stripped archive: 40 OK,
+3 strata x 12 + 4 global). Exit 0 iff all match.
 """
 import json
 import subprocess
@@ -44,6 +47,8 @@ def main():
     ab = json.loads(abs_p.read_text())
     res = json.loads((ROOT / "results" / "r1" / "r1_result.json").read_text())
     for s in ("S1", "S2", "S3", "S4"):
+        if s not in res["strata"]:  # B03: S2 not shipped in the archive
+            continue
         v = ab["strata"][s]
         arms = v["cluster_balanced_arms"]
         check(f"abs:{s}:arms-present", set(arms) == {"XV", "X", "placebo"})
@@ -66,6 +71,8 @@ def main():
         check("blindness:no-influence-demonstrated",
               bh.get("no_influence_on_choices_demonstrated") is True)
         for s in ("S1", "S2", "S3", "S4"):
+            if s not in res["strata"]:  # B03: S2 not shipped
+                continue
             v = bh["strata"][s]
             check(f"blindness:{s}:eval-query-all",
                   v["eval_with_query"] == v["eval_n"])

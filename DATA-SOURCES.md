@@ -94,7 +94,7 @@ Zenodo deposit), never merged into the CC-BY-4.0 component above:
 | Binance Vision monthly klines (`data.binance.vision`) | raw zips, windows, predictions, labels | **CC BY-NC-SA 4.0** (Vision Dataset Terms v1.0, updated 2026-08-26; §2.4 extends terms to derivative data) | Binance Vision / binance-public-data |
 | Coin Metrics Community (API + frozen GitHub CSV archive) | raw series, windows, predictions, labels | **CC BY-NC 4.0** | Coin Metrics |
 | UCI 321 ElectricityLoadDiagrams20112014 | raw + derived | CC BY 4.0 (may ship in the main component) | UCI ML Repository, dataset 321, DOI 10.24432/C58C86 |
-| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | **raw NOT redistributed** (FRED Terms §II prohibits ML-training use — a disclosed upstream-terms conflict for the S2 stratum; VIXCLS © CBOE "Citation required", attribution not pre-approval); the aggregate S2 result JSON plus per-task paired differences and frozen choices (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json` — derived statistics, NOT the raw series) ship in the main component; no raw series anywhere; provenance url+sha256 local only; S2 feats/preds/tasks caches are NOT git-tracked and NOT shipped (untracked 2026-12-18, licenses-critic N4; kept locally, regenerable via `tasks.py S2` + `run_r1.py prepare S2`) | no redistribution (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4, `release/nc-deposit/LICENSE-FRED`) | St. Louis Fed / series owner (cite "Source: … via FRED" if referencing) |
+| FRED series (VIXCLS, DGS10, DCOILWTICO, DTWEXBGS) | **raw NOT redistributed** (FRED Terms §II prohibits ML-training use — a disclosed upstream-terms conflict for the S2 stratum; VIXCLS © CBOE "Citation required", attribution not pre-approval); **B03 (user decision 2026-12-19): NO S2 artefacts ship in the public delivery at all** — aggregate S2 blocks are stripped from shipped aggregate JSONs at pack time (`not_shipped` marker), and `cache_S2_seed*_d.npz` / `r1_choices_S2_seed*.json` / S2 run logs are excluded (FRED Terms §II ML-training prohibition; the right to licence S2 derivatives CC BY is not established); historical S2 numbers remain cited in the papers as a NOT_SHIPPED underpowered descriptor; no raw series anywhere; provenance url+sha256 local only; S2 feats/preds/tasks caches are NOT git-tracked and NOT shipped (untracked 2026-12-18, licenses-critic N4; kept locally, regenerable via `tasks.py S2` + `run_r1.py prepare S2`) | no redistribution (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4, `release/nc-deposit/LICENSE-FRED`) | St. Louis Fed / series owner (cite "Source: … via FRED" if referencing) |
 | Blockchain.com charts | **never redistributed** (terms prohibit); local cross-check only, provenance = url + sha256 without the data file | — | — |
 
 Rules: fetch scripts + checksums always ship; NC data and derivatives must not
@@ -122,16 +122,17 @@ Shipping split (option (a), approved):
   `results/r1/r1_result.json`, and the S1 blocks of
   `results/r1/q2_power.json`, `audits/parent_r1_placebo_minus_x.json`,
   `audits/parent_r1_absolute_levels.json` and the pooled S1 statistics
-  (DEEP-VERIFY M06 — the carve-out list was incomplete). The S2 per-task statistics
-  (`cache_S2_seed*_d.npz`, `r1_choices_S2_seed*.json`) are **FRED-derived,
-  not Binance-derived**: they ship as derived statistics (per-task paired
-  differences / tool indices / verifier scores — no raw series) under the
-  main CC BY 4.0 component with FRED attribution; the conservative
-  no-redistribution decision covers the raw series and the regenerable
-  feats/preds/tasks caches (§7.4), not these aggregate statistics.
-  Disclosure (DEEP-VERIFY B03): S2 heads are MLP + ridge (not ridge only);
-  FRED Terms §II ML-training prohibition applies to both, and the right to
-  train / to licence S2 derivatives CC BY is not established.
+  (DEEP-VERIFY M06 — the carve-out list was incomplete). **B03 (user decision
+  2026-12-19): the S2 (FRED-derived) stratum is excluded from the public
+  delivery entirely** — per-task statistics (`cache_S2_seed*_d.npz`,
+  `r1_choices_S2_seed*.json`), frozen choices, run logs and aggregate S2
+  blocks are NOT shipped (pack-time strip; top-level `not_shipped` marker in
+  the aggregate JSONs). S2 heads are MLP + ridge (not ridge only); FRED
+  Terms §II ML-training prohibition applies to both, and the right to train /
+  to licence S2 derivatives CC BY is not established — disclosure alone does
+  not resolve the conflict, hence exclusion. Historical S2 numbers remain
+  cited in the papers as a NOT_SHIPPED underpowered descriptor (INCONCLUSIVE,
+  Δ_X = −0.00604); the local repository retains the historical artefacts.
   Attribution: **Binance Vision / binance-public-data**. They are not
   reconstructible into the raw series (28 092 scalars vs ~2.4 M hourly bars;
   ~60 % zero), but §2.4 contractually covers any data "calculated with" the
@@ -144,7 +145,8 @@ Shipping split (option (a), approved):
   CC BY-NC-SA 4.0), `data/r1/uci321_hourly/` (CC BY 4.0, may alternatively ship
   in the main component), CoinMetrics Community raw series (CC BY-NC 4.0; attribution: Coin Metrics, Inc., https://coinmetrics.io/community-data/), plus
   regenerable feats/preds/tasks caches. **FRED raw series are NOT shipped here
-  or anywhere** (FRED Terms §II ML-training prohibition — disclosed upstream-terms
+  or anywhere; S2 derived artefacts are likewise NOT shipped in the public
+  delivery (B03, 2026-12-19)** (FRED Terms §II ML-training prohibition — disclosed upstream-terms
   conflict for S2; VIXCLS © CBOE "Citation required", attribution not pre-approval;
   decision 2026-12-18, `planning/LICENSE-audit.md` §7.4).
   Required licence files for that deposit: `LICENSE-NC-BINANCE` (CC BY-NC-SA 4.0

@@ -46,8 +46,12 @@ res["versions"] = {
 }
 p1 = (ROOT / "paper/P1-draft.md").read_bytes().splitlines(True)
 appd = (ROOT / "review/R1-p1-appD-en.md").read_bytes()
+# B03: Appendix D boundaries shift with paper edits; locate the heading and
+# keep the preceding blank line (historical 24-line convention preserved).
+start = next(i for i, ln in enumerate(p1) if ln.startswith(b"## Appendix D."))
 res["appD"] = {
-    "equal_to_P1_380_403": b"".join(p1[379:403]) == appd,
+    "equal_to_P1_appendixD_to_eof": b"".join(p1[start - 1:]) == appd,
+    "appendixD_start_line_1based": start + 1,
     "bytes": len(appd),
     "sha256": hashlib.sha256(appd).hexdigest(),
 }

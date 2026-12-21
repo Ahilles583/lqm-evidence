@@ -9,11 +9,13 @@ reproduce: p1_metrics p1_ledger p1_figures p2_check p2a_check x2ts_check p3_rout
 
 # R1 post-hoc descriptive audits recheck (frozen choices + shipped d.npz only;
 # no raw caches, no new eval opening). Full R1 verdict recheck needs eval preds
-# caches (NC deposit): audits/r1_scripts/recheck.py, 77 OK.
+# caches (NC deposit): audits/r1_scripts/recheck.py, 77 OK local / 58 OK in
+# the S2-stripped archive (B03: S2 excluded from public delivery).
 r1_posthoc_check:
 	$(PY) audits/parent_r1_posthoc_check.py
 
-# Full R1 verdict recheck (77 checks) from frozen choices + eval preds caches.
+# Full R1 verdict recheck (77 checks local; 58 in the S2-stripped archive —
+# B03: S2 excluded from public delivery) from frozen choices + eval preds caches.
 # Requires local eval caches (data/r1/, regenerable from local NC raw data (not shipped; see DATA-SOURCES.md §6));
 # not part of `reproduce` because the caches are not in the anonymous archive.
 # Methodologist critic F4 (deleg_680007f4): explicit target for release audit.

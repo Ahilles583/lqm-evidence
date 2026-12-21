@@ -1,102 +1,83 @@
 {
   "zips": {
     "p1-supplementary.zip": {
-      "bytes": 56793224,
-      "sha256": "fa8550aaf7b1342f6a4f7b4e5d70986a5dace8baa8cd0d40e5d47eb4acf9dab3",
-      "members": 544,
-      "manifest_entries": 543,
+      "bytes": 56246086,
+      "sha256": "0564a8b83dd7fd7bc13e5240694923e6be208db4ccb548cbb6be9505836e7d1c",
+      "members": 604,
+      "manifest_entries": 603,
       "manifest_mismatch": [],
       "manifest_covers_all": true,
       "raw_fred_csv": [],
       "s2_raw_caches": [],
-      "s2_derived": [
-        "data/r1/cache_S2_seed0_d.npz",
-        "data/r1/cache_S2_seed1_d.npz",
-        "data/r1/cache_S2_seed2_d.npz",
-        "results/r1/r1_choices_S2_seed0.json",
-        "results/r1/r1_choices_S2_seed1.json",
-        "results/r1/r1_choices_S2_seed2.json"
-      ],
+      "s2_derived": [],
       "superseded_twin": [],
       "readme_same_as_repo": true
     },
     "p2-supplementary.zip": {
-      "bytes": 56793224,
-      "sha256": "15bf69581ef6e9b5c3a4e46f66b97d7ed186fc89f87ba56b1955aa1ecfc63a3f",
-      "members": 544,
-      "manifest_entries": 543,
+      "bytes": 56246086,
+      "sha256": "8de99bd81b838e040a4e6df07337ef6116b5dd6643cdff052599b92915953e51",
+      "members": 604,
+      "manifest_entries": 603,
       "manifest_mismatch": [],
       "manifest_covers_all": true,
       "raw_fred_csv": [],
       "s2_raw_caches": [],
-      "s2_derived": [
-        "data/r1/cache_S2_seed0_d.npz",
-        "data/r1/cache_S2_seed1_d.npz",
-        "data/r1/cache_S2_seed2_d.npz",
-        "results/r1/r1_choices_S2_seed0.json",
-        "results/r1/r1_choices_S2_seed1.json",
-        "results/r1/r1_choices_S2_seed2.json"
-      ],
+      "s2_derived": [],
       "superseded_twin": [],
       "readme_same_as_repo": true
     },
     "p3-supplementary.zip": {
-      "bytes": 56793224,
-      "sha256": "fa78f90c5a6d18f3d53b47db9fa5200603bbd29b807ef7e4ddc31cc5f1db1b4d",
-      "members": 544,
-      "manifest_entries": 543,
+      "bytes": 56246086,
+      "sha256": "23802699f23bece47017d1b23f6fda665ddd21491fdce7c82b9719dd58f5ffb2",
+      "members": 604,
+      "manifest_entries": 603,
       "manifest_mismatch": [],
       "manifest_covers_all": true,
       "raw_fred_csv": [],
       "s2_raw_caches": [],
-      "s2_derived": [
-        "data/r1/cache_S2_seed0_d.npz",
-        "data/r1/cache_S2_seed1_d.npz",
-        "data/r1/cache_S2_seed2_d.npz",
-        "results/r1/r1_choices_S2_seed0.json",
-        "results/r1/r1_choices_S2_seed1.json",
-        "results/r1/r1_choices_S2_seed2.json"
-      ],
+      "s2_derived": [],
       "superseded_twin": [],
       "readme_same_as_repo": true
     }
   },
   "versions": {
-    "ledger_draft_version": "P1 v0.4.18 / P2 v0.4.14 / P3 v0.4.16",
-    "P1": "**Target:** TMLR (rolling submission). Draft v0.4.18, 2026-12-18 (R1 real-domain replication added as Appendix D: four p",
+    "ledger_draft_version": "P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18",
+    "P1": "**Target:** TMLR (rolling submission). Draft v0.4.21, 2026-12-19 (B03: S2 excluded from the public delivery — pack-time ",
     "P2": "> English condensed version of P2-draft.md v0.4.4 (Russian source of record); prepared 2026-11-20 for TMLR submission. v",
-    "P3": "> ICBINB-format English version derived from P3-draft.md (Russian source of record). **v0.4.6 (2026-11-29): compression ",
+    "P3": "> ICBINB-format English version derived from P3-draft.md (Russian source of record). **v0.4.18 (2026-12-19): B03 — S2 ex",
     "C14": {
       "id": "C14",
-      "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) biases plausibly against XV; S2 underpowered descriptor",
-      "value": "Delta_X: S1 +0.00437, S2 -0.00604, S3 +0.00840, S4 +0.00696; verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}; recheck 77 OK ALL OK",
+      "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (no gain of the permuted verifier over no-verifier demonstrated); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
+      "value": "Delta_X: S1 +0.00437, S2 -0.00604, S3 +0.00840, S4 +0.00696; verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}; recheck ALL OK (77 checks local; 58 in the S2-stripped archive)",
       "artifacts": {
         "results/r1/r1_result.json": "843017598df50f74",
         "audits/r1_scripts/recheck.py": "19d45606248e9222",
         "audits/r1_scripts/recheck.log": "56e9d72513488b22",
         "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-        "audits/r1_scripts/deviations.log": "dc1bf2be7aa03af5",
+        "audits/r1_scripts/deviations.log": "a225cb0bfb5c905e",
         "protocols/R1-protocol.md": "5718ffd3b431bccf",
-        "audits/parent_r1_placebo_minus_x.json": "a3815e0ee225d514",
+        "audits/parent_r1_placebo_minus_x.json": "2a210251f13cd193",
         "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
         "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
-        "review/R1-main-results.md": "84318b64633e23e3",
+        "review/R1-main-results.md": "c328cee5429470ae",
         "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
       },
-      "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.18 Appendix D; P3 v0.4.16 Table 6; P2 v0.4.14 limitations #10",
+      "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.21 Appendix D; P3 v0.4.18 Table 6; P2 v0.4.17 limitations #10",
       "artifacts_present": true,
       "independent_recheck": {
         "child_verdict": "INCONCLUSIVE x4",
-        "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
+        "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK local, ALL OK, exit 0; S2-stripped archive: 58 OK)",
         "verdicts_match": true,
         "recheck_all_ok": true,
+        "s2_not_shipped": false,
         "match": true
       }
     }
   },
   "appD": {
-    "equal_to_P1_380_403": true,
-    "bytes": 13520,
-    "sha256": "2696aaf096ad6486ea23f78a3d5895037da185f1432eb760352ca005c1be2826"
+    "equal_to_P1_appendixD_to_eof": true,
+    "appendixD_start_line_1based": 382,
+    "bytes": 15770,
+    "sha256": "28b79e873a4b0dceca042f8d0506587b6bcf54bf6a3933b9f12265e09acf2907"
   }
 }

@@ -82,9 +82,10 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
   anywhere** — FRED Terms §II prohibits ML-training use (disclosed upstream-terms
   conflict for S2); VIXCLS © CBOE "Citation required" (attribution, not
   pre-approval) (decision 2026-12-18, `planning/LICENSE-audit.md` §7.4,
-  `release/nc-deposit/LICENSE-FRED`); S2 remains an underpowered descriptor and
-  the aggregate S2 result JSON plus per-task derived statistics (paired
-  differences / choices — not the raw series) ship in the main component.
+  `release/nc-deposit/LICENSE-FRED`); **B03 (user decision 2026-12-19): S2 is excluded from the public delivery
+  entirely** — no S2 caches, frozen choices, run logs or aggregate S2 blocks
+  ship (pack-time strip, `not_shipped` marker); historical S2 numbers remain
+  cited as a NOT_SHIPPED underpowered descriptor.
   Attribution: Binance Vision / binance-public-data; Coin Metrics; UCI ML
   Repository dataset 321 (DOI 10.24432/C58C86).
   **Non-commercial use only; no commercial trading activity.**
@@ -107,7 +108,9 @@ HTMLs (embedding observation tables) are excluded from the review ZIPs
 (DEEP-VERIFY M07); only the FRED terms page ships. B03: the S2 pipeline
 trains MLP **and** ridge heads on FRED series; FRED Terms §II prohibit
 ML-training use and the right to train / licence S2 derivatives CC BY is
-NOT established — release decision pending.
+NOT established — **S2 is therefore excluded from the public delivery entirely
+(user decision 2026-12-19)**; historical numbers stay cited as a NOT_SHIPPED
+underpowered descriptor.
 
 ## Ethics note
 

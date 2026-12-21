@@ -253,23 +253,29 @@ def main():
         r1res = json.load(open(r1res_p))
         r1log = open(r1log_p).read()
         verdicts = {s: v["verdict"] for s, v in r1res["strata"].items()}
-        all_inc = all(v == "INCONCLUSIVE" for v in verdicts.values()) and len(verdicts) == 4
+        # B03 (user decision 2026-12-19): S2 excluded from the public
+        # delivery; the stripped archive carries 3 strata + not_shipped.
+        s2_stripped = "S2" not in r1res["strata"] and "not_shipped" in r1res
+        all_inc = (all(v == "INCONCLUSIVE" for v in verdicts.values())
+                   and len(verdicts) == (3 if s2_stripped else 4))
         recheck_ok = "ALL OK" in r1log
         d_x = {s: round(v["delta"]["X"], 5) for s, v in r1res["strata"].items()}
-        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (permuted verifier adds nothing over no-verifier); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
-            f"Delta_X: S1 {d_x['S1']:+.5f}, S2 {d_x['S2']:+.5f}, S3 {d_x['S3']:+.5f}, S4 {d_x['S4']:+.5f}; verdicts {verdicts}; recheck 77 OK ALL OK",
+        s2_note = ("; S2 NOT_SHIPPED (B03, FRED Terms §II ML-training prohibition — historical underpowered descriptor, Delta_X=-0.00604, not recomputable from shipped artefacts)" if s2_stripped else "")
+        add("C14", "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (no gain of the permuted verifier over no-verifier demonstrated); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor" + s2_note,
+            f"Delta_X: S1 {d_x['S1']:+.5f}, S2 {d_x.get('S2', -0.00604):+.5f}, S3 {d_x['S3']:+.5f}, S4 {d_x['S4']:+.5f}; verdicts {verdicts}; recheck ALL OK (77 checks local; 58 in the S2-stripped archive)" + s2_note,
             ["results/r1/r1_result.json", "audits/r1_scripts/recheck.py", "audits/r1_scripts/recheck.log",
              "audits/r1_scripts/run_r1.py", "audits/r1_scripts/deviations.log",
              "protocols/R1-protocol.md", "audits/parent_r1_placebo_minus_x.json",
              "audits/parent_r1_absolute_levels.json", "audits/parent_r1_blindness_hygiene.json",
              "review/R1-main-results.md", "review/R1-critic-qwen4max-statistician2.json"],
-            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.18 Appendix D; P3 v0.4.16 Table 6; P2 v0.4.14 limitations #10",
-            {"child_verdict": "INCONCLUSIVE x4", "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK, ALL OK, exit 0)",
+            "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.21 Appendix D; P3 v0.4.18 Table 6; P2 v0.4.17 limitations #10",
+            {"child_verdict": "INCONCLUSIVE x4", "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK local, ALL OK, exit 0; S2-stripped archive: 58 OK)",
              "verdicts_match": all_inc, "recheck_all_ok": recheck_ok,
+             "s2_not_shipped": s2_stripped,
              "match": all_inc and recheck_ok})
     ledger = {"paper": "P1 — Verifier inversion in numerical tool orchestration",
-              "date": "2026-12-18", "draft_version": "P1 v0.4.18 / P2 v0.4.14 / P3 v0.4.16",
-              "publication_formats": "EN: paper/P1-draft.md v0.4.18 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition), paper/P2-draft-en.md v0.4.14 (TMLR; limitations #9 confounding, #10 synthetic-real divergence), paper/P3-icbinb-en.md v0.4.16 (ICBINB; Table 6 R1, body pp. 1–8 + Reproducibility top of p. 9, References p. 9); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
+              "date": "2026-12-19", "draft_version": "P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18",
+              "publication_formats": "EN: paper/P1-draft.md v0.4.21 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition; B03: S2 NOT SHIPPED in the public delivery, shipped recheck 58 OK / posthoc 40 OK), paper/P2-draft-en.md v0.4.17 (TMLR; limitations #9 confounding, #10 synthetic-real divergence + S2 NOT_SHIPPED), paper/P3-icbinb-en.md v0.4.18 (ICBINB; Table 6 R1 with S2 NOT SHIPPED, body pp. 1–8 + Reproducibility top of p. 9, References p. 9); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
               "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
               "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
               "claims": claims,

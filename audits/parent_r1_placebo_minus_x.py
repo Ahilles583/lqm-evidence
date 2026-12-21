@@ -17,6 +17,12 @@ contrast as "XV-minus-placebo"; the numbers were always placebo-minus-X.
 Cluster-balanced mean; cluster bootstrap, frozen RNG seed 7103, n_boot=10000,
 two-sided 95% percentile CI (descriptive; NOT part of the m=8 family).
 Also reports choice-overlap shares.
+
+B03 (user decision 2026-12-19): S2 is excluded from the public delivery
+(FRED Terms §II ML-training prohibition). The loop therefore covers
+S1/S3/S4 only; a top-level not_shipped descriptor marks the omission.
+The historical S2 block remains in the local pre-B03 JSON backup and
+is cited in the papers as an underpowered descriptor.
 """
 import json
 from pathlib import Path
@@ -29,9 +35,10 @@ out = {"kind": "descriptive-post-hoc", "rng_seed": 7103, "n_boot": N_BOOT,
        "ci": "two-sided 95% percentile, cluster bootstrap (equal cluster weight) per seed, endpoints averaged over seeds 0/1/2 (seed effect not resampled)",
        "ci_method": "seed-mean of per-seed endpoint pairs (NOT seed-pooled); distinct from the seed-pooled cluster-bootstrap CIs of the pre-registered contrasts in r1_result.json",
        "source": "data/r1/cache_{S}_seed{n}_d.npz + results/r1/r1_choices_{S}_seed{n}.json",
+       "not_shipped": {"S2": "S2 (macro, FRED-derived) is NOT SHIPPED in the public delivery (user decision 2026-12-19, DEEP-VERIFY B03): FRED Terms §II prohibits ML-training use; historical S2 numbers remain cited in the papers as an underpowered descriptor (INCONCLUSIVE) and are not recomputable from this archive."},
        "strata": {}}
 
-for s in ["S1", "S2", "S3", "S4"]:
+for s in ["S1", "S3", "S4"]:  # B03: S2 excluded from public delivery
     per_seed = {}
     ncl = None
     for seed in [0, 1, 2]:

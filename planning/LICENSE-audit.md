@@ -155,6 +155,16 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
   JSON ships» и относили S2-файлы к Binance carve-out — документальное рассогласование,
   исправлено во всех текстах (DATA-SOURCES, LICENSE-DATA, nc-README, hf-card, .zenodo.json,
   SUPPLEMENTARY-README template).
+- **ОТМЕНА УТОЧНЕНИЯ M3 (B03, решение пользователя 2026-12-19):** derived-statistics
+  исключение для S2 ОТМЕНЕНО. S2 полностью исключается из публичной поставки
+  (pack-time strip: caches/choices/логи + S2-блоки агрегатов с маркером `not_shipped`).
+  Причина: FRED Terms §II ML-training prohibition покрывает обучение MLP + ridge голов;
+  право на обучение и на CC BY-лицензирование S2-деривативов не установлено — disclosure
+  не снимает риск. Локальный repo сохраняет исторические артефакты; вердикты и frozen-код
+  не меняются; в поставке recheck 58 OK / posthoc 40 OK (локально 77/48).
+  Тексты синхронизированы: DATA-SOURCES §6, LICENSE-DATA, hf-card, .zenodo.json,
+  SUPPLEMENTARY-README template, P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18, review/*.
+  nc-deposit README/LICENSE-FRED не редактировались в B03 (raw-политика не менялась).
 - **УТОЧНЕНИЕ (DEEP-VERIFY batch I, 2026-12-18):** (B03) S2-pipeline обучает MLP **и** ridge
   головы — §II prohibition покрывает обе; право на обучение и на CC BY-лицензирование
   S2-деривативов НЕ установлено (релиз-блокер, решение пользователя). (M07) четыре
