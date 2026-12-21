@@ -1,6 +1,6 @@
 # R1 data & licences critic review (glm-5.4)
 
-- Repo: `.`, HEAD `7c8e430` (2026-12-18 11:35 +05)
+- Repo: `.`, HEAD `a9c4402` (2026-12-18 11:35 +05)
 - Reviewer: data-licences critic, READ-ONLY (this file is the only write)
 - Scope: R1 real-domain replication component before public release
 - Licence sources verified against primary sources on 2026-12-18 (see §Checks passed); unavailable items marked `[unverified]`
@@ -79,7 +79,7 @@ Missing, concretely, for a publishable NC deposit:
 
 ## Checks passed
 
-- **HEAD**: `7c8e430` (2026-12-18 11:35:49 +05). Working tree: only untracked `data/r1/raw/`, `data/r1/uci321_hourly/` (expected; both are excluded from the archive and from the repo).
+- **HEAD**: `a9c4402` (2026-12-18 11:35:49 +05). Working tree: only untracked `data/r1/raw/`, `data/r1/uci321_hourly/` (expected; both are excluded from the archive and from the repo).
 - **(1) Consistency DATA-SOURCES §6 ↔ .zenodo.json ↔ nc-deposit**: all three state the same split; Binance = CC BY-NC-SA 4.0 incl. derivatives (§2.4), Coin Metrics = CC BY-NC 4.0, UCI 321 = CC BY 4.0, blockchain.com = never redistributed. `.zenodo.json` notes carry the NC-split sentence. No absolute paths or author handle leaks in `.zenodo.json`.
 - **(2) Archive `release/p1-supplementary.zip`** (56 985 472 B, 524 entries, `testzip()` clean):
   - `data/r1/raw/**` = 0 files; `data/r1/uci321_hourly/**` = 0 files; `data/r1/tasks_*` = 0; `cache_S*_train/dev/eval_*` = 0.
@@ -101,7 +101,7 @@ Missing, concretely, for a publishable NC deposit:
 
 ## Bottom line
 
-At HEAD `7c8e430` the R1 licence architecture is sound and the archive is clean of raw NC data, secrets and paths. The four MAJOR items are all documentation/packaging, fixable without touching data or code:
+At HEAD `a9c4402` the R1 licence architecture is sound and the archive is clean of raw NC data, secrets and paths. The four MAJOR items are all documentation/packaging, fixable without touching data or code:
 
 1. **F1/F4** — write the §2.4 carve-out (option A above) into `SUPPLEMENTARY-README.md`, `DATA-SOURCES.md` §6, `.zenodo.json` and the HF card, or move the five Binance-derived artefact groups into the NC deposit.
 2. **F2** — add an R1/NC paragraph to `release/hf-evidence-card.md` mirroring `.zenodo.json` notes.

@@ -1,6 +1,6 @@
 # DEEP-VERIFY — статус волны и смена исполнителя
 
-Дата: 2026-12-18. Репозиторий: `<repo-root>` @ `db49c87`.
+Дата: 2026-12-18. Репозиторий: `<repo-root>` @ `7982c8c`.
 
 ## Хронология
 
@@ -22,7 +22,7 @@
 - **A4 (фолды) подтверждён по frozen-коду:** `run_r1.py:133` `tr = folds_rows != f` — валидируемый fold ИСКЛЮЧЁН из fit; фраза P1:399 «trains on the same calendar month of other years» fakticheski неверна; знак смещения «no smaller than measured» не идентифицирован. MAJOR, frozen verdict не меняется.
 - **M4 (MASE) подтверждён по коду:** `src/p1_collect_real.py:96-99` base = mean|query − mean(support)| + 1e−6 (прогноз средним support НА QUERY), а P1:31,37 говорят «in-sample naive-forecast MAE». MAJOR: неверное определение, не неверный расчёт.
 - **M5 (P2 коды) подтверждён:** `g0v3_verdict.json final.tabular = INCONCLUSIVE`, P2:141 INCONCLUSIVE, но P2:202,255 / ledger C12 «toy tabular NO-GO confirmed» — рассинхрон.
-- **Registry TFUEL→REN:** top40[39]=RENUSDT (=ranked[39]), TFUEL=ranked[40]; deviations.log:18 говорит «TFUEL enters at rank 40», но коммит `8168d2b` (EUR/PAX stable exclusion, pre-eval) уже даёт REN на 40-м. Текст deviation D:18 не соответствует финальному registry — передано на арбитраж FOUNDATIONS-синтезатору.
+- **Registry TFUEL→REN:** top40[39]=RENUSDT (=ranked[39]), TFUEL=ranked[40]; deviations.log:18 говорит «TFUEL enters at rank 40», но коммит `36b3f1d` (EUR/PAX stable exclusion, pre-eval) уже даёт REN на 40-м. Текст deviation D:18 не соответствует финальному registry — передано на арбитраж FOUNDATIONS-синтезатору.
 - **A2 (V_t и X):** `common.py:114-165` — X уже содержит sr/sb/so (verifier-like signals), V_t — 6 столбцов на инструмент; XV/placebo ridge 29 входов против 23. Подтверждено.
 
 ## Завершение (2026-12-18)
@@ -31,6 +31,6 @@
 - FOUNDATIONS: 3 релиз-блокера (B01 D1 train 530 записей в HEAD+ZIP; B02 S2-деривативы в git-истории; B03 FRED §II ML-training) + 8 majors. Уточнение: frozen diff НЕ пуст буквально (deviations.log +42 append-only, run_main_all.sh +13/−5 portability), но `*.py` интактны (exit 0).
 - IDEA: B1 premise (универсальный pretrained verifier не показан; R1 обучает V внутри страты), B2 маршрут подачи (дублирование G8/R1 в P1/P2/P3 при TMLR-запрете); M6 новизна «полностью отсутствует» REFUTED (Wen 2410.05584v5 ICLR2025 Spotlight, 2609.37145v1, 2606.23448v1 — все живы).
 - CONFIRMATION: 0 blockers; собственный bootstrap (PCG64(7103), 10k) воспроизвёл 8 Δ + 16 границ + 4 post-hoc CI с max err 3.47e-18; make recheck 77 OK / posthoc 52 OK / manifest all OK; C-1 переклассифицирован в ограничение переносимости корневого MANIFEST (4521 ignored-путь), не дефект ZIP.
-- **Арбитраж родителя после волны 2** (`<scratch>/dv_final_checks.py` → dv_final_checks.txt; dv_b01_probe2.py; dv_m5_probe.py): B01 подтверждён прямым обходом (5×106 D1 train, 0 eval, HEAD + все 3 ZIP, ключи qy/ys/ym на месте); B02 подтверждён git ls-tree (7 cache_S2_* в a91a03a, удалены к 08f5088); B5 подтверждён (4 series-HTML с observations в ZIP, VIXCLS вкл. 23.77); M02 timestamps D:43 19:16:21Z < verdict D:44 19:17:09Z; M4 train_b2.py:78; M5 g0v3/P2/C12; M6 arXiv abs ×3 не withdrawn; headline ratios/U-clause/hw совпали (3-я независимая реализация).
+- **Арбитраж родителя после волны 2** (`<scratch>/dv_final_checks.py` → dv_final_checks.txt; dv_b01_probe2.py; dv_m5_probe.py): B01 подтверждён прямым обходом (5×106 D1 train, 0 eval, HEAD + все 3 ZIP, ключи qy/ys/ym на месте); B02 подтверждён git ls-tree (7 cache_S2_* в e4eefe0, удалены к 772db3a); B5 подтверждён (4 series-HTML с observations в ZIP, VIXCLS вкл. 23.77); M02 timestamps D:43 19:16:21Z < verdict D:44 19:17:09Z; M4 train_b2.py:78; M5 g0v3/P2/C12; M6 arXiv abs ×3 не withdrawn; headline ratios/U-clause/hw совпали (3-я независимая реализация).
 - **Единый вердикт: `review/DEEP-VERIFY-VERDICT.md`.** Численное ядро R1 подтверждено; оговорки — релиз-блокеры упаковки/лицензий + текстовые дефекты (числа не затронуты) + premise B1.
 - Ничего не публикуется; внешние аккаунты не трогаются. Исправительный батч I и решение по релиз-блокерам — за заказчиком.

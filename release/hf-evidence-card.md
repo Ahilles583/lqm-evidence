@@ -85,7 +85,13 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
   `release/nc-deposit/LICENSE-FRED`); **B03 (user decision 2026-12-19): S2 is excluded from the public delivery
   entirely** — no S2 caches, frozen choices, run logs or aggregate S2 blocks
   ship (pack-time strip, `not_shipped` marker); historical S2 numbers remain
-  cited as a NOT_SHIPPED underpowered descriptor.
+  cited as a NOT_SHIPPED underpowered descriptor. **B02 (2026-12-21): the S2/FRED
+  exclusion is extended to the git history** — all 27 raw S2/FRED paths (caches,
+  choices, logs, series HTML, `fred-terms.html`, `release/nc-deposit/LICENSE-FRED`)
+  were purged from every commit; aggregate S2 blocks were stripped from historical
+  blobs (`tools/s2_strip.py`). The `LICENSE-FRED` decision file is retained locally
+  only (gitignored); the terms are cited via the live URL
+  https://fred.stlouisfed.org/legal/terms-of-use.
   Attribution: Binance Vision / binance-public-data; Coin Metrics; UCI ML
   Repository dataset 321 (DOI 10.24432/C58C86).
   **Non-commercial use only; no commercial trading activity.**
@@ -105,7 +111,9 @@ licences. Per the approved shipping split (option (a), 2026-12-01):
 See `DATA-SOURCES.md` §6, `release/SUPPLEMENTARY-README.md` (Licences) and
 `.zenodo.json` notes for the identical carve-out. Archived FRED series-page
 HTMLs (embedding observation tables) are excluded from the review ZIPs
-(DEEP-VERIFY M07); only the FRED terms page ships. B03: the S2 pipeline
+(DEEP-VERIFY M07). **B02 (2026-12-21): the FRED terms page itself is also purged
+from the git history** (no FRED HTML ships anywhere); the terms are cited via the
+live URL https://fred.stlouisfed.org/legal/terms-of-use. B03: the S2 pipeline
 trains MLP **and** ridge heads on FRED series; FRED Terms §II prohibit
 ML-training use and the right to train / licence S2 derivatives CC BY is
 NOT established — **S2 is therefore excluded from the public delivery entirely

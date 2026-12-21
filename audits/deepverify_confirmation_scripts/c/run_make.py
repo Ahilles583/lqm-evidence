@@ -6,7 +6,7 @@ from collections import Counter
 import pymupdf
 C=Path(__file__).resolve().parent
 R=C.parents[2]
-commit='db49c87d2fcf5333ffd9538fee6ee180df0a647d'
+commit='7982c8c9afafc8a11c0de08ebead1c9cf6f33d97'
 def git(*args): return sp.check_output(['git','--no-optional-locks',*args],cwd=R)
 assert git('rev-parse','HEAD').decode().strip()==commit and not git('diff','--name-only','HEAD')
 files=[p.decode() for p in git('ls-tree','-rz','--name-only',commit).split(b'\0') if p]

@@ -1,8 +1,8 @@
 {
  "paper": "P1 — Verifier inversion in numerical tool orchestration",
- "date": "2026-12-19",
- "draft_version": "P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18",
- "publication_formats": "EN: paper/P1-draft.md v0.4.21 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition; B03: S2 NOT SHIPPED in the public delivery, shipped recheck 58 OK / posthoc 40 OK), paper/P2-draft-en.md v0.4.17 (TMLR; limitations #9 confounding, #10 synthetic-real divergence + S2 NOT_SHIPPED), paper/P3-icbinb-en.md v0.4.18 (ICBINB; Table 6 R1 with S2 NOT SHIPPED, body pp. 1–8 + Reproducibility top of p. 9, References p. 9); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
+ "date": "2026-12-21",
+ "draft_version": "P1 v0.4.22 / P2 v0.4.18 / P3 v0.4.19",
+ "publication_formats": "EN: paper/P1-draft.md v0.4.22 (Appendix D: R1 real-domain replication, INCONCLUSIVE x4, critic-review disclosures incl. blindness hygiene + S2 weighting fragility + m=8 MDE + FRED §II use-prohibition; B03: S2 NOT SHIPPED in the public delivery, shipped recheck 58 OK / posthoc 40 OK; B02 2026-12-21: S2/FRED exclusion extended to the git history — raw paths purged from every commit, historical aggregate blobs stripped via tools/s2_strip.py, fresh public clone rechecks 58 OK / posthoc 40 OK natively, local 77/48 retained), paper/P2-draft-en.md v0.4.18 (TMLR; limitations #9 confounding, #10 synthetic-real divergence + S2 NOT_SHIPPED + B02 history hygiene), paper/P3-icbinb-en.md v0.4.19 (ICBINB; Table 6 R1 with S2 NOT SHIPPED + B02 history hygiene, body pp. 1–8 + Reproducibility top of p. 9, References p. 9); adversarial critics glm-5.4 (integration/statistician/engineer/licenses/consistency, 3 batches) + qwen4-max (methodologist COMPLIANT, statistician batch 2), all parent-verified 2026-12-18; verdict codes unchanged",
  "wave_x_revision": "C5 refuted/withdrawn; C7 weakened (+600s tolerance removed); C2/C3 metric-scoped (clipped 1-MASE)",
  "x7_revision": "C9 added: external Monash replication INVERSION-NOT-REPLICATED (2/6), parent-verified from raw preds (max delta ~1e-16); universality reading withdrawn (P1 v0.4 §3.6)",
  "claims": [
@@ -293,26 +293,26 @@
    "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (no gain of the permuted verifier over no-verifier demonstrated); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
    "value": "Delta_X: S1 +0.00437, S2 -0.00604, S3 +0.00840, S4 +0.00696; verdicts {'S1': 'INCONCLUSIVE', 'S2': 'INCONCLUSIVE', 'S3': 'INCONCLUSIVE', 'S4': 'INCONCLUSIVE'}; recheck ALL OK (77 checks local; 58 in the S2-stripped archive)",
    "artifacts": {
-    "results/r1/r1_result.json": "843017598df50f74",
+    "results/r1/r1_result.json": "63a1674863877971",
     "audits/r1_scripts/recheck.py": "19d45606248e9222",
-    "audits/r1_scripts/recheck.log": "56e9d72513488b22",
+    "audits/r1_scripts/recheck.log": "8c4e1ed8d2f8e518",
     "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-    "audits/r1_scripts/deviations.log": "acb0148f807eddee",
+    "audits/r1_scripts/deviations.log": "b32a0d017975ba9f",
     "protocols/R1-protocol.md": "5718ffd3b431bccf",
     "audits/parent_r1_placebo_minus_x.json": "2a210251f13cd193",
-    "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
-    "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
-    "review/R1-main-results.md": "c328cee5429470ae",
+    "audits/parent_r1_absolute_levels.json": "c87df0cf46f1cc7f",
+    "audits/parent_r1_blindness_hygiene.json": "1c595fda9448e6db",
+    "review/R1-main-results.md": "cd9a7a4ef0288259",
     "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
    },
-   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.21 Appendix D; P3 v0.4.18 Table 6; P2 v0.4.17 limitations #10",
+   "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.22 Appendix D; P3 v0.4.19 Table 6; P2 v0.4.18 limitations #10",
    "artifacts_present": true,
    "independent_recheck": {
     "child_verdict": "INCONCLUSIVE x4",
     "parent_verdict": "INCONCLUSIVE x4 (recheck.py 77 OK local, ALL OK, exit 0; S2-stripped archive: 58 OK)",
     "verdicts_match": true,
     "recheck_all_ok": true,
-    "s2_not_shipped": false,
+    "s2_not_shipped": true,
     "match": true
    }
   }

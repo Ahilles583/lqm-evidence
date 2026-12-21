@@ -1,6 +1,6 @@
 # DEEP-VERIFY IDEA B — новизна R1 относительно prior work
 
-Commit: db49c87 | 2026-12-18 | gpt-6.3-astra | leaf, 0 субагентов
+Commit: 7982c8c | 2026-12-18 | gpt-6.3-astra | leaf, 0 субагентов
 
 ## 1. Скоуп и метод
 

@@ -53,8 +53,8 @@ for rev in hist:
 assert previous == (ROOT/D).read_bytes()
 print('prefix history OK',len(hist))
 for f in ('common.py','tasks.py','run_r1.py','recheck.py'):
-    assert git('show','cc7f585:'+A+f)==(ROOT/A/f).read_bytes()
-print('post-main changes',git('diff','--stat','cc7f585..db49c87','--',A).decode())
+    assert git('show','daaa348:'+A+f)==(ROOT/A/f).read_bytes()
+print('post-main changes',git('diff','--stat','daaa348..db49c87','--',A).decode())
 assert (res['n_boot'],res['delta_min'])==(10000,.010)
 ss=['S1','S2','S3','S4']; cc=['X','placebo']; seeds=['0','1','2']
 expected={(s,k) for s in ss for k in seeds}
@@ -80,7 +80,7 @@ for k,revision in [('fetch','7ae664e'),('inventory','1a5322c')]:
     assert digest((ROOT/m['path']).read_bytes())==manifest[m['path']]
     print('provenance hash matched',k,revision,'current',manifest[m['path']])
 for f in ('run_r1.py','common.py'):
-    print('pre-main hash',f,digest(git('show','db0fd8c:'+A+f)))
+    print('pre-main hash',f,digest(git('show','672c41a:'+A+f)))
 print('Q1 November all offsets', {s:sum(r['eval']['clusters'].get('2026-11',0) for r in recs) for s,recs in [('S2',inv['S2'].values()),('S4',[v for a in inv['S4'].values() for v in a.values() if isinstance(v,dict) and v.get('eligible')])]})
 means={}
 for s in ss:

@@ -92,3 +92,30 @@ per-source licence and required attribution (OpenML public/permission sets,
 UCI CC-BY-4.0, Monash CC-BY-4.0). The Tecator permission note is shipped
 verbatim at `planning/tecator-permission-note.txt` and must accompany any
 redistribution of that dataset.
+
+## S2/FRED exclusion and history hygiene (B02, 2026-12-21)
+
+S2 (FRED-derived macro stratum) is **NOT SHIPPED** in the public delivery: FRED
+Terms of Use §II prohibit ML-training use, and the right to licence S2
+derivatives CC BY is not established (user decision B03, 2026-12-19). B02 extends
+that exclusion from the pack-time ZIP strip to the **git history itself**:
+
+- All raw S2/FRED artefacts (27 paths: caches, frozen choices, run logs, series
+  HTML, `fred-terms.html`, `LICENSE-FRED`) were purged from every commit via
+  `git filter-repo`; aggregate S2 blocks, `q1_inventory`/`q2_power` S2 keys and
+  the S2 recheck lines were stripped from all historical blobs
+  (`tools/s2_strip.py` — the single canonical rule set, shared with the
+  supplementary builder).
+- A fresh public clone therefore rechecks **58 OK / posthoc 40 OK natively**
+  (`recheck.py` skips strata absent from `r1_result.json`); the local working
+  tree keeps the full originals (77/48) and regenerates them via `tasks.py S2` +
+  `run_r1.py prepare S2`. Local full aggregates/MANIFEST/ledger are kept out of
+  git via `skip-worktree`; raw S2 paths are `.gitignore`d.
+- Historical S2 numbers remain cited in the papers as a **NOT_SHIPPED**
+  underpowered descriptor (verdict INCONCLUSIVE, unchanged). No S2 claim
+  supports any headline result.
+- References to the purged `fred-terms.html` / `LICENSE-FRED` files in this repo
+  point at the decision text in `planning/LICENSE-audit.md` §7.4 and the live
+  FRED terms URL; the files themselves are kept locally (ignored) for audit, not
+  redistributed. Frozen audit snapshots (`audits/deepverify_*`) retain their
+  historical file listings unchanged.

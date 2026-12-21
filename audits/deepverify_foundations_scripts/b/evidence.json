@@ -1,5 +1,5 @@
 {
-  "commit": "db49c87d2fcf5333ffd9538fee6ee180df0a647d",
+  "commit": "7982c8c9afafc8a11c0de08ebead1c9cf6f33d97",
   "local": {
     "data/r1/cache_S2_dev_feats.npz": {
       "present": true,
@@ -97,119 +97,119 @@
   "history_names": {
     "data/r1/cache_S2_dev_feats.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_dev_preds.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_eval_feats.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_eval_preds.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_train_feats.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_train_labels.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/cache_S2_train_preds.npz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "a91a03a",
+        "e4eefe0",
         "A"
       ]
     ],
     "data/r1/tasks_S2.json.gz": [
       [
-        "08f5088",
+        "772db3a",
         "D"
       ],
       [
-        "a9acda3",
+        "50e90f5",
         "M"
       ],
       [
-        "318b3c8",
+        "ec0e89a",
         "A"
       ]
     ],
     "results/p1/preds_real.json": [
       [
-        "1e358de",
+        "4ea3961",
         "M"
       ],
       [
@@ -478,7 +478,7 @@
   "common_hash": {
     "in_choices": "a87ac8ecccddaf7e3a8ce8bdd25ff911af1507acf21acbe5ae96316216be0679",
     "current": "8570d57489d239aa523607b0dede230c53067f169344e0cef6973102ed543401",
-    "973c70e": "a87ac8ecccddaf7e3a8ce8bdd25ff911af1507acf21acbe5ae96316216be0679"
+    "c9674d2": "a87ac8ecccddaf7e3a8ce8bdd25ff911af1507acf21acbe5ae96316216be0679"
   },
   "S2_totals": {
     "task_seed": 1629,

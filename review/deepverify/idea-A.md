@@ -2,7 +2,7 @@
 
 Verdict: **CONFIRMED WITH RESERVATIONS** — арифметика и узкий вывод верны; сильное прочтение «R1 сам доказывает predictiveness ≠ utility» не установлено.
 
-Commit: db49c87 | 2026-12-18 | gpt-6.3-astra | leaf, 0 субагентов
+Commit: 7982c8c | 2026-12-18 | gpt-6.3-astra | leaf, 0 субагентов
 
 ## 1. Скоуп и метод
 

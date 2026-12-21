@@ -11,6 +11,8 @@ release/*.zip
 
 # Preprint LaTeX builds (de-anonymized copies) are generated, not sources.
 paper/latex/*-preprint/
+# tectonic SyncTeX sidecars are build artifacts, not sources.
+paper/latex/*/main.synctex.gz
 
 # R1 raw upstream data (766 MB) is redistributable only via the separate NC
 # deposit (Binance CC BY-NC-SA 4.0 / CoinMetrics CC BY-NC 4.0 / UCI 321 CC BY 4.0);
@@ -25,3 +27,13 @@ data/r1/cache_S2_train_*
 data/r1/cache_S2_dev_*
 data/r1/cache_S2_eval_*
 data/r1/tasks_S2.json.gz
+# B02 (2026-12-21): the remaining S2/FRED-derived working files are kept locally
+# for the full reproduce (77/48) but are NEVER tracked or shipped — FRED Terms II
+# ML-training prohibition. History purged via git filter-repo (see deviations.log).
+data/r1/cache_S2_seed*_d.npz
+results/r1/r1_choices_S2_seed*.json
+audits/r1_scripts/dev_S2_v2.log
+audits/r1_scripts/prep_S2.log
+audits/r1_scripts/fetch_fred.log
+planning/license-sources/fred-*.html
+release/nc-deposit/LICENSE-FRED

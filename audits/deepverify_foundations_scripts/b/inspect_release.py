@@ -16,7 +16,7 @@ def load(name):
     return json.loads((root / name).read_bytes())
 
 head = git('rev-parse','HEAD')[0]
-assert head.startswith('db49c87')
+assert head.startswith('7982c8c')
 index = set(git('ls-files'))
 tree = set(git('ls-tree','-r','--name-only','HEAD'))
 assert index == tree
@@ -37,7 +37,7 @@ for l in git('log','--all','--full-history','--no-renames','--name-status','--fo
     if p.startswith('data/r1/raw/') or re.search(r'(?i)(?:VIXCLS|DGS10|DCOILWTICO|DTWEXBGS|fred).*\.csv|cache_S2_(train|dev|eval)|tasks_S2|preds_real\.json',p):
         history[p].append([rev,status])
 report['history_names'] = history
-report['old_new_metadata'] = [git('ls-tree','-l',r,pr)[0] for r in ('1e358de^','HEAD')]
+report['old_new_metadata'] = [git('ls-tree','-l',r,pr)[0] for r in ('4ea3961^','HEAD')]
 report['zip_tracked'] = sorted(p for p in index if p.endswith('-supplementary.zip'))
 prov = load('data/r1/provenance.json')
 report['fred_metadata'] = {i:r for i,r in enumerate(prov['sources']) if r.get('path') in raw}
@@ -82,8 +82,8 @@ for seed in range(3):
     rec = load(f'results/r1/r1_choices_S2_seed{seed}.json')
     assert rec['seed']==seed and rec['stratum']=='S2' and rec['rewards_joined']
     assert rec['script_sha256'] == digest((root/'audits/r1_scripts/run_r1.py').read_bytes())
-    report['common_hash']={'in_choices':rec['common_sha256'],'current':digest((root/'audits/r1_scripts/common.py').read_bytes()),'973c70e':digest(subprocess.check_output(['git','show','973c70e:audits/r1_scripts/common.py'],cwd=root))}
-    assert rec['common_sha256'] == report['common_hash']['973c70e']
+    report['common_hash']={'in_choices':rec['common_sha256'],'current':digest((root/'audits/r1_scripts/common.py').read_bytes()),'c9674d2':digest(subprocess.check_output(['git','show','c9674d2:audits/r1_scripts/common.py'],cwd=root))}
+    assert rec['common_sha256'] == report['common_hash']['c9674d2']
     assert rec['protocol_sha256'] == digest((root/'protocols/R1-protocol.md').read_bytes())
     tasks = rec['eval_task_ids']; clusters = np.array([r['cluster'] for r in tasks]); n=len(tasks)
     if seed==0: reference=tasks

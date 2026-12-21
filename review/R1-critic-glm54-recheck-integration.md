@@ -1,7 +1,7 @@
 # R1 recheck #2 (integration + statistics) — I1/I2 fix verification, fresh look
 
 **Reviewer:** glm-5.4 adversarial integration/statistician critic (read-only; no eval opened, no `run_r1`, no `make reproduce`)
-**Date:** 2026-12-18. Repo HEAD `bb732d7` (the R1 fix commit is `dc62831`; three critic commits follow it). Working tree: only this file and `review/R1-critic-glm54-recheck-licenses.md` are modified by critics; no paper/result/audit file is dirty.
+**Date:** 2026-12-18. Repo HEAD `9085ff0` (the R1 fix commit is `678c693`; three critic commits follow it). Working tree: only this file and `review/R1-critic-glm54-recheck-licenses.md` are modified by critics; no paper/result/audit file is dirty.
 **Authority for numbers:** `results/r1/r1_result.json`, `audits/parent_r1_placebo_minus_x.json`, `audits/parent_r1_absolute_levels.json`, `audits/arch_close_scripts/ab_run/{a,b}_result.json` (all read directly; contrasts and ratios recomputed in Python from the JSON).
 
 ## Verdict: PASS WITH FIXES

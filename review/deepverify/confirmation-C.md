@@ -1,6 +1,6 @@
 # DEEP-VERIFY CONFIRMATION C — воспроизводимость и поставка
 
-Commit: `db49c87d2fcf5333ffd9538fee6ee180df0a647d` | 2026-12-18 | gpt-6.3-astra | Субагентов: 0
+Commit: `7982c8c9afafc8a11c0de08ebead1c9cf6f33d97` | 2026-12-18 | gpt-6.3-astra | Субагентов: 0
 
 ## 1. Скоуп и метод
 

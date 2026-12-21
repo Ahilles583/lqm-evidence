@@ -18,7 +18,7 @@
 
 ## Интерпретация (без подгонки порогов)
 
-- **S1 (крипто, primary)**: Δ_X = 0.00437, CI [0.00199, 0.00669] — эффект статистически положительный (L > 0), но в ~2.3 раза ниже предрегистрированного порога практической полезности 0.010. Placebo-контроль даёт Δ_placebo = +0.00463 (нижняя Bonferroni-граница L = +0.00228 > 0) — прирост XV над placebo статистически обнаружим, но в ~2.2 раза ниже Δ_min = 0.010. Пост-хок контраст placebo−X (descriptive, не предрегистрационный) содержит ноль; предрегистрационный контраст XV−placebo напечатан выше. Формулировка «placebo воспроизводит почти весь прирост» отозвана (I1, dc62831).
+- **S1 (крипто, primary)**: Δ_X = 0.00437, CI [0.00199, 0.00669] — эффект статистически положительный (L > 0), но в ~2.3 раза ниже предрегистрированного порога практической полезности 0.010. Placebo-контроль даёт Δ_placebo = +0.00463 (нижняя Bonferroni-граница L = +0.00228 > 0) — прирост XV над placebo статистически обнаружим, но в ~2.2 раза ниже Δ_min = 0.010. Пост-хок контраст placebo−X (descriptive, не предрегистрационный) содержит ноль; предрегистрационный контраст XV−placebo напечатан выше. Формулировка «placebo воспроизводит почти весь прирост» отозвана (I1, 678c693).
 - **S3 (energy)**: Δ_X = 0.00840, CI [0.00556, 0.01183] — положительный, ниже порога; placebo ≈ X (0.00830).
 - **S4 (onchain)**: Δ_X = 0.00696, CI [0.00347, 0.01062] — положительный, ниже порога; placebo ≈ X (0.00710).
 - **S2 (макро)**: Δ_X = -0.00604 — отрицательный; стратум был flagged по мощности на Q2 (MDE > порога), результат — underpowered-descriptor, не evidence против.
@@ -110,7 +110,7 @@
 | **F3** отсутствуют licence files + R1 audit section | MAJOR | ПОДТВЕРЖДЕНА | Созданы `LICENSE-UCI321`, `LICENSE-FRED`; `planning/LICENSE-audit.md` §7 (verified sources + sha256). **Новое verified finding:** FRED Terms §II запрещает ML-training use, §III VIXCLS © CBOE pre-approval ⇒ FRED raw НЕ перераспределяется нигде; S2 = aggregate JSON only |
 | **F5** NC card front-matter `cc-by-nc-sa-4.0` неточен для mixed deposit | MAJOR | ПОДТВЕРЖДЕНА | Front-matter → `license: other` (`lqm-r1-nc-mixed`) + per-part licence table в `release/nc-deposit/README.md` |
 
-Версии после правок: P1 v0.4.14, P2 v0.4.11, P3 v0.4.12. Верификация: `make reproduce` rc=0, posthoc ALL OK, MANIFEST 5194 all OK, supplementary 57.1 MB (identity-scan clean), PDF P1=29 стр. / P3=9 стр. (body 8 + refs), CJK=0, кириллица=0. Коммит `dc62831`. Повторный проход критиков glm-5.4 по исправленным текстам — `deleg_53bd7977` (integration/statistician, data-licences, consistency).
+Версии после правок: P1 v0.4.14, P2 v0.4.11, P3 v0.4.12. Верификация: `make reproduce` rc=0, posthoc ALL OK, MANIFEST 5194 all OK, supplementary 57.1 MB (identity-scan clean), PDF P1=29 стр. / P3=9 стр. (body 8 + refs), CJK=0, кириллица=0. Коммит `678c693`. Повторный проход критиков glm-5.4 по исправленным текстам — `deleg_53bd7977` (integration/statistician, data-licences, consistency).
 
 ### Методолог-критик протокола (qwen4-max, deleg_680007f4, отчёт получен 2026-12-18 с задержкой)
 
@@ -132,7 +132,7 @@
 
 ### Статистик-критик v2 (glm-5.4, deleg_46c16b50, отчёт получен 2026-12-18 с задержкой)
 
-Вердикт: **CORRECT_WITH_MINOR_ISSUES** — числа MATCH, bootstrap/placebo-null/multiplicity/within-stratum контрасты корректны, BLOCKER нет. MAJOR («placebo reproduces almost the entire gain» без напечатанного контраста) — та же находка, что породила I1; критик проверял HEAD 7c8e430 (до правок), исправлено в `dc62831`. MINOR seed-variance и eval-windows — уже раскрыты (п.16; review:63; P1:392). MINOR exchangeability — добавлено явное предложение в P1 App D Design (null предполагает within-month exchangeability V; тестируемый сигнал не может «утечь» в null). Отчёт: `review/R1-critic-glm54-statistician2.json`. Примечание: критик называет поправку «Holm» — реализован Bonferroni (в R1-текстах Holm нет).
+Вердикт: **CORRECT_WITH_MINOR_ISSUES** — числа MATCH, bootstrap/placebo-null/multiplicity/within-stratum контрасты корректны, BLOCKER нет. MAJOR («placebo reproduces almost the entire gain» без напечатанного контраста) — та же находка, что породила I1; критик проверял HEAD a9c4402 (до правок), исправлено в `678c693`. MINOR seed-variance и eval-windows — уже раскрыты (п.16; review:63; P1:392). MINOR exchangeability — добавлено явное предложение в P1 App D Design (null предполагает within-month exchangeability V; тестируемый сигнал не может «утечь» в null). Отчёт: `review/R1-critic-glm54-statistician2.json`. Примечание: критик называет поправку «Holm» — реализован Bonferroni (в R1-текстах Holm нет).
 
 ## Артефакты
 
@@ -153,6 +153,6 @@
 
 Решение пользователя 2026-12-19: S2 (FRED-derived) полностью исключается из публичной поставки (review-ZIP ×3 + будущий публичный repo). Причина: FRED Terms §II запрещает ML-training use; S2-головы — MLP + ridge — обучаются на FRED-сериях, право на обучение и на CC BY-лицензирование S2-деривативов не установлено (DEEP-VERIFY B03). Disclosure не снимает риск.
 
-Механика (pack-time, по образцу D1/B01, но shipped-only): builder вырезает `cache_S2_seed{0,1,2}_d.npz`, `r1_choices_S2_seed{0,1,2}.json`, логи `dev_S2_v2.log`/`prep_S2.log`/`fetch_fred.log`; S2-блоки удаляются из shipped-байтов 6 агрегатов (`r1_result`, `q1_inventory`, `q2_power`, `placebo_minus_x`, `absolute_levels`, `blindness_hygiene`) с top-level маркером `not_shipped`. Локальные файлы сохраняют исторический S2 (placebo перегенерирован без S2 — byte-compare в `make reproduce`). `pooled_delta_descriptive` и m_bonferroni=8 сохранены (S2 был частью замороженной семьи). Frozen-код не менялся (diff cc7f585 пуст).
+Механика (pack-time, по образцу D1/B01, но shipped-only): builder вырезает `cache_S2_seed{0,1,2}_d.npz`, `r1_choices_S2_seed{0,1,2}.json`, логи `dev_S2_v2.log`/`prep_S2.log`/`fetch_fred.log`; S2-блоки удаляются из shipped-байтов 6 агрегатов (`r1_result`, `q1_inventory`, `q2_power`, `placebo_minus_x`, `absolute_levels`, `blindness_hygiene`) с top-level маркером `not_shipped`. Локальные файлы сохраняют исторический S2 (placebo перегенерирован без S2 — byte-compare в `make reproduce`). `pooled_delta_descriptive` и m_bonferroni=8 сохранены (S2 был частью замороженной семьи). Frozen-код не менялся (diff daaa348 пуст).
 
 Числа верификации: локально recheck **77 OK / ALL OK / rc=0**, posthoc **48 OK**; в поставке recheck **58 OK** (3 страты × 19 + 1), posthoc **40 OK** (3 × 12 + 4). Ledger C14: флаг `s2_not_shipped` (false локально / true в архиве). Вердикты INCONCLUSIVE ×4 не меняются; исторические числа S2 остаются в статьях как NOT_SHIPPED underpowered descriptor. Версии: P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18.

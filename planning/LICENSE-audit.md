@@ -173,6 +173,19 @@ Forecasting Repository (Godahewa et al. 2021, arXiv:2105.06643 — ID уточн
   без observations ship. (m04) provenance url/sha256/fetched_at присутствует в review-ZIP
   для аудируемости — это метаданные, не редистрибуция рядов; формулировка «local only»
   относится к политике публичного релиза (DATA-SOURCES.md §6 синхронизирован).
+- **B02 (2026-12-21): исключение S2/FRED распространено на git-историю.** Все 27
+  raw S2/FRED путей (caches/choices/логи, series-HTML, `fred-terms.html`,
+  `release/nc-deposit/LICENSE-FRED`) удалены из каждого коммита (`git filter-repo`);
+  S2-блоки агрегатов, S2-ключи `q1_inventory`/`q2_power` и S2-строки recheck
+  вычищены из всех исторических blob'ов (`tools/s2_strip.py` — единый канонический
+  набор правил, общий с supplementary builder). Публичный clone нативно даёт
+  recheck 58 OK / posthoc 40 OK; локальное рабочее дерево сохраняет полные
+  оригиналы (77/48) через `skip-worktree` + `.gitignore`. **Судьба `LICENSE-FRED`:**
+  файл purged из git (не ship), локальный оригинал сохранён (ignored) для аудита;
+  решение no-redistribution зафиксировано здесь (§7.4) и в DATA-SOURCES §6,
+  terms цитируются по live-URL. nc-deposit README не редактировался (raw-политика
+  не менялась); ссылки на purged файлы в frozen-аудитах (`audits/deepverify_*`)
+  сохранены как исторические снимки. Вердикты и frozen-код не менялись.
 
 ### 7.5 Blockchain.com (cross-check)
 - Terms: https://blockchain.com/legal/api-terms — «shall not … provide the Blockchain Content

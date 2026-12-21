@@ -1,7 +1,7 @@
 # DEEP-VERIFY CONFIRMATION — числа R1 и воспроизводимость поставки
 Verdict: CONFIRMED WITH RESERVATIONS
 
-Commit: db49c87 | 2026-12-18 | Модель: gpt-6.3-astra | Субагентов: 4
+Commit: 7982c8c | 2026-12-18 | Модель: gpt-6.3-astra | Субагентов: 4
 
 ## 1. Скоуп и метод
 
@@ -39,7 +39,7 @@ Commit: db49c87 | 2026-12-18 | Модель: gpt-6.3-astra | Субагенто�
 | 18 | CI caption main = seed-pooled (4 места) | чтение строк | `P1:386` и `appD:7`: полный эталон «single seed-pooled cluster-bootstrap interval — seeds pooled within each cluster, not resampled, conditional on seeds 0/1/2 — not a mean of per-seed endpoint pairs»; `replication:5`: тот же эталон дословно; `P3:150` — сокращённая форма «single seed-pooled cluster-bootstrap intervals, seeds pooled within cluster, not resampled» без слов про conditional/endpoints, инверсии нет | строки указаны слева | OK (P3 кратче — NIT) |
 | 18a | Post-hoc caption = seed-mean of per-seed endpoint pairs | чтение строк | `P1:395` и `appD:16`: «two-sided 95% cluster-bootstrap CI, frozen RNG seed 7103, n_boot = 10000, seed-mean of per-seed endpoint pairs»; `P3:159` и `replication:14` — числа без описания способа усреднения | `P1:395`, `appD:16`, `P3:159`, `replication:14` | OK по смыслу (NIT) |
 | 19 | Поле `ci_method` отсутствует в H | проверка ключей JSON | ключа нет; метод описан в поле `ci` (строка) и docstring `audits/parent_r1_placebo_minus_x.py:29` «endpoints averaged over seeds 0/1/2 (seed effect not resampled)» | `parent_r1_placebo_minus_x.json` top-level keys; `.py:29` | MINOR (документирование) |
-| 20 | Frozen code не менялся после заморозки | `git diff --stat cc7f585..HEAD -- audits/r1_scripts/{run_r1,common,tasks,recheck}.py` | пусто — 4 файла анализа не менялись; НО `deviations.log` (+42) и `run_main_all.sh` (+13/−5) менялись (append-only log + portable-драйвер) | git; briefing §3 | OK для кода; NIT к формулировке briefing |
+| 20 | Frozen code не менялся после заморозки | `git diff --stat daaa348..HEAD -- audits/r1_scripts/{run_r1,common,tasks,recheck}.py` | пусто — 4 файла анализа не менялись; НО `deviations.log` (+42) и `run_main_all.sh` (+13/−5) менялись (append-only log + portable-драйвер) | git; briefing §3 | OK для кода; NIT к формулировке briefing |
 | 20a | Bootstrap с другим seed не меняет решений | по B.`checks.json` | PCG64(20261218): все 8 интервалов воспроизведены, решения и знаки L/стороны U vs 0.010 не изменились (max сдвиг границы 2.03e-4) | `review/deepverify/confirmation-B.md §3` | OK (по B) |
 | 21 | Pooled descriptive | равное среднее 4 Δ | X +0.003419935, placebo +0.004062253 — совпадает с R | `recompute.json → pooled` | OK |
 | 21a | Дети A/B/C/D self-report перепроверены | сличение таблиц детей с собственным пересчётом | таблицы A/B/D по headline-числам == родительскому пересчёту (все 8 Δ/L/U, 4 post-hoc, 12 пар, ratios, U-clause, verdict) | `confirmation-A.md §2`, `-B.md §3`, `-D.md §2` | OK |
@@ -76,7 +76,7 @@ Commit: db49c87 | 2026-12-18 | Модель: gpt-6.3-astra | Субагенто�
 | P-7 | **MINOR** | `paper/P1-draft.md:395`, `paper/P3-icbinb-en.md:159` | post-hoc «95% CI» — это средние границы трёх per-seed интервалов, не единый CI для seed-mean. | Подтверждено (B MINOR, D5). Фикс: «mean of per-seed 95% bootstrap endpoints (descriptive)». |
 | P-8 | **MINOR** | `results/p1/claim_ledger.json:293` («adds nothing»), `paper/P1-draft.md:397` | CI содержит ноль ≠ доказательство равенства; S2 допускает [−0.0120, +0.0056]. | Подтверждено (C MINOR п.4, D5). Фикс: «no detectable gain over X». |
 | P-9 | **MINOR** | `review/R1-main-results.md:110,147` | RU: «S2 = aggregate JSON only» — устарело (поставляются per-task derived); «1.2–2.3×» приписан placebo, тогда как 2.288 — это Δ_X. | Подтверждено (D2 MINOR, D4 MINOR). Фикс: пометить superseded, взять обе подписи из P1:214. |
-| P-10 | **NIT** | `review/DEEP-VERIFY-briefing.md:40` | briefing §3 утверждает, что `git diff cc7f585..HEAD -- audits/r1_scripts/` пуст; фактически дифф непуст: `deviations.log` +42 (append-only), `run_main_all.sh` +13/−5 (portable-драйвер). 4 файла анализа (`run_r1/common/tasks/recheck.py`) не менялись — дифф по ним пуст. | Подтверждено. Формулировка briefing неточна; заморозка кода анализа не нарушена. |
+| P-10 | **NIT** | `review/DEEP-VERIFY-briefing.md:40` | briefing §3 утверждает, что `git diff daaa348..HEAD -- audits/r1_scripts/` пуст; фактически дифф непуст: `deviations.log` +42 (append-only), `run_main_all.sh` +13/−5 (portable-драйвер). 4 файла анализа (`run_r1/common/tasks/recheck.py`) не менялись — дифф по ним пуст. | Подтверждено. Формулировка briefing неточна; заморозка кода анализа не нарушена. |
 
 ### 3.5. Что опровергнуто / не доказано
 

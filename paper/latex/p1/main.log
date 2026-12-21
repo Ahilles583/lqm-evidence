@@ -543,20 +543,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 314--315
 e pre-registered (\T1/lmtt/m/n/10 protocols/
  []
 
-[9] [10] [11] [12] [13]
-Underfull \hbox (badness 4673) in paragraph at lines 456--458
-[]\T1/lmr/m/n/10 Raw pre-dic-tions: \T1/lmtt/m/n/10 results/p1/preds_real.json 
-\T1/lmr/m/n/10 (22 MB) + syn-thetic \T1/lmtt/m/n/10 results/gates/
- []
-
-[14]
-Underfull \hbox (badness 5388) in paragraph at lines 500--502
+[9] [10] [11] [12] [13] [14]
+Underfull \hbox (badness 5388) in paragraph at lines 510--512
 []\T1/lmr/bx/n/10 E06 code-base au-dit \T1/lmr/m/n/10 found and fixed, be-fore 
 this repli-ca-tion: cyclic V1/V2 fea-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 500--502
+Underfull \hbox (badness 10000) in paragraph at lines 510--512
 \T1/lmr/m/n/10 tures (\T1/lmtt/m/n/10 train_b3.py:168--176\T1/lmr/m/n/10 ), sup
 port-standardization leak-age (\T1/lmtt/m/n/10 b0_data.py:110--111\T1/lmr/m/n/1
 0 ,
@@ -577,96 +571,175 @@ File: figures/fig3_D2_arms.pdf Graphic file (type pdf)
 <use figures/fig3_D2_arms.pdf>
 File: figures/fig4_X7_forest.pdf Graphic file (type pdf)
 <use figures/fig4_X7_forest.pdf>
-
-Underfull \hbox (badness 10000) in paragraph at lines 618--620
+ [17]
+Underfull \hbox (badness 10000) in paragraph at lines 628--630
 []\T1/lmr/m/n/10 Audit ar-ti-facts (v0.3): \T1/lmtt/m/n/10 audits/parent_x1_vph
 ys_check.{py,json,log}\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 audits/
  []
 
-[17] [18]
-Underfull \hbox (badness 3354) in paragraph at lines 624--626
+
+Underfull \hbox (badness 3354) in paragraph at lines 634--636
 []\T1/lmr/m/n/10 External repli-ca-tion (v0.4, X7): pro-to-col \T1/lmtt/m/n/10 
 protocols/x7_monash-protocol.md\T1/lmr/m/n/10 ; raw pre-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 624--626
+Underfull \hbox (badness 10000) in paragraph at lines 634--636
 \T1/lmr/m/n/10 dic-tions \T1/lmtt/m/n/10 results/x7/preds.json \T1/lmr/m/n/10 (
 29.8 MB); re-sults \T1/lmtt/m/n/10 results/x7/x7_results.json\T1/lmr/m/n/10 ;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 624--626
+Underfull \hbox (badness 10000) in paragraph at lines 634--636
 \T1/lmr/m/n/10 de-vi-a-tions \T1/lmtt/m/n/10 results/x7/deviations.md\T1/lmr/m/
 n/10 ; data man-i-fest \T1/lmtt/m/n/10 data/monash/MANIFEST.json\T1/lmr/m/n/10 
 ;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 624--626
+Underfull \hbox (badness 10000) in paragraph at lines 634--636
 \T1/lmr/m/n/10 in-de-pen-dent par-ent re-com-pute \T1/lmtt/m/n/10 audits/parent
 _x7_check.{py,json,log} \T1/lmr/m/n/10 (max
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 624--626
+Underfull \hbox (badness 10000) in paragraph at lines 634--636
 \T1/lmr/m/n/10 |$\OT1/lmr/m/n/10 ^^A$\T1/lmr/m/n/10 | $\OMS/lmsy/m/n/10 ^^Y$ \T
 1/lmr/m/n/10 1e-16 vs ex-ecu-tor); re-port \T1/lmtt/m/n/10 review/X7-monash-res
 ults.md\T1/lmr/m/n/10 . Pipeline:
  []
 
-[19]
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [20]
-Underfull \hbox (badness 10000) in paragraph at lines 628--630
+Underfull \hbox (badness 10000) in paragraph at lines 638--640
 []\T1/lmr/m/n/10 Scale-sweep follow-up (pre-registered, X8, \T1/lmr/bx/n/10 com
 -pleted v0.4.1\T1/lmr/m/n/10 ): \T1/lmtt/m/n/10 protocols/
  []
 
 
-Underfull \hbox (badness 2671) in paragraph at lines 628--630
+Underfull \hbox (badness 2671) in paragraph at lines 638--640
 \T1/lmtt/m/n/10 x8_scale-sweep-protocol.md \T1/lmr/m/n/10 (frozen be-fore any X
 8 run); raw pre-dic-tions \T1/lmtt/m/n/10 results/x8/
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 630--631
+Underfull \hbox (badness 10000) in paragraph at lines 640--641
 []\T1/lmr/m/n/10 Non-overlapping D1 re-build (pre-registered, X10, \T1/lmr/bx/n
 /10 com-pleted v0.4.1\T1/lmr/m/n/10 ): \T1/lmtt/m/n/10 protocols/
  []
 
 
-Underfull \hbox (badness 1163) in paragraph at lines 630--631
+Underfull \hbox (badness 1163) in paragraph at lines 640--641
 \T1/lmtt/m/n/10 x10_d1-nonoverlap-protocol.md\T1/lmr/m/n/10 ; raw pre-dic-tions
  \T1/lmtt/m/n/10 results/x10/preds_d1_nonoverlap.json\T1/lmr/m/n/10 ;
  []
 
-[21]
+[18]
+Underfull \vbox (badness 1810) has occurred while \output is active []
+
+ [19]
+[20] [21]
 LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 
-637.
+647.
  (ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Underfull \hbox (badness 1502) in paragraph at lines 637--638
+Underfull \hbox (badness 1502) in paragraph at lines 647--648
 []\T1/lmr/bx/n/10 Device de-pen-dence (§5 item 10). De-vice de-pen-dence of the
  V_learn arm (v0.4.4,
  []
 
 
-Underfull \vbox (badness 1286) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [22]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 651.
+
 File: figures/fig5_metric_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig5_metric_sensitivity.pdf>
+[23] [24]
 File: figures/fig6_X8_scale_sweep.pdf Graphic file (type pdf)
 <use figures/fig6_X8_scale_sweep.pdf>
-
-[23]
 File: figures/fig7_X2_ts_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig7_X2_ts_sensitivity.pdf>
- (main.bbl [24] [25]) [26] (main.aux)
+
+Underfull \hbox (badness 7504) in paragraph at lines 730--731
+\T1/lmr/m/n/10 This ap-pendix records the pre-registered ex-ter-nal repli-ca-ti
+on of the util-ity ques-tion (com-
+ []
+
+
+Underfull \hbox (badness 5374) in paragraph at lines 730--731
+\T1/lmr/m/n/10 pan-ion P3's A-channel: V-as-input rerank-ing af-ter full pur-ch
+ase of all six tools) on real
+ []
+
+
+Underfull \hbox (badness 6141) in paragraph at lines 730--731
+\T1/lmr/m/n/10 data. It does not change any P1 claim: P1 mea-sures score--accur
+acy as-so-ci-a-tion; R1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--731
+\T1/lmr/m/n/10 mea-sures se-lec-tion util-ity un-der a frozen pro-to-col (\T1/l
+mtt/m/n/10 protocols/R1-protocol.md\T1/lmr/m/n/10 , sha256
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [25]
+Overfull \hbox (18.07085pt too wide) in paragraph at lines 768--769
+[]|\T1/lmr/m/n/8 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (18.07085pt too wide) in paragraph at lines 769--770
+[]|\T1/lmr/m/n/8 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (18.07085pt too wide) in paragraph at lines 770--771
+[]|\T1/lmr/m/n/8 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (18.07085pt too wide) in paragraph at lines 771--772
+[]|\T1/lmr/m/n/8 INCONCLUSIVE|  
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [26]
+Underfull \hbox (badness 1484) in paragraph at lines 777--778
+[]\T1/lmr/bx/n/10 Synthetic$\OMS/lmsy/m/n/10 !$\T1/lmr/bx/n/10 real con-trast. 
+\T1/lmr/m/n/10 On the syn-thetic G8 panel the same A-channel passed: $\OT1/lmr/
+m/n/10 ^^A$\T1/lmr/m/n/10 _X =
+ []
+
+
+Underfull \hbox (badness 1237) in paragraph at lines 777--778
+\T1/lmr/m/n/10 +0.01495 [+0.00998, +0.02021], $\OT1/lmr/m/n/10 ^^A$\T1/lmr/m/n/
+10 _placebo = +0.01739 [+0.01213, +0.02301] (A PASS; \T1/lmtt/m/n/10 audits/
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [27]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [28]
+Underfull \hbox (badness 1769) in paragraph at lines 783--784
+[]\T1/lmr/bx/n/10 Reproducibility. \T1/lmtt/m/n/10 audits/r1_scripts/run_r1.py 
+\T1/lmr/m/n/10 stages pre-pare/dev/choices/open/verdict; frozen
+ []
+
+(main.bbl [29]) [30] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C5577B6D466D50A2298848DDBC71F8D2;7564.
+(rerunfilecheck)             Checksum: 310DE6D857CD6C57CA49A8D1294755ED;8027.
  )
-Output written on main.xdv (26 pages, 157100 bytes).
+Output written on main.xdv (30 pages, 182236 bytes).

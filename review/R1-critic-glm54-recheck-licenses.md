@@ -1,9 +1,9 @@
 # R1 data-licences recheck (adversarial, GLM-5.4) — 2026-12-18
 
-Repo: lqm-evidence @ dc62831 (+ uncommitted: Makefile `r1_recheck`, deviations.log, p1_build_manifest.py).
+Repo: lqm-evidence @ 678c693 (+ uncommitted: Makefile `r1_recheck`, deviations.log, p1_build_manifest.py).
 READ-ONLY review; единственный созданный файл — этот отчёт.
 
-## Verdict: REVISE (pass 1 @ dc62831) → PASS WITH FIXES (pass 2 @ a70ca03, см. «Второй проход» в конце)
+## Verdict: REVISE (pass 1 @ 678c693) → PASS WITH FIXES (pass 2 @ 88cc328, см. «Второй проход» в конце)
 
 ---
 
@@ -115,10 +115,10 @@ exchange per asset.
 
 ---
 
-# ВТОРОЙ ПРОХОД (recheck, @ a70ca03, 2026-12-18)
+# ВТОРОЙ ПРОХОД (recheck, @ 88cc328, 2026-12-18)
 
 Задача: проверить, закрыты ли M1–M6/m1–m4 и F1–F5 после исправлений родителя
-(`56ea472` → `fe230cb` → `a70ca03`), и найти новые дефекты. READ-ONLY.
+(`f3b49ba` → `c2ba583` → `88cc328`), и найти новые дефекты. READ-ONLY.
 
 ## Verdict (pass 2): PASS WITH FIXES
 
@@ -126,10 +126,10 @@ F1–F5 как формулированы родителем закрыты ко
 совпадают, первоисточники Binance/CoinMetrics/UCI/FRED сверены с архивом и
 (для FRED VIXCLS) с live-страницей. НО: из шести MAJOR первого прохода после
 родительских правок **не закрыт ни один** — M1–M6 и m1–m4 воспроизводятся на
-`a70ca03` без изменений; плюс одна новая фактическая ошибка в FRED-находке
+`88cc328` без изменений; плюс одна новая фактическая ошибка в FRED-находке
 (N1). Deposits (HF/Zenodo) создавать нельзя, пока M1/M2/M3/M4/M6 не закрыты.
 
-## Повторная проверка первого прохода на a70ca03
+## Повторная проверка первого прохода на 88cc328
 
 | ID | Статус | Что проверено сейчас |
 |---|---|---|

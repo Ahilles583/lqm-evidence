@@ -9,7 +9,7 @@
     {
       "severity": "MAJOR",
       "issue": "'placebo reproduces almost the entire gain' без напечатанного XV−placebo контраста; difference CI containing zero ≠ equivalence",
-      "parent_verdict": "ПОДТВЕРЖДЕНА — та же находка, что породила I1 BLOCKER (integration). Исправлено в dc62831: контраст переименован placebo−X, напечатаны CI по всем стратумам, wording WITHDRAWN, истинный XV−placebo = предрегистрационный Δ_placebo (L>0 на S1/S3/S4, субпороговый). Критик проверял HEAD 7c8e430 (до правок)"
+      "parent_verdict": "ПОДТВЕРЖДЕНА — та же находка, что породила I1 BLOCKER (integration). Исправлено в 678c693: контраст переименован placebo−X, напечатаны CI по всем стратумам, wording WITHDRAWN, истинный XV−placebo = предрегистрационный Δ_placebo (L>0 на S1/S3/S4, субпороговый). Критик проверял HEAD a9c4402 (до правок)"
     },
     {
       "severity": "MINOR",

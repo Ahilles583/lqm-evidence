@@ -152,7 +152,10 @@ Shipping split (option (a), approved):
   Required licence files for that deposit: `LICENSE-NC-BINANCE` (CC BY-NC-SA 4.0
   text + attribution + §2.4 notice), `LICENSE-NC-COINMETRICS` (CC BY-NC 4.0 text
   + attribution), `LICENSE-UCI321` (CC BY 4.0 attribution + DOI), `LICENSE-FRED`
-  (no-redistribution decision + per-series sha256), dataset card with
+  (no-redistribution decision + per-series sha256; **B02, 2026-12-21: this file is
+  kept locally only — purged from the git history along with all raw S2/FRED paths;
+  the FRED terms are cited via https://fred.stlouisfed.org/legal/terms-of-use**),
+  dataset card with
   `license: other` + per-part table stating the split and the never-redistributed
   blockchain.com cross-check.
 - **Never shipped anywhere**: blockchain.com data (1 cross-check record;
@@ -162,5 +165,9 @@ Shipping split (option (a), approved):
   metadata, not series redistribution — the local-only wording above refers
   to the public-release policy, corrected here for consistency. Archived FRED
   series-page HTMLs (`planning/license-sources/fred-*.html`, embedding
-  observation tables) are excluded from the review ZIPs (DEEP-VERIFY M07);
-  only the FRED terms page (no observations) ships.
+  observation tables) are excluded from the review ZIPs (DEEP-VERIFY M07).
+  **B02 (2026-12-21): the FRED terms page and `LICENSE-FRED` are now also purged
+  from the git history** (raw S2/FRED exclusion extended to every commit); they
+  are kept locally (ignored) for audit only. The FRED terms decision is cited via
+  the live URL (https://fred.stlouisfed.org/legal/terms-of-use) and
+  `planning/LICENSE-audit.md` §7.4; no FRED file ships in the public delivery.

@@ -45,8 +45,8 @@ assert raw == git('show', '48a7d9b:' + protocol)
 assert sha == result['protocol_sha256'] == artifact('data/r1/provenance.json')['protocol_sha256']
 assert sha + '  ' + protocol in (ROOT / 'MANIFEST').read_text().splitlines()
 print('protocol:', sha)
-print(git('diff', '--numstat', 'cc7f585..HEAD', '--', 'audits/r1_scripts/').decode())
-assert not git('diff', 'cc7f585..HEAD', '--', 'audits/r1_scripts/*.py')
+print(git('diff', '--numstat', 'daaa348..HEAD', '--', 'audits/r1_scripts/').decode())
+assert not git('diff', 'daaa348..HEAD', '--', 'audits/r1_scripts/*.py')
 log = (ROOT / 'audits/r1_scripts/recheck.log').read_text().splitlines()
 expected = {'protocol-sha'}
 for s in ('S1','S2','S3','S4'):

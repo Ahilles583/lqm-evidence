@@ -16,9 +16,6 @@ make reproduce
 
 Large raw prediction dumps and the R1 raw third-party data are excluded to respect the supplementary size limit and licence terms; they are inputs to optional re-generation scripts, not to `make reproduce`:
 
-- `audits/r1_scripts/dev_S2_v2.log`
-- `audits/r1_scripts/fetch_fred.log`
-- `audits/r1_scripts/prep_S2.log`
 - `data/expansion/beijing.zip`
 - `data/expansion/beijing/2A2478DC-8517-4490-9FA7-36F9A7A542BE.JPG`
 - `data/expansion/beijing/PRSA2017/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv`
@@ -54,9 +51,6 @@ Large raw prediction dumps and the R1 raw third-party data are excluded to respe
 - `data/r1/cache_S1_train_feats.npz`
 - `data/r1/cache_S1_train_labels.npz`
 - `data/r1/cache_S1_train_preds.npz`
-- `data/r1/cache_S2_seed0_d.npz`
-- `data/r1/cache_S2_seed1_d.npz`
-- `data/r1/cache_S2_seed2_d.npz`
 - `data/r1/cache_S3_dev_feats.npz`
 - `data/r1/cache_S3_dev_preds.npz`
 - `data/r1/cache_S3_eval_feats.npz`
@@ -74,9 +68,6 @@ Large raw prediction dumps and the R1 raw third-party data are excluded to respe
 - `data/r1/tasks_S1.json.gz`
 - `data/r1/tasks_S3.json.gz`
 - `data/r1/tasks_S4.json.gz`
-- `results/r1/r1_choices_S2_seed0.json`
-- `results/r1/r1_choices_S2_seed1.json`
-- `results/r1/r1_choices_S2_seed2.json`
 - `results/x8/preds.json`
 
 The R1 raw data (Binance Vision, CoinMetrics Community, UCI 321) carries NC/research-only upstream terms and ships as a separate NC-licensed deposit with attribution (`DATA-SOURCES.md` §6); the frozen choices, per-task paired differences (`cache_*_d.npz`) and result JSON under `results/r1/` + `data/r1/` ship here for S1/S3/S4. **S2 (FRED-derived) is excluded entirely (B03, user decision 2026-12-19)**: its per-task caches, frozen choices and run logs are not shipped, and S2 blocks are stripped from the aggregate JSONs at pack time (a top-level `not_shipped` descriptor marks the omission; historical S2 numbers stay cited in the papers as an underpowered descriptor). R1 feats/preds/tasks caches are regenerable from local NC raw data (not shipped; DATA-SOURCES.md §6) via `run_r1.py prepare`. Expansion-study raw inputs (Beijing PM2.5, UCI bike) and Monash raw series are optional re-generation inputs (`src/expansion_q*.py`, `src/x7_download_hf.py`); their result JSON and the Monash provenance MANIFEST ship. blockchain.com cross-check data is never redistributed.

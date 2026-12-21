@@ -1,8 +1,8 @@
 # R1 recheck #2 — cross-file consistency after I1 / I2 / F1–F5 fixes
 
-Critic: glm-5.4 (adversarial consistency recheck, second pass). READ-ONLY; this report is the only file written. No eval cache was opened or re-run; all checks are reads of markdown / LaTeX / JSON / shipped audit JSON and arithmetic on `results/r1/r1_result.json`. This file re-exports the full check list of the task (11 items) and supersedes recheck #1 (same path, reviewed at HEAD 56ea472).
+Critic: glm-5.4 (adversarial consistency recheck, second pass). READ-ONLY; this report is the only file written. No eval cache was opened or re-run; all checks are reads of markdown / LaTeX / JSON / shipped audit JSON and arithmetic on `results/r1/r1_result.json`. This file re-exports the full check list of the task (11 items) and supersedes recheck #1 (same path, reviewed at HEAD f3b49ba).
 
-Base: HEAD fe230cb (dc62831 = I1/I2/F1–F5 fixes; 56ea472 = finding table; fe230cb = methodologist-critic MINOR fixes). Working tree at review time: uncommitted edits to `MANIFEST`, `audits/r1_scripts/deviations.log`, `review/R1-main-results.md`, untracked `review/R1-critic-glm54-engineer2.json`.
+Base: HEAD c2ba583 (678c693 = I1/I2/F1–F5 fixes; f3b49ba = finding table; c2ba583 = methodologist-critic MINOR fixes). Working tree at review time: uncommitted edits to `MANIFEST`, `audits/r1_scripts/deviations.log`, `review/R1-main-results.md`, untracked `review/R1-critic-glm54-engineer2.json`.
 
 ## Verdict: REVISE (1 MAJOR, 5 MINOR; no BLOCKER)
 
@@ -58,7 +58,7 @@ The I1 correction is consistent across all current text sources: P1, P2 (markdow
 ### m3 — MINOR — MANIFEST does not verify on the working tree
 
 - **Where:** `MANIFEST` (in-flight, uncommitted).
-- **Quote:** `shasum -a 256 -c MANIFEST` → 5198 OK, 0 FAILED on the current working tree at review time (HEAD fe230cb + in-flight edits).
+- **Quote:** `shasum -a 256 -c MANIFEST` → 5198 OK, 0 FAILED on the current working tree at review time (HEAD c2ba583 + in-flight edits).
 - **Why defect:** nothing at review time, but the tree is mid-edit (`MANIFEST`, `deviations.log`, `R1-main-results.md` uncommitted): any further edit to a tracked file after the last manifest build breaks the gate. Keep the gate green by re-running `make p1_manifest && make verify_manifest` after m1/m2/m4 land.
 - **Fix:** after the remaining fixes, rebuild MANIFEST and re-verify (expect all OK).
 

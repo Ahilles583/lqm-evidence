@@ -1,6 +1,6 @@
 # DEEP-VERIFY CONFIRMATION B — статистический метод R1
 
-Commit: `db49c87` | 2026-12-18 | gpt-6.3-astra | leaf, субагентов: 0
+Commit: `7982c8c` | 2026-12-18 | gpt-6.3-astra | leaf, субагентов: 0
 
 ## 1. Скоуп и метод
 
@@ -42,7 +42,7 @@ Commit: `db49c87` | 2026-12-18 | gpt-6.3-astra | leaf, субагентов: 0
 
 ## 4. Подписи и post-hoc
 
-По реальным строкам `db49c87` подписи в `paper/P1-draft.md:386` (379 пустая), `paper/P3-icbinb-en.md:150` (152 — шапка), `review/R1-replication-section-en.md:5`, `review/R1-p1-appD-en.md:7` **верно описывают один seed-pooled bootstrap**. P3 сокращает пояснение, но явно говорит «not resampled». Все напечатанные Δ, L и U совпадают при округлении с независимым replay (`J.strata.*.contrasts.*.{delta,replay}` против тех же файлов соответственно `:390–393`, `:154–157`, `:9–12`, `:11–14`). Контрпроверка: если ошибочно усреднить endpoints для S2 XV−placebo, получилось бы [−0.016923, +0.008390], а не [−0.012661, +0.004549] (`J.strata.S2.contrasts.placebo.{mean_endpoints,published}`).
+По реальным строкам `7982c8c` подписи в `paper/P1-draft.md:386` (379 пустая), `paper/P3-icbinb-en.md:150` (152 — шапка), `review/R1-replication-section-en.md:5`, `review/R1-p1-appD-en.md:7` **верно описывают один seed-pooled bootstrap**. P3 сокращает пояснение, но явно говорит «not resampled». Все напечатанные Δ, L и U совпадают при округлении с независимым replay (`J.strata.*.contrasts.*.{delta,replay}` против тех же файлов соответственно `:390–393`, `:154–157`, `:9–12`, `:11–14`). Контрпроверка: если ошибочно усреднить endpoints для S2 XV−placebo, получилось бы [−0.016923, +0.008390], а не [−0.012661, +0.004549] (`J.strata.S2.contrasts.placebo.{mean_endpoints,published}`).
 
 **Post-hoc**: d_X − d_placebo = placebo − X, XV сокращается. На каждом seed отдельно квантили 2.5/97.5, затем среднее трёх L и трёх U; это не quantile от распределения seed-mean (`audits/parent_r1_placebo_minus_x.py:36–38,52–60,69–71`; прежнее ошибочное имя в `log:45,50` исправлено `log:54`). Ниже слева точное воспроизведение процедуры, справа альтернативный единый paired bootstrap того же контраста, оба PCG64(7103). Источники: `audits/parent_r1_placebo_minus_x.json.strata.*.{per_seed,seed_mean}` и `J.strata.*.post` (max error по точкам и границам < 4e−18).
 

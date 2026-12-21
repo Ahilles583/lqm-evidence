@@ -494,20 +494,45 @@ ent_g534_check.json,
 
 Underfull \hbox (badness 10000) in paragraph at lines 266--267
 []\TU/pcr/m/it/10 A budgeted-purchase variant fails for a different reason: pre
--buy leak-
+-buy leakage.
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 266--267
-\TU/pcr/m/it/10 age. A separate archived experiment (protocols/m4-cascade-proto
-col.md, re-
+\TU/pcr/m/it/10 An archived probe-then-escalate cascade (protocols/m4-cascade-p
+rotocol.md, re-
  []
 
-[6] [7] (main.bbl) [8] (main.aux)
+[6]
+
+LaTeX Font Warning: Font shape `TU/pcr/b/n' undefined
+(Font)              using `TU/pcr/m/n' instead on input line 272.
+
+
+Overfull \hbox (8.16408pt too wide) in paragraph at lines 297--298
+[]|\TU/pcr/m/it/10 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (8.16408pt too wide) in paragraph at lines 298--299
+[]|\TU/pcr/m/it/10 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (8.16408pt too wide) in paragraph at lines 299--300
+[]|\TU/pcr/m/it/10 INCONCLUSIVE|  
+ []
+
+
+Overfull \hbox (8.16408pt too wide) in paragraph at lines 300--301
+[]|\TU/pcr/m/it/10 INCONCLUSIVE|  
+ []
+
+[7] [8] (main.bbl) [9] (main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 27C8CAAA51BD9BA47570A10027EFB45C;871.
  )
-Output written on main.xdv (8 pages, 262644 bytes).
+Output written on main.xdv (9 pages, 309220 bytes).
