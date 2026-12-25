@@ -1,8 +1,8 @@
 {
   "zips": {
     "p1-supplementary.zip": {
-      "bytes": 56246086,
-      "sha256": "0564a8b83dd7fd7bc13e5240694923e6be208db4ccb548cbb6be9505836e7d1c",
+      "bytes": 56223904,
+      "sha256": "a0ae42664673620be35030dd7aa27cc0d78a254ed89c16dcdfb89c47dbf66b62",
       "members": 604,
       "manifest_entries": 603,
       "manifest_mismatch": [],
@@ -14,8 +14,8 @@
       "readme_same_as_repo": true
     },
     "p2-supplementary.zip": {
-      "bytes": 56246086,
-      "sha256": "8de99bd81b838e040a4e6df07337ef6116b5dd6643cdff052599b92915953e51",
+      "bytes": 56223904,
+      "sha256": "fcd2e52dd3f2111685a0674f524b40a632ca769e35128b97da88a9cf27c1693b",
       "members": 604,
       "manifest_entries": 603,
       "manifest_mismatch": [],
@@ -27,8 +27,8 @@
       "readme_same_as_repo": true
     },
     "p3-supplementary.zip": {
-      "bytes": 56246086,
-      "sha256": "23802699f23bece47017d1b23f6fda665ddd21491fdce7c82b9719dd58f5ffb2",
+      "bytes": 56223904,
+      "sha256": "cee0059c096e5a12b96dbf110a487aa2631829786f68b87e7aea2857b82d2d42",
       "members": 604,
       "manifest_entries": 603,
       "manifest_mismatch": [],
@@ -41,10 +41,10 @@
     }
   },
   "versions": {
-    "ledger_draft_version": "P1 v0.4.21 / P2 v0.4.17 / P3 v0.4.18",
-    "P1": "**Target:** TMLR (rolling submission). Draft v0.4.21, 2026-12-19 (B03: S2 excluded from the public delivery — pack-time ",
+    "ledger_draft_version": "P1 v0.4.23 / P2 v0.4.18 / P3 v0.4.20",
+    "P1": "**Target:** TMLR (rolling submission). Draft v0.4.23, 2026-12-25 (B04: model names removed from submission prose for dou",
     "P2": "> English condensed version of P2-draft.md v0.4.4 (Russian source of record); prepared 2026-11-20 for TMLR submission. v",
-    "P3": "> ICBINB-format English version derived from P3-draft.md (Russian source of record). **v0.4.18 (2026-12-19): B03 — S2 ex",
+    "P3": "> ICBINB-format English version derived from P3-draft.md (Russian source of record). **v0.4.20 (2026-12-25): B04 — model",
     "C14": {
       "id": "C14",
       "claim": "R1 pre-registered real-domain utility replication (frozen protocol sha256 5718ffd3..., eval opened once, seeds 0/1/2): INCONCLUSIVE in all four strata; Delta_X 1.2-2.3x below Delta_min=0.010 on S1/S3/S4; pre-registered XV-placebo contrast (Delta_placebo) statistically positive on S1/S3/S4 (lower Bonferroni bounds >0) but sub-threshold; post-hoc placebo-arm-minus-X CIs contain zero (no gain of the permuted verifier over no-verifier demonstrated); disclosed fold deviation (month-number mod 5) fold-bias direction NOT established (validating fold excluded entirely; DEEP-VERIFY A4/M01); S2 underpowered descriptor",
@@ -54,15 +54,15 @@
         "audits/r1_scripts/recheck.py": "19d45606248e9222",
         "audits/r1_scripts/recheck.log": "56e9d72513488b22",
         "audits/r1_scripts/run_r1.py": "068021ff55a7acb5",
-        "audits/r1_scripts/deviations.log": "a225cb0bfb5c905e",
+        "audits/r1_scripts/deviations.log": "684db6de69abb116",
         "protocols/R1-protocol.md": "5718ffd3b431bccf",
         "audits/parent_r1_placebo_minus_x.json": "2a210251f13cd193",
         "audits/parent_r1_absolute_levels.json": "849a433a96dc3080",
         "audits/parent_r1_blindness_hygiene.json": "247944fe23cfb5ba",
-        "review/R1-main-results.md": "c328cee5429470ae",
+        "review/R1-main-results.md": "cd9a7a4ef0288259",
         "review/R1-critic-qwen4max-statistician2.json": "6cdac4ec2beaee62"
       },
-      "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.21 Appendix D; P3 v0.4.18 Table 6; P2 v0.4.17 limitations #10",
+      "protocol_ref": "protocols/R1-protocol.md (FROZEN 5718ffd3b431...); P1 v0.4.23 Appendix D; P3 v0.4.20 Table 6; P2 v0.4.18 limitations #10",
       "artifacts_present": true,
       "independent_recheck": {
         "child_verdict": "INCONCLUSIVE x4",
@@ -77,7 +77,7 @@
   "appD": {
     "equal_to_P1_appendixD_to_eof": true,
     "appendixD_start_line_1based": 382,
-    "bytes": 15770,
-    "sha256": "28b79e873a4b0dceca042f8d0506587b6bcf54bf6a3933b9f12265e09acf2907"
+    "bytes": 16224,
+    "sha256": "554250863c2b0f7e2e7a31bf568d7de9de287e55d1879c2df9d08e60eec1aeff"
   }
 }
