@@ -129,4 +129,5 @@ as the scikit-learn deprecation notice.
 
 ## Citation
 
-See `CITATION.cff`. A Zenodo DOI will be added at release.
+See `CITATION.cff`. Zenodo DOI: **10.5281/zenodo.25627310** (concept, all versions);
+version v1.0.1: **10.5281/zenodo.25627311** — https://doi.org/10.5281/zenodo.25627311

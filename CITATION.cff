@@ -23,5 +23,8 @@ keywords:
   - pre-registration
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.PLACEHOLDER
-    description: "Zenodo concept DOI — reserved at deposit time; replace before release."
+    value: 10.5281/zenodo.25627310
+    description: "Zenodo concept DOI (all versions) — https://doi.org/10.5281/zenodo.25627310"
+  - type: doi
+    value: 10.5281/zenodo.25627311
+    description: "Zenodo version DOI v1.0.1 — https://doi.org/10.5281/zenodo.25627311"

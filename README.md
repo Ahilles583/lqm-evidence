@@ -81,6 +81,12 @@ contiguous ≥58-day stretches (53 assets; deviation from planned 60 logged in
 - Parent rechecks: every critic-wave finding applied to a draft was first
   independently recomputed from shipped artifacts (`audits/parent_*`).
 
+## Citation and archival
+
+Archived on Zenodo: **https://doi.org/10.5281/zenodo.25627310** (concept DOI,
+all versions). Version v1.0.1: https://doi.org/10.5281/zenodo.25627311.
+Machine-readable citation: `CITATION.cff`.
+
 ## License
 
 Code: **Apache-2.0** (`LICENSE`). Synthetic data and derived artifacts

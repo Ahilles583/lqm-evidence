@@ -69,4 +69,5 @@ CC-BY-4.0. Attribution: see `CITATION.cff` in the companion evidence repository.
 ## Related
 
 Companion deposit: `lqm-evidence` (protocols, real-domain artifacts, claim
-ledger, recompute scripts).
+ledger, recompute scripts). Archived on Zenodo:
+https://doi.org/10.5281/zenodo.25627310 (concept DOI, all versions).
